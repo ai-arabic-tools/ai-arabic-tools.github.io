@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **132**
-- صفحات باقية: **80**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `cd4d6ad enc: ramp, durable`
+- صفحات على قالب الموسوعة: **134**
+- صفحات باقية: **78**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b7b30ae docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (132)
+## ١) الصفحات اللي خلصت (134)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -47,6 +47,7 @@ fliki
 fooocus
 gamma
 gemini
+glasp
 grammarly
 granola
 grok
@@ -126,6 +127,7 @@ standardresume
 stirling
 suno
 supernormal
+tactiq
 tally
 taskade
 teal
@@ -146,7 +148,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (80)
+## ٢) الصفحات الباقية (78)
 
 ```
 adobe-podcast
@@ -182,7 +184,6 @@ fishaudio
 fotor
 freepik
 gdocs
-glasp
 hatchful
 huggingchat
 index
@@ -215,7 +216,6 @@ rows
 scholar
 schoolai
 speechify
-tactiq
 tensorart
 tldraw
 trinka
