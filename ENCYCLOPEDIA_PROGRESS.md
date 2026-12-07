@@ -3,21 +3,23 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **145**
-- صفحات باقية: **67**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `5094247 enc: coquitts, bark, capacities, khan, marker`
+- صفحات على قالب الموسوعة: **149**
+- صفحات باقية: **63**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b256c17 enc: aistudio, kaggle, auphonic, wave`
 
-## ١) الصفحات اللي خلصت (145)
+## ١) الصفحات اللي خلصت (149)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
 ```
 activepieces
 aider
+aistudio
 apify
 arxiv
 assemblyai
 audacity
+auphonic
 bark
 bitly
 brevo
@@ -68,6 +70,7 @@ invoiceninja
 invokeai
 jenni
 joplin
+kaggle
 kapwing
 khan
 kimi
@@ -151,6 +154,7 @@ upscayl
 v0
 visme
 vizard
+wavevideo
 whimsical
 whispercpp
 wolframalpha
@@ -159,14 +163,12 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (67)
+## ٢) الصفحات الباقية (63)
 
 ```
 adobe-podcast
-aistudio
 animoto
 asana
-auphonic
 bardeen
 bear
 bolt
@@ -193,7 +195,6 @@ huggingchat
 index
 jan
 julius
-kaggle
 knowt
 m365
 magicschool
@@ -222,7 +223,6 @@ trinka
 ttsmp3
 veed
 vidyard
-wavevideo
 windsurf
 wrike
 zapier
