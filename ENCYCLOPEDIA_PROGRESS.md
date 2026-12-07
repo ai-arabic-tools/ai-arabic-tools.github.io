@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **118**
-- صفحات باقية: **94**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `62dfca5 enc: grok, mistral, perplexity, playht`
+- صفحات على قالب الموسوعة: **120**
+- صفحات باقية: **92**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `4e16b54 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (118)
+## ١) الصفحات اللي خلصت (120)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -107,6 +107,7 @@ rembg
 reverso
 rezi
 runway
+sassbook
 sdwebui
 semanticscholar
 shotcut
@@ -126,13 +127,14 @@ ttsmaker
 upscayl
 v0
 vizard
+whispercpp
 wolframalpha
 wordtune
 xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (94)
+## ٢) الصفحات الباقية (92)
 
 ```
 adobe-podcast
@@ -206,7 +208,6 @@ renderforest
 replit
 riffusion
 rows
-sassbook
 scholar
 schoolai
 slidesai
@@ -222,7 +223,6 @@ vidyard
 visme
 wavevideo
 whimsical
-whispercpp
 windsurf
 wrike
 zapier
