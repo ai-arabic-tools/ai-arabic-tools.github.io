@@ -5,7 +5,7 @@
 - صفحات الأدوات الكلية: **212**
 - صفحات على قالب الموسوعة: **153**
 - صفحات باقية: **59**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b145945 enc: connectedpapers, deepseek`
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `c1ada6d enc: speechify, elai`
 
 ## ١) الصفحات اللي خلصت (153)
 
@@ -233,6 +233,11 @@ zohoprojects
 
 ## ٣) أدوات مستبعدة وليه
 
+- `onlyoffice`: صفحة أسعار ONLYOFFICE مكتوب فيها «FREE for users and guests» من غير حدود واضحة للخطة المجانية.
+- `adobe-podcast`: صفحة Adobe Podcast Enhance مفيهاش أي تفاصيل أسعار أو حدود في النص.
+- `hatchful`: wix.com/logo/maker بقى بيعرض منتج اسمه Wixel، فالصفحة مش عن hatchful.
+- `metaai`: الأرقام على meta.ai شكلها إجماليات سنوية من غير ربط واضح بالخطط.
+- `characterai`: صفحة الأسعار character.ai راجعة فاضية من الأرقام.
 - `cursor`: صفحة cursor.com/pricing بقت بتعرض خطط Grok وأسماء منتجات مختلفة، فهوية المنتج غير واضحة.
 - `bear`: صفحة الأسعار bear.app/pricing راجعة 404.
 - `freepik`: صفحة الأسعار freepik.com/prices راجعة 404.
