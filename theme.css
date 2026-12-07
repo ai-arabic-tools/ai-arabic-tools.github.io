@@ -609,3 +609,9 @@ html[data-theme="gold"] .themebtn .dot{background:#c9a227}
 /* round 35 */
 .card .limits{display:block !important; -webkit-line-clamp:none !important; -webkit-box-orient:initial !important; max-height:none !important; overflow:visible !important}
 .grid .card .limits{display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden !important; max-height:calc(1.55em * 2 + 12px) !important}
+
+/* round 36: encyclopedia faq */
+.faq{border-top:1px solid var(--line); padding-top:10px; margin-top:10px}
+.faq:first-of-type{border-top:0; padding-top:0; margin-top:0}
+.faq h3{font-size:15px; margin:0 0 4px; color:var(--ink)}
+.faq p{margin:0; font-size:14.5px; color:var(--muted)}
