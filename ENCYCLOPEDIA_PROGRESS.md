@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **112**
-- صفحات باقية: **100**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `384a660 enc: tally, loom, sonix`
+- صفحات على قالب الموسوعة: **114**
+- صفحات باقية: **98**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `2a8d801 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (112)
+## ١) الصفحات اللي خلصت (114)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -54,6 +54,7 @@ heygen
 ideogram
 ifttt
 ilovepdf
+invoiceninja
 invokeai
 jenni
 joplin
@@ -112,6 +113,7 @@ stirling
 suno
 supernormal
 tally
+taskade
 teal
 ticktick
 tldv
@@ -126,7 +128,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (100)
+## ٢) الصفحات الباقية (98)
 
 ```
 adobe-podcast
@@ -168,7 +170,6 @@ grok
 hatchful
 huggingchat
 index
-invoiceninja
 jan
 julius
 kaggle
@@ -211,7 +212,6 @@ schoolai
 slidesai
 speechify
 tactiq
-taskade
 tensorart
 tldraw
 trinka
