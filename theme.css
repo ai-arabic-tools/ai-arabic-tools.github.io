@@ -1,0 +1,578 @@
+/* ===== نظام الثيمات والتصميم — دليل أدوات الذكاء الاصطناعي المجانية ===== */
+
+/* ---------- 1. الرموز (Tokens) ---------- */
+:root{
+  /* مقياس المسافات 4/8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+
+  /* مقياس الخطوط */
+  --f-xs:12px; --f-sm:13px; --f-md:14px; --f-base:15px; --f-lg:17px; --f-xl:20px;
+  --f-2xl:24px; --f-3xl:clamp(26px,3.2vw,34px); --f-4xl:clamp(30px,4.6vw,46px);
+
+  /* الحواف والظلال والحركة */
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-full:999px;
+  --t-fast:140ms cubic-bezier(.2,.7,.3,1);
+  --t-med:240ms cubic-bezier(.2,.7,.3,1);
+
+  /* ألوان الثيم الافتراضي: أسود وذهبي */
+  --bg:#0b0b0c;
+  --bg-2:#111113;
+  --surface:#151517;
+  --surface-2:#1c1c1f;
+  --ink:#f6efe2;
+  --muted:#bdb19a;
+  --line:#2b2721;
+  --line-strong:#413a2c;
+  --accent:#c9a227;
+  --accent-soft:#241f12;
+  --accent-ink:#e6c65f;
+  --ok:#5fd98b;
+  --warn:#f5c451;
+  --warn-soft:#2a2313;
+  --star:#e6c65f;
+  --ring:rgba(201,162,39,.55);
+  --sh-1:0 1px 2px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45);
+  --sh-2:0 6px 20px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4);
+  --sh-3:0 22px 52px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4);
+  --mesh-1:rgba(201,162,39,.14);
+  --mesh-2:rgba(201,162,39,.07);
+  --grid:rgba(255,255,255,.045);
+}
+
+html[data-theme="light"]{
+  --bg:#f6f5f2; --bg-2:#efeee9; --surface:#ffffff; --surface-2:#fbfaf8;
+  --ink:#15181f; --muted:#5a6473; --line:#e3e0d8; --line-strong:#cfcabf;
+  --accent:#1f5fd6; --accent-soft:#e8effc; --accent-ink:#12408f;
+  --ok:#0e9f6e; --warn:#b45309; --warn-soft:#fdf3e3; --star:#e8a317;
+  --ring:rgba(31,95,214,.45);
+  --sh-1:0 1px 2px rgba(20,24,32,.06), 0 1px 3px rgba(20,24,32,.05);
+  --sh-2:0 4px 14px rgba(20,24,32,.08), 0 1px 3px rgba(20,24,32,.05);
+  --sh-3:0 18px 44px rgba(20,24,32,.14), 0 2px 6px rgba(20,24,32,.06);
+  --mesh-1:rgba(31,95,214,.10); --mesh-2:rgba(14,159,110,.09); --grid:rgba(20,24,32,.045);
+}
+
+html[data-theme="gold"]{
+  --bg:#0b0b0c; --bg-2:#111113; --surface:#151517; --surface-2:#1c1c1f;
+  --ink:#f6efe2; --muted:#bdb19a; --line:#2b2721; --line-strong:#413a2c;
+  --accent:#c9a227; --accent-soft:#241f12; --accent-ink:#e6c65f;
+  --ok:#5fd98b; --warn:#f5c451; --warn-soft:#2a2313; --star:#e6c65f;
+  --ring:rgba(201,162,39,.55);
+  --sh-1:0 1px 2px rgba(0,0,0,.55); --sh-2:0 6px 20px rgba(0,0,0,.5); --sh-3:0 22px 52px rgba(0,0,0,.6);
+  --mesh-1:rgba(201,162,39,.14); --mesh-2:rgba(201,162,39,.07); --grid:rgba(255,255,255,.045);
+}
+
+/* غامق */
+html[data-theme="dark"]{
+  --bg:#0d1015; --bg-2:#12161d; --surface:#151a22; --surface-2:#1a2029;
+  --ink:#e9edf5; --muted:#9aa4b3; --line:#232b36; --line-strong:#333d4b;
+  --accent:#6aa6ff; --accent-soft:#16233a; --accent-ink:#a9c8ff;
+  --ok:#34d399; --warn:#fbbf24; --warn-soft:#2a2313; --star:#fbbf24;
+  --ring:rgba(106,166,255,.5);
+  --sh-1:0 1px 2px rgba(0,0,0,.5); --sh-2:0 6px 18px rgba(0,0,0,.45); --sh-3:0 20px 48px rgba(0,0,0,.55);
+  --mesh-1:rgba(106,166,255,.13); --mesh-2:rgba(52,211,153,.10); --grid:rgba(255,255,255,.05);
+}
+
+/* أزرق داكن */
+html[data-theme="midnight"]{
+  --bg:#08182a; --bg-2:#0b1f35; --surface:#0f2740; --surface-2:#123052;
+  --ink:#e7f2fb; --muted:#93aec6; --line:#1b3a5a; --line-strong:#27507a;
+  --accent:#4cc9f0; --accent-soft:#0d3350; --accent-ink:#a8e8fb;
+  --ok:#5eead4; --warn:#fbbf24; --warn-soft:#26301c; --star:#f9d65c;
+  --ring:rgba(76,201,240,.5);
+  --sh-1:0 1px 2px rgba(0,0,0,.45); --sh-2:0 6px 20px rgba(0,0,0,.4); --sh-3:0 22px 50px rgba(0,0,0,.5);
+  --mesh-1:rgba(76,201,240,.16); --mesh-2:rgba(94,234,212,.10); --grid:rgba(255,255,255,.055);
+}
+
+/* أخضر هادي */
+html[data-theme="forest"]{
+  --bg:#f1f5f0; --bg-2:#e8efe6; --surface:#ffffff; --surface-2:#f8fbf7;
+  --ink:#14231a; --muted:#526a5b; --line:#dbe6d9; --line-strong:#c3d4c0;
+  --accent:#2f7d52; --accent-soft:#e4f2e8; --accent-ink:#1c5a39;
+  --ok:#2f7d52; --warn:#a16207; --warn-soft:#fbf3e0; --star:#d99b1a;
+  --ring:rgba(47,125,82,.4);
+  --sh-1:0 1px 2px rgba(20,35,26,.06); --sh-2:0 5px 16px rgba(20,35,26,.08); --sh-3:0 18px 40px rgba(20,35,26,.12);
+  --mesh-1:rgba(47,125,82,.12); --mesh-2:rgba(14,159,110,.08); --grid:rgba(20,35,26,.04);
+}
+
+/* بنفسجي */
+html[data-theme="violet"]{
+  --bg:#f6f3fb; --bg-2:#efe9f8; --surface:#ffffff; --surface-2:#fbf9fe;
+  --ink:#1b1430; --muted:#5d5476; --line:#e5ddf2; --line-strong:#cfc3e6;
+  --accent:#6d28d9; --accent-soft:#efe7fc; --accent-ink:#4c1d95;
+  --ok:#0e9f6e; --warn:#b45309; --warn-soft:#fdf3e3; --star:#d99b1a;
+  --ring:rgba(109,40,217,.4);
+  --sh-1:0 1px 2px rgba(27,20,48,.06); --sh-2:0 5px 16px rgba(27,20,48,.09); --sh-3:0 18px 40px rgba(27,20,48,.14);
+  --mesh-1:rgba(109,40,217,.12); --mesh-2:rgba(236,72,153,.07); --grid:rgba(27,20,48,.04);
+}
+
+/* ---------- 2. الأساس ---------- */
+*{box-sizing:border-box}
+html{color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Cairo','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  font-size:var(--f-base); line-height:1.75;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  transition:background-color var(--t-med), color var(--t-med);
+  position:relative; min-height:100vh;
+}
+/* العنصر المميز: شبكة خفيفة + وهج متدرج خلف المحتوى */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% -10%, var(--mesh-1), transparent 70%),
+    radial-gradient(50vw 45vh at 10% 110%, var(--mesh-2), transparent 70%),
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 28px);
+  mask-image:radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 85%);
+  animation:meshDrift 34s ease-in-out infinite alternate;
+}
+@keyframes meshDrift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-1.5%, 1.5%, 0) scale(1.04)}
+}
+
+::selection{background:var(--accent-soft); color:var(--accent-ink)}
+a{color:var(--accent); text-decoration:none; text-underline-offset:3px; transition:color var(--t-fast)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+img{max-width:100%}
+hr{border:0; border-top:1px solid var(--line)}
+
+/* عناوين بمقياس واضح */
+h1,h2,h3{line-height:1.28; letter-spacing:-.01em; margin:0 0 var(--s3)}
+h1{font-size:var(--f-4xl); font-weight:800}
+h2{font-size:var(--f-2xl); font-weight:800}
+h3{font-size:var(--f-lg); font-weight:700}
+p{margin:0 0 var(--s3)}
+
+/* ---------- 3. الحاوية ---------- */
+.wrap{max-width:1280px; margin:0 auto; padding-inline:var(--s5)}
+@media (max-width:640px){ .wrap{padding-inline:var(--s4)} }
+
+/* ---------- 4. زرار الثيمات ---------- */
+.themebtn{
+  display:inline-flex; align-items:center; gap:var(--s2);
+  background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); border-radius:var(--r-full);
+  padding:8px 14px; font-family:inherit; font-size:var(--f-sm); font-weight:700;
+  cursor:pointer; box-shadow:var(--sh-1); transition:transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+}
+.themebtn:hover{transform:translateY(-1px); box-shadow:var(--sh-2); border-color:var(--line-strong)}
+.themebtn .dot{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.themepanel{
+  position:absolute; z-index:120; inset-inline-end:0; top:calc(100% + 8px);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
+  box-shadow:var(--sh-3); padding:var(--s3); display:grid; gap:6px; min-width:210px;
+}
+.themepanel[hidden]{display:none}
+.themepanel .titem{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:right;
+  background:transparent; border:0; border-radius:var(--r-sm); padding:8px 10px;
+  font-family:inherit; font-size:var(--f-md); color:var(--ink); cursor:pointer;
+}
+.themepanel .titem:hover{background:var(--accent-soft)}
+.themepanel .titem[aria-checked="true"]{background:var(--accent-soft); font-weight:700}
+.themepanel .sw{width:18px; height:18px; border-radius:50%; border:1px solid var(--line-strong); flex:0 0 auto}
+.themepanel .sw.light{background:#f6f5f2}
+.themepanel .sw.dark{background:#0d1015}
+.themepanel .sw.midnight{background:#0b1f35}
+.themepanel .sw.forest{background:#2f7d52}
+.themepanel .sw.violet{background:#6d28d9}
+.themetoggle{position:relative; display:inline-flex}
+
+/* ---------- 5. تلميع المكوّنات المشتركة ---------- */
+.badge,.kind,.tag{font-weight:700; letter-spacing:0}
+.card,.oss-card,.ayah,.qplayer,.card-2{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
+  box-shadow:var(--sh-1); transition:box-shadow var(--t-med), transform var(--t-med), border-color var(--t-med);
+}
+.grid > .card:hover{transform:translateY(-2px); box-shadow:var(--sh-2); border-color:var(--line-strong)}
+button,select,input[type="search"],input[type="text"],input[type="email"]{
+  font-family:inherit; font-size:var(--f-base); color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm);
+  transition:border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+}
+input[type="search"]:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--ring)}
+.pill,.chip,.seg-btn,.go,.fav{
+  transition:transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+.pill:hover,.chip:hover,.seg-btn:hover{transform:translateY(-1px); box-shadow:var(--sh-1)}
+.go:hover{transform:translateY(-1px)}
+.pill.active,.seg-btn.active,.chip.active{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft)}
+.fav:hover{transform:scale(1.08); border-color:var(--star); color:var(--star)}
+
+/* تخطيط الديسكتوب: فلاتر جانبية + شبكة أوسع */
+.layout{display:grid; gap:var(--s5); align-items:start}
+@media (min-width:1024px){
+  .layout{grid-template-columns:290px minmax(0,1fr)}
+  .side{position:sticky; top:var(--s4); max-height:calc(100vh - 32px); overflow:auto; padding-inline-end:4px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important}
+}
+@media (min-width:1440px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr)) !important}
+}
+@media (max-width:1023px){
+  .side{position:static; max-height:none; overflow:visible}
+}
+
+/* إظهار تدريجي للكروت */
+.reveal{opacity:0; transform:translateY(10px)}
+.reveal.in{opacity:1; transform:none; transition:opacity 420ms ease, transform 420ms cubic-bezier(.2,.7,.3,1)}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+}
+
+/* ---------- 6. الشريط الجانبي للفلاتر (ديسكتوب) ---------- */
+.side{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--sh-1); padding:var(--s4)}
+@media (min-width:1024px){
+  .side .searchrow{display:flex; flex-direction:column; gap:var(--s3); align-items:stretch}
+  .side .filters2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
+  .side .filters2 > *{width:100%}
+  .side .chips{display:flex; flex-wrap:wrap; gap:6px; max-height:46vh; overflow:auto; margin:var(--s3) 0}
+  .side .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .results{min-width:0}
+}
+@media (max-width:1023px){
+  .side{margin-bottom:var(--s4)}
+}
+
+/* تحسين كثافة الشريط الجانبي */
+@media (min-width:1024px){
+  .side{padding:var(--s4)}
+  .side .searchrow{gap:10px}
+  .side .input-wrap{min-height:0}
+  .side .input-wrap input{padding:10px 12px;font-size:14.5px}
+  .side .seg{padding:3px;gap:3px}
+  .side .seg-btn{padding:7px 4px;font-size:12.5px;border-radius:8px}
+  .side .chips{max-height:240px}
+  .side .filters2{margin-top:var(--s2)}
+}
+
+/* ---------- 7. تلميع الديسكتوب ---------- */
+@media (min-width:1024px){
+  .hero{padding-block:var(--s5) var(--s4) !important}
+  .hero h1{font-size:clamp(30px,3.2vw,42px)}
+  .hero .sub{max-width:74ch; font-size:var(--f-lg); color:var(--muted)}
+  .hero .stats{margin-top:var(--s4)}
+  .stat{padding:var(--s3) var(--s4)}
+  .sitenav{margin-top:var(--s3)}
+  .qlink{display:inline-flex; margin-top:var(--s2)}
+  main.wrap{padding-top:var(--s5)}
+  .toolbar{display:flex; align-items:baseline; justify-content:space-between; gap:var(--s4)}
+  .toolbar .hint{color:var(--muted); font-size:var(--f-sm)}
+}
+@media (min-width:1024px){
+  .side{max-height:calc(100vh - 24px)}
+  .side .chips{max-height:200px}
+}
+
+/* ---------- 8. ربط رموز styles.css بنظام الثيمات ---------- */
+:root{
+  --card:var(--surface);
+  --ink-2:var(--muted);
+  --brand:var(--accent);
+  --brand-soft:var(--accent-soft);
+  --green:var(--ok);
+  --green-soft:rgba(14,159,110,.15);
+  --amber:var(--warn);
+  --amber-soft:var(--warn-soft);
+}
+.hero{
+  background:
+    radial-gradient(900px 380px at 85% -10%, var(--mesh-1), transparent 62%),
+    radial-gradient(700px 320px at 10% 0%, var(--mesh-2), transparent 58%),
+    var(--surface) !important;
+  border-bottom:1px solid var(--line);
+}
+.stat,.input-wrap,.seg,.chip,.filters2 select,.pill,.qlink,.oss-card,.notes,footer,.logo,.filters2 .report{
+  background:var(--surface) !important;
+  color:var(--ink);
+}
+.searchbar{background:var(--bg-2) !important; border-bottom:1px solid var(--line)}
+.limits{background:var(--surface-2) !important; color:var(--ink) !important; border-color:var(--line) !important}
+.seg-btn.active,.chip.active,.pill.active,.go{background:var(--accent) !important; border-color:var(--accent) !important; color:#fff !important}
+.seg-btn{color:var(--muted)}
+.seg-btn.active{color:#fff !important}
+.hint,.verified,.verified a,.names .en,.muted,.group h2 .n,.stat span,.card .en{color:var(--muted) !important}
+.kind{background:var(--surface-2) !important; color:var(--muted) !important}
+.kind.eg{background:rgba(14,159,110,.15) !important; color:var(--ok) !important}
+.kind.ar{background:var(--accent-soft) !important; color:var(--accent-ink) !important}
+.badge.free{background:rgba(14,159,110,.15) !important; color:var(--ok) !important}
+.badge.limited{background:var(--warn-soft) !important; color:var(--warn) !important}
+.badge.trial{background:var(--accent-soft) !important; color:var(--accent-ink) !important}
+.brand{background:var(--accent-soft) !important; color:var(--accent-ink) !important}
+.hero h1 span{color:var(--accent)}
+.totop{background:var(--surface) !important; color:var(--ink) !important; border-color:var(--line) !important}
+
+.card{background:var(--surface) !important;border-color:var(--line) !important}
+.tag.free{background:rgba(14,159,110,.15) !important;color:var(--ok) !important}
+.tag.limited{background:var(--warn-soft) !important;color:var(--warn) !important}
+.tag.trial{background:var(--accent-soft) !important;color:var(--accent-ink) !important}
+.btn{background:var(--accent) !important}
+.alt a{background:var(--surface) !important;border-color:var(--line) !important;color:var(--ink) !important}
+.step,.rec,.idx a{background:var(--surface) !important;border-color:var(--line) !important;color:var(--ink)}
+th{background:var(--surface-2) !important;color:var(--muted) !important}
+td,th{border-color:var(--line) !important}
+
+.hero{background-color:var(--surface) !important; background-image:radial-gradient(900px 380px at 85% -10%, var(--mesh-1), transparent 62%),radial-gradient(700px 320px at 10% 0%, var(--mesh-2), transparent 58%) !important}
+
+/* ===== round 7: compact desktop ===== */
+.brand{display:none !important}
+.hero{padding-block:var(--s4) var(--s3) !important}
+.hero h1{font-size:clamp(26px,2.3vw,34px) !important; margin:0 0 var(--s2) !important}
+.hero .sub{font-size:var(--f-md) !important; max-width:68ch; margin:0 0 var(--s3) !important}
+.hero .stats{margin-top:var(--s2) !important}
+.stat b{font-size:var(--f-lg)}
+.layout{gap:var(--s4) !important}
+.side{display:flex !important; flex-direction:column; gap:var(--s3); align-self:start; position:sticky; top:10px; max-height:calc(100vh - 20px); overflow:auto; padding:var(--s3) !important}
+.side .searchrow{display:flex; flex-direction:column; gap:var(--s2); width:100%}
+.side .chips{display:flex !important; flex-wrap:wrap; gap:6px; max-height:none !important; overflow:visible !important; margin:0 !important}
+.chip{font-size:12px !important; padding:4px 10px !important}
+.side .filters2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr)) !important; gap:var(--s3) !important}
+.card{padding:var(--s3) !important; gap:var(--s2) !important}
+.card .names h3{font-size:15px}
+.card .desc{font-size:13px; line-height:1.55; margin:0}
+.card .limits{font-size:12px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; max-height:3em; padding:6px 8px !important}
+.card-foot,.go{font-size:12px}
+.card .logo img,.card .logo{width:34px; height:34px}
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:640px){.grid{grid-template-columns:1fr !important}}
+
+/* ===== أسود وذهبي: تفاصيل مقروءة ===== */
+html[data-theme="gold"] .go,
+html[data-theme="gold"] .chip.active,
+html[data-theme="gold"] .seg-btn.active,
+html[data-theme="gold"] .pill.active{color:#100e08 !important}
+html[data-theme="gold"] .badge.free{background:rgba(95,217,139,.16) !important; color:#7ff0a5 !important}
+html[data-theme="gold"] .badge.limited{background:rgba(245,196,81,.16) !important; color:#f7d07a !important}
+html[data-theme="gold"] .badge.trial{background:rgba(201,162,39,.18) !important; color:#e6c65f !important}
+html[data-theme="gold"] .kind.eg{background:rgba(95,217,139,.16) !important; color:#7ff0a5 !important}
+html[data-theme="gold"] .kind.ar{background:rgba(201,162,39,.18) !important; color:#e6c65f !important}
+html[data-theme="gold"] .hero h1 span{color:#e6c65f}
+html[data-theme="gold"] .themebtn .dot{background:#c9a227}
+.sw.gold{background:linear-gradient(135deg,#c9a227 50%,#0b0b0c 50%)}
+
+/* ===== round 8: strict 12-col rhythm, 1280 max, strong hover ===== */
+.wrap{max-width:1280px !important; margin-inline:auto !important; padding-inline:24px !important}
+.layout{grid-template-columns:280px minmax(0,1fr) !important; gap:24px !important; align-items:start !important; margin-top:24px !important}
+.hero{max-height:380px !important; padding-block:32px 24px !important}
+.hero h1{font-size:clamp(24px,2vw,32px) !important; margin:0 0 8px !important}
+.hero .sub{font-size:15px !important; line-height:1.7 !important; margin:0 0 16px !important}
+.hero .stats{margin-top:0 !important; display:flex; flex-wrap:wrap; gap:12px}
+.side{width:280px !important; min-width:280px !important}
+.side .chips{max-height:240px !important; overflow:auto !important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)) !important; gap:24px !important; align-items:stretch}
+.card{height:100%; display:flex; flex-direction:column; transition:transform 170ms cubic-bezier(.2,.7,.3,1), box-shadow 170ms ease, border-color 170ms ease}
+.card .desc{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card .logo img,.card .logo{transition:transform 170ms cubic-bezier(.2,.7,.3,1)}
+.card:hover,.card:focus-within{transform:translateY(-2px) !important; border-color:var(--accent) !important; box-shadow:0 14px 34px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35) !important}
+.card:hover .logo img,.card:focus-within .logo img{transform:scale(1.14) !important}
+.go,.chip,.seg-btn,.qlink,.recitem{transition:background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease}
+.go:hover{filter:brightness(1.1); box-shadow:0 6px 18px rgba(201,162,39,.35); transform:translateY(-1px)}
+.chip:hover,.seg-btn:hover{box-shadow:0 4px 14px rgba(0,0,0,.35); border-color:var(--line-strong)}
+@media (max-width:1024px){.layout{grid-template-columns:1fr !important}.side{width:auto !important; min-width:0 !important; position:static !important; max-height:none !important}}
+@media (max-width:640px){.grid{grid-template-columns:1fr !important}}
+
+/* ===== round 9: sidebar order + card clipping ===== */
+.side .searchrow{display:block !important}
+.side .searchrow .input-wrap{margin:0 0 8px !important}
+.side .searchrow .seg{display:grid !important; grid-template-columns:1fr 1fr; gap:6px; margin:0}
+.side .chips{display:flex !important; flex-wrap:wrap !important; gap:6px !important; max-height:190px !important; overflow:auto !important; margin:10px 0 0 !important}
+.side .filters2{margin-top:10px !important}
+.card{min-height:0 !important; overflow:hidden}
+.card .limits{max-height:none !important; display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden !important}
+.card .desc{margin-bottom:2px}
+.card .meta-row,.card .card-foot{margin-top:auto}
+
+/* ===== round 10: card anatomy (header / body / footer) ===== */
+.card{display:flex !important; flex-direction:column !important; gap:8px !important; padding:12px !important; overflow:visible !important; align-self:stretch}
+.card .card-top{flex:0 0 auto; margin:0 !important}
+.card .desc{flex:0 0 auto; margin:0 !important; display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden}
+.card .limits{flex:0 0 auto; margin:0 !important; padding:6px 8px !important; display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden; text-overflow:ellipsis; max-height:none !important}
+.card .meta-row{flex:0 0 auto; position:static !important; display:flex !important; align-items:center; flex-wrap:wrap; gap:6px; margin-top:auto !important}
+.card .meta-row .added,.card .added{position:static !important; inset:auto !important; margin:0 !important}
+.card .card-foot{flex:0 0 auto; display:flex !important; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid var(--line); padding-top:8px; margin-top:6px}
+.card .card-foot .go{margin-inline-start:auto}
+
+/* ===== round 11: limits never clipped mid-word ===== */
+.card{height:auto !important; min-height:0 !important}
+.grid{align-items:start !important}
+.card .limits{display:block !important; overflow:hidden !important; max-height:calc(1.55em * 2 + 12px) !important; line-height:1.55 !important}
+.card .limits::after{content:""; display:block}
+.card .desc{display:block !important; overflow:hidden !important; max-height:calc(1.55em * 2); line-height:1.55 !important}
+
+/* ===== round 12: equal-height cards, clean ellipsis, pinned footer ===== */
+.grid{align-items:stretch !important}
+.card{height:346px !important; min-height:346px !important; overflow:hidden !important; display:flex !important; flex-direction:column !important}
+.card .card-top{flex:0 0 auto}
+.card .desc{flex:0 0 auto; display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden !important; max-height:none !important; text-overflow:ellipsis}
+.card .limits{flex:0 0 auto; display:-webkit-box !important; -webkit-line-clamp:2 !important; -webkit-box-orient:vertical !important; overflow:hidden !important; max-height:none !important; text-overflow:ellipsis}
+.card .meta-row{flex:0 0 auto; margin-top:auto !important}
+.card .card-foot{flex:0 0 auto; margin-top:6px !important}
+@media (max-width:640px){.card{height:auto !important; min-height:0 !important}}
+
+/* ===== round 13: mobile hero fit ===== */
+@media (max-width:640px){
+  .hero h1{font-size:clamp(19px,5.2vw,26px) !important; line-height:1.4 !important; overflow-wrap:anywhere}
+  .hero .sub{font-size:13.5px !important; line-height:1.65 !important}
+  .hero .stats{gap:8px !important; flex-wrap:nowrap}
+  .stat{padding:8px 10px !important; min-width:0}
+  .stat b{font-size:15px}
+  .qlink{font-size:12px !important; white-space:normal !important; max-width:100%}
+  .sitenav{font-size:12.5px}
+  .themebtn{font-size:12px !important}
+}
+
+/* ===== round 14: mobile header flow, no floating theme pill ===== */
+@media (max-width:640px){
+  .top{display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:8px !important; padding:8px 12px !important}
+  .themetoggle{position:relative !important; margin:0 !important; flex:0 0 auto}
+  .themebtn{white-space:nowrap}
+  .themepanel{position:absolute !important; inset-inline-start:0 !important; inset-inline-end:auto !important; max-width:min(92vw,320px) !important; z-index:80}
+  .wrap{padding-inline:16px !important}
+  html,body{overflow-x:hidden}
+}
+
+/* ===== round 15: comparison table becomes cards on phones ===== */
+.cmpwrap{overflow-x:auto}
+@media (max-width:640px){
+  .cmpwrap{overflow:visible !important}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block !important; width:auto !important}
+  .cmp thead{display:none !important}
+  .cmp tr{border:1px solid var(--line) !important; border-radius:14px; padding:12px !important; margin:0 0 14px !important; background:var(--surface) !important}
+  .cmp td{border:0 !important; padding:6px 0 !important; display:flex !important; justify-content:space-between; align-items:flex-start; gap:12px; text-align:start}
+  .cmp td::before{content:attr(data-l); color:var(--muted); font-size:12px; flex:0 0 40%; line-height:1.5}
+  .cmp td:first-child{font-size:16px; border-bottom:1px solid var(--line) !important; margin-bottom:6px; padding-bottom:8px !important}
+  .cmp td:first-child::before{content:""; flex:0 0 0}
+  .cmp td small{color:var(--muted)}
+}
+
+/* ===== round 16: mobile usability pass ===== */
+@media (max-width:640px){
+  /* 1. theme pill: fixed, same spot on every page, never off-screen */
+  .themetoggle{position:fixed !important; left:12px !important; right:auto !important; bottom:14px !important; top:auto !important; z-index:95 !important; margin:0 !important}
+  .themebtn{min-height:44px !important; padding:0 14px !important}
+  .themepanel{position:absolute !important; bottom:52px !important; top:auto !important; left:0 !important; right:auto !important; max-width:min(90vw,300px) !important}
+
+  /* 2. hero + filters compressed so a tool card lands in the first screen */
+  .hero{padding-block:14px 10px !important}
+  .hero h1{font-size:clamp(18px,5vw,24px) !important; margin:0 0 6px !important}
+  .hero .sub{font-size:12.5px !important; line-height:1.6 !important; margin:0 0 10px !important}
+  .hero .stats{gap:6px !important; margin:0 !important}
+  .stat{padding:6px 8px !important}
+  .stat b{font-size:13px !important}
+  .stat span{font-size:10.5px !important}
+  .sitenav{font-size:12px !important; margin:8px 0 0 !important}
+  .qlink{font-size:11.5px !important; padding:6px 10px !important}
+  .layout{margin-top:10px !important; gap:10px !important}
+  .side{padding:10px !important; gap:8px !important}
+  .side .searchrow .seg{grid-template-columns:repeat(4,1fr) !important; gap:4px}
+  .side .chips{flex-wrap:nowrap !important; overflow-x:auto !important; max-height:none !important; padding-bottom:4px; -webkit-overflow-scrolling:touch}
+  .side .chips .chip{flex:0 0 auto}
+
+  /* 3. touch targets >= 44px */
+  .chip,.seg-btn,.go,.qlink,.themebtn,.titem,.recitem,.filters2 select,.side .report{min-height:44px !important; display:inline-flex; align-items:center}
+  .seg-btn{justify-content:center}
+  .chip{padding:0 14px !important}
+  .go{min-width:96px; justify-content:center}
+
+  /* 4. cheap rendering of 211 cards */
+  .card{content-visibility:auto; contain-intrinsic-size:346px 346px}
+}
+
+/* filter drawer button (mobile) */
+.filterbtn{display:none}
+@media (max-width:640px){
+  .filterbtn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); border-radius:12px; font:inherit; font-size:14px; font-weight:700}
+  .side.collapsed .chips,.side.collapsed .filters2{display:none !important}
+}
+
+/* ===== round 17: drawer must actually hide, hero shorter on phones ===== */
+@media (max-width:640px){
+  .side.collapsed .chips,.side.collapsed .filters2{display:none !important}
+  .side:not(.collapsed) .filterbtn{background:var(--accent-soft) !important; color:var(--accent-ink) !important}
+  .hero .stats{display:none !important}
+  .hero .sub{max-height:3.2em; overflow:hidden}
+  .sitenav{margin:6px 0 0 !important}
+  .qlink{display:inline-flex; margin-top:6px !important}
+}
+
+/* ===== round 18: favourite button tap target ===== */
+@media (max-width:640px){
+  .card .fav{width:44px !important; height:44px !important; display:inline-flex !important; align-items:center; justify-content:center; font-size:20px !important}
+}
+
+/* ===== round 19: pill inline (no overlap), stats back, no stray scrollbar ===== */
+.themetoggle{position:relative}
+@media (max-width:640px){
+  /* 1. theme pill sits inline in the top row: no fixed overlay, nothing hidden under it */
+  .themetoggle{position:static !important; inset:auto !important; display:flex; justify-content:flex-end; margin:6px 0 0 !important; z-index:auto !important}
+  .themebtn{min-height:40px !important; padding:0 12px !important; font-size:12px !important}
+  .themepanel{position:absolute !important; top:calc(100% + 6px) !important; bottom:auto !important; inset-inline-end:0 !important; inset-inline-start:auto !important; max-width:min(88vw,300px) !important; z-index:120 !important}
+
+  /* 2. hero stats come back as one compact line under the title */
+  .hero .stats{display:flex !important; flex-wrap:nowrap !important; gap:6px !important; margin:6px 0 8px !important; overflow:hidden}
+  .hero .stat{padding:4px 8px !important; border-radius:10px !important}
+  .hero .stat b{font-size:12.5px !important; line-height:1.3}
+  .hero .stat span{font-size:10px !important}
+  .hero .sub{max-height:none !important; overflow:visible !important}
+
+  /* 3. no stray horizontal scrollbar inside the sidebar */
+  .side{overflow-x:hidden !important}
+  .side .searchrow{flex-wrap:nowrap; gap:6px !important}
+  .side .searchrow input{min-width:0 !important; flex:1 1 auto !important}
+  .side .searchrow .go{min-width:0 !important; flex:0 0 auto !important; padding:0 12px !important}
+  .side .searchrow .seg{grid-template-columns:repeat(2,1fr) !important; gap:4px !important; min-width:0 !important; width:100% !important}
+  .seg-btn{min-width:0 !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 6px !important; font-size:12px !important}
+  .side .chips{scrollbar-width:none; -ms-overflow-style:none}
+  .side .chips::-webkit-scrollbar{display:none; height:0}
+}
+
+/* ===== round 20: squeeze the first screen so a full card fits under the hero ===== */
+@media (max-width:640px){
+  body{padding-bottom:84px !important}
+  .hero{padding-block:8px 6px !important}
+  .hero h1{font-size:clamp(17px,4.6vw,22px) !important; margin:0 0 4px !important; line-height:1.35 !important}
+  .hero .sub{font-size:12px !important; line-height:1.55 !important; margin:0 0 8px !important; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .hero .stats{margin:0 0 6px !important}
+  .hero .stat{padding:3px 7px !important}
+  .sitenav{margin:4px 0 0 !important; font-size:11.5px !important}
+  .themetoggle{margin:4px 0 0 !important}
+  .themebtn{min-height:44px !important}
+  .qlink{margin:6px 0 0 !important}
+  .layout{margin-top:8px !important}
+  .side{padding:8px !important; gap:6px !important}
+  .totop{width:44px !important; height:44px !important; bottom:10px !important; right:10px !important}
+}
+
+
+/* ===== round 24: pill sits in the nav row on every page, hero text never clipped ===== */
+@media (max-width:640px){
+  .hero .sitenav{display:flex !important; align-items:center; gap:6px !important; flex-wrap:nowrap !important; margin:4px 0 0 !important; overflow:hidden}
+  .hero .sitenav a{font-size:11px !important; padding:2px 6px !important; white-space:nowrap !important; min-height:0 !important; border-radius:8px !important}
+  .hero .sitenav span{font-size:10px !important; opacity:.6}
+  .hero .sitenav .themetoggle{margin:0 0 0 auto !important; margin-inline-start:auto !important; flex:0 0 auto !important; display:block !important}
+  .hero .sitenav .themebtn{min-height:40px !important; padding:0 10px !important; font-size:11.5px !important; gap:5px !important; white-space:nowrap}
+  .hero .sitenav .themebtn .dot{width:11px; height:11px}
+
+  /* hero paragraph wraps in full, no ellipsis, no clamp */
+  .hero .sub{display:block !important; -webkit-line-clamp:none !important; -webkit-box-orient:initial !important; overflow:visible !important; max-height:none !important; text-overflow:clip !important; font-size:12px !important; line-height:1.55 !important; margin:0 0 8px !important}
+}
+
+/* ===== round 25: pill on the right of the nav row (same corner as tool pages) ===== */
+@media (max-width:640px){
+  .hero .sitenav .themetoggle{order:-1 !important; margin:0 !important; margin-inline-start:0 !important; margin-inline-end:0 !important}
+  .hero .sitenav a:first-of-type{margin-inline-start:auto !important}
+  .hero .sub{line-height:1.62 !important; padding-bottom:1px}
+}
+
+/* ===== round 26: no empty label rows in comparison cards, bigger salawat close ===== */
+@media (max-width:640px){
+  .cmp td:empty{display:none !important}
+}
+#salawat-close{width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; font-size:22px !important; display:flex; align-items:center; justify-content:center}
