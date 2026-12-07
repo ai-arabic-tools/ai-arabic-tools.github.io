@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قارن أدوات الذكاء الاصطناعي المجانية — دليل أدوات الذكاء الاصطناعي المجانية</title>
-<meta name="description" content="اختار أداتين أو تلاتة من <span data-ntools>٢١١</span> أداة، وطلع جدول مقارنة بحدود الخطة المجانية والمنصات ودعم العربية والتسجيل — ولينك جاهز تبعته لأي حد.">
+<meta name="description" content="اختار أداتين أو تلاتة من <span data-ntools>211</span> أداة، وطلع جدول مقارنة بحدود الخطة المجانية والمنصات ودعم العربية والتسجيل — ولينك جاهز تبعته لأي حد.">
 
 <meta property="og:title" content="قارن أدوات الذكاء الاصطناعي المجانية">
 <meta property="og:description" content="اختار ٢ أو ٣ أدوات وطلع جدول مقارنة بحدود الفري الموثقة، ولينك تبعته كإجابة جاهزة.">
@@ -93,7 +93,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   <header>
     <p class="eyebrow">إجابة جاهزة تبعتها في جروب</p>
     <h1>قارن أداتين أو تلاتة</h1>
-    <p class="sub">اختار أي أدوات من الـ<span data-ntools>٢١١</span>، واطلع على جدول مقارنة بحدود الخطة المجانية والمنصات ودعم العربية والتسجيل. الاختيار كله بيتكتب في اللينك، فتقدر تبعته لحد كإجابة جاهزة.</p>
+    <p class="sub">اختار أي أدوات من <span data-ntools>211</span> أداة، واطلع على جدول مقارنة بحدود الخطة المجانية والمنصات ودعم العربية والتسجيل. الاختيار كله بيتكتب في اللينك، فتقدر تبعته لحد كإجابة جاهزة.</p>
   </header>
 
   <section class="panel">
@@ -225,8 +225,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   });
   fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){
     TOOLS=d.tools||[]; TOOLS.forEach(function(t){BY[t.id]=t});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length)});
     fromURL();
     $('#q').addEventListener('input',suggest);
     $('#q').addEventListener('focus',suggest);

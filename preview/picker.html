@@ -112,7 +112,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   <header>
     <p class="eyebrow">أداة قرار مش كتالوج</p>
     <h1>اختار لي أداة</h1>
-    <p class="sub">جاوب ٤ أسئلة، وهنطلعلك أداة واحدة بالسبب وبديلين — أو طقم أدوات كامل لمشروعك بحدود الفري بتاع كل واحدة. كل رقم هنا مقروء من صفحة أسعار الشركة نفسها.</p>
+    <p class="sub">جاوب ٤ أسئلة، وهنطلعلك أداة واحدة بالسبب وبديلين — أو طقم أدوات كامل لمشروعك بحدود الفري بتاع كل واحدة. كل رقم هنا مقروء من صفحة أسعار الشركة نفسها، والدليل فيه <span data-ntools>211</span> أداة.</p>
     <div class="modes" role="group" aria-label="نوع النتيجة">
       <button class="chip" type="button" data-mode="one" aria-pressed="true">أداة واحدة</button>
       <button class="chip" type="button" data-mode="kit" aria-pressed="false">طقم لمشروع كامل</button>
@@ -363,8 +363,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   }
   fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){
     TOOLS=d.tools||[]; CATS=d.categories||[];
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length)});
     TOOLS.forEach(function(t){BY[t.id]=t});
     buildGoals(); buildKits(); wire(); fromURL(); render();
   }).catch(function(){
