@@ -52,6 +52,27 @@
   .qsrc h2{font-size:16px;margin:0 0 10px}
   .qsrc p,.qsrc li{font-size:13.5px;line-height:1.9;color:var(--muted);margin:0 0 8px}
   .qsrc a{color:var(--accent)}
+
+  .recpick{position:relative}
+  #recbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:15px;color:inherit;cursor:pointer;text-align:right}
+  #recbtn .recavatar{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  #recbtn .recname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+  #recbtn .recname b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #recbtn .recname small{color:var(--muted);font-size:12px}
+  #recbtn .caret{color:var(--muted);font-size:12px}
+  .recpanel{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(16,24,40,.14);padding:10px;display:flex;flex-direction:column;gap:8px}
+  #recq{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:15px}
+  .rechint{font-size:12.5px;color:var(--muted);padding:0 2px}
+  .reclist{max-height:min(52vh,340px);overflow-y:auto;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+  .recitem{display:flex;align-items:center;gap:10px;background:transparent;border:0;border-radius:10px;padding:8px;font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;text-align:right;width:100%}
+  .recitem:hover,.recitem.on{background:var(--accent-soft)}
+  .recitem .recavatar{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#f2f4f7;color:#475467;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .recitem .rinfo{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+  .recitem .rinfo b{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recitem .rinfo small{color:var(--muted);font-size:12px}
+  .rbadge{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e7f7f1;color:#0e9f6e}
+  .rbadge.part{background:#fdf3e3;color:#b45309}
+  @media(max-width:560px){.reclist{max-height:44vh}}
   @media(max-width:560px){.qcontrols{grid-template-columns:1fr}.ayah .txt{font-size:23px;line-height:2}}
 </style>
 </head>
@@ -72,14 +93,18 @@
 <main class="qwrap">
   <div class="qcontrols">
     <select id="surah" aria-label="اختر السورة"></select>
-    <select id="reciter" aria-label="اختر القارئ">
-      <option value="ar.alafasy">مشاري راشد العفاسي</option>
-      <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
-      <option value="ar.husary">محمود خليل الحصري</option>
-      <option value="ar.minshawi">محمد صديق المنشاوي</option>
-      <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
-      <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
-    </select>
+    <div class="recpick">
+      <button type="button" id="recbtn" aria-expanded="false" aria-controls="recpanel">
+        <span class="recavatar" id="recav">م</span>
+        <span class="recname"><b id="recnow">مشاري راشد العفاسي</b><small id="recmeta2">مصحف كامل · AlQuran Cloud</small></span>
+        <span class="caret">▾</span>
+      </button>
+      <div class="recpanel" id="recpanel" hidden>
+        <input id="recq" type="search" placeholder="ابحث باسم القارئ… (٢٤٤ قارئ)" autocomplete="off">
+        <div class="rechint" id="rechint">افتح القائمة لتحميل القراء</div>
+        <div class="reclist" id="reclist" role="listbox" aria-label="قائمة القراء"></div>
+      </div>
+    </div>
   </div>
 
   <div class="qrow2">
@@ -99,7 +124,7 @@
   <section class="qsrc">
     <h2>المصادر والتراخيص</h2>
     <p>نص القرآن بالرسم العثماني من <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، ومصدره الأصلي مشروع <a href="https://tanzil.net/docs/text_license" target="_blank" rel="noopener">Tanzil.net</a> برخصة تسمح بالنسخ والتوزيع مع عدم تعديل النص وذكر المصدر. النص المعروض هنا مطابق للمصدر بالتشكيل الكامل دون أي تعديل.</p>
-    <p>التلاوات الصوتية تُبَث من <a href="https://islamic.network/" target="_blank" rel="noopener">Islamic Network CDN</a> التابع لـ AlQuran Cloud، ولا تُخزَّن نسخة منها في هذا الموقع. القرّاء المتاحون: مشاري العفاسي، عبد الباسط عبد الصمد، محمود خليل الحصري، محمد صديق المنشاوي، ماهر المعيقلي، عبد الرحمن السديس.</p>
+    <p>التلاوات الصوتية تُبَث من <a href="https://islamic.network/" target="_blank" rel="noopener">Islamic Network CDN</a> التابع لـ AlQuran Cloud ومن سيرفرات <a href="https://mp3quran.net/" target="_blank" rel="noopener">mp3quran.net</a>، ولا تُخزَّن نسخة منها في هذا الموقع. قائمة القراء كاملة من <a href="https://mp3quran.net/api/v3/reciters?language=ar" target="_blank" rel="noopener">واجهة mp3quran v3</a>، وكل قارئ في القائمة اتأكدنا إن ملفاته الصوتية شغالة (أول سورة وآخر سورة ووسط المصحف) قبل إضافته؛ واللي تلاوته ناقصة مكتوب جنبه عدد السور المتاحة.</p>
     <p>الترجمة الإنجليزية: صحيح إنترناشونال (Saheeh International) عبر AlQuran Cloud. الاستخدام وفق <a href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">شروط استخدام AlQuran Cloud</a>.</p>
     <p>هذا الموقع لا يتبع أي جهة رسمية، والغرض تعليمي. عند وجود أي خطأ في العرض فالمصدر هو المرجع.</p>
   </section>
@@ -110,7 +135,14 @@
   var API="https://api.alquran.cloud/v1";
   var CDN="https://cdn.islamic.network/quran/audio-surah/128/";
   var surahSel=document.getElementById("surah"),
-      recSel=document.getElementById("reciter"),
+      recBtn=document.getElementById("recbtn"),
+      recPanel=document.getElementById("recpanel"),
+      recQ=document.getElementById("recq"),
+      recList=document.getElementById("reclist"),
+      recHint=document.getElementById("rechint"),
+      recNow=document.getElementById("recnow"),
+      recMeta=document.getElementById("recmeta2"),
+      recAv=document.getElementById("recav"),
       audio=document.getElementById("audio"),
       ayahs=document.getElementById("ayahs"),
       meta=document.getElementById("meta"),
@@ -120,6 +152,146 @@
       autoBox=document.getElementById("auto");
 
   var list=[], cache={}, cur=1;
+
+  /* ===== القراء ===== */
+  var SELECTED = [
+    {kind:"cdn", id:"ar.alafasy", name:"مشاري راشد العفاسي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdulbasitmurattal", name:"عبد الباسط عبد الصمد (مرتل)", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.husary", name:"محمود خليل الحصري", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.minshawi", name:"محمد صديق المنشاوي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.mahermuaiqly", name:"ماهر المعيقلي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdurrahmaansudais", name:"عبد الرحمن السديس", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"}
+  ];
+  var CUR = SELECTED[0];
+  var ALL = [], LOADED = false, LOADING = false, VIEW = [], SHOWN = 0, CHUNK = 60;
+
+  function pad3(n){ return ("00"+n).slice(-3); }
+  function srcFor(n){
+    if (CUR.kind === "cdn") return CDN + CUR.id + "/" + n + ".mp3";
+    return CUR.server + pad3(n) + ".mp3";
+  }
+  function norm(t){
+    return String(t).replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function surahCount(r){
+    var best = 0;
+    (r.moshafs||[]).forEach(function(m){ if((m.surahs||[]).length > best) best = m.surahs.length; });
+    return best;
+  }
+  function pickMoshaf(r){
+    var best = null;
+    (r.moshafs||[]).forEach(function(m){
+      if(!best || (m.surahs||[]).length > (best.surahs||[]).length) best = m;
+    });
+    return best;
+  }
+  function paintHeader(){
+    recNow.textContent = CUR.name;
+    var bits = [];
+    if (CUR.kind === "cdn") bits.push("مصحف كامل");
+    else {
+      var n = (CUR.surahs || []).length;
+      bits.push(n >= 114 ? "مصحف كامل" : n + " سورة متاحة");
+    }
+    if (CUR.type) bits.push(CUR.type);
+    bits.push(CUR.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net");
+    recMeta.textContent = bits.join(" · ");
+    recAv.textContent = (CUR.name||"؟").trim().charAt(0);
+  }
+  function selectRec(rec){
+    CUR = rec;
+    paintHeader();
+    recPanel.hidden = true;
+    recBtn.setAttribute("aria-expanded","false");
+    if (rec.kind === "cdn"){
+      audio.src = srcFor(cur);
+    } else {
+      var ok = rec.surahs && rec.surahs.indexOf(cur) !== -1;
+      if (!ok && rec.surahs && rec.surahs.length){
+        load(rec.surahs[0]);
+        return;
+      }
+      audio.src = srcFor(cur);
+    }
+    if (!audio.paused) audio.play().catch(function(){});
+  }
+  function renderList(){
+    if (!VIEW.length){ recList.innerHTML = ""; recHint.textContent = "مفيش قارئ بالاسم ده."; return; }
+    var slice = VIEW.slice(0, SHOWN);
+    recList.innerHTML = slice.map(function(r,i){
+      var n = r.kind === "cdn" ? 114 : surahCount(r);
+      var badge = n >= 114 ? '<span class="rbadge">مصحف كامل</span>' : '<span class="rbadge part">'+n+' سورة</span>';
+      var sub = (r.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net") + (r.type ? " · " + r.type : "");
+      var on = (r.kind === "cdn" ? r.id : r.id) === (CUR.kind === "cdn" ? CUR.id : CUR.id) && r.kind === CUR.kind;
+      return '<button type="button" class="recitem'+(on?" on":"")+'" data-i="'+i+'" role="option" aria-selected="'+(on?"true":"false")+'">'+
+        '<span class="recavatar">'+(r.name||"؟").trim().charAt(0)+'</span>'+
+        '<span class="rinfo"><b>'+r.name+'</b><small>'+sub+'</small></span>'+badge+'</button>';
+    }).join("");
+    recHint.textContent = VIEW.length + " قارئ" + (SHOWN < VIEW.length ? " · اسحب لتحميل الباقي" : "");
+  }
+  function applyFilter(){
+    var q = norm(recQ.value);
+    VIEW = ALL.filter(function(r){ return !q || norm(r.name).indexOf(q) !== -1; });
+    SHOWN = Math.min(CHUNK, VIEW.length);
+    renderList();
+  }
+  function buildAll(){
+    ALL = SELECTED.slice();
+    (window.__RQ || []).forEach(function(r){
+      var m = pickMoshaf(r);
+      if (!m || !m.server) return;
+      ALL.push({kind:"mp3", id:r.id, name:r.name, type:m.type || "مرتل",
+                server:m.server, surahs:m.surahs || [], rewaya:m.rewaya || ""});
+    });
+  }
+  function loadReciters(){
+    if (LOADED || LOADING) return;
+    LOADING = true;
+    recHint.textContent = "جارٍ تحميل قائمة القراء…";
+    fetch("data/reciters.json", {cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      window.__RQ = (j.reciters||[]);
+      buildAll(); LOADED = true; LOADING = false;
+      applyFilter();
+    }).catch(function(){
+      LOADING = false;
+      buildAll(); applyFilter();
+      recHint.textContent = "تعذر تحميل القائمة الكاملة. القراء المختارون متاحين.";
+    });
+  }
+  recBtn.addEventListener("click", function(){
+    var open = recPanel.hidden;
+    recPanel.hidden = !open;
+    recBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open){ loadReciters(); applyFilter(); recQ.focus(); }
+  });
+  recQ.addEventListener("input", applyFilter);
+  recList.addEventListener("click", function(e){
+    var b = e.target.closest(".recitem");
+    if (!b) return;
+    var r = VIEW[+b.dataset.i];
+    if (r) selectRec(r);
+  });
+  recList.addEventListener("scroll", function(){
+    if (SHOWN < VIEW.length && recList.scrollTop + recList.clientHeight > recList.scrollHeight - 120){
+      SHOWN = Math.min(SHOWN + CHUNK, VIEW.length);
+      renderList();
+    }
+  });
+  document.addEventListener("click", function(e){
+    if (!recPanel.hidden && !e.target.closest(".recpick")){
+      recPanel.hidden = true; recBtn.setAttribute("aria-expanded","false");
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !recPanel.hidden){ recPanel.hidden = true; recBtn.setAttribute("aria-expanded","false"); }
+  });
+  if ("requestIdleCallback" in window){ requestIdleCallback(loadReciters, {timeout: 4000}); }
+  else { setTimeout(loadReciters, 2500); }
+  paintHeader();
 
   var sal=document.getElementById("salawat");
   document.getElementById("salawat-close").onclick=function(){sal.classList.add("hide")};
@@ -160,16 +332,16 @@
                (t?'<p class="tr">'+t+'</p>':'')+'</div>';
       }).join("");
       setStatus("");
-      audio.src=CDN+recSel.value+"/"+n+".mp3";
+      audio.src=srcFor(n);
       if(autoBox.checked){audio.play().catch(function(){});}
     }).catch(function(){setStatus("تعذر تحميل السورة. جرّب مرة أخرى.")});
   }
 
   surahSel.onchange=function(){load(+surahSel.value)};
-  recSel.onchange=function(){audio.src=CDN+recSel.value+"/"+cur+".mp3";if(!audio.paused){audio.play().catch(function(){})}};
+
   trBox.onchange=function(){document.body.classList.toggle("tr-on",trBox.checked);load(cur)};
   playBtn.onclick=function(){
-    if(!audio.src){audio.src=CDN+recSel.value+"/"+cur+".mp3";}
+    if(!audio.src){audio.src=srcFor(cur);}
     if(audio.paused){audio.play().catch(function(){setStatus("تعذر تشغيل التلاوة لهذا القارئ. جرّب قارئًا آخر.")})}
     else{audio.pause()}
   };
