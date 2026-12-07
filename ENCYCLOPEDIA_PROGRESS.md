@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **136**
-- صفحات باقية: **76**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `10ace9a enc: cartesia, luvvoice`
+- صفحات على قالب الموسوعة: **140**
+- صفحات باقية: **72**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `6308e50 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (136)
+## ١) الصفحات اللي خلصت (140)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -16,6 +16,7 @@ activepieces
 aider
 apify
 arxiv
+assemblyai
 audacity
 bitly
 brevo
@@ -28,6 +29,7 @@ cleanup
 clipchamp
 clipdrop
 coda
+colab
 comfyui
 copilot
 craft
@@ -44,6 +46,7 @@ fathom
 figma
 fireflies
 firefly
+fishaudio
 fliki
 fooocus
 gamma
@@ -81,6 +84,7 @@ meetgeek
 metricool
 miro
 mistral
+monday
 ms-copilot
 mstranslator
 mural
@@ -150,14 +154,13 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (76)
+## ٢) الصفحات الباقية (72)
 
 ```
 adobe-podcast
 aistudio
 animoto
 asana
-assemblyai
 auphonic
 bardeen
 bark
@@ -170,7 +173,6 @@ carrd
 characterai
 clickup
 codeformer
-colab
 connectedpapers
 coquitts
 craiyon
@@ -181,7 +183,6 @@ dub
 duolingo
 elai
 erasebg
-fishaudio
 fotor
 freepik
 gdocs
@@ -199,7 +200,6 @@ mailerlite
 make
 marker
 metaai
-monday
 mubert
 nightcafe
 notion
