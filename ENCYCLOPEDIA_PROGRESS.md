@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **123**
-- صفحات باقية: **89**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `ebee828 enc: lalal, kits, descript, podcastle`
+- صفحات على قالب الموسوعة: **127**
+- صفحات باقية: **85**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `27f09fb docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (123)
+## ١) الصفحات اللي خلصت (127)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -81,6 +81,7 @@ ms-copilot
 mstranslator
 mural
 n8n
+napkin
 notta
 obs
 obsidian
@@ -96,6 +97,7 @@ pdfgear
 perplexity
 photopea
 pika
+pitch
 pixelcut
 pixian
 playground
@@ -127,9 +129,11 @@ ticktick
 tldv
 trello
 ttsmaker
+uizard
 upscayl
 v0
 vizard
+whimsical
 whispercpp
 wolframalpha
 wordtune
@@ -137,7 +141,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (89)
+## ٢) الصفحات الباقية (85)
 
 ```
 adobe-podcast
@@ -192,7 +196,6 @@ marker
 metaai
 monday
 mubert
-napkin
 nightcafe
 notion
 novoresume
@@ -200,7 +203,6 @@ onlyoffice
 padlet
 phind
 piktochart
-pitch
 poe
 publer
 ramp
@@ -217,12 +219,10 @@ tensorart
 tldraw
 trinka
 ttsmp3
-uizard
 veed
 vidyard
 visme
 wavevideo
-whimsical
 windsurf
 wrike
 zapier
