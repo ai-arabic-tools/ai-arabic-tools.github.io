@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **130**
-- صفحات باقية: **82**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `3b6b1ed enc: visme, piktochart, slidesai`
+- صفحات على قالب الموسوعة: **132**
+- صفحات باقية: **80**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `de185ff docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (130)
+## ١) الصفحات اللي خلصت (132)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -35,6 +35,7 @@ deepl
 deepnote
 descript
 drawio
+durable
 elevenlabs
 elicit
 excalidraw
@@ -107,6 +108,7 @@ podcastle
 prowritingaid
 quillbot
 qwen
+ramp
 realesrgan
 recraft
 rembg
@@ -144,7 +146,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (82)
+## ٢) الصفحات الباقية (80)
 
 ```
 adobe-podcast
@@ -174,7 +176,6 @@ decktopus
 deepseek
 dub
 duolingo
-durable
 elai
 erasebg
 fishaudio
@@ -207,7 +208,6 @@ padlet
 phind
 poe
 publer
-ramp
 renderforest
 replit
 riffusion
