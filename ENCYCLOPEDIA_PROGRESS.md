@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **184**
-- صفحات باقية: **28**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `964a3cd enc: ttsmp3, tldraw, codeformer, jan`
+- صفحات على قالب الموسوعة: **187**
+- صفحات باقية: **25**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `fc2a6a7 docs: stamp live commit 964a3cd`
 
-## ١) الصفحات اللي خلصت (184)
+## ١) الصفحات اللي خلصت (187)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -70,6 +70,7 @@ fliki
 fooocus
 fotor
 gamma
+gdocs
 gemini
 glasp
 grammarly
@@ -93,6 +94,7 @@ khan
 kimi
 kiro
 kits
+knowt
 krea
 lalal
 languagetool
@@ -191,6 +193,7 @@ whispercpp
 windsurf
 wolframalpha
 wordtune
+wrike
 xodo
 zapier
 zencastr
@@ -198,7 +201,7 @@ zohobooks
 zohoprojects
 ```
 
-## ٢) الصفحات الباقية (28)
+## ٢) الصفحات الباقية (25)
 
 ```
 adobe-podcast
@@ -209,11 +212,9 @@ characterai
 cursor
 duolingo
 freepik
-gdocs
 hatchful
 huggingchat
 index
-knowt
 m365
 mailerlite
 make
@@ -227,7 +228,6 @@ renderforest
 scholar
 tensorart
 veed
-wrike
 zety
 ```
 
