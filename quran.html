@@ -175,6 +175,7 @@
       .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
   }
   function surahCount(r){
+    if (r.surahs && r.surahs.length) return r.surahs.length;
     var best = 0;
     (r.moshafs||[]).forEach(function(m){ if((m.surahs||[]).length > best) best = m.surahs.length; });
     return best;
@@ -223,7 +224,7 @@
       var n = r.kind === "cdn" ? 114 : surahCount(r);
       var badge = n >= 114 ? '<span class="rbadge">مصحف كامل</span>' : '<span class="rbadge part">'+n+' سورة</span>';
       var sub = (r.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net") + (r.type ? " · " + r.type : "");
-      var on = (r.kind === "cdn" ? r.id : r.id) === (CUR.kind === "cdn" ? CUR.id : CUR.id) && r.kind === CUR.kind;
+      var on = (r.id === CUR.id && r.kind === CUR.kind);
       return '<button type="button" class="recitem'+(on?" on":"")+'" data-i="'+i+'" role="option" aria-selected="'+(on?"true":"false")+'">'+
         '<span class="recavatar">'+(r.name||"؟").trim().charAt(0)+'</span>'+
         '<span class="rinfo"><b>'+r.name+'</b><small>'+sub+'</small></span>'+badge+'</button>';
@@ -239,10 +240,13 @@
   function buildAll(){
     ALL = SELECTED.slice();
     (window.__RQ || []).forEach(function(r){
-      var m = pickMoshaf(r);
-      if (!m || !m.server) return;
-      ALL.push({kind:"mp3", id:r.id, name:r.name, type:m.type || "مرتل",
-                server:m.server, surahs:m.surahs || [], rewaya:m.rewaya || ""});
+      var ms = (r.moshafs || []).filter(function(m){ return m && m.server && (m.surahs||[]).length; });
+      if (!ms.length) return;
+      var multi = ms.length > 1;
+      ms.forEach(function(m, i){
+        ALL.push({kind:"mp3", id:r.id + "-" + i, name: r.name + (multi ? " — " + (m.type||"مرتل") : ""),
+                  type:m.type || "مرتل", server:m.server, surahs:m.surahs || [], rewaya:m.rewaya || ""});
+      });
     });
   }
   function loadReciters(){
