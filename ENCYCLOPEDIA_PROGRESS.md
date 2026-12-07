@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **176**
-- صفحات باقية: **36**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `09a1103 enc: craiyon paid card`
+- صفحات على قالب الموسوعة: **180**
+- صفحات باقية: **32**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `482abd7 docs: stamp live commit 09a1103`
 
-## ١) الصفحات اللي خلصت (176)
+## ١) الصفحات اللي خلصت (180)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -28,6 +28,7 @@ bolt
 boomy
 brevo
 buffer
+canva
 capacities
 capcut
 cartesia
@@ -66,6 +67,7 @@ firefly
 fishaudio
 fliki
 fooocus
+fotor
 gamma
 gemini
 glasp
@@ -171,6 +173,7 @@ teal
 ticktick
 tldv
 trello
+trinka
 ttsmaker
 uizard
 upscayl
@@ -185,24 +188,23 @@ windsurf
 wolframalpha
 wordtune
 xodo
+zapier
 zencastr
 zohobooks
 zohoprojects
 ```
 
-## ٢) الصفحات الباقية (36)
+## ٢) الصفحات الباقية (32)
 
 ```
 adobe-podcast
 bardeen
 bear
-canva
 carrd
 characterai
 codeformer
 cursor
 duolingo
-fotor
 freepik
 gdocs
 hatchful
@@ -223,11 +225,9 @@ renderforest
 scholar
 tensorart
 tldraw
-trinka
 ttsmp3
 veed
 wrike
-zapier
 zety
 ```
 
