@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **102**
-- صفحات باقية: **110**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `04e26a9 docs: add ENCYCLOPEDIA_PROGRESS.md (auto-generated per build)`
+- صفحات على قالب الموسوعة: **105**
+- صفحات باقية: **107**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `8c89738 docs: stamp live commit in progress file`
 
-## ١) الصفحات اللي خلصت (102)
+## ١) الصفحات اللي خلصت (105)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -55,6 +55,7 @@ ideogram
 ifttt
 ilovepdf
 invokeai
+jenni
 joplin
 kapwing
 kimi
@@ -71,6 +72,7 @@ metricool
 miro
 ms-copilot
 mstranslator
+mural
 n8n
 notta
 obs
@@ -100,6 +102,7 @@ sdwebui
 semanticscholar
 shotcut
 smallpdf
+standardresume
 suno
 supernormal
 teal
@@ -116,7 +119,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (110)
+## ٢) الصفحات الباقية (107)
 
 ```
 adobe-podcast
@@ -160,7 +163,6 @@ huggingchat
 index
 invoiceninja
 jan
-jenni
 julius
 kaggle
 khan
@@ -179,7 +181,6 @@ metaai
 mistral
 monday
 mubert
-mural
 napkin
 nightcafe
 notion
@@ -207,7 +208,6 @@ schoolai
 slidesai
 sonix
 speechify
-standardresume
 stirling
 tactiq
 tally
