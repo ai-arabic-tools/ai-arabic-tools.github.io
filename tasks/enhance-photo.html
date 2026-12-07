@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحسّن صورة قديمة أو مش واضحة وأكبّرها — خطوات وأدوات مجانية</title>
+<meta name="description" content="ترقية دقة صورة وترميم وش، ببرامج مفتوحة المصدر بتشتغل على جهازك.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tasks/enhance-photo.html">
+<meta property="og:title" content="أحسّن صورة قديمة أو مش واضحة وأكبّرها — خطوات وأدوات مجانية">
+<meta property="og:description" content="ترقية دقة صورة وترميم وش، ببرامج مفتوحة المصدر بتشتغل على جهازك.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=35">
+<style>:root{--bg:#f7f8fb;--ink:#101828;--muted:#475467;--line:#e4e7ec;--accent:#1f6feb}
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+a{color:var(--accent);text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;flex-wrap:wrap}
+.crumb{color:var(--muted);font-size:13px;margin-bottom:6px}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0 8px;line-height:1.35}
+.lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f2f4f7;font-size:13px;color:var(--muted)}
+td small{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.free{background:#e7f7f1;color:#0e9f6e}.limited{background:#fdf3e3;color:#b45309}.trial{background:#eaf1fe;color:#1f6feb}
+.yes{background:#e7f7f1;color:#0e9f6e}.no{background:#f2f4f7;color:#475467}
+.recs{display:grid;gap:10px}
+.rec{background:#fff;border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:12px;padding:10px 14px}
+.rec b{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.rec span{font-size:15.5px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:-10px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.step h3{margin:0 0 4px;font-size:16.5px}
+.step p{margin:0 0 6px;font-size:15px}
+.step .lim{font-size:13.5px;color:var(--muted)}
+.idx{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.idx a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink)}
+.idx b{display:block;font-size:16px}.idx span{font-size:13.5px;color:var(--muted)}
+.meta{color:var(--muted);font-size:13.5px;margin-top:8px}
+.salawat{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0e9f6e,#1f6feb);color:#fff;font-weight:700;font-size:15px;padding:12px 60px;max-height:80px;overflow:hidden;transition:max-height .35s,opacity .35s,padding .35s}
+.salawat.hide{max-height:0;padding-top:0;padding-bottom:0;opacity:0;pointer-events:none}
+.salawat button{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:0;color:#fff;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.totop{position:fixed;inset-inline-start:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(16,24,40,.12);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:50}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:640px){table{font-size:13px}th,td{padding:8px 6px}}
+.sec{font-size:19px;margin:24px 0 10px;color:var(--ink)}
+.step h3 small{color:var(--muted);font-weight:400;font-size:13px}
+.notes{margin:0;padding-inline-start:20px;font-size:15px}
+.notes li{margin-bottom:9px}
+.cmp td{font-size:14.5px}
+@media(max-width:640px){.notes{font-size:14px;padding-inline-start:16px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "أحسّن صورة قديمة أو مش واضحة وأكبّرها", "description": "ترقية دقة صورة وترميم وش، ببرامج مفتوحة المصدر بتشتغل على جهازك.", "inLanguage": "ar", "url": "https://ai-arabic-tools.github.io/tasks/enhance-photo.html", "step": [{"@type": "HowToStep", "position": 1, "name": "أبسكايل", "text": "كبّر الصورة 2x أو 4x واختار الموديل المناسب لنوع الصورة."}, {"@type": "HowToStep", "position": 2, "name": "ريال إي إس آر جي إيه إن", "text": "لو محتاج تحكم أكتر في المعاملات أو تشغيل من سطر أوامر."}, {"@type": "HowToStep", "position": 3, "name": "كود فورمر", "text": "لو الوش هو المشكلة تحديدًا، ابدأ بترميم الوش بعد التكبير."}]}</script>
+</head>
+<body>
+<div class="salawat" id="salawat" role="status"><span>صلّي على النبي ﷺ</span><button type="button" aria-label="إغلاق" id="salawat-close">×</button></div>
+<div class="top"><a href="../index.html">← كل الأدوات</a><a href="../compare.html">مقارنات</a><a href="../recipes.html">وصفات</a><a href="../tasks.html">مهام</a><a href="../quran.html">المصحف الشريف</a></div><main class="wrap">
+  <div class="crumb">مهام · <a href="../tasks.html">كل المهام</a></div>
+  <h1>أحسّن صورة قديمة أو مش واضحة وأكبّرها</h1>
+  <p class="lead">ترقية دقة صورة وترميم وش، ببرامج مفتوحة المصدر بتشتغل على جهازك.</p>
+  <div class="card"><h2>المشكلة</h2><p>الصور القديمة أو الملتقطة بموبايل قديم بتبقى صغيرة أو مش واضحة. الأدوات دي بتكبّر الدقة وترمم الوش، وكلها برامج تحميل مفتوحة المصدر، يعني الصورة مش بترفع لسيرفر حد.</p></div>
+  <h2 class="sec">الخطوات</h2>
+  <div class="steps"><div class='step'><h3><a href='../tools/upscayl.html'>أبسكايل</a> <small>Upscayl</small></h3><p>كبّر الصورة 2x أو 4x واختار الموديل المناسب لنوع الصورة.</p></div><div class='step'><h3><a href='../tools/realesrgan.html'>ريال إي إس آر جي إيه إن</a> <small>Real-ESRGAN</small></h3><p>لو محتاج تحكم أكتر في المعاملات أو تشغيل من سطر أوامر.</p></div><div class='step'><h3><a href='../tools/codeformer.html'>كود فورمر</a> <small>CodeFormer</small></h3><p>لو الوش هو المشكلة تحديدًا، ابدأ بترميم الوش بعد التكبير.</p></div></div>
+  <h2 class="sec">حدود الخطة المجانية</h2>
+  <div class="cmpwrap"><table class="cmp"><thead><tr><th>الأداة</th><th>حدود الخطة المجانية</th><th>المصدر</th></tr></thead><tbody><tr><td data-l='الأداة'><a href='../tools/upscayl.html'><b>أبسكايل</b></a><br><small>Upscayl</small></td><td data-l='حدود الخطة المجانية'>مفتوح المصدر ومجاني بالكامل، يعمل بدون إنترنت</td><td data-l='المصدر'><a href='https://upscayl.org/' target='_blank' rel='noopener nofollow'>صفحة رسمية</a></td></tr><tr><td data-l='الأداة'><a href='../tools/realesrgan.html'><b>ريال إي إس آر جي إيه إن</b></a><br><small>Real-ESRGAN</small></td><td data-l='حدود الخطة المجانية'>مفتوح المصدر ومجاني بالكامل، يعمل على جهازك</td><td data-l='المصدر'><a href='https://github.com/xinntao/Real-ESRGAN' target='_blank' rel='noopener nofollow'>صفحة رسمية</a></td></tr><tr><td data-l='الأداة'><a href='../tools/codeformer.html'><b>كود فورمر</b></a><br><small>CodeFormer</small></td><td data-l='حدود الخطة المجانية'>مفتوح المصدر ومجاني بالكامل</td><td data-l='المصدر'><a href='https://github.com/sczhou/CodeFormer' target='_blank' rel='noopener nofollow'>صفحة رسمية</a></td></tr></tbody></table></div>
+  <h2 class="sec">قبل ما تبدأ</h2>
+  <ul class="notes"><li>التلاتة مجانيين بالكامل ومفتوحين المصدر، وUpscayl بيعمل بدون إنترنت.</li><li>النتيجة بتعتمد على جودة الأصل؛ التكبير مش بيرجع تفاصيل مش موجودة في الصورة الأصلية.</li></ul>
+  <p class="meta">كل رقم هنا من صفحة رسمية للشركة، وآخر تحقق: 7 ديسمبر 2026.</p>
+</main>
+<script src="../theme.js" defer></script>
+<script>(function(){var s=document.getElementById('salawat');if(!s)return;document.getElementById('salawat-close').onclick=function(){s.classList.add('hide')};setTimeout(function(){s.classList.add('hide')},12000);})();
+(function(){var t=document.getElementById('totop');if(!t)return;var f=function(){t.classList.toggle('show',window.scrollY>500)};window.addEventListener('scroll',f,{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};f();})();</script>
+</body>
+</html>

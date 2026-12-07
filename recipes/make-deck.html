@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../theme.css?v=30">
+<link rel="stylesheet" href="../theme.css?v=35">
 <style>:root{--bg:#f7f8fb;--ink:#101828;--muted:#475467;--line:#e4e7ec;--accent:#1f6feb}
 *{box-sizing:border-box}body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 .wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
@@ -50,12 +50,18 @@ td small{color:var(--muted)}
 .totop{position:fixed;inset-inline-start:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(16,24,40,.12);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:50}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:640px){table{font-size:13px}th,td{padding:8px 6px}}
+.sec{font-size:19px;margin:24px 0 10px;color:var(--ink)}
+.step h3 small{color:var(--muted);font-weight:400;font-size:13px}
+.notes{margin:0;padding-inline-start:20px;font-size:15px}
+.notes li{margin-bottom:9px}
+.cmp td{font-size:14.5px}
+@media(max-width:640px){.notes{font-size:14px;padding-inline-start:16px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "أعمل عرض تقديمي من نص", "description": "من فكرة مكتوبة لعرض شرائح جاهز للتعديل.", "inLanguage": "ar", "url": "https://ai-arabic-tools.github.io/recipes/make-deck.html", "totalTime": "PT20M", "step": [{"@type": "HowToStep", "position": 1, "name": "جاما", "text": "اكتب موضوعك في Gamma واختار قالب، وعدّل الشرائح بعد التوليد."}, {"@type": "HowToStep", "position": 2, "name": "نابكن", "text": "حوّل أهم فكرة لرسم توضيحي وضيفه في شريحة."}, {"@type": "HowToStep", "position": 3, "name": "كانفا", "text": "انقل العرض لـCanva لو محتاج تحكم أدق في الهوية والألوان."}]}</script>
 </head>
 <body>
 <div class="salawat" id="salawat" role="status"><span>صلّي على النبي ﷺ</span><button type="button" aria-label="إغلاق" id="salawat-close">×</button></div>
-<div class="top"><a href="../index.html">← كل الأدوات</a><a href="../compare.html">مقارنات</a><a href="../recipes.html">وصفات</a><a href="../quran.html">المصحف الشريف</a></div><main class="wrap">
+<div class="top"><a href="../index.html">← كل الأدوات</a><a href="../compare.html">مقارنات</a><a href="../recipes.html">وصفات</a><a href="../tasks.html">مهام</a><a href="../quran.html">المصحف الشريف</a></div><main class="wrap">
   <div class="crumb">وصفات · <a href="../recipes.html">كل الوصفات</a></div>
   <h1>أعمل عرض تقديمي من نص</h1>
   <p class="lead">من فكرة مكتوبة لعرض شرائح جاهز للتعديل.</p>
