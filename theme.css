@@ -588,3 +588,6 @@ html[data-theme="gold"] .themebtn .dot{background:#c9a227}
 .cmp tbody tr:nth-child(even){background:var(--surface-2) !important}
 .cmp a{color:var(--accent-ink) !important}
 .cmp small{color:var(--muted) !important}
+
+/* ===== round 30: language cells stay on one line in the desktop table ===== */
+.cmp td a{white-space:nowrap}
