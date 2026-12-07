@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **140**
-- صفحات باقية: **72**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `3f7ae7f enc: monday, fishaudio, assemblyai, colab`
+- صفحات على قالب الموسوعة: **145**
+- صفحات باقية: **67**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `075ce9d docs: add new exclusions to progress file`
 
-## ١) الصفحات اللي خلصت (140)
+## ١) الصفحات اللي خلصت (145)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -18,9 +18,11 @@ apify
 arxiv
 assemblyai
 audacity
+bark
 bitly
 brevo
 buffer
+capacities
 capcut
 cartesia
 chatgpt
@@ -32,6 +34,7 @@ coda
 colab
 comfyui
 copilot
+coquitts
 craft
 davinci
 deepl
@@ -66,6 +69,7 @@ invokeai
 jenni
 joplin
 kapwing
+khan
 kimi
 kiro
 kits
@@ -80,6 +84,7 @@ loom
 lovable
 ltx
 luvvoice
+marker
 meetgeek
 metricool
 miro
@@ -154,7 +159,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (72)
+## ٢) الصفحات الباقية (67)
 
 ```
 adobe-podcast
@@ -163,18 +168,15 @@ animoto
 asana
 auphonic
 bardeen
-bark
 bear
 bolt
 boomy
 canva
-capacities
 carrd
 characterai
 clickup
 codeformer
 connectedpapers
-coquitts
 craiyon
 cursor
 decktopus
@@ -192,13 +194,11 @@ index
 jan
 julius
 kaggle
-khan
 knowt
 m365
 magicschool
 mailerlite
 make
-marker
 metaai
 mubert
 nightcafe
