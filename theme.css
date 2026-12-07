@@ -576,3 +576,15 @@ html[data-theme="gold"] .themebtn .dot{background:#c9a227}
   .cmp td:empty{display:none !important}
 }
 #salawat-close{width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; font-size:22px !important; display:flex; align-items:center; justify-content:center}
+
+/* ===== round 28: content cards are not tool cards; table readable in dark themes ===== */
+.card{height:auto !important; min-height:0 !important}
+.grid .card{height:346px !important; min-height:346px !important}
+@media (max-width:640px){.grid .card{height:auto !important; min-height:0 !important}}
+.cmp{background:var(--surface) !important}
+.cmp th{background:var(--surface-2) !important; color:var(--muted) !important; border-color:var(--line) !important}
+.cmp td{color:var(--ink) !important; border-color:var(--line) !important; background:transparent !important}
+.cmp tbody tr{background:var(--surface) !important}
+.cmp tbody tr:nth-child(even){background:var(--surface-2) !important}
+.cmp a{color:var(--accent-ink) !important}
+.cmp small{color:var(--muted) !important}
