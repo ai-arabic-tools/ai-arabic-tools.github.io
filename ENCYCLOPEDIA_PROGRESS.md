@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **120**
-- صفحات باقية: **92**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `6623043 enc: whispercpp, sassbook`
+- صفحات على قالب الموسوعة: **123**
+- صفحات باقية: **89**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b3a2de7 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (120)
+## ١) الصفحات اللي خلصت (123)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -62,7 +62,9 @@ joplin
 kapwing
 kimi
 kiro
+kits
 krea
+lalal
 languagetool
 leonardo
 libreoffice
@@ -98,6 +100,7 @@ pixelcut
 pixian
 playground
 playht
+podcastle
 prowritingaid
 quillbot
 qwen
@@ -134,7 +137,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (92)
+## ٢) الصفحات الباقية (89)
 
 ```
 adobe-podcast
@@ -179,9 +182,7 @@ jan
 julius
 kaggle
 khan
-kits
 knowt
-lalal
 luvvoice
 m365
 magicschool
@@ -200,7 +201,6 @@ padlet
 phind
 piktochart
 pitch
-podcastle
 poe
 publer
 ramp
