@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **166**
-- صفحات باقية: **46**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `140e84b enc: replit, windsurf, julius, rows, animoto, dub, zoho, novoresume`
+- صفحات على قالب الموسوعة: **171**
+- صفحات باقية: **41**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `22f8137 docs: stamp live commit 140e84b`
 
-## ١) الصفحات اللي خلصت (166)
+## ١) الصفحات اللي خلصت (171)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -24,6 +24,8 @@ audacity
 auphonic
 bark
 bitly
+bolt
+boomy
 brevo
 buffer
 capacities
@@ -95,6 +97,7 @@ loom
 lovable
 ltx
 luvvoice
+magicschool
 marker
 meetgeek
 metricool
@@ -144,6 +147,7 @@ rezi
 rows
 runway
 sassbook
+schoolai
 sdwebui
 semanticscholar
 shotcut
@@ -166,6 +170,7 @@ ttsmaker
 uizard
 upscayl
 v0
+vidyard
 visme
 vizard
 wavevideo
@@ -180,14 +185,12 @@ zohobooks
 zohoprojects
 ```
 
-## ٢) الصفحات الباقية (46)
+## ٢) الصفحات الباقية (41)
 
 ```
 adobe-podcast
 bardeen
 bear
-bolt
-boomy
 canva
 carrd
 characterai
@@ -206,7 +209,6 @@ index
 jan
 knowt
 m365
-magicschool
 mailerlite
 make
 metaai
@@ -219,13 +221,11 @@ publer
 renderforest
 riffusion
 scholar
-schoolai
 tensorart
 tldraw
 trinka
 ttsmp3
 veed
-vidyard
 wrike
 zapier
 zety
