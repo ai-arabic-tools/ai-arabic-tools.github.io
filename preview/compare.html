@@ -116,7 +116,8 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
 (function(){
   var DATA_URL='data/tools.json', ROOT='../';
   var TOOLS=[], BY={}, MAX=3;
-  var PLAT={web:'ويب / متصفح',windows:'Windows',macos:'macOS',linux:'Linux',ios:'iOS',android:'أندرويد',selfhost:'تشغيل ذاتي',cli:'سطر الأوامر',extension:'إضافة متصفح',desktop_download:'برنامج تحميل'};
+  var PLAT={web:'على الويب',windows:'Windows',macos:'macOS',linux:'Linux',ios:'iOS',android:'أندرويد',selfhost:'تشغيل ذاتي',cli:'سطر الأوامر',extension:'إضافة متصفح',desktop_download:'برنامج تحميل'};
+  var PORD=['android','ios','windows','macos','linux','web','desktop_download','extension','selfhost','cli'];
   var FT={free:'مجاني فعلاً',limited:'مجاني بحدود',trial:'تجربة مجانية'};
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -125,7 +126,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
 
   function val(t,key){
     if(key==='free_type')return FT[t.free_type]||null;
-    if(key==='platforms')return t.platforms.length?t.platforms.map(function(p){return PLAT[p]||p}).join('، '):null;
+    if(key==='platforms')return t.platforms.length?t.platforms.slice().sort(function(a,b){return PORD.indexOf(a)-PORD.indexOf(b)}).map(function(p){return PLAT[p]||p}).join('، '):null;
     if(key==='arabic_ui')return t.arabic_ui?'أيوه':'لأ';
     if(key==='arabic_content')return t.arabic_content?'أيوه':'لأ';
     if(key==='signup')return t.signup==='none'?'من غير حساب':(t.signup==='required'?'محتاج حساب':null);
