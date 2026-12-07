@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **149**
-- صفحات باقية: **63**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `c038141 fix: wavevideo slug, full rebuild (149 pages)`
+- صفحات على قالب الموسوعة: **151**
+- صفحات باقية: **61**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `9b695df docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (149)
+## ١) الصفحات اللي خلصت (151)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -35,12 +35,14 @@ clipdrop
 coda
 colab
 comfyui
+connectedpapers
 copilot
 coquitts
 craft
 davinci
 deepl
 deepnote
+deepseek
 descript
 drawio
 durable
@@ -163,7 +165,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (63)
+## ٢) الصفحات الباقية (61)
 
 ```
 adobe-podcast
@@ -178,11 +180,9 @@ carrd
 characterai
 clickup
 codeformer
-connectedpapers
 craiyon
 cursor
 decktopus
-deepseek
 dub
 duolingo
 elai
