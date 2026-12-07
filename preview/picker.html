@@ -220,7 +220,7 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
     if(t.free_type==='free')out.push('صفحة الشركة بتقول إنها <b>مجانية فعلاً</b>، والحدود مكتوبة تحت.');
     else if(t.free_type==='limited')out.push('فيها <b>خطة مجانية بحدود</b>، والتفاصيل مكتوبة تحت بالنص.');
     else out.push('<b>تجربة مجانية</b> مش خطة مجانية دائمة — دي حاجة تعرفها قبل ما تعتمد عليها.');
-    if(t.platforms.length)out.push('شغالة على '+fmtPlat(t).join(' و')+'.');
+    if(t.platforms.length)out.push('شغالة على '+fmtPlat(t).join('، ')+'.');
     if(t.arabic_ui)out.push('واجهتها عربية.');
     else if(t.arabic_content)out.push('بتدعم العربي في المحتوى حتى لو الواجهة إنجليزي.');
     if(t.signup==='none')out.push('بتشتغل من غير حساب.');
@@ -363,8 +363,8 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   }
   fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){
     TOOLS=d.tools||[]; CATS=d.categories||[];
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=TOOLS.length});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=TOOLS.length});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
     TOOLS.forEach(function(t){BY[t.id]=t});
     buildGoals(); buildKits(); wire(); fromURL(); render();
   }).catch(function(){

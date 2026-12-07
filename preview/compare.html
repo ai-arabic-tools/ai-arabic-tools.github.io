@@ -225,8 +225,8 @@ html[data-theme="light"] .b.trial{background:#eaf1fe;color:#12408f}
   });
   fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){
     TOOLS=d.tools||[]; TOOLS.forEach(function(t){BY[t.id]=t});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=TOOLS.length});
-    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=TOOLS.length});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
+    document.querySelectorAll('[data-ntools]').forEach(function(el){el.textContent=String(TOOLS.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})});
     fromURL();
     $('#q').addEventListener('input',suggest);
     $('#q').addEventListener('focus',suggest);
