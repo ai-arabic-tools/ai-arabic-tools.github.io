@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **171**
-- صفحات باقية: **41**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `6be4a92 enc: bolt, vidyard, boomy, schoolai, magicschool`
+- صفحات على قالب الموسوعة: **176**
+- صفحات باقية: **36**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `9078179 docs: stamp live commit 6be4a92`
 
-## ١) الصفحات اللي خلصت (171)
+## ١) الصفحات اللي خلصت (176)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -44,7 +44,9 @@ connectedpapers
 copilot
 coquitts
 craft
+craiyon
 davinci
+decktopus
 deepl
 deepnote
 deepseek
@@ -55,6 +57,7 @@ durable
 elai
 elevenlabs
 elicit
+erasebg
 excalidraw
 fathom
 figma
@@ -106,6 +109,7 @@ mistral
 monday
 ms-copilot
 mstranslator
+mubert
 mural
 n8n
 napkin
@@ -144,6 +148,7 @@ rembg
 replit
 reverso
 rezi
+riffusion
 rows
 runway
 sassbook
@@ -185,7 +190,7 @@ zohobooks
 zohoprojects
 ```
 
-## ٢) الصفحات الباقية (41)
+## ٢) الصفحات الباقية (36)
 
 ```
 adobe-podcast
@@ -195,11 +200,8 @@ canva
 carrd
 characterai
 codeformer
-craiyon
 cursor
-decktopus
 duolingo
-erasebg
 fotor
 freepik
 gdocs
@@ -212,14 +214,12 @@ m365
 mailerlite
 make
 metaai
-mubert
 onlyoffice
 padlet
 phind
 poe
 publer
 renderforest
-riffusion
 scholar
 tensorart
 tldraw
@@ -233,6 +233,7 @@ zety
 
 ## ٣) أدوات مستبعدة وليه
 
+- `index`: صفحة فهرس الأدوات في الموقع، مش أداة، فمش محتاجة بطاقات موسوعة.
 - `onlyoffice`: صفحة أسعار ONLYOFFICE مكتوب فيها «FREE for users and guests» من غير حدود واضحة للخطة المجانية.
 - `adobe-podcast`: صفحة Adobe Podcast Enhance مفيهاش أي تفاصيل أسعار أو حدود في النص.
 - `hatchful`: wix.com/logo/maker بقى بيعرض منتج اسمه Wixel، فالصفحة مش عن hatchful.
