@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **151**
-- صفحات باقية: **61**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `9b695df docs: stamp live commit`
+- صفحات على قالب الموسوعة: **153**
+- صفحات باقية: **59**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b145945 enc: connectedpapers, deepseek`
 
-## ١) الصفحات اللي خلصت (151)
+## ١) الصفحات اللي خلصت (153)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -46,6 +46,7 @@ deepseek
 descript
 drawio
 durable
+elai
 elevenlabs
 elicit
 excalidraw
@@ -139,6 +140,7 @@ shotcut
 slidesai
 smallpdf
 sonix
+speechify
 standardresume
 stirling
 suno
@@ -165,7 +167,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (61)
+## ٢) الصفحات الباقية (59)
 
 ```
 adobe-podcast
@@ -185,7 +187,6 @@ cursor
 decktopus
 dub
 duolingo
-elai
 erasebg
 fotor
 freepik
@@ -216,7 +217,6 @@ riffusion
 rows
 scholar
 schoolai
-speechify
 tensorart
 tldraw
 trinka
