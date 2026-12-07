@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **180**
-- صفحات باقية: **32**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `bee3bf0 enc: zapier, fotor, canva, trinka`
+- صفحات على قالب الموسوعة: **184**
+- صفحات باقية: **28**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `b0a94e6 docs: stamp live commit bee3bf0`
 
-## ١) الصفحات اللي خلصت (180)
+## ١) الصفحات اللي خلصت (184)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -39,6 +39,7 @@ clickup
 clipchamp
 clipdrop
 coda
+codeformer
 colab
 comfyui
 connectedpapers
@@ -82,6 +83,7 @@ ifttt
 ilovepdf
 invoiceninja
 invokeai
+jan
 jenni
 joplin
 julius
@@ -171,10 +173,12 @@ tally
 taskade
 teal
 ticktick
+tldraw
 tldv
 trello
 trinka
 ttsmaker
+ttsmp3
 uizard
 upscayl
 v0
@@ -194,7 +198,7 @@ zohobooks
 zohoprojects
 ```
 
-## ٢) الصفحات الباقية (32)
+## ٢) الصفحات الباقية (28)
 
 ```
 adobe-podcast
@@ -202,7 +206,6 @@ bardeen
 bear
 carrd
 characterai
-codeformer
 cursor
 duolingo
 freepik
@@ -210,7 +213,6 @@ gdocs
 hatchful
 huggingchat
 index
-jan
 knowt
 m365
 mailerlite
@@ -224,8 +226,6 @@ publer
 renderforest
 scholar
 tensorart
-tldraw
-ttsmp3
 veed
 wrike
 zety
