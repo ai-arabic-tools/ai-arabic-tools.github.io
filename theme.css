@@ -415,3 +415,15 @@ html[data-theme="gold"] .themebtn .dot{background:#c9a227}
 .card .meta-row{flex:0 0 auto; margin-top:auto !important}
 .card .card-foot{flex:0 0 auto; margin-top:6px !important}
 @media (max-width:640px){.card{height:auto !important; min-height:0 !important}}
+
+/* ===== round 13: mobile hero fit ===== */
+@media (max-width:640px){
+  .hero h1{font-size:clamp(19px,5.2vw,26px) !important; line-height:1.4 !important; overflow-wrap:anywhere}
+  .hero .sub{font-size:13.5px !important; line-height:1.65 !important}
+  .hero .stats{gap:8px !important; flex-wrap:nowrap}
+  .stat{padding:8px 10px !important; min-width:0}
+  .stat b{font-size:15px}
+  .qlink{font-size:12px !important; white-space:normal !important; max-width:100%}
+  .sitenav{font-size:12.5px}
+  .themebtn{font-size:12px !important}
+}
