@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **109**
-- صفحات باقية: **103**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `5c72518 enc: ollama, lmstudio, openwebui, stirling`
+- صفحات على قالب الموسوعة: **112**
+- صفحات باقية: **100**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `6470904 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (109)
+## ١) الصفحات اللي خلصت (112)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -66,6 +66,7 @@ leonardo
 libreoffice
 litmaps
 lmstudio
+loom
 lovable
 ltx
 meetgeek
@@ -105,10 +106,12 @@ sdwebui
 semanticscholar
 shotcut
 smallpdf
+sonix
 standardresume
 stirling
 suno
 supernormal
+tally
 teal
 ticktick
 tldv
@@ -123,7 +126,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (103)
+## ٢) الصفحات الباقية (100)
 
 ```
 adobe-podcast
@@ -173,7 +176,6 @@ khan
 kits
 knowt
 lalal
-loom
 luvvoice
 m365
 magicschool
@@ -207,10 +209,8 @@ sassbook
 scholar
 schoolai
 slidesai
-sonix
 speechify
 tactiq
-tally
 taskade
 tensorart
 tldraw
