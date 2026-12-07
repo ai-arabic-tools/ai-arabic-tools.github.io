@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **105**
-- صفحات باقية: **107**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `3af53f7 enc: mural, jenni, standardresume`
+- صفحات على قالب الموسوعة: **109**
+- صفحات باقية: **103**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `97ca410 docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (105)
+## ١) الصفحات اللي خلصت (109)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -65,6 +65,7 @@ languagetool
 leonardo
 libreoffice
 litmaps
+lmstudio
 lovable
 ltx
 meetgeek
@@ -77,7 +78,9 @@ n8n
 notta
 obs
 obsidian
+ollama
 openinterpreter
+openwebui
 opusclip
 otter
 overleaf
@@ -103,6 +106,7 @@ semanticscholar
 shotcut
 smallpdf
 standardresume
+stirling
 suno
 supernormal
 teal
@@ -119,7 +123,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (107)
+## ٢) الصفحات الباقية (103)
 
 ```
 adobe-podcast
@@ -169,7 +173,6 @@ khan
 kits
 knowt
 lalal
-lmstudio
 loom
 luvvoice
 m365
@@ -185,9 +188,7 @@ napkin
 nightcafe
 notion
 novoresume
-ollama
 onlyoffice
-openwebui
 padlet
 perplexity
 phind
@@ -208,7 +209,6 @@ schoolai
 slidesai
 sonix
 speechify
-stirling
 tactiq
 tally
 taskade
