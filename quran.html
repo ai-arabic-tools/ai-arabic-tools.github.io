@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصحف الشريف · قراءة واستماع</title>
+<meta name="description" content="قراءة القرآن الكريم كاملًا بالرسم العثماني مع التلاوة الصوتية والترجمة الإنجليزية، بمصادر مفتوحة وتراخيص موضحة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f8fb;--ink:#101828;--line:#e4e7ec;--accent:#1f6feb;--accent-soft:#eaf1fe;--muted:#475467}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo','Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  a{color:inherit}
+  .salawat{position:relative;z-index:99;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(90deg,#0e9f6e,#1f6feb);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;
+    box-shadow:0 4px 14px rgba(16,24,40,.12);max-height:60px;overflow:hidden;transition:max-height .35s ease,opacity .35s ease,padding .35s ease}
+  .salawat.hide{max-height:0;padding-top:0;padding-bottom:0;opacity:0;overflow:hidden;pointer-events:none}
+  .salawat button{position:absolute;inset-inline-end:14px;background:rgba(255,255,255,.18);border:0;color:#fff;
+    width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+  .totop{position:fixed;inset-inline-start:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;
+    box-shadow:0 6px 18px rgba(16,24,40,.12);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .2s,transform .2s;z-index:50}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+</style>
+<style>
+  .qhead{padding:22px 0 6px}
+  .qhead .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  .qhead h1{font-size:clamp(22px,4vw,30px);margin:0}
+  .qhead a{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+  .qwrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+  .qcontrols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .qcontrols select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:inherit}
+  .qrow2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+  .qrow2 label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .qmeta{text-align:center;margin:10px 0 18px;color:var(--muted);font-size:14px}
+  .qmeta b{color:var(--ink);font-size:17px}
+  .ayahs{display:flex;flex-direction:column;gap:14px}
+  .ayah{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .ayah .txt{font-family:"Amiri Quran","Traditional Arabic",serif;font-size:27px;line-height:2.15;text-align:right;margin:0}
+  .ayah .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--accent-soft,#eef6f0);color:var(--accent);font-size:13px;font-weight:700;margin-inline-start:8px;vertical-align:middle;font-family:Cairo,sans-serif}
+  .ayah .tr{display:none;margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+  body.tr-on .ayah .tr{display:block}
+  .qplayer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px}
+  .qplayer button{border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;cursor:pointer}
+  .qplayer audio{flex:1;min-width:180px;height:38px}
+  .qstatus{text-align:center;color:var(--muted);font-size:14px;padding:20px}
+  .qsrc{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .qsrc h2{font-size:16px;margin:0 0 10px}
+  .qsrc p,.qsrc li{font-size:13.5px;line-height:1.9;color:var(--muted);margin:0 0 8px}
+  .qsrc a{color:var(--accent)}
+  @media(max-width:560px){.qcontrols{grid-template-columns:1fr}.ayah .txt{font-size:23px;line-height:2}}
+</style>
+</head>
+<body>
+
+<div class="salawat" id="salawat" role="status">
+  <span>صلّي على النبي ﷺ</span>
+  <button type="button" aria-label="إغلاق" id="salawat-close">×</button>
+</div>
+
+<header class="qhead">
+  <div class="wrap">
+    <h1>المصحف الشريف</h1>
+    <a href="index.html">← رجوع لدليل الأدوات</a>
+  </div>
+</header>
+
+<main class="qwrap">
+  <div class="qcontrols">
+    <select id="surah" aria-label="اختر السورة"></select>
+    <select id="reciter" aria-label="اختر القارئ">
+      <option value="ar.alafasy">مشاري راشد العفاسي</option>
+      <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+      <option value="ar.husary">محمود خليل الحصري</option>
+      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+      <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+      <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+    </select>
+  </div>
+
+  <div class="qrow2">
+    <label><input type="checkbox" id="tr"> الترجمة الإنجليزية</label>
+    <label><input type="checkbox" id="auto"> تشغيل تلقائي عند تغيير السورة</label>
+  </div>
+
+  <div class="qplayer">
+    <button type="button" id="play">تشغيل التلاوة</button>
+    <audio id="audio" controls preload="none"></audio>
+  </div>
+
+  <div class="qmeta" id="meta"></div>
+  <div class="qstatus" id="status">جارٍ تحميل السور…</div>
+  <div class="ayahs" id="ayahs"></div>
+
+  <section class="qsrc">
+    <h2>المصادر والتراخيص</h2>
+    <p>نص القرآن بالرسم العثماني من <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، ومصدره الأصلي مشروع <a href="https://tanzil.net/docs/text_license" target="_blank" rel="noopener">Tanzil.net</a> برخصة تسمح بالنسخ والتوزيع مع عدم تعديل النص وذكر المصدر. النص المعروض هنا مطابق للمصدر بالتشكيل الكامل دون أي تعديل.</p>
+    <p>التلاوات الصوتية تُبَث من <a href="https://islamic.network/" target="_blank" rel="noopener">Islamic Network CDN</a> التابع لـ AlQuran Cloud، ولا تُخزَّن نسخة منها في هذا الموقع. القرّاء المتاحون: مشاري العفاسي، عبد الباسط عبد الصمد، محمود خليل الحصري، محمد صديق المنشاوي، ماهر المعيقلي، عبد الرحمن السديس.</p>
+    <p>الترجمة الإنجليزية: صحيح إنترناشونال (Saheeh International) عبر AlQuran Cloud. الاستخدام وفق <a href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">شروط استخدام AlQuran Cloud</a>.</p>
+    <p>هذا الموقع لا يتبع أي جهة رسمية، والغرض تعليمي. عند وجود أي خطأ في العرض فالمصدر هو المرجع.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var API="https://api.alquran.cloud/v1";
+  var CDN="https://cdn.islamic.network/quran/audio-surah/128/";
+  var surahSel=document.getElementById("surah"),
+      recSel=document.getElementById("reciter"),
+      audio=document.getElementById("audio"),
+      ayahs=document.getElementById("ayahs"),
+      meta=document.getElementById("meta"),
+      statusEl=document.getElementById("status"),
+      playBtn=document.getElementById("play"),
+      trBox=document.getElementById("tr"),
+      autoBox=document.getElementById("auto");
+
+  var list=[], cache={}, cur=1;
+
+  var sal=document.getElementById("salawat");
+  document.getElementById("salawat-close").onclick=function(){sal.classList.add("hide")};
+  setTimeout(function(){sal.classList.add("hide")},12000);
+
+  function setStatus(t){statusEl.textContent=t;statusEl.style.display=t?"block":"none";}
+
+  function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});}
+  function getJSONRetry(u){return getJSON(u).catch(function(){return new Promise(function(res){setTimeout(res,1200)}).then(function(){return getJSON(u)})});}
+
+  getJSONRetry(API+"/surah").then(function(j){
+    list=j.data;
+    surahSel.innerHTML=list.map(function(s){
+      return '<option value="'+s.number+'">'+s.number+'. '+s.name.replace(/^سُورَةُ\s*/,"")+' — '+s.englishName+'</option>';
+    }).join("");
+    surahSel.value="1";
+    load(1);
+  }).catch(function(){setStatus("تعذر تحميل قائمة السور. تأكد من اتصال الإنترنت وأعد المحاولة.")});
+
+  function load(n){
+    cur=n;
+    setStatus("جارٍ تحميل السورة…");
+    ayahs.innerHTML="";
+    var want=[getJSONRetry(API+"/surah/"+n+"/quran-uthmani")];
+    if(trBox.checked) want.push(getJSONRetry(API+"/surah/"+n+"/en.sahih"));
+    Promise.all(want).then(function(res){
+      var ar=res[0].data, en=res[1]?res[1].data:null;
+      meta.innerHTML="<b>"+ar.name+"</b> · "+ar.englishNameTranslation+" · "+ar.numberOfAyahs+" آيات · "+(ar.revelationType==="Meccan"?"مكية":"مدنية");
+      var first=ar.ayahs[0].numberInSurah;
+      ayahs.innerHTML=ar.ayahs.map(function(a,i){
+        var t=(en&&en.ayahs[i])?en.ayahs[i].text:"";
+        var text=a.text;
+        if(i===0&&n!==1&&n!==9){
+          var w=text.split(/\s+/);
+          if(w.length>4&&w[0].replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,"")==="بسم"){text=w.slice(4).join(" ");}
+        }
+        return '<div class="ayah"><p class="txt">'+text+'<span class="num">'+a.numberInSurah+'</span></p>'+
+               (t?'<p class="tr">'+t+'</p>':'')+'</div>';
+      }).join("");
+      setStatus("");
+      audio.src=CDN+recSel.value+"/"+n+".mp3";
+      if(autoBox.checked){audio.play().catch(function(){});}
+    }).catch(function(){setStatus("تعذر تحميل السورة. جرّب مرة أخرى.")});
+  }
+
+  surahSel.onchange=function(){load(+surahSel.value)};
+  recSel.onchange=function(){audio.src=CDN+recSel.value+"/"+cur+".mp3";if(!audio.paused){audio.play().catch(function(){})}};
+  trBox.onchange=function(){document.body.classList.toggle("tr-on",trBox.checked);load(cur)};
+  playBtn.onclick=function(){
+    if(!audio.src){audio.src=CDN+recSel.value+"/"+cur+".mp3";}
+    if(audio.paused){audio.play().catch(function(){setStatus("تعذر تشغيل التلاوة لهذا القارئ. جرّب قارئًا آخر.")})}
+    else{audio.pause()}
+  };
+  audio.onplay=function(){playBtn.textContent="إيقاف مؤقت"};
+  audio.onpause=function(){playBtn.textContent="تشغيل التلاوة"};
+  audio.onerror=function(){setStatus("التلاوة غير متاحة لهذا القارئ حاليًا. جرّب قارئًا آخر.")};
+})();
+</script>
+<button type="button" class="totop" id="totop" aria-label="رجوع لأعلى">↑</button>
+<script>(function(){var t=document.getElementById("totop");if(!t)return;var f=function(){t.classList.toggle("show",window.scrollY>500)};window.addEventListener("scroll",f,{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};f();})();</script>
+</body>
+</html>
