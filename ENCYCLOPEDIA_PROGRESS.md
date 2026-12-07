@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **134**
-- صفحات باقية: **78**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `74a8b2a enc: tactiq, glasp`
+- صفحات على قالب الموسوعة: **136**
+- صفحات باقية: **76**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `7f3552e docs: stamp live commit`
 
-## ١) الصفحات اللي خلصت (134)
+## ١) الصفحات اللي خلصت (136)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -21,6 +21,7 @@ bitly
 brevo
 buffer
 capcut
+cartesia
 chatgpt
 claude
 cleanup
@@ -75,6 +76,7 @@ lmstudio
 loom
 lovable
 ltx
+luvvoice
 meetgeek
 metricool
 miro
@@ -148,7 +150,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (78)
+## ٢) الصفحات الباقية (76)
 
 ```
 adobe-podcast
@@ -165,7 +167,6 @@ boomy
 canva
 capacities
 carrd
-cartesia
 characterai
 clickup
 codeformer
@@ -192,7 +193,6 @@ julius
 kaggle
 khan
 knowt
-luvvoice
 m365
 magicschool
 mailerlite
