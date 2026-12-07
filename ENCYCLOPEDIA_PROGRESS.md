@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **157**
-- صفحات باقية: **55**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `58e4da2 enc: notion, clickup, asana, nightcafe`
+- صفحات على قالب الموسوعة: **166**
+- صفحات باقية: **46**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `76c6390 docs: stamp live commit 58e4da2`
 
-## ١) الصفحات اللي خلصت (157)
+## ١) الصفحات اللي خلصت (166)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -15,6 +15,7 @@
 activepieces
 aider
 aistudio
+animoto
 apify
 arxiv
 asana
@@ -47,6 +48,7 @@ deepnote
 deepseek
 descript
 drawio
+dub
 durable
 elai
 elevenlabs
@@ -75,6 +77,7 @@ invoiceninja
 invokeai
 jenni
 joplin
+julius
 kaggle
 kapwing
 khan
@@ -106,6 +109,7 @@ napkin
 nightcafe
 notion
 notta
+novoresume
 obs
 obsidian
 ollama
@@ -134,8 +138,10 @@ ramp
 realesrgan
 recraft
 rembg
+replit
 reverso
 rezi
+rows
 runway
 sassbook
 sdwebui
@@ -165,17 +171,19 @@ vizard
 wavevideo
 whimsical
 whispercpp
+windsurf
 wolframalpha
 wordtune
 xodo
 zencastr
+zohobooks
+zohoprojects
 ```
 
-## ٢) الصفحات الباقية (55)
+## ٢) الصفحات الباقية (46)
 
 ```
 adobe-podcast
-animoto
 bardeen
 bear
 bolt
@@ -187,7 +195,6 @@ codeformer
 craiyon
 cursor
 decktopus
-dub
 duolingo
 erasebg
 fotor
@@ -197,7 +204,6 @@ hatchful
 huggingchat
 index
 jan
-julius
 knowt
 m365
 magicschool
@@ -205,16 +211,13 @@ mailerlite
 make
 metaai
 mubert
-novoresume
 onlyoffice
 padlet
 phind
 poe
 publer
 renderforest
-replit
 riffusion
-rows
 scholar
 schoolai
 tensorart
@@ -223,12 +226,9 @@ trinka
 ttsmp3
 veed
 vidyard
-windsurf
 wrike
 zapier
 zety
-zohobooks
-zohoprojects
 ```
 
 ## ٣) أدوات مستبعدة وليه
