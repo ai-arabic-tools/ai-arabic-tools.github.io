@@ -3,11 +3,11 @@
 ملف يتحدّث تلقائيًا مع كل بناء من `gen_progress.py`، عشان أي حد يكمّل بعد كده يبدأ من نفس النقطة.
 
 - صفحات الأدوات الكلية: **212**
-- صفحات على قالب الموسوعة: **114**
-- صفحات باقية: **98**
-- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `54b29ba enc: invoiceninja, taskade`
+- صفحات على قالب الموسوعة: **118**
+- صفحات باقية: **94**
+- آخر كوميت مدفوع على الدومين (اللي بيتبني منه الموقع): `62dfca5 enc: grok, mistral, perplexity, playht`
 
-## ١) الصفحات اللي خلصت (114)
+## ١) الصفحات اللي خلصت (118)
 
 الصفحة بتتحسب خلصت لما يكون فيها بلوك `<!--ENC-->` من `build_enc.py`، وكل واحدة منها اتقاست على ٣٧٥ و١٢٨٠ بعد ما البناء خلص.
 
@@ -48,6 +48,7 @@ gamma
 gemini
 grammarly
 granola
+grok
 gtranslate
 happyscribe
 heygen
@@ -73,6 +74,7 @@ ltx
 meetgeek
 metricool
 miro
+mistral
 ms-copilot
 mstranslator
 mural
@@ -89,11 +91,13 @@ overleaf
 pdf24
 pdf2go
 pdfgear
+perplexity
 photopea
 pika
 pixelcut
 pixian
 playground
+playht
 prowritingaid
 quillbot
 qwen
@@ -128,7 +132,7 @@ xodo
 zencastr
 ```
 
-## ٢) الصفحات الباقية (98)
+## ٢) الصفحات الباقية (94)
 
 ```
 adobe-podcast
@@ -166,7 +170,6 @@ fotor
 freepik
 gdocs
 glasp
-grok
 hatchful
 huggingchat
 index
@@ -184,7 +187,6 @@ mailerlite
 make
 marker
 metaai
-mistral
 monday
 mubert
 napkin
@@ -193,11 +195,9 @@ notion
 novoresume
 onlyoffice
 padlet
-perplexity
 phind
 piktochart
 pitch
-playht
 podcastle
 poe
 publer
