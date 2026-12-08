@@ -2223,3 +2223,22 @@ body[data-cat="kids"] h1 .h1logo.mono{background:hsla(321,65%,55%,.16);color:hsl
 body[data-cat="threed"] h1 .h1logo.mono{background:hsla(334,65%,55%,.16);color:hsl(334,70%,78%);box-shadow:none;border:1px solid hsla(334,65%,55%,.28)}
 .card[data-cats="travel"] .logo .mono{background:hsla(347,65%,55%,.16);color:hsl(347,70%,74%);border:1px solid hsla(347,65%,55%,.28)}
 body[data-cat="travel"] h1 .h1logo.mono{background:hsla(347,65%,55%,.16);color:hsl(347,70%,78%);box-shadow:none;border:1px solid hsla(347,65%,55%,.28)}
+/* سطر تفكيك الأرقام تحت العنوان */
+.deck-split{font-size:clamp(15px,1.5vw,18px) !important;line-height:2;letter-spacing:.1px;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
+.deck-split .num{font-weight:800;color:var(--ink)}
+.deck-split .dot{font-style:normal;opacity:.45;padding:0 4px}
+@media (max-width:480px){.deck-split{font-size:14.5px !important;gap:4px 8px}.deck-split .dot{padding:0 2px}}
+.deck-split{font-size:15.5px !important;gap:4px 10px !important}
+@media (max-width:520px){
+  .deck-split{flex-direction:column;gap:3px !important;align-items:center;font-size:14px !important}
+  .deck-split .dot{display:none}
+  .jdeck h1,h1{font-size:clamp(19px,5.6vw,24px) !important;line-height:1.35 !important}
+}
+@media (max-width:520px){
+  .hero.jhero h1{font-size:clamp(19px,5.6vw,24px) !important;line-height:1.4 !important}
+}
+@media (max-width:560px){
+  .sub.deck-split{display:flex !important;flex-direction:column !important;gap:2px !important;align-items:center !important;font-size:13.8px !important;line-height:1.75 !important}
+  .sub.deck-split .dot{display:none !important}
+}

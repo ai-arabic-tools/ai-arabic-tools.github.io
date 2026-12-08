@@ -1,0 +1,1394 @@
+{
+  "version": "1.0.0",
+  "locale": "ar-EG",
+  "updated": "2026-12-08",
+  "target": "ai-arabic-tools",
+  "index": "https://ai-arabic-tools.pages.dev/data/search-index.json",
+  "purpose": "خريطة نوايا البحث: المستخدم بيكتب اللي عايز يعمله بالعامية المصرية، مش اسم الأداة. كل نية فيها الصيغ اللي بيتكتب بيها، والأدوات/الأقسام اللي المفروض تظهر، ووزن النية.",
+  "how_to_use": {
+    "phrase_match": "طبّع الاستعلام وطبّع كل صيغة بنفس search-normalize.json، وبعدين شوف أعلى تشابه (Dice على الكلمات + احتواء نصي). لو التشابه >= 0.55 النية تتفعّل.",
+    "boost": "النية المتفعّلة بتدي دفعة للأدوات بتاعتها بترتيب الأهداف: الأول +12×تشابه×وزن، والتاني +9×، والتالت +8×، وبعد كده تنازلي لحد +3.",
+    "lexical": "المطابقة الحرفية العادية (عنوان/وصف/id) بتفضل شغالة فوق الدفعة، عشان اسم أداة مكتوب صريح يغلب النية.",
+    "weights": "1.0 = افتراضي. أقل من 1 لو النية واسعة وبتسحب أدوات كتير. أعلى من 1 لو النية محددة ومفيش لبس فيها.",
+    "targets_order": "الأول = الأنسب (غالبًا أداة بتشتغل جوه الموقع نفسها من غير تسجيل)، وبعده بدائل.",
+    "signals": "لو الاستعلام فيه كلمة مميزة للنية (زي «انجليزي» للترجمة أو «كتم» لكتم الصوت)، بتضيف +0.1 للنية (بحد أقصى +0.25) بشرط إن التشابه الأساسي >= 0.4. ده بيفرّق بين نيتين متقاربتين زي التفريغ وتحويل النص لكلام.",
+    "containment": "لو كل كلمات صيغة النية القصيرة موجودة في الاستعلام، أو كانت كلمة واحدة مميزة (idf عالي زي qr أو بريزنتيشن)، التشابه يترفع لـ0.82. ده بيمنع إن استعلام طويل يضيّع كلمة مميزة واحدة.",
+    "kind": "كل نية ليها kind (create/remove/convert/extract/edit/measure). لو الاستعلام فيه فعل إزالة (اشيل/امسح/اكتم...) نوايا remove بتاخد +0.12 ونوايا create بتاخد -0.08، عشان «اشيل الموسيقى من الفيديو» متتفسرش كتوليد موسيقى."
+  },
+  "intents": [
+    {
+      "id": "remove-bg",
+      "label": "إزالة خلفية صورة",
+      "category": "bg",
+      "weight": 1.0,
+      "phrases": [
+        "اشيل خلفية الصورة",
+        "امسح خلفية الصورة",
+        "اشيل الخلفية",
+        "اعمل خلفية شفافة",
+        "خلفية الصورة تطلع شفافة",
+        "اشيل خلفية صورة المنتج",
+        "انضف خلفية الصورة",
+        "اقص الخلفية من الصورة",
+        "شيل الباك جراوند",
+        "الخلفية وحشة عايز اشيلها"
+      ],
+      "targets": [
+        "remove-solid-bg.html",
+        "erasebg",
+        "rembg",
+        "compare/remove-bg.html",
+        "birefnet",
+        "pixian",
+        "pixelcut",
+        "clipdrop",
+        "photoroom",
+        "recipes/id-photo.html",
+        "recipes/product-photo.html"
+      ],
+      "note": "الخلفية السادة بتتحل جوه الموقع (remove-solid-bg) من غير تسجيل. الخلفية المعقدة محتاجة أداة زي erasebg/rembg.",
+      "kind": "remove"
+    },
+    {
+      "id": "compress-image",
+      "label": "ضغط صورة وتصغير حجمها",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اضغط صورة",
+        "اصغر حجم الصورة",
+        "الصورة حجمها كبير",
+        "اقلل مساحة الصورة",
+        "اصغر الصورة عشان ارفعها",
+        "اضغط الصورة من غير ما الجودة تقل",
+        "ضغط صور كتير مرة واحدة",
+        "حجم الصورة كبير عايز اصغره"
+      ],
+      "targets": [
+        "compress-image.html",
+        "image-compress",
+        "clipdrop",
+        "pixlr",
+        "befunky"
+      ],
+      "note": "ضغط الصورة شغال جوه المتصفح، مفيش رفع.",
+      "kind": "convert"
+    },
+    {
+      "id": "resize-image",
+      "label": "تغيير مقاس صورة",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اغير مقاس الصورة",
+        "اصغر ابعاد الصورة",
+        "اعمل الصورة 500 بيكسل",
+        "اغير عرض وطول الصورة",
+        "مقاس الصورة مش مناسب",
+        "اعدل ابعاد الصورة",
+        "اعمل الصورة مربعة"
+      ],
+      "targets": [
+        "resize-image.html",
+        "aspect-resize",
+        "image-crop",
+        "image-thumbnail"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "convert-image",
+      "label": "تحويل صيغة صورة",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "احول صورة لصيغة تانية",
+        "احول الصورة من png لjpg",
+        "اغير صيغة الصورة",
+        "احول الصورة لwebp",
+        "الصيغة مش مدعومة عايز اغيرها",
+        "تحويل صورة هيكن لجي بي جي",
+        "احول صورة لصيغة يقراها الموقع"
+      ],
+      "targets": [
+        "convert-image.html",
+        "befunky",
+        "pixlr",
+        "image-to-base64"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "images-to-pdf",
+      "label": "تحويل صور لملف PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "احول صور لpdf",
+        "اعمل من الصور pdf",
+        "اجمع صوري في pdf",
+        "الصور دي في ملف pdf واحد",
+        "احول صورة لملف pdf",
+        "اعمل pdf من كام صورة",
+        "عندي صور وعايزهم مستند pdf"
+      ],
+      "targets": [
+        "images-to-pdf.html",
+        "merge-pdf.html",
+        "ilovepdf",
+        "smallpdf"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "pdf-to-images",
+      "label": "تحويل PDF لصور",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "احول pdf لصور",
+        "اطلع الصور من pdf",
+        "كل صفحة pdf تبقى صورة",
+        "احول صفحات الpdf لصور png",
+        "عايز صورة من صفحة في الpdf"
+      ],
+      "targets": [
+        "pdf-to-images.html",
+        "pdf-extract-pages"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "merge-pdf",
+      "label": "دمج ملفات PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اجمع ملفين pdf",
+        "ادمج pdf",
+        "ضم ملفات pdf مع بعض",
+        "اعمل ملف pdf واحد من كذا ملف",
+        "اجمع المستندات في ملف واحد"
+      ],
+      "targets": [
+        "merge-pdf.html",
+        "pdf-merge",
+        "tools/workbench/pdf.html",
+        "ilovepdf",
+        "smallpdf"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "split-pdf",
+      "label": "تقسيم PDF وحذف صفحات",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اقسم pdf",
+        "اطلع صفحة معينة من pdf",
+        "افصل صفحات pdf",
+        "احذف صفحة من pdf",
+        "اخد نطاق صفحات من pdf",
+        "اعكس ترتيب صفحات pdf"
+      ],
+      "targets": [
+        "split-pdf.html",
+        "pdf-extract-pages",
+        "pdf-delete-pages",
+        "pdf-reorder",
+        "pdf-rotate"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "compress-pdf",
+      "label": "ضغط PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اضغط pdf",
+        "حجم الpdf كبير",
+        "صغر حجم ملف pdf",
+        "الملف تقيل عايز اصغره",
+        "الpdf مش بيتبعت على الميل"
+      ],
+      "targets": [
+        "compress-pdf.html",
+        "ilovepdf",
+        "smallpdf",
+        "pdf24",
+        "pdfcandy"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "edit-pdf",
+      "label": "تعديل على ملف PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اعدل على pdf",
+        "اكتب على pdf",
+        "احرر pdf",
+        "اضيف كلام على pdf",
+        "امسح حاجة من pdf",
+        "اعدل نص في pdf",
+        "ارتب صفحات pdf",
+        "اغير بيانات ملف pdf"
+      ],
+      "targets": [
+        "tools/workbench/pdf.html",
+        "pdfgear",
+        "sejda",
+        "ilovepdf",
+        "smallpdf",
+        "pdfcandy",
+        "pdf24",
+        "pdf2go",
+        "lightpdf",
+        "pdf-metadata"
+      ],
+      "note": "الورشة (tools/workbench/pdf.html) بتعمل دمج وترتيب وحجب جوه المتصفح، لكن كتابة نص جديدة محتاجة محرر زي pdfgear/sejda."
+    },
+    {
+      "id": "sign-pdf",
+      "label": "توقيع PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "امضي pdf",
+        "احط توقيعي على ملف",
+        "اعمل توقيع الكتروني",
+        "اوقع على ورقة pdf",
+        "عايز امضي عقد"
+      ],
+      "targets": [
+        "tools/workbench/pdf.html",
+        "sejda",
+        "pdfcandy",
+        "ilovepdf",
+        "smallpdf"
+      ]
+    },
+    {
+      "id": "ocr-image",
+      "label": "قراءة نص من صورة (OCR)",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اقرا نص من صورة",
+        "اسحب الكلام من صورة",
+        "تحويل صورة لنص",
+        "استخرج النص من صورة",
+        "صورة فيها كلام عايز انسخه",
+        "اقرا صورة سكانر",
+        "ocr بالعربي",
+        "كلام في صورة عايز اكتبه"
+      ],
+      "targets": [
+        "ocr.html",
+        "paddleocr",
+        "tesseract",
+        "surya",
+        "datalab",
+        "ocrmypdf"
+      ],
+      "kind": "extract"
+    },
+    {
+      "id": "pdf-text",
+      "label": "سحب نص من PDF",
+      "category": "pdf",
+      "weight": 1.0,
+      "phrases": [
+        "اطلع النص من pdf",
+        "انسخ كلام من pdf",
+        "pdf ممسوح عايز الكلام منه",
+        "اسحب نص من ملف pdf",
+        "النص جوه الpdf مش قابل للنسخ"
+      ],
+      "targets": [
+        "pdf-text.html",
+        "ocrmypdf",
+        "olmocr",
+        "surya"
+      ],
+      "kind": "extract"
+    },
+    {
+      "id": "transcribe",
+      "label": "تفريغ صوت/فيديو لنص",
+      "category": "audio",
+      "weight": 1.0,
+      "phrases": [
+        "افرغ الفيديو نص",
+        "احول الصوت لنص",
+        "تفريغ تسجيل صوتي",
+        "اكتب اللي في الفيديو",
+        "اسمع المقطع واكتبه",
+        "تفريغ محاضرة",
+        "عايز نص من فيديو يوتيوب",
+        "افرغ المكالمة نص"
+      ],
+      "targets": [
+        "compare/transcribe-ar.html",
+        "openaiwhisper",
+        "whisperx",
+        "buzz",
+        "vibe",
+        "whispercpp",
+        "assemblyai",
+        "recipes/lecture-transcript.html",
+        "notegpt"
+      ],
+      "kind": "extract"
+    },
+    {
+      "id": "subtitle",
+      "label": "ترجمة/كابشن على الفيديو",
+      "category": "editing",
+      "weight": 1.0,
+      "phrases": [
+        "احط سبتايتل على الفيديو",
+        "ترجمة الفيديو مكتوبة",
+        "اكتب الكلام على الفيديو",
+        "اعمل كابشن للفيديو",
+        "اضيف ترجمة عربية للفيديو"
+      ],
+      "targets": [
+        "subtitleedit",
+        "zeemo",
+        "captions",
+        "kapwing",
+        "veed"
+      ]
+    },
+    {
+      "id": "summarize-text",
+      "label": "تلخيص مقال أو نص",
+      "category": "writing",
+      "weight": 1.0,
+      "phrases": [
+        "الخص مقال",
+        "اختصر المقال",
+        "عايز ملخص للنص ده",
+        "لخصلي الكلام ده",
+        "اختصر الصفحة دي",
+        "ملخص سريع للمقال",
+        "المقال طويل عايز اختصره"
+      ],
+      "targets": [
+        "compare/summarize.html",
+        "quillbot",
+        "monica",
+        "humata",
+        "notegpt",
+        "shortwave"
+      ],
+      "signals": [
+        "اختصر",
+        "لخص",
+        "ملخص",
+        "تلخيص"
+      ]
+    },
+    {
+      "id": "summarize-pdf",
+      "label": "تلخيص PDF أو بحث",
+      "category": "research",
+      "weight": 1.0,
+      "phrases": [
+        "الخص pdf",
+        "ملخص بحث طويل",
+        "اختصر ملف pdf",
+        "لخص الورقة البحثية",
+        "اسأل اسئلة في pdf"
+      ],
+      "targets": [
+        "recipes/pdf-summary.html",
+        "humata",
+        "notebooklm",
+        "scholarcy",
+        "alphaxiv",
+        "ragflow"
+      ],
+      "signals": [
+        "اختصر",
+        "لخص",
+        "ملخص",
+        "تلخيص"
+      ]
+    },
+    {
+      "id": "cv",
+      "label": "عمل سيرة ذاتية",
+      "category": "cv",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل سيرة ذاتية",
+        "محتاج cv",
+        "اكتبلي سيرة ذاتية",
+        "اعمل resume",
+        "قوالب سيرة ذاتية جاهزة",
+        "عايز سيرة ذاتية تتقري بالانجليزي",
+        "محنتج cv لاول شغلانة"
+      ],
+      "targets": [
+        "flowcv",
+        "resumeio",
+        "openresume",
+        "rxresume",
+        "kickresume",
+        "zety",
+        "novoresume",
+        "rezi",
+        "compare/cv.html",
+        "recipes/clean-cv.html"
+      ],
+      "signals": [
+        "سيره",
+        "cv",
+        "resume",
+        "وظيفه",
+        "انترفيو"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "interview",
+      "label": "تدريب على مقابلة عمل",
+      "category": "cv",
+      "weight": 1.0,
+      "phrases": [
+        "اتدرب على مقابلة عمل",
+        "اسئلة انترفيو",
+        "جهزني للمقابلة",
+        "تحسين السيرة للوظيفة",
+        "ازاي اجاوب في الانترفيو"
+      ],
+      "targets": [
+        "yoodli",
+        "warmup",
+        "careerflow",
+        "resumeworded",
+        "compare/cv.html"
+      ]
+    },
+    {
+      "id": "translate-text",
+      "label": "ترجمة نص",
+      "category": "translate",
+      "weight": 1.0,
+      "phrases": [
+        "ترجم نص",
+        "احول النص للعربي",
+        "ترجم من انجليزي لعربي",
+        "ترجمة مقال",
+        "ترجم الكلام ده",
+        "عايز افهم النص الانجليزي ده",
+        "ترجم من غير نت"
+      ],
+      "targets": [
+        "compare/translate.html",
+        "libretranslate",
+        "argos",
+        "mstranslator",
+        "lara",
+        "translatebot",
+        "recipes/translate-edit.html",
+        "matecat"
+      ],
+      "signals": [
+        "ترجم",
+        "انجليزي",
+        "عربي",
+        "لغه"
+      ]
+    },
+    {
+      "id": "translate-doc",
+      "label": "ترجمة مستند أو صفحة",
+      "category": "translate",
+      "weight": 1.0,
+      "phrases": [
+        "ترجم مستند",
+        "ترجم pdf",
+        "ترجم صفحة ويب",
+        "ترجم صورة فيها كلام",
+        "ترجم فيديو"
+      ],
+      "targets": [
+        "immersive",
+        "lara",
+        "mstranslator",
+        "matecat",
+        "crowdin",
+        "compare/translate.html"
+      ]
+    },
+    {
+      "id": "logo",
+      "label": "عمل شعار/لوجو",
+      "category": "design",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل شعار",
+        "عايز لوجو",
+        "تصميم لوجو لمشروعي",
+        "اعمل لوجو اونلاين",
+        "شعار بسيط باسم المحل",
+        "عايز لوجو لمشروع صغير"
+      ],
+      "targets": [
+        "recipes/logo.html",
+        "hatchful",
+        "recraft",
+        "renderforest",
+        "durable",
+        "canva"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "upscale-image",
+      "label": "تكبير صورة وتحسين دقتها",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اكبر صورة",
+        "ارفع دقة الصورة",
+        "الصورة مش واضحة عايز اوضحها",
+        "حسن جودة الصورة",
+        "اعمل الصورة hd",
+        "الصورة معمولة بدقة وحشة",
+        "الصورة بكسلة عايز احسنها"
+      ],
+      "targets": [
+        "upscalemedia",
+        "upscayl",
+        "realesrgan",
+        "clipdrop",
+        "pixelcut",
+        "tasks/enhance-photo.html",
+        "codeformer"
+      ],
+      "signals": [
+        "بكسل",
+        "دقه",
+        "جوده",
+        "وضوح",
+        "hd"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "restore-photo",
+      "label": "ترميم صورة قديمة",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "ارمم صورة قديمة",
+        "صلح وش في صورة قديمة",
+        "الصورة فيها خدوش عايز اصلحها",
+        "رمم صورة باهتة",
+        "صوره قديمه مقطعه عايز اظبطها"
+      ],
+      "targets": [
+        "codeformer",
+        "gfpgan",
+        "tasks/enhance-photo.html",
+        "realesrgan"
+      ]
+    },
+    {
+      "id": "mute-video",
+      "label": "إزالة الصوت من فيديو",
+      "category": "editing",
+      "weight": 1.0,
+      "gap": true,
+      "phrases": [
+        "اشيل الصوت من الفيديو",
+        "اكتم الفيديو",
+        "اخلي الفيديو من غير صوت",
+        "امسح الصوت من المقطع",
+        "الفيديو فيه صوت مزعج عايز اشيله",
+        "عايز الفيديو سايلنت",
+        "امسح الموسيقى من المقطع",
+        "اشيل موسيقى الخلفيه من الفيديو"
+      ],
+      "targets": [
+        "compare/video-edit.html",
+        "capcut",
+        "veed",
+        "kdenlive",
+        "openshot",
+        "davinci",
+        "clideo",
+        "descript"
+      ],
+      "note": "مفيش أداة كتم مخصصة في الموقع. أقرب حاجة محرر فيديو (كاب كت/فيد) أو صفحة مقارنة المونتاج. لو اتضافت أداة in-page للكتم تتحط أول target.",
+      "signals": [
+        "كتم",
+        "سايلنت",
+        "مزعج",
+        "صوت"
+      ],
+      "kind": "remove"
+    },
+    {
+      "id": "trim-video",
+      "label": "قص فيديو",
+      "category": "editing",
+      "weight": 1.0,
+      "phrases": [
+        "اقص فيديو",
+        "اقطع جزء من الفيديو",
+        "اعدل مدة الفيديو",
+        "اشيل جزء من اول الفيديو",
+        "اقص مقطع من اليوتيوب"
+      ],
+      "targets": [
+        "capcut",
+        "kdenlive",
+        "openshot",
+        "veed",
+        "clideo",
+        "davinci",
+        "compare/video-edit.html",
+        "vn"
+      ]
+    },
+    {
+      "id": "tts",
+      "label": "تحويل نص إلى كلام",
+      "category": "audio",
+      "weight": 1.0,
+      "phrases": [
+        "احول النص لكلام",
+        "عايز صوت يقرا النص",
+        "تحويل نص لصوت",
+        "اعمل تعليق صوتي",
+        "صوت يقرالي الكلام",
+        "اقرا النص بصوت واضح"
+      ],
+      "targets": [
+        "text-to-speech.html",
+        "murf",
+        "elevenlabs",
+        "kokoro",
+        "voicemaker",
+        "luvvoice",
+        "piper",
+        "recipes/voiceover.html"
+      ],
+      "signals": [
+        "يحكي",
+        "يقرا",
+        "بدالي",
+        "صوت"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "voice-clone",
+      "label": "استنساخ صوت",
+      "category": "audio",
+      "weight": 1.0,
+      "phrases": [
+        "استنسخ صوتي",
+        "اقلد صوت حد",
+        "اعمل صوت زي صوتي",
+        "كلام بصوت شخص تاني",
+        "اعمل نسخة من صوتي"
+      ],
+      "targets": [
+        "openvoice",
+        "f5tts",
+        "chatterbox",
+        "elevenlabs"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "music",
+      "label": "عمل موسيقى أو مؤثرات",
+      "category": "music",
+      "weight": 0.95,
+      "phrases": [
+        "اعمل موسيقى",
+        "عايز مزيكا خلفية",
+        "توليد موسيقى بالذكاء الاصطناعي",
+        "اعمل مؤثرات صوتيه",
+        "اعمل اغنيه",
+        "مزيكا لفيديو"
+      ],
+      "targets": [
+        "loudly",
+        "audiocraft",
+        "aiva",
+        "udio",
+        "bandlab",
+        "tasks/make-music.html",
+        "clipfly",
+        "bark"
+      ],
+      "signals": [
+        "موسيقى",
+        "مزيكا",
+        "اغنيه",
+        "مؤثرات"
+      ],
+      "note": "وزن أقل من 1 لأنها نية واسعة وسهل تخطف استعلامات فيها «موسيقى» وهي المقصود بيها حاجة تانية (زي كتم موسيقى فيديو).",
+      "kind": "create"
+    },
+    {
+      "id": "separate-vocals",
+      "label": "فصل الغنا عن الموسيقى",
+      "category": "music",
+      "weight": 1.0,
+      "phrases": [
+        "اشيل الغنا من الاغنية",
+        "افصل المزيكا عن الكلام",
+        "اطلع الموسيقى بس",
+        "اشيل الموسيقى واسيب الصوت",
+        "افصل الكلام عن الموسيقى"
+      ],
+      "targets": [
+        "vocalremover",
+        "moises",
+        "lalal"
+      ],
+      "signals": [
+        "غنا",
+        "مزيكا",
+        "اغنيه",
+        "موسيقى"
+      ],
+      "kind": "remove"
+    },
+    {
+      "id": "fix-audio",
+      "label": "تنقية وتحسين صوت",
+      "category": "audio",
+      "weight": 1.0,
+      "phrases": [
+        "انضف الصوت",
+        "التسجيل فيه ضوضاء",
+        "حسن جودة التسجيل",
+        "اشيل الهوا من الصوت",
+        "الصوت واطي عايز اكبّره"
+      ],
+      "targets": [
+        "auphonic",
+        "cleanvoice",
+        "recipes/fix-audio.html",
+        "audacity",
+        "lalal"
+      ]
+    },
+    {
+      "id": "image-gen",
+      "label": "توليد صورة بالذكاء الاصطناعي",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل صورة بالذكاء الاصطناعي",
+        "توليد صورة من كلام",
+        "ارسم صورة",
+        "اعمل صورة بوصف",
+        "صورة من برومبت",
+        "عايز صورة مش موجودة على النت"
+      ],
+      "targets": [
+        "compare/image-gen.html",
+        "leonardo",
+        "firefly",
+        "krea",
+        "recraft",
+        "nightcafe",
+        "tensorart",
+        "clipfly",
+        "alternatives/midjourney.html"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "social-design",
+      "label": "تصميم بوست ومنشورات",
+      "category": "design",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل بوست",
+        "تصميم منشور للسوشيال",
+        "اعمل صورة انستجرام",
+        "تصميم غلاف",
+        "اعمل انفوجرافيك",
+        "تصميم كارت للمحل"
+      ],
+      "targets": [
+        "canva",
+        "alternatives/canva.html",
+        "pixlr",
+        "befunky",
+        "penpot",
+        "renderforest"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "slides",
+      "label": "عمل عرض تقديمي",
+      "category": "design",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل عرض تقديمي",
+        "محتاج بريزنتيشن",
+        "اعمل سلايدات",
+        "عرض من نص",
+        "بريزنتيشن للشغل"
+      ],
+      "targets": [
+        "slidesai",
+        "recipes/make-deck.html",
+        "compare/slides.html",
+        "canva"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "chat-assistant",
+      "label": "شات بوت ومساعد عربي",
+      "category": "chat",
+      "weight": 1.0,
+      "phrases": [
+        "شات بوت عربي",
+        "مساعد ذكي يجاوبني",
+        "اسأل ذكاء اصطناعي",
+        "بديل شات جي بي تي",
+        "محادثة مع ذكاء اصطناعي",
+        "عايز مساعد يجاوب بالعربي"
+      ],
+      "targets": [
+        "compare/chatbot.html",
+        "tasks/choose-chatbot.html",
+        "alternatives/chatgpt.html",
+        "monica",
+        "perplexity",
+        "ms-copilot",
+        "grok"
+      ]
+    },
+    {
+      "id": "writing",
+      "label": "كتابة وتحسين نص",
+      "category": "writing",
+      "weight": 1.0,
+      "phrases": [
+        "اكتب مقال",
+        "اعادة صياغة",
+        "اكتب بوست تسويقي",
+        "حسن اسلوب الكتابة",
+        "اكتبلي ايميل",
+        "حول الكلام ده لصيغة احترافية"
+      ],
+      "targets": [
+        "compare/writing.html",
+        "quillbot",
+        "hyperwrite",
+        "typeai",
+        "sassbook",
+        "wordtune",
+        "monica"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "grammar",
+      "label": "تصحيح لغوي",
+      "category": "writing",
+      "weight": 1.0,
+      "phrases": [
+        "صحح الانجليزي",
+        "تصحيح القواعد",
+        "تدقيق لغوي",
+        "الاملاء فيه اخطاء",
+        "صححلي النص ده"
+      ],
+      "targets": [
+        "grammarly",
+        "languagetool",
+        "scribens",
+        "prowritingaid",
+        "trinka",
+        "hemingway",
+        "compare/writing.html"
+      ]
+    },
+    {
+      "id": "code",
+      "label": "مساعدة في البرمجة",
+      "category": "code",
+      "weight": 1.0,
+      "phrases": [
+        "اكتب كود",
+        "مساعد برمجة",
+        "اصلح الكود",
+        "ابني مشروع برمجي",
+        "شرح كود",
+        "احول كود من لغة لتانية"
+      ],
+      "targets": [
+        "compare/code.html",
+        "copilot",
+        "cline",
+        "trae",
+        "gptengineer",
+        "tabby",
+        "goose",
+        "zed",
+        "codeconvert"
+      ],
+      "kind": "create",
+      "signals": [
+        "كود",
+        "بايثون",
+        "جافا",
+        "سكربت",
+        "برمجه",
+        "جافاسكريبت"
+      ]
+    },
+    {
+      "id": "website",
+      "label": "عمل موقع أو صفحة هبوط",
+      "category": "code",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل موقع",
+        "ابني لاندينج بيدج",
+        "موقع من غير كود",
+        "اعمل صفحة هبوط",
+        "عايز موقع لمشروعي"
+      ],
+      "targets": [
+        "durable",
+        "relume",
+        "base44",
+        "firebasestudio",
+        "gptengineer",
+        "mailerlite"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "data-analysis",
+      "label": "تحليل بيانات",
+      "category": "data",
+      "weight": 1.0,
+      "phrases": [
+        "حلل بيانات",
+        "افهم الارقام دي",
+        "تحليل ملف اكسل",
+        "اعمل داشبورد",
+        "اسأل اسئلة على البيانات",
+        "ارسم شارت من البيانات"
+      ],
+      "targets": [
+        "powerdrill",
+        "julius",
+        "polymer",
+        "metabase",
+        "rows",
+        "orange",
+        "colab",
+        "csv-analyzer"
+      ],
+      "signals": [
+        "بيانات",
+        "اكسل",
+        "داشبورد",
+        "شارت",
+        "ارقام"
+      ]
+    },
+    {
+      "id": "invoice",
+      "label": "عمل فاتورة",
+      "category": "money",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل فاتورة",
+        "عايز فاتورة pdf",
+        "فاتورة بضريبة",
+        "اصدر فاتورة للعميل",
+        "فاتورة عربي جاهزة"
+      ],
+      "targets": [
+        "invoice.html",
+        "invoiceninja",
+        "stripeinvoicing",
+        "wave",
+        "zohobooks",
+        "gnucash"
+      ],
+      "signals": [
+        "فاتوره",
+        "ضريبه",
+        "عميل"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "qr",
+      "label": "توليد QR",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل qr",
+        "مولد qr",
+        "اعمل كيو ار للينك",
+        "كود qr لشبكة الواي فاي",
+        "qr للكارت بتاعي"
+      ],
+      "targets": [
+        "qr.html",
+        "bitly",
+        "barcode.html"
+      ],
+      "signals": [
+        "qr",
+        "كيو ار",
+        "باركود"
+      ]
+    },
+    {
+      "id": "barcode",
+      "label": "توليد باركود",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل باركود",
+        "باركود للمنتج",
+        "barcode ean",
+        "كود منتج للطباعة",
+        "مولد باركود اونلاين"
+      ],
+      "targets": [
+        "barcode.html",
+        "qr.html"
+      ]
+    },
+    {
+      "id": "count-text",
+      "label": "عد الكلمات والحروف",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "عد الكلمات",
+        "عدد الحروف",
+        "كام كلمة في النص",
+        "احسب عدد الكلمات",
+        "زمن القراءة",
+        "عدد الصفحات في النص"
+      ],
+      "targets": [
+        "count-text.html",
+        "word-counter",
+        "character-counter",
+        "line-counter",
+        "reading-time",
+        "sentence-counter"
+      ],
+      "signals": [
+        "كلمه",
+        "حرف",
+        "سطر"
+      ],
+      "kind": "measure"
+    },
+    {
+      "id": "clean-arabic-text",
+      "label": "تنظيف النص العربي",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "شيل التشكيل",
+        "نضف النص العربي",
+        "شيل التطويل",
+        "ظبط المسافات",
+        "احول الارقام الهندية",
+        "تنظيف نص عربي",
+        "شيل الرموز الغريبة من النص"
+      ],
+      "targets": [
+        "clean-text.html",
+        "remove-diacritics",
+        "arabic-normalize",
+        "remove-extra-spaces",
+        "arabic-tatweel",
+        "arabic-digits-normalize",
+        "normalize-punctuation"
+      ],
+      "signals": [
+        "تشكيل",
+        "تطويل",
+        "مسافات",
+        "ارقام",
+        "رموز"
+      ],
+      "kind": "remove"
+    },
+    {
+      "id": "password",
+      "label": "توليد كلمة سر",
+      "category": "security",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل كلمة سر",
+        "مولد باسورد",
+        "باسورد قوي",
+        "كلمة مرور عشوائية",
+        "عايز باسورد صعب"
+      ],
+      "targets": [
+        "password.html",
+        "password-generator",
+        "passphrase-generator",
+        "pin-generator",
+        "password-strength"
+      ]
+    },
+    {
+      "id": "units",
+      "label": "تحويل وحدات",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "احول وحدات",
+        "تحويل متر لقدم",
+        "كيلو لكيلوجرام",
+        "احول جيجا لميجا",
+        "كام باوند في الكيلو"
+      ],
+      "targets": [
+        "units.html",
+        "bytes-format",
+        "number-base-converter",
+        "cm-to-feet",
+        "weight-stones"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "percent",
+      "label": "حساب نسبة مئوية وخصم",
+      "category": "money",
+      "weight": 1.0,
+      "phrases": [
+        "احسب نسبة مئوية",
+        "كام في المية",
+        "حساب الخصم",
+        "نسبة الزيادة",
+        "احسب الضريبة",
+        "النسبة بين رقمين"
+      ],
+      "targets": [
+        "percent-date.html",
+        "percentage-calculator",
+        "percent-of-number",
+        "discount-calculator",
+        "percent-change",
+        "vat-calculator"
+      ],
+      "kind": "measure"
+    },
+    {
+      "id": "study",
+      "label": "مذاكرة وبطاقات مراجعة",
+      "category": "edu",
+      "weight": 1.0,
+      "phrases": [
+        "اذاكر من محاضرة",
+        "اعمل اسئلة على المادة",
+        "فلاش كاردز",
+        "ملخص للمذاكرة",
+        "بطاقات مراجعة",
+        "حول المحاضرة لاسئلة"
+      ],
+      "targets": [
+        "recipes/study-notes.html",
+        "quizgecko",
+        "studyfetch",
+        "quizlet",
+        "notebooklm"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "بحث أكاديمي ومصادر",
+      "category": "research",
+      "weight": 1.0,
+      "phrases": [
+        "ابحث عن اوراق علمية",
+        "مراجعة مصادر",
+        "ابحث في الابحاث",
+        "اجمع مصادر لموضوع",
+        "عايز ورقة بحثية عن موضوع"
+      ],
+      "targets": [
+        "tasks/research-sources.html",
+        "perplexica",
+        "undermind",
+        "scholarcy",
+        "researchrabbit",
+        "zotero",
+        "paperpal",
+        "inciteful"
+      ]
+    },
+    {
+      "id": "watermark",
+      "label": "علامة مائية",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "احط علامة مائية على صورة",
+        "حط واترمارك",
+        "علامة مائية على pdf",
+        "اكتب اسمي على الصور",
+        "احمي صوري بعلامة"
+      ],
+      "targets": [
+        "watermark-image.html",
+        "image-watermark",
+        "pdf-watermark"
+      ]
+    },
+    {
+      "id": "product-photo",
+      "label": "صورة منتج للمتجر",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "صورة منتج بخلفية شفافة",
+        "اظبط صورة المنتج",
+        "صورة للمتجر",
+        "احسن صورة منتج",
+        "صورة منتج زي المحلات"
+      ],
+      "targets": [
+        "recipes/product-photo.html",
+        "photoroom",
+        "pixelcut",
+        "clipdrop",
+        "erasebg"
+      ]
+    },
+    {
+      "id": "meeting-notes",
+      "label": "ملاحظات اجتماع",
+      "category": "productivity",
+      "weight": 1.0,
+      "phrases": [
+        "ملاحظات اجتماع",
+        "سجل الاجتماع ولخصه",
+        "تفريغ مكالمة زوم",
+        "اكتب محضر اجتماع",
+        "لخصلي الاجتماع"
+      ],
+      "targets": [
+        "recipes/meeting-notes.html",
+        "otter",
+        "tldv",
+        "notta",
+        "fathom",
+        "avoma",
+        "meetgeek"
+      ]
+    },
+    {
+      "id": "crop-image",
+      "label": "قص صورة",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اقص صورة",
+        "قص الصورة من الجناب",
+        "اشيل جزء من الصورة",
+        "اعمل الصورة دايرية",
+        "اخد جزء من الصورة بس"
+      ],
+      "targets": [
+        "image-crop",
+        "image-circle",
+        "image-thumbnail",
+        "resize-image.html",
+        "image-grid"
+      ],
+      "kind": "convert"
+    },
+    {
+      "id": "image-privacy",
+      "label": "شيل بيانات الصورة",
+      "category": "images",
+      "weight": 1.0,
+      "phrases": [
+        "اشيل بيانات الصورة",
+        "امسح الميتاداتا",
+        "الصورة فيها مكان وتاريخ عايز اشيله",
+        "اشيل معلومات الكاميرا من الصورة",
+        "امسح بيانات الكاميرا من الصورة"
+      ],
+      "targets": [
+        "image-remove-exif",
+        "image-metadata"
+      ],
+      "kind": "remove"
+    },
+    {
+      "id": "avatar-video",
+      "label": "فيديو بمقدم افتراضي",
+      "category": "video",
+      "weight": 1.0,
+      "phrases": [
+        "اعمل فيديو بشخص بيتكلم",
+        "افاتار ناطق",
+        "فيديو بمقدم وهمي",
+        "خلي الصورة تتكلم",
+        "فيديو شرح بصوت وشخص"
+      ],
+      "targets": [
+        "heygen",
+        "did",
+        "sadtalker",
+        "liveportrait",
+        "colossyan",
+        "synthesia",
+        "elai"
+      ],
+      "kind": "create"
+    },
+    {
+      "id": "short-clips",
+      "label": "تقطيع فيديو طويل لشورتس",
+      "category": "video",
+      "weight": 1.0,
+      "phrases": [
+        "اطلع شورتس من فيديو طويل",
+        "اقطع فيديو لمقاطع قصيرة",
+        "اعمل ريلز",
+        "مقاطع تيك توك من فيديو يوتيوب",
+        "اقطع فيديو طويل لشورتس"
+      ],
+      "targets": [
+        "klap",
+        "2short",
+        "opusclip",
+        "vizard",
+        "captions"
+      ],
+      "kind": "extract"
+    }
+  ]
+}
