@@ -1,5 +1,5 @@
 {
- "count": 25,
+ "count": 24,
  "groups": [
   "ذكاء اصطناعي",
   "صور",
@@ -27,28 +27,8 @@
     "تلخيص صفحات"
    ],
    "tme": "https://t.me/PerplexityBot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
-   "in_page": "no"
-  },
-  {
-   "id": "gigachat",
-   "name": "جيجا شات",
-   "name_en": "GigaChat",
-   "group": "ذكاء اصطناعي",
-   "free": "limited",
-   "desc": "نموذج ذكاء اصطناعي روسي رسمي من Sber جوّه تيليجرام: نصوص وصور وصوت وملفات.",
-   "limits": "البوت مجاني، بس روسي الأول وعربيته ضعيفة — يفهم جُمل بسيطة وبيردّ بالإنجليزي أو الروسي في أسئلة كتير.",
-   "tasks": [
-    "كتابة ورد على الأسئلة",
-    "توليد صور من وصف",
-    "قراءة الصور والملفات اللي تبعتها",
-    "كتابة أكواد"
-   ],
-   "tme": "https://t.me/gigachat_bot",
-   "ar_ui": "partial",
-   "cats": "bots",
-   "free_label": "مجاني بحدود",
    "in_page": "no"
   },
   {
@@ -66,27 +46,45 @@
     "تلخيص نص أو لينك"
    ],
    "tme": "https://t.me/CopilotOfficialBot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
   {
-   "id": "kandinsky",
-   "name": "كاندينسكي",
-   "name_en": "Kandinsky",
+   "id": "imagebot",
+   "name": "إيميج بوت",
+   "name_en": "ImageBot",
    "group": "صور",
-   "free": "limited",
-   "desc": "بوت الرسم الرسمي من Sber AI: ترسم بوصف، تدمج أساليب، وتوسّع حدود الصورة.",
-   "limits": "مجاني؛ مابيفهمش عربي — اكتب الوصف بالإنجليزي، والحدود بتظهر جوّه البوت.",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت صور: تكتب الكلمة أو الوصف وهو يرجّعلك صور وGIF من الويب.",
+   "limits": "الصور بتيجي من نتائج البحث على الويب، فممكن بعضها محمي بحقوق نشر؛ راجع المصدر قبل ما تستخدمها في شغل تجاري.",
    "tasks": [
-    "توليد صورة من وصف (روسي أو إنجليزي)",
-    "دمج أكتر من أسلوب فني",
-    "توسيع الصورة خارج حدودها"
+    "بحث صور",
+    "GIF",
+    "صور مراجع"
    ],
-   "tme": "https://t.me/kandinsky21_bot",
-   "ar_ui": "partial",
+   "tme": "https://t.me/ImageBot",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني بحدود",
+   "in_page": "no"
+  },
+  {
+   "id": "bing",
+   "name": "بحث صور بينج",
+   "name_en": "Bing Image Search",
+   "group": "صور",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بحث صور من Bing جوّه تيليجرام: تكتب الوصف ويرجّعلك شبكة صور تختار منها.",
+   "limits": "بيدي نتايج بحث Bing زي ما هي؛ الفلترة على الاستخدام التجاري مسؤوليتك.",
+   "tasks": [
+    "بحث صور",
+    "أفكار تصميم"
+   ],
+   "tme": "https://t.me/bing",
+   "lang": "en",
+   "cats": "bots",
    "in_page": "no"
   },
   {
@@ -103,7 +101,7 @@
     "مشاهدة النتيجة جوّه تيليجرام"
    ],
    "tme": "https://t.me/vid",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -113,6 +111,7 @@
    "name_en": "TLDR Bot",
    "group": "بحث وتلخيص",
    "free": "free",
+   "free_label": "مجاني بحدود",
    "desc": "بيلخّص المحادثة: بيتبع كلمات مفتاحية في الجروب ويرجّع اللي فاتك.",
    "limits": "مجاني، بس لازم تضيفه أدمن في الجروب — مابيشتغلش في الشات الخاص.",
    "tasks": [
@@ -120,9 +119,8 @@
     "تلخيص المحادثة اللي فاتت"
    ],
    "tme": "https://t.me/TLDRBot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني بحدود",
    "in_page": "no"
   },
   {
@@ -131,6 +129,7 @@
    "name_en": "SummaryBot",
    "group": "بحث وتلخيص",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "بيلخّص مقالات ونصوص طويلة في نقط قصيرة.",
    "limits": "مجاني؛ بياخد نص أو لينك مقال ويرجّع ملخص.",
    "tasks": [
@@ -138,46 +137,27 @@
     "تلخيص نص طويل لنقط"
    ],
    "tme": "https://t.me/SummaryBot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
-   "id": "searcheebot",
-   "name": "سيرشي",
-   "name_en": "Searchee Bot",
-   "cats": "bots",
+   "id": "imdb",
+   "name": "آي إم دي بي",
+   "name_en": "IMDb",
    "group": "بحث وتلخيص",
    "free": "free",
-   "desc": "دليل قنوات تيليجرام: بتدور على أي قناة في أي مجال وتلاقيها.",
-   "limits": "مجاني؛ بيدور على قنوات ومحتوى تيليجرام.",
-   "tasks": [
-    "البحث عن قنوات تيليجرام",
-    "اكتشاف قنوات في مجال معيّن"
-   ],
-   "tme": "https://t.me/SearcheeBot",
-   "ar_ui": "en",
    "free_label": "مجاني",
-   "in_page": "no"
-  },
-  {
-   "id": "wiki",
-   "name": "ويكي",
-   "name_en": "Wikipedia Search",
+   "desc": "بتبحث عن أي فيلم أو مسلسل بكتابة @imdb وأول حروف من الاسم في أي شات، ويرجّعلك البوستر والتقييم والسنة.",
+   "limits": "بيشتغل بالـinline في أي شات من غير ما تضيفه؛ التقييمات من IMDb نفسه.",
+   "tasks": [
+    "تقييمات أفلام",
+    "سنة الإصدار",
+    "مقارنة أعمال"
+   ],
+   "tme": "https://t.me/imdb",
+   "lang": "en",
    "cats": "bots",
-   "group": "بحث وتلخيص",
-   "free": "free",
-   "desc": "بوت بحث في ويكيبيديا: تبعت الكلمة وهو يرجّعلك الملخص واللينك.",
-   "limits": "مجاني بالكامل؛ بيشتغل inline في أي شات بكتابة @Wiki + كلمة البحث.",
-   "tasks": [
-    "بحث في ويكيبيديا",
-    "ملخص سريع لأي موضوع",
-    "لينك المقالة الأصلية"
-   ],
-   "tme": "https://t.me/Wiki",
-   "ar_ui": "en",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
@@ -186,6 +166,7 @@
    "name_en": "TranslateBot",
    "group": "ترجمة",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "ترجمة سريعة بين لغات كتير. بوت غير رسمي بيستخدم ترجمة جوجل.",
    "limits": "مجاني؛ مفيش رقم يومي معلن، والحد بيرجع لسرعة الخدمة.",
    "tasks": [
@@ -194,9 +175,8 @@
     "كشف اللغة تلقائيًا"
    ],
    "tme": "https://t.me/TranslateBot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
@@ -205,6 +185,7 @@
    "name_en": "Lingvanex Translator",
    "group": "ترجمة",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "بيترجم نص وكلمات، ويحوّل النص لكلام، وبيطلع تعريف أي كلمة.",
    "limits": "مجاني؛ في النسخة المدفوعة صوت وترجمة ملفات.",
    "tasks": [
@@ -213,28 +194,8 @@
     "تعريف الكلمات"
    ],
    "tme": "https://t.me/LingvanexBot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني",
-   "in_page": "no"
-  },
-  {
-   "id": "ytranslate",
-   "name": "يانداكس ترانسليت",
-   "name_en": "Yandex Translate",
-   "group": "ترجمة",
-   "free": "free",
-   "desc": "ترجمة رسمية من Yandex بتفهم لغات كتير وبتحوّل الرسائل على طول.",
-   "limits": "مجاني؛ بيترجم رسالة رسالة مش محادثة كاملة.",
-   "tasks": [
-    "ترجمة رسائل بين أي لغتين",
-    "التحدث مع أجانب في الشات",
-    "ترجمة نصوص طويلة"
-   ],
-   "tme": "https://t.me/YTranslateBot",
-   "ar_ui": "partial",
-   "cats": "bots",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
@@ -243,6 +204,7 @@
    "name_en": "PDF Bot",
    "group": "ملفات وتحويل",
    "free": "free",
+   "free_label": "مجاني بحدود",
    "desc": "خدمات PDF كاملة: تحويل، ضغط، تشفير، تدوير صفحات، واستخراج نص.",
    "limits": "مجاني؛ بيعمل تحويل وضغط وتشفير وتدوير صفحات واستخراج نص، والحد بيرجع لحد تيليجرام في حجم الملف.",
    "tasks": [
@@ -253,26 +215,7 @@
     "استخراج نص من PDF"
    ],
    "tme": "https://t.me/pdf_bot",
-   "ar_ui": "en",
-   "cats": "bots",
-   "free_label": "مجاني بحدود",
-   "in_page": "no"
-  },
-  {
-   "id": "compressbot",
-   "name": "ضغط الملفات",
-   "name_en": "Compress Bot",
-   "group": "ملفات وتحويل",
-   "free": "limited",
-   "free_label": "مجاني بحدود",
-   "desc": "بيضغط الصور والملفات قبل الإرسال عشان تعدّي حدود تيليجرام.",
-   "limits": "مجاني، وحد الحجم بيعتمد على حد تيليجرام للبوت (٢٠ ميجا للرفع من الحساب العادي).",
-   "tasks": [
-    "ضغط صورة",
-    "ضغط ملف قبل الإرسال"
-   ],
-   "tme": "https://t.me/compress_bot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -282,6 +225,7 @@
    "name_en": "File Converter",
    "group": "ملفات وتحويل",
    "free": "free",
+   "free_label": "مجاني بحدود",
    "desc": "بيحوّل الملفات من صيغة لصيغة: صور وصوت وفيديو.",
    "limits": "مجاني؛ حد الحجم بيعتمد على حد تيليجرام للملفات (٢٠ ميجا من حساب عادي).",
    "tasks": [
@@ -290,9 +234,8 @@
     "تحويل صيغة فيديو"
    ],
    "tme": "https://t.me/newfileconverterbot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني بحدود",
    "in_page": "no"
   },
   {
@@ -309,26 +252,7 @@
     "اختيار اللغة والصوت"
    ],
    "tme": "https://t.me/ttsbot",
-   "ar_ui": "partial",
-   "cats": "bots",
-   "in_page": "no"
-  },
-  {
-   "id": "voicy",
-   "name": "فويسي",
-   "name_en": "Voicy",
-   "group": "صوت وتفريغ",
-   "free": "limited",
-   "free_label": "مجاني بحدود",
-   "desc": "بوت صوت: بيفرّغ الرسائل الصوتية لنص، وبيحوّل النص لصوت.",
-   "limits": "مجاني بمعدل استخدام محدود؛ الحد اليومي بيظهر في رسالة البوت نفسه.",
-   "tasks": [
-    "تفريغ رسالة صوتية",
-    "تحويل نص لصوت",
-    "ترجمة صوت"
-   ],
-   "tme": "https://t.me/voicybot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -347,7 +271,7 @@
     "إدارة مقالاتك"
    ],
    "tme": "https://t.me/telegraph",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -366,7 +290,7 @@
     "أزرار تفاعلية"
    ],
    "tme": "https://t.me/ControllerBot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -385,7 +309,26 @@
     "متابعة النتايج"
    ],
    "tme": "https://t.me/QuizBot",
-   "ar_ui": "partial",
+   "lang": "en",
+   "cats": "bots",
+   "in_page": "no"
+  },
+  {
+   "id": "gmailbot",
+   "name": "جيميل بوت",
+   "name_en": "Gmail Bot",
+   "group": "إنتاجية",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "إيميلك جوّه تيليجرام: بتوصلك الرسايل كرسايل فورية، وتبعت ردود جديدة من غير ما تفتح المتصفح.",
+   "limits": "بتربط حساب Gmail بصلاحية وصول، وده معناه إن الإيميل بيعدّي على سيرفرات تيليجرام؛ استخدمه لو مرتاح لكده.",
+   "tasks": [
+    "قراءة الإيميل",
+    "رد سريع",
+    "تنبيهات"
+   ],
+   "tme": "https://t.me/GmailBot",
+   "lang": "en",
    "cats": "bots",
    "in_page": "no"
   },
@@ -395,6 +338,7 @@
    "name_en": "VGEBot",
    "group": "دين",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "رفيق يومي للقرآن والسنة: استماع وقراءة وتفسير وأذكار وأدعية ومواقيت صلاة.",
    "limits": "مجاني بالكامل من غير حساب.",
    "tasks": [
@@ -404,9 +348,8 @@
     "مواقيت الصلاة"
    ],
    "tme": "https://t.me/VGEBot",
-   "ar_ui": "full",
+   "lang": "ar",
    "cats": "bots",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
@@ -415,6 +358,7 @@
    "name_en": "Hisn al-Muslim",
    "group": "دين",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "أذكار وأدعية حصن المسلم في بوت واحد.",
    "limits": "مجاني بالكامل من غير حساب.",
    "tasks": [
@@ -422,9 +366,8 @@
     "أدعية اليوم والليلة"
    ],
    "tme": "https://t.me/HisnAlmuslimBot",
-   "ar_ui": "full",
+   "lang": "ar",
    "cats": "bots",
-   "free_label": "مجاني",
    "in_page": "no"
   },
   {
@@ -433,6 +376,7 @@
    "name_en": "Quran-Bot",
    "group": "دين",
    "free": "free",
+   "free_label": "مجاني",
    "desc": "قرآن بخمس لغات، مع إمكانية القراءة والاستماع.",
    "limits": "مجاني بالكامل، بخمس لغات.",
    "tasks": [
@@ -441,9 +385,27 @@
     "ترجمة المعاني بخمس لغات"
    ],
    "tme": "https://t.me/QuranBot",
-   "ar_ui": "partial",
+   "lang": "en",
    "cats": "bots",
+   "in_page": "no"
+  },
+  {
+   "id": "almaktaba",
+   "name": "المكتبة الشاملة",
+   "name_en": "Almaktaba",
+   "group": "دين",
+   "free": "free",
    "free_label": "مجاني",
+   "desc": "المكتبة الشاملة جوّه تيليجرام: بتدور على كتاب أو باب وترجّعلك النص، والكتب كلها مؤرشفة في قناة مستقلة.",
+   "limits": "كتب تراثية للمطالعة، ومفيش تخريج أو تحقيق مضمون؛ راجع الطبعة لو هتنقل عنها.",
+   "tasks": [
+    "بحث في الكتب",
+    "قراءة باب",
+    "مراجع"
+   ],
+   "tme": "https://t.me/AlmaktabaBot",
+   "lang": "ar",
+   "cats": "bots",
    "in_page": "no"
   },
   {
@@ -452,6 +414,7 @@
    "name_en": "All in one video downloader",
    "group": "تحميل صور وفيديو",
    "free": "free",
+   "free_label": "مجاني بحدود",
    "desc": "بوت تحميل من كل حتة: ريلز وشورتس وفيديوهات يوتيوب.",
    "limits": "مجاني؛ بيعتمد على حدود تيليجرام في حجم الملف، وبعض المنصات بتمنع التحميل.",
    "tasks": [
@@ -459,29 +422,46 @@
     "تحميل فيديو يوتيوب"
    ],
    "tme": "https://t.me/AllVideoDownloaderBot",
-   "ar_ui": "en",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني بحدود",
    "in_page": "no"
   },
   {
-   "id": "saveas",
-   "name": "سيف آز",
-   "name_en": "Save As Bot",
+   "id": "utubebot",
+   "name": "يوتيوب بوت",
+   "name_en": "utubebot",
    "group": "تحميل صور وفيديو",
    "free": "free",
-   "desc": "بيستخرج الصور والفيديوهات والستوري والنصوص من أي لينك في ثواني.",
-   "limits": "مجاني؛ واجهته روسية في الأساس، وحد الحجم بيرجع لتيليجرام.",
+   "free_label": "مجاني",
+   "desc": "تحميل فيديوهات يوتيوب وتحويلها MP3، وبحث في الفيديوهات بالـinline.",
+   "limits": "التحميل مسؤوليتك: نزّل اللي عندك حق فيه بس، وممكن البوت يقع لو يوتيوب غيّر حاجة.",
    "tasks": [
-    "استخراج صور من لينك",
-    "استخراج فيديو من لينك",
-    "تنزيل ستوري",
-    "سحب نص من لينك"
+    "تحميل فيديو",
+    "تحويل MP3",
+    "بحث فيديو"
    ],
-   "tme": "https://t.me/SaveAsBot",
-   "ar_ui": "partial",
+   "tme": "https://t.me/utubebot",
+   "lang": "en",
    "cats": "bots",
-   "free_label": "مجاني بحدود",
+   "in_page": "no"
+  },
+  {
+   "id": "instasave",
+   "name": "إنستا سيف",
+   "name_en": "InstaSave",
+   "group": "تحميل صور وفيديو",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "تحميل ريلز وبوستات وستوري إنستجرام، وكمان تيك توك وX وفيسبوك وبينتريست من نفس اللينك.",
+   "limits": "بيحمّل من حساب عام، والحسابات المقفولة مش هتشتغل؛ والنشر من غير إذن صاحب المحتوى مسؤوليتك.",
+   "tasks": [
+    "ريلز",
+    "ستوري",
+    "تيك توك"
+   ],
+   "tme": "https://t.me/instasave_bot",
+   "lang": "en",
+   "cats": "bots",
    "in_page": "no"
   }
  ]

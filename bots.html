@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوتات تيليجرام — ٢٥ بوت متحقق منهم</title>
+<title>بوتات تيليجرام — ٢٤ بوت متحقق منهم</title>
 <meta name="description" content="بوتات تيليجرام مفيدة مقسومة بتسع أقسام: ذكاء اصطناعي، بحث وتلخيص، ترجمة، ملفات، صوت، إنتاجية، دين، تحميل وصور. كل بوت متحقق منه إنه شغال.">
 <link rel="canonical" href="https://ai-arabic-tools.github.io/bots.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -38,6 +38,10 @@
 .bcard .bfree{align-self:flex-start;justify-self:start}
 .bfree.lim{background:rgba(255,196,0,.12);color:#ffd77a;border-color:rgba(255,196,0,.28)}
 .bfree.ok{background:rgba(198,242,78,.12);color:#d8f78c;border-color:rgba(198,242,78,.3)}
+.blang{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  color:rgba(242,238,255,.75);background:rgba(255,255,255,.06)}
+.blang.ar{background:rgba(120,160,255,.15);color:#bccdff;border-color:rgba(120,160,255,.32)}
+.blang.en{background:rgba(255,255,255,.06);color:rgba(242,238,255,.7)}
 </style>
 </head>
 <body>
@@ -84,7 +88,7 @@
     grid.innerHTML = list.map(function(b){
       var id = b.id;
       return '<article class="bcard" id="' + esc(id) + '">' +
-        '<h2>' + esc(b.name) + '<span class="bbot">بوت</span><span class="en">' + esc(b.name_en) + '</span></h2>' +
+        '<h2>' + esc(b.name) + '<span class="bbot">بوت</span>' + '<span class="blang ' + (b.lang === 'ar' ? 'ar' : 'en') + '">' + (b.lang === 'ar' ? 'عربي' : 'إنجليزي') + '</span>' + '<span class="en">' + esc(b.name_en) + '</span></h2>' +
         '<span class="bfree ' + (b.free_label === 'مجاني' ? 'ok' : 'lim') + '">' + esc(b.free_label) + '</span>' +
         '<p>' + esc(b.desc) + '</p>' +
         (b.tasks && b.tasks.length ? '<ul class="btasks">' + b.tasks.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
