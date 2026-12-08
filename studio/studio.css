@@ -1,3 +1,4 @@
+[hidden]{display:none !important}
 /* أدوات المتصفح — تنسيق مشترك يعتمد على توكنات theme.css فقط (مفيش أي لون مكتوب بيد) */
 .studio{max-width:1040px}
 .studio h1{font-size:var(--f-3xl);margin:var(--s4) 0 var(--s2)}
