@@ -222,6 +222,24 @@ footer p{margin:0 0 6px;font-size:13px}
 .sitenav span{color:var(--muted)}
 .sitenav a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px}
 
+
+/* ===== شريط أدوات المتصفح ===== */
+.studio-strip{background:var(--bg-2);border-bottom:1px solid var(--line);padding:20px 0 24px}
+.studio-head h2{font-size:clamp(17px,2.6vw,21px);margin:0 0 6px;font-weight:800}
+.studio-head p{margin:0 0 14px;color:var(--ink-2);font-size:14px;line-height:1.6;max-width:80ch}
+.studio-head a{color:var(--brand);font-weight:700}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.studio-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.studio-card:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 10px 24px var(--shadow-color)}
+.studio-card b{display:block;font-size:15px;margin-bottom:3px;color:var(--ink)}
+.studio-card span{display:block;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:640px){
+  .studio-strip{padding:16px 0 18px}
+  .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .studio-card{padding:10px 11px}
+  .studio-card b{font-size:13.5px}
+  .studio-card span{font-size:11.5px}
+}
 </style>
 <link rel="stylesheet" href="theme.css?v=38">
 <link rel="canonical" href="https://ai-arabic-tools.github.io/">
@@ -263,9 +281,30 @@ footer p{margin:0 0 6px;font-size:13px}
       <div class="stat"><b>8 ديسمبر 2026</b><span>آخر تحقق</span></div>
     </div>
   </div>
-  <p class="sitenav"><a href="compare.html">مقارنات</a><span>·</span><a href="recipes.html">وصفات</a><span>·</span><a href="tasks.html">مهام</a></p>
+  <p class="sitenav"><a href="compare.html">مقارنات</a><span>·</span><a href="recipes.html">وصفات</a><span>·</span><a href="tasks.html">مهام</a><span>·</span><a href="studio/index.html">أدوات المتصفح</a></p>
   <a class="qlink" href="quran.html" title="المصحف الشريف · قراءة واستماع">المصحف ←</a>
 </header>
+
+<section class="studio-strip" aria-labelledby="studio-h">
+  <div class="wrap">
+    <div class="studio-head">
+      <h2 id="studio-h">٨ أدوات بتشتغل جوّه الصفحة — بدون رفع ملفات</h2>
+      <p>مش لينكات لأدوات برة: الصفحة نفسها بتعمل الشغل على جهازك. مفيش ملف بيترفع على سيرفر، ومفيش تسجيل. <a href="studio/index.html">صفحة الأدوات كلها ←</a></p>
+    </div>
+    <div class="studio-grid">
+      <a class="studio-card" href="studio/compress-image.html"><b>ضغط الصور</b><span>JPG وPNG وWebP بجودة تتحكم فيها، ومقارنة الحجم قبل وبعد.</span></a>
+      <a class="studio-card" href="studio/resize-image.html"><b>تغيير مقاس صورة</b><span>بعرض أو ارتفاع أو نسبة مئوية، مع الحفاظ على التناسب.</span></a>
+      <a class="studio-card" href="studio/convert-image.html"><b>تحويل صيغة صورة</b><span>PNG ↔ JPG ↔ WebP بضغطة واحدة.</span></a>
+      <a class="studio-card" href="studio/merge-pdf.html"><b>دمج PDF</b><span>اجمع كذا ملف PDF في ملف واحد، وترتيب الملفات بالسحب.</span></a>
+      <a class="studio-card" href="studio/split-pdf.html"><b>تقسيم PDF</b><span>اطلع نطاق صفحات معين، أو كل صفحة لوحدها.</span></a>
+      <a class="studio-card" href="studio/qr.html"><b>مولّد QR</b><span>كود QR لنص أو لينك أو شبكة واي فاي، وتحميله PNG أو SVG.</span></a>
+      <a class="studio-card" href="studio/count-text.html"><b>عداد كلمات وحروف</b><span>كلمات، حروف، أسطر، جمل، وزمن القراءة.</span></a>
+      <a class="studio-card" href="studio/clean-text.html"><b>تنظيف نص عربي</b><span>مسافات زيادة، تشكيل، تطويل، وتحويل الأرقام والترقيم.</span></a>
+    </div>
+  </div>
+</section>
+
+
 
 <main class="wrap layout">
   <aside class="side" id="searchbar">
