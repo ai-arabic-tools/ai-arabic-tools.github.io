@@ -54,6 +54,14 @@
     <section class="wb-stage-wrap">
       <div class="wb-stage" id="wbStage">
         <canvas class="wb-canvas" id="wbCanvas" width="10" height="10" aria-label="مساحة تحرير الصورة"></canvas>
+        <div class="wb-stage-tools">
+          <button type="button" class="wb-mini" id="wbPin" title="تثبيت العرض — الكانفس مايتحركش" aria-pressed="false" aria-label="تثبيت العرض">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6Z"/></svg>
+          </button>
+          <button type="button" class="wb-mini" id="wbFull" title="ملء الشاشة" aria-pressed="false" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>
+          </button>
+        </div>
         <div class="wb-stage-empty" id="wbEmpty">
           <b>لسه مفيش صورة</b>
           <span>اضغط «فتح صورة» أو اسحب صورة وأفلتها هنا. PNG و JPG و WebP و GIF.</span>
@@ -71,7 +79,17 @@
       <div class="wb-stagebar">
         <span>المقاس: <span class="wb-num" id="wbDims">—</span></span>
         <span>الطبقة المختارة: <span id="wbSelInfo">مفيش</span></span>
+        <span class="wb-hint" id="wbStageHint"></span>
         <span class="wb-spacer"></span>
+        <span class="wb-zoombar" aria-label="زوم العرض">
+          <button type="button" class="wb-btn" id="wbZoomOut" aria-label="تصغير">−</button>
+          <span class="wb-zoomval" id="wbZoomVal">100%</span>
+          <button type="button" class="wb-btn" id="wbZoomIn" aria-label="تكبير">＋</button>
+          <button type="button" class="wb-btn" id="wbZoomFitW">ملء العرض</button>
+          <button type="button" class="wb-btn" id="wbZoomFitAll">الكادر كله</button>
+          <button type="button" class="wb-btn" id="wbZoom50">50%</button>
+          <button type="button" class="wb-btn" id="wbZoom100">100%</button>
+        </span>
         <span id="wbZoomInfo"></span>
       </div>
     </section>
@@ -93,6 +111,10 @@
           <input type="file" id="wbFile2" class="wb-srfile" accept="image/*" multiple aria-label="إضافة صورة كطبقة">
           <button type="button" class="wb-btn wb-btn-sm" id="wbAddText2">＋ نص</button>
         </div>
+        <div class="wb-row2" style="margin-top:8px">
+          <button type="button" class="wb-btn wb-btn-sm" id="wbLockAll">قفل الكل</button>
+          <button type="button" class="wb-btn wb-btn-sm" id="wbUnlockAll">فتح كل الأقفال</button>
+        </div>
         <div id="wbLayerCtrl" hidden>
           <div class="wb-field" style="margin-top:12px">
             <label class="wb-label" for="wbOpacity">شفافية الطبقة <span class="wb-num" id="wbOpacityVal">100%</span></label>
@@ -112,8 +134,19 @@
             <button type="button" class="wb-btn wb-btn-sm" id="wbLayerDup">نسخة</button>
             <button type="button" class="wb-btn wb-btn-sm wb-btn-danger" id="wbLayerDel">مسح الطبقة</button>
           </div>
+          <div class="wb-nudge" id="wbNudge" aria-label="تحريك الطبقة بالأسهم">
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="0,-1" aria-label="فوق">↑</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="-1,0" aria-label="شمال">←</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="1,0" aria-label="يمين">→</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="0,1" aria-label="تحت">↓</button>
+            <span class="wb-btn sp"></span>
+          </div>
         </div>
-        <p class="wb-note">اسحب الطبقة بإيدك على الصورة عشان تحركها. الطبقة اللي فوق في القايمة هي اللي باينة فوق.</p>
+        <p class="wb-note">إصبع واحد على الصورة بيحرّك الطبقة المختارة لو مش مقفولة. إصبعين بيزوّموا ويتنقّلوا في الصورة. الطبقة المقفولة مش بتتحرك بالسحب، وحرّكها من الأسهم في اللوحة. الطبقة اللي فوق في القايمة هي اللي باينة فوق.</p>
       </div>
 
       <!-- الفلاتر -->

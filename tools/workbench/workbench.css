@@ -253,3 +253,33 @@
   font-size:13px;color:#ffd9d9;line-height:1.7}
 .wb-loaderr b{color:#fff}
 .wb-loaderr code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px;font-size:12px}
+
+/* ---------- العرض: زووم وتحريك، أقفال الطبقات، ملء الشاشة ---------- */
+.wb-canvas{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;
+  will-change:transform;touch-action:none;cursor:grab}
+.wb-stage.is-pinned .wb-canvas{cursor:default}
+.wb-stage-tools{position:absolute;top:8px;left:8px;display:flex;gap:6px;z-index:6}
+.wb-stage-tools .wb-mini{width:34px;height:34px;min-height:34px;border-radius:10px;
+  background:rgba(10,4,24,.74);border:1px solid var(--line-strong);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;padding:0}
+.wb-stage-tools .wb-mini.on{background:rgba(198,242,78,.22);border-color:var(--accent);color:var(--accent-ink)}
+.wb-zoombar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.wb-zoombar .wb-btn{padding:5px 9px;font-size:12px;min-height:30px}
+.wb-zoomval{font-size:12.5px;font-weight:800;color:var(--ink);direction:ltr;unicode-bidi:isolate;
+  min-width:46px;text-align:center}
+.wb-layer.locked{opacity:.74}
+.wb-layer.locked .wb-layer-name::after{content:" · مقفولة";font-weight:400;font-size:11px;color:var(--muted)}
+.wb-mini.on{color:var(--accent-ink);background:rgba(198,242,78,.16);border-color:rgba(198,242,78,.45)}
+.wb-nudge{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:186px;margin:10px auto 0}
+.wb-nudge .wb-btn{min-height:36px;font-size:15px;padding:0;justify-content:center}
+.wb-nudge .sp{visibility:hidden}
+.wb-stage-wrap.fs{position:fixed;inset:0;z-index:90;margin:0;border-radius:0;padding:10px;
+  display:flex;flex-direction:column;gap:8px;background:var(--bg);box-shadow:none}
+.wb-stage-wrap.fs .wb-stage{flex:1;height:auto}
+.wb-stage-wrap.fs .wb-stagebar{flex:none}
+body.wb-fs{overflow:hidden}
+@media (max-width:600px){
+  .wb-stage{height:clamp(250px,40vh,420px)}
+  .wb-zoombar .wb-btn{padding:6px 8px}
+  .wb-zoomval{min-width:40px}
+}
