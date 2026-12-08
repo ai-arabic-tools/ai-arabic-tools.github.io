@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jelly test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{padding:24px;font-family:'Cairo',sans-serif}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  h2{font-size:16px;color:var(--ink-2);margin:18px 0 6px}
+</style>
+<style id="jelly-tokens">
+:root{
+  --jelly-color-background-accent: var(--accent);
+  --jelly-color-background-neutral: var(--surface-2, #241a44);
+  --jelly-color-background-surface: var(--surface);
+  --jelly-color-background-muted: var(--surface-2, #241a44);
+  --jelly-color-foreground-default: var(--ink);
+  --jelly-color-foreground-muted: var(--ink-2);
+  --jelly-color-border-default: var(--line);
+  --jelly-color-border-focus: var(--accent);
+  --jelly-accent: var(--accent);
+  --jelly-fill: var(--surface-2, #241a44);
+  --jelly-label: var(--ink);
+  --jelly-track: var(--line);
+  --jelly-on: var(--accent);
+  --jelly-ring: var(--accent);
+  --jelly-font-text: 'Cairo','Segoe UI',sans-serif;
+  --jelly-font-display: 'Cairo','Segoe UI',sans-serif;
+  --jelly-button-height: 44px;
+  --jelly-select-radius: 14px;
+  --jelly-icon-button-radius: 12px;
+}
+</style>
+</head>
+<body>
+<h2>buttons</h2>
+<div class="row">
+  <jelly-button variant="mint">تشغيل التلاوة</jelly-button>
+  <jelly-button variant="secondary">التفاصيل</jelly-button>
+  <jelly-button>عادي</jelly-button>
+  <jelly-icon-button aria-label="مفضلة">★</jelly-icon-button>
+</div>
+<h2>chips + badge</h2>
+<div class="row">
+  <jelly-chip selected>الكل</jelly-chip>
+  <jelly-chip>مجاني فعلاً</jelly-chip>
+  <jelly-badge>مجاني بحدود</jelly-badge>
+</div>
+<h2>inputs</h2>
+<div class="row">
+  <jelly-input placeholder="ابحث باسم الأداة أو بما تعمله…" style="min-width:320px"></jelly-input>
+  <jelly-switch>تشغيل تلقائي</jelly-switch>
+</div>
+<h2>select</h2>
+<div class="row">
+  <jelly-select placeholder="ترتيب حسب المجال">
+    <jelly-option value="cat">ترتيب حسب المجال</jelly-option>
+    <jelly-option value="az">أبجدي</jelly-option>
+  </jelly-select>
+</div>
+<script type="module">
+  import './vendor/jelly-ui/jelly.js';
+</script>
+</body>
+</html>
