@@ -269,10 +269,13 @@ footer p{margin:0 0 6px;font-size:13px}
 </script>
 <meta property="og:image:alt" content="دليل أدوات الذكاء الاصطناعي المجانية">
 <meta name="theme-color" content="#1f6feb">
+<link rel="preload" href="/assets/jelly/fonts/Alexandria-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=3">
 </head>
 <body>
 <header class="hero jhero">
   <div class="wrap">
+    <img class="hero-art" src="/assets/jelly/img/hero-jelly.svg" alt="" width="520" height="503" loading="eager" decoding="async">
     <div class="jtop">
       <a class="jbrand" href="./"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34">دليل أدوات الذكاء الاصطناعي</a>
       <nav class="jnav" aria-label="أقسام الموقع">
@@ -330,9 +333,36 @@ footer p{margin:0 0 6px;font-size:13px}
     <div class="stats">
       <div class="stat"><b id="stat-tools">580</b> <span>أداة خارجية في الدليل</span></div>
       <div class="stat"><b id="stat-cats">28</b> <span>مجال</span></div>
-    </div>
+    <div class="stat"><b id="stat-library">805</b> <span>أداة جوه المتصفح</span></div><div class="stat"><b id="stat-studio">29</b> <span>في الاستوديو</span></div></div>
   </div>
 </header>
+<section class="section tight jelly-tasks">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">ابدأ من هنا</span>
+        <h2 class="h2">مش عارف تبدأ منين؟ قول مشكلتك</h2>
+        <p>اختار المهمة اللي عندك، وإحنا نوديك على الأداة اللي بتخلصها على طول.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="tasks">كل المهام</a>
+    </div>
+    <div class="tasks">
+      <a class="task" href="studio/compress-image"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7"/></svg></span><span class="t"><b>أصغّر صور أو أضغطها</b><span>تصغير الأبعاد أو تقليل حجم الملف قبل ما تبعتها</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/images-to-pdf"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/></svg></span><span class="t"><b>أحوّل صور لملف PDF</b><span>تجمع صور في ملف PDF واحد أو تفك PDF لصور</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/remove-solid-bg"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/></svg></span><span class="t"><b>أشيل خلفية صورة</b><span>خلفية شفافة لمنتج أو صورة شخصية</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="tools/whisperx"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v11a3 3 0 0 0 6 0V3M5 11a7 7 0 0 0 14 0"/></svg></span><span class="t"><b>أفرّغ فيديو أو صوت لنص</b><span>تحويل الكلام المسموع لكتابة مع التوقيت</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="tools/monica"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="t"><b>ألخّص مقال أو نص طويل</b><span>ملخص سريع لمقال أو صفحة أو محاضرة</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="tools/flowcv"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM9 7V5h6v2"/></svg></span><span class="t"><b>أعمل سيرة ذاتية</b><span>قالب CV جاهز وتصدير PDF</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="tools/gtranslate"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8 6v2c0 4-4 6-4 6M12 12c0 4 5 6 5 6"/></svg></span><span class="t"><b>أترجم نص أو مستند</b><span>ترجمة عربي إنجليزي مع الحفاظ على التنسيق</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/ocr"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M16 16l4 4"/></svg></span><span class="t"><b>أطلّع نص من صورة</b><span>قراءة نص من صورة أو سكان أو PDF مصوّر</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/text-to-speech"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v-1M8 15V9M12 18V6M16 15V9M20 12v-1"/></svg></span><span class="t"><b>أحوّل نص لكلام مسموع</b><span>صوت طبيعي من نص عربي أو إنجليزي</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/merge-pdf"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 13h6M9 17h4"/></svg></span><span class="t"><b>أدمج أو أقسّم أو أضغط PDF</b><span>عمليات PDF الأساسية جوه المتصفح</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/rotate-image"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM8.5 9.5a1.6 1.6 0 1 0 0-.1M4 17l5-5 4 4 3-3 4 4"/></svg></span><span class="t"><b>أعدّل صورة: قص وتدوير وعلامة مائية</b><span>تعديل سريع للصورة بدون برامج</span></span><span class="arw" aria-hidden="true">←</span></a>
+      <a class="task" href="studio/csv-json"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 15h16M9 5v14"/></svg></span><span class="t"><b>أحوّل CSV و JSON وأنسّقهم</b><span>تحويل بين صيغ البيانات وتنسيق JSON</span></span><span class="arw" aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</section>
+
 
 <section class="wrap library-band" id="library">
   <h2>مكتبة الأدوات — كلها بتشتغل جوه المتصفح</h2>
