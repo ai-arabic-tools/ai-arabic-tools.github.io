@@ -122,6 +122,12 @@ for (const t of tools) {
       else ok++;
       continue;
     }
+    if (tc.check === 'regex') {
+      const got = r.out === undefined ? '' : String(r.out);
+      if (!new RegExp(tc.re).test(got.trim())) errs.push('المخرَج مش مطابق ' + tc.re + ': ' + got.slice(0, 80));
+      else ok++;
+      continue;
+    }
     if (tc.check === 'password') {
       const lines = String(r.out || '').split('\n').filter(Boolean);
       const bad = lines.filter(l => l.length !== tc.in.len || !/^[\x21-\x7e]+$/.test(l));
