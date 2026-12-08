@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-217';
+const VERSION = 'v20261208-249';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -23,6 +23,38 @@ const PRECACHE = [
  "/about.html",
  "/contact.html",
  "/tools/index.html",
+ "/tools/library/text-reverse.html",
+ "/tools/library/word-frequency.html",
+ "/tools/library/char-frequency.html",
+ "/tools/library/text-wrap.html",
+ "/tools/library/remove-diacritics.html",
+ "/tools/library/text-to-html-list.html",
+ "/tools/library/csv-to-markdown-table.html",
+ "/tools/library/censor-words.html",
+ "/tools/library/text-chunks.html",
+ "/tools/library/longest-line.html",
+ "/tools/library/remove-punctuation.html",
+ "/tools/library/arabic-numerals.html",
+ "/tools/library/text-repeat.html",
+ "/tools/library/justify-text.html",
+ "/tools/library/sentence-splitter.html",
+ "/tools/library/lines-to-json.html",
+ "/tools/library/text-truncate.html",
+ "/tools/library/json-merge.html",
+ "/tools/library/json-keys.html",
+ "/tools/library/json-to-env.html",
+ "/tools/library/env-to-json.html",
+ "/tools/library/csv-transpose.html",
+ "/tools/library/csv-sort.html",
+ "/tools/library/csv-column.html",
+ "/tools/library/json-to-yaml.html",
+ "/tools/library/markdown-table-to-csv.html",
+ "/tools/library/password-strength.html",
+ "/tools/library/color-contrast.html",
+ "/tools/library/color-convert.html",
+ "/tools/library/px-rem.html",
+ "/tools/library/bytes-format.html",
+ "/tools/library/basic-auth.html",
  "/tools/library/json-formatter.html",
  "/tools/library/json-validator.html",
  "/tools/library/json-to-csv.html",
@@ -240,6 +272,7 @@ const PRECACHE = [
  "/tools/library/roman-numerals.html",
  "/tools/library/age-calculator.html",
  "/tools/library/add-days.html",
+ "/tools/library/engines/batch3.js",
  "/tools/library/engines/data.js",
  "/tools/library/engines/data2.js",
  "/tools/library/engines/dev-encode.js",
