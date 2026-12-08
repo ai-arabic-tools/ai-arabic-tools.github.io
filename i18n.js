@@ -12,7 +12,7 @@
     { code: 'de', name: 'Deutsch', dir: 'ltr' }
   ];
   /* المبدّل مقفول لحد ما التغطية توصل ٩٥٪+ لكل لغة (قرار المستخدم). فعّله بتغيير القيمة لـ true. */
-  var SWITCH_ON = true;
+  var SWITCH_ON = false;
   var STORE = 'ai_tools_lang', SEEN = 'ai_tools_lang_seen';
   var script = document.currentScript || [].slice.call(document.scripts).filter(function (s) { return /i18n\.js/.test(s.src); })[0];
   var BASE = script ? script.src.replace(/i18n\.js.*$/, '') : '/';
