@@ -90,8 +90,8 @@ h1{{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}}
 <body>
 <main class="wrap">
   <div class="top">
-    <a class="brandlink" href="{rel}index.html" aria-label="الرئيسية"><img src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
-    <a href="{rel}index.html">← الرئيسية</a><a href="{rel}start.html">ابدأ من هنا</a><a href="{rel}tools/">فهرس الأدوات</a><a href="{rel}studio/index.html">أدوات المتصفح</a><a href="{rel}vs/other-sites.html">الفرق بينّا وبين المواقع التانية</a>
+    <a class="brandlink" href="{rel}" aria-label="الرئيسية"><img src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="{rel}">← الرئيسية</a><a href="{rel}start">ابدأ من هنا</a><a href="{rel}tools/">فهرس الأدوات</a><a href="{rel}studio/">أدوات المتصفح</a><a href="{rel}vs/other-sites">الفرق بينّا وبين المواقع التانية</a>
   </div>
 '''
 
@@ -124,7 +124,7 @@ for t in TASKS:
 
 start = HEAD.format(title='ابدأ من هنا — قول إيه اللي عايز تعمله',
                     desc='اكتب مهمتك بالعامية، والموقع يطلعلك الأدوات المناسبة من %d أداة عربية مجانية.' % TOOLS,
-                    canon='start.html', rel='') + '''
+                    canon='start', rel='') + '''
   <h1>ابدأ من هنا</h1>
   <p class="sub">اكتب اللي عايز تعمله بجملتك العادية، وإحنا نطلعلك ٣–٥ أدوات مرتبة تفتحها على طول. كل ده بقواعد محلية جوه الصفحة، مفيش أي إرسال لأي سيرفر.</p>
 
@@ -202,7 +202,7 @@ router_js = '''
                   .filter(function(x){ return x.s > 0; })
                   .sort(function(a,b){ return b.s - a.s; });
     if(!scored.length){
-      res.innerHTML = '<div class="card"><p style="margin:0 0 10px">مش لاقي مهمة مطابقة لسه. جرّب صيغة زي «أشيل خلفية صورة» أو «أحوّل صور لـPDF»، أو استعمل البحث في الموقع.</p><a class="btn" href="index.html">ابحث في كل الأدوات</a></div>';
+      res.innerHTML = '<div class="card"><p style="margin:0 0 10px">مش لاقي مهمة مطابقة لسه. جرّب صيغة زي «أشيل خلفية صورة» أو «أحوّل صور لـPDF»، أو استعمل البحث في الموقع.</p><a class="btn" href="./">ابحث في كل الأدوات</a></div>';
       return;
     }
     var out = [];
@@ -256,7 +256,7 @@ trs = ''.join('<tr><th scope="row">%s<div class="note">%s</div></th><td>%s</td><
 
 page = HEAD.format(title='الفرق بينّا وبين المواقع التانية — أرقام موقعنا',
                    desc='أرقام موقعنا كاملة ومولّدة من بياناته: %d أداة خارجية و%d أداة بتشتغل جوه المتصفح، صفر طلبات خارجية.' % (TOOLS, LIB),
-                   canon='vs/other-sites.html', rel='../') + """
+                   canon='vs/other-sites', rel='../') + """
   <h1>الفرق بينّا وبين المواقع التانية</h1>
   <p class="sub">مش بنقارن بأسماء ولا بأرقام حد تاني. دي أرقام موقعنا كلها، محسوبة من بيانات الموقع نفسها وقت البناء، وبتقول الفرق في طريقة الشغل.</p>
   <style>

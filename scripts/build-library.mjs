@@ -164,10 +164,10 @@ const registry = {
   categories: catOrder.map(id => ({ slug: id, label: CATS[id], n: counts[id] || 0 })),
   tools: passed.map(t => ({
     slug: t.slug, name_ar: t.name, cat: t.cat, cat_label: CATS[t.cat],
-    desc: t.desc, kw: t.kw, page: 'tools/library/' + t.slug + '.html',
+    desc: t.desc, kw: t.kw, page: 'tools/library/' + t.slug,
     engine: t.engine, tests: t.tests_n,
     /* مفاتيح توافق جاهزة لأي سكربت بحث: name / url / cats */
-    name: t.name, url: 'tools/library/' + t.slug + '.html', cats: t.cat
+    name: t.name, url: 'tools/library/' + t.slug, cats: t.cat
   })).sort((a, b) => catOrder.indexOf(a.cat) - catOrder.indexOf(b.cat) || a.slug.localeCompare(b.slug))
 };
 fs.mkdirSync(path.join(ROOT, 'preview/data'), { recursive: true });
@@ -184,10 +184,10 @@ function page(t) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.name)} — ${esc(t.desc)}</title>
 <meta name="description" content="${esc(t.desc)}">
-<link rel="canonical" href="${BASE}/tools/library/${t.slug}.html">
+<link rel="canonical" href="${BASE}/tools/library/${t.slug}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
-<meta property="og:url" content="${BASE}/tools/library/${t.slug}.html">
+<meta property="og:url" content="${BASE}/tools/library/${t.slug}">
 <meta property="og:title" content="${esc(t.name)} — ${esc(t.desc)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:image" content="${BASE}/assets/og/og-4.png">
@@ -209,23 +209,23 @@ function page(t) {
 <body>
 <main class="wrap studio">
   <nav class="sitenav">
-    <a class="brandlink" href="${rel}index.html" aria-label="الرئيسية"><img class="brandmark" src="${rel}logo-mark.svg" alt="" width="34" height="34"></a>
-    <a href="${rel}index.html">كل الأدوات</a>
-    <a href="index.html">مكتبة الأدوات</a>
+    <a class="brandlink" href="${rel}" aria-label="الرئيسية"><img class="brandmark" src="${rel}logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="${rel}">كل الأدوات</a>
+    <a href="./">مكتبة الأدوات</a>
     <a href="${rel}tools/">فهرس الأدوات</a>
-    <a href="${rel}bots.html">بوتات تيليجرام</a>
+    <a href="${rel}bots">بوتات تيليجرام</a>
   </nav>
   <h1>${esc(t.name)}</h1>
   <p class="studio-sub">${esc(t.desc)}</p>
   <p class="privacy"><b>خصوصية</b> الأداة دي بتشتغل جوه المتصفح بالكامل. مفيش أي ملف أو نص بيترفع لأي سيرفر.</p>
   <div id="tool"></div>
   <footer class="foot">
-    <a href="index.html">باقي أدوات المكتبة</a>
+    <a href="./">باقي أدوات المكتبة</a>
     <nav class="fnav" aria-label="روابط الموقع">
-      <a href="${rel}about.html">من نحن</a>
-      <a href="${rel}privacy.html">الخصوصية</a>
-      <a href="${rel}terms.html">الشروط</a>
-      <a href="${rel}contact.html">اتصل بنا</a>
+      <a href="${rel}about">من نحن</a>
+      <a href="${rel}privacy">الخصوصية</a>
+      <a href="${rel}terms">الشروط</a>
+      <a href="${rel}contact">اتصل بنا</a>
     </nav>
   </footer>
 </main>
@@ -234,7 +234,7 @@ function page(t) {
 ${needsPdf(t) ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="lib/arabic-text.js?v=1"></script>
 ${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
-<script src="../../i18n.js?v=2" defer></script>
+<script src="../../i18n.js?v=4" defer></script>
 </body>
 </html>
 `;
@@ -258,11 +258,11 @@ try {
 } catch { /* الصفحة الرئيسية مش موجودة */ }
 
 /* PWA: قائمة precache بتتولّد مع كل بناء */
-const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.html',
+const shells = ['/', '/tools/library/',
   '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
   '/tools/library/lib.js?v=1', '/theme.js?v=52', '/logo-mark.svg', '/favicon.svg',
-  '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
-const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');
+  '/manifest.json', '/privacy', '/terms', '/about', '/contact', '/tools/'];
+const pageUrls = passed.map(t => '/tools/library/' + t.slug);
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
 const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
 const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;

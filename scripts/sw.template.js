@@ -49,8 +49,8 @@ self.addEventListener('fetch', function (event) {
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
           if (hit) return hit;
-          return caches.match('/tools/library/index.html').then(function (hub) {
-            return hub || caches.match('/index.html');
+          return caches.match('/tools/library/').then(function (hub) {
+            return hub || caches.match('/');
           });
         });
       })

@@ -25,17 +25,17 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', html, re.S
     tool_id = a('id')
     pm = re.search(r'<p[^>]*>(.*?)</p>', m.group(2), re.S)
     desc = re.sub(r'<[^>]+>', '', pm.group(1)).strip() if pm else ''
-    items.append({'t': name, 'u': 'tools/%s.html' % tool_id if tool_id else '', 'k': 'أداة',
+    items.append({'t': name, 'u': 'tools/%s' % tool_id if tool_id else '', 'k': 'أداة',
                   'c': a('cats'), 'id': tool_id, 's': a('search'), 'd': desc})
 
 _studio_desc = {}
 _studio_html = io.open('studio/index.html', encoding='utf-8').read()
-for _m in re.finditer(r'<a class="tile" href="([a-z0-9-]+)[.]html"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', _studio_html):
+for _m in re.finditer(r'<a class="tile" href="([a-z0-9-]+)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', _studio_html):
     _studio_desc[_m.group(1)] = _m.group(3).strip()
 
 # أدوات الاستوديو من صفحة الاستوديو نفسها
 studio = io.open('studio/index.html', encoding='utf-8').read()
-for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
+for m in re.finditer('<a class="tile" href="([a-z0-9-]+)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
     items.append({'t': m.group(2).strip(), 'u': 'studio/' + m.group(1), 'k': 'أداة استوديو',
                   'c': 'studio', 'id': m.group(1), 'd': m.group(3).strip(),
                   's': m.group(2).strip() + ' ' + m.group(3).strip() + ' أداة داخل الصفحة'})
@@ -66,7 +66,7 @@ except Exception as e:
 try:
     tb = json.load(io.open('data/telegram-bots.json', encoding='utf-8'))
     for b in tb.get('bots', []):
-        items.append({'t': b['name'], 'u': 'bots.html#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots', 'd': b['desc'],
+        items.append({'t': b['name'], 'u': 'bots#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots', 'd': b['desc'],
                       'id': 'bot-' + b['id'], 's': b['name'] + ' ' + (b.get('name_en') or '') + ' ' + b['desc'] + ' ' + b['group']})
 except Exception as e:
     print('warn: telegram-bots', e)
