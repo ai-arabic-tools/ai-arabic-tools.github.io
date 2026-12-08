@@ -280,5 +280,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* موبايل: سطر الأرقام المكرر يتخفي وكروت الأرقام ٢×٢ (theme.css بيجبر display:flex) */
 @media (max-width: 760px) {
   .jhero .sub.deck-split { display: none !important; }
-  .stats { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; }
+  header.jhero .stats {
+    display: grid !important; grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important; flex-wrap: nowrap !important; overflow: visible !important;
+    margin: 10px 0 4px !important;
+  }
 }
