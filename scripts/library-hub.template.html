@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الأدوات — __LIB_TOTAL__ أداة عربية بتشتغل جوه المتصفح</title>
+<meta name="description" content="مكتبة أدوات عربية بتشتغل جوه المتصفح بالكامل: أدوات مطوّرين ونصوص وبيانات وحسابات. مفيش رفع ولا حساب.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/library/">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../../theme.css?v=59">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="../../studio/studio.css?v=8">
+<link rel="stylesheet" href="library.css?v=__CSSV__">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../../index.html">كل الأدوات</a>
+    <a href="../index.html">فهرس الأدوات</a>
+    <a href="../../tasks.html">مهام</a>
+    <a href="../../bots.html">بوتات تيليجرام</a>
+    <a href="../../quran.html">المصحف</a>
+  </nav>
+
+  <h1>مكتبة الأدوات</h1>
+  <p class="studio-sub">__LIB_TOTAL__ أداة عربية بتشتغل جوه المتصفح بالكامل. مفيش رفع، مفيش حساب، ومفيش أي أداة بتودّيك لموقع تاني.</p>
+  <p class="privacy"><b>خصوصية</b> كل الحساب بيحصل على جهازك. الملفات والنصوص مش بتسيب المتصفح، ومفيش تتبّع ولا إعلانات.</p>
+
+  <section class="library-popular" id="popular" hidden>
+    <div class="library-popular-head">
+      <b>الأكثر استخدامًا</b>
+      <span id="popularnote">على جهازك</span>
+    </div>
+    <div class="library-popular-row" id="popularrow"></div>
+  </section>
+
+  <section class="pane">
+    <div class="library-head">
+      <div class="library-searchrow">
+        <input type="text" id="q" placeholder="ابحث باسم الأداة أو الكلمات المفتاحية…" aria-label="بحث في المكتبة">
+        <button type="button" class="btn btn-ghost btn-sm" id="openpalette">⌘K بحث سريع</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="favtoggle">المفضلة</button>
+      </div>
+      <span class="library-count" id="count"></span>
+    </div>
+    <div class="library-cats" id="cats"></div>
+    <div class="library-grid" id="grid"></div>
+    <p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <section class="pane library-share">
+    <div class="library-share-text">
+      <b>شارك مكتبة الأدوات</b>
+      <p><span class="library-share-count" id="sharecount">__LIB_TOTAL__</span> أداة عربية بتشتغل جوه المتصفح، من غير رفع ولا تسجيل.</p>
+    </div>
+    <div class="library-share-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="shshare">شارك</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="shcopy">انسخ اللينك</button>
+      <span class="library-share-msg" id="shmsg" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="../../index.html">دليل أدوات الذكاء الاصطناعي المجانية</a>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../../about.html">من نحن</a>
+      <a href="../../privacy.html">الخصوصية</a>
+      <a href="../../terms.html">الشروط</a>
+      <a href="../../contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="library-palette" id="palette" hidden>
+  <div class="library-palette-box" role="dialog" aria-modal="true" aria-label="بحث سريع">
+    <input type="text" id="pq" placeholder="اكتب اسم الأداة…" aria-label="بحث سريع">
+    <div class="library-palette-list" id="plist"></div>
+    <div class="library-palette-foot"><span>↑↓ للتنقل</span><span>Enter للفتح</span><span>Esc للإغلاق</span></div>
+  </div>
+</div>
+
+<script src="../../theme.js?v=54" defer></script>
+<script>
+window.LIB_TOOLS = /*__LIB_DATA__*/;
+window.LIB_CATS = /*__LIB_CATS__*/;
+(function () {
+  var tools = window.LIB_TOOLS, cats = window.LIB_CATS;
+  var q = document.getElementById('q'), grid = document.getElementById('grid'), catsEl = document.getElementById('cats'),
+      countEl = document.getElementById('count'), empty = document.getElementById('empty'), favBtn = document.getElementById('favtoggle');
+  var cat = 'all', favOnly = false;
+  function store(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var favs = store('lib-fav');
+  function isFav(s) { return favs.indexOf(s) > -1; }
+  function toggleFav(s) { var i = favs.indexOf(s); if (i > -1) favs.splice(i, 1); else favs.push(s); save('lib-fav', favs); render(); }
+  function rec(s) { var r = store('lib-rec').filter(function (x) { return x !== s; }); r.unshift(s); save('lib-rec', r.slice(0, 12)); }
+  function match(t, needle) {
+    if (!needle) return true;
+    var hay = (t.n + ' ' + t.d + ' ' + t.k + ' ' + t.s).toLowerCase();
+    return needle.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function card(t) {
+    var a = document.createElement('a');
+    a.className = 'library-card';
+    a.href = t.s + '.html';
+    a.addEventListener('click', function () { rec(t.s); });
+    var b = document.createElement('b');
+    b.textContent = t.n;
+    var sp = document.createElement('span');
+    sp.textContent = t.d;
+    var badge = document.createElement('span');
+    badge.className = 'library-badge';
+    var lab = (cats.filter(function (x) { return x.slug === t.c; })[0] || {}).label || t.c;
+    badge.textContent = lab;
+    a.appendChild(b); a.appendChild(sp); a.appendChild(badge);
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'btn btn-ghost btn-sm';
+    star.style.marginTop = 'var(--s2)';
+    star.textContent = isFav(t.s) ? '★ في المفضلة' : '☆ ضيف للمفضلة';
+    star.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggleFav(t.s); });
+    a.appendChild(star);
+    return a;
+  }
+  function render() {
+    var needle = q.value.trim();
+    var list = tools.filter(function (t) { return (cat === 'all' || t.c === cat) && (!favOnly || isFav(t.s)) && match(t, needle); });
+    grid.innerHTML = '';
+    list.forEach(function (t) { grid.appendChild(card(t)); });
+    empty.hidden = list.length > 0;
+    countEl.textContent = list.length + ' أداة من ' + tools.length;
+  }
+  function buildCats() {
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'chip2 on'; all.textContent = 'الكل (' + tools.length + ')';
+    all.addEventListener('click', function () { cat = 'all'; setChip(all); render(); });
+    catsEl.appendChild(all);
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip2'; b.textContent = c.label + ' (' + c.n + ')';
+      b.addEventListener('click', function () { cat = c.slug; setChip(b); render(); });
+      catsEl.appendChild(b);
+    });
+  }
+  function setChip(el) { [].forEach.call(catsEl.children, function (c) { c.classList.remove('on'); }); el.classList.add('on'); }
+  q.addEventListener('input', render);
+  favBtn.addEventListener('click', function () { favOnly = !favOnly; favBtn.classList.toggle('btn-primary', favOnly); render(); });
+  buildCats(); render();
+
+  /* الأكثر استخدامًا: من فتحات المستخدم الحقيقية (lib-opens)، وبقايمة بداية معقولة لو لسه مفيش بيانات */
+  var POP_DEFAULT = ['image-compress', 'image-resize', 'pdf-merge', 'qr-generator', 'password-generator', 'base64', 'character-counter', 'json-sort-keys', 'uuid-generator', 'hash-generator', 'image-convert', 'pdf-extract-pages'];
+  function opensMap() { try { return JSON.parse(localStorage.getItem('lib-opens') || '{}'); } catch (e) { return {}; } }
+  function buildPopular() {
+    var m = opensMap(), out = [], seen = {};
+    tools.map(function (t) { return { t: t, n: m[t.s] || 0 }; })
+      .filter(function (x) { return x.n > 0; })
+      .sort(function (a, b) { return b.n - a.n; })
+      .forEach(function (x) { if (out.length < 16 && !seen[x.t.s]) { seen[x.t.s] = 1; out.push(x.t); } });
+    var real = out.length;
+    POP_DEFAULT.forEach(function (s) {
+      if (out.length >= 12) return;
+      var t = tools.filter(function (x) { return x.s === s; })[0];
+      if (t && !seen[s]) { seen[s] = 1; out.push(t); }
+    });
+    if (!out.length) return;
+    var row = document.getElementById('popularrow'), sec = document.getElementById('popular'), note = document.getElementById('popularnote');
+    row.innerHTML = '';
+    out.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'library-pop';
+      b.setAttribute('data-slug', t.s);
+      var n = document.createElement('b'); n.textContent = t.n;
+      var sp = document.createElement('span');
+      var c = m[t.s] || 0;
+      sp.textContent = c ? c + ' فتحة' : 'ابدأ من هنا';
+      b.appendChild(n); b.appendChild(sp);
+      b.addEventListener('click', function () { location.href = t.s + '.html'; });
+      row.appendChild(b);
+    });
+    note.textContent = real ? 'حسب استخدامك على الجهاز' : 'اقتراحات للبداية — هتتغيّر حسب استخدامك';
+    sec.hidden = false;
+  }
+  buildPopular();
+
+  /* كارت المشاركة: العدد بيتحدّث من نفس بيانات المكتبة */
+  var shareCountEl = document.getElementById('sharecount');
+  if (shareCountEl) shareCountEl.textContent = String(tools.length);
+  var shareMsg = document.getElementById('shmsg');
+  function shareUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
+  function shareText() { return 'مكتبة الأدوات — ' + tools.length + ' أداة عربية بتشتغل في المتصفح، من غير رفع ولا تسجيل'; }
+  function flash(msg) { if (!shareMsg) return; shareMsg.textContent = msg; setTimeout(function () { shareMsg.textContent = ''; }, 2600); }
+  function copyLink() {
+    var url = shareUrl();
+    function done() { flash('اتنسخ اللينك.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { legacyCopy(url, done); });
+    } else legacyCopy(url, done);
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('انسخ اللينك من شريط العنوان.'); }
+    document.body.removeChild(ta);
+  }
+  var shCopy = document.getElementById('shcopy'), shShare = document.getElementById('shshare');
+  if (shCopy) shCopy.addEventListener('click', copyLink);
+  if (shShare) shShare.addEventListener('click', function () {
+    var data = { title: 'مكتبة الأدوات', text: shareText(), url: shareUrl() };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else copyLink();
+  });
+
+  /* نافذة ⌘K */
+  var pal = document.getElementById('palette'), pq = document.getElementById('pq'), plist = document.getElementById('plist'), sel = 0, items = [];
+  function openPal() { pal.hidden = false; pq.value = ''; paint(''); pq.focus(); }
+  function closePal() { pal.hidden = true; }
+  function paint(needle) {
+    plist.innerHTML = ''; items = [];
+    function add(title) { var d = document.createElement('div'); d.className = 'library-palette-sec'; d.textContent = title; plist.appendChild(d); }
+    function row(t) {
+      var a = document.createElement('a');
+      a.className = 'library-palette-item'; a.href = t.s + '.html';
+      var n = document.createElement('span'); n.textContent = t.n;
+      var sm = document.createElement('small'); sm.textContent = t.d;
+      a.appendChild(n); a.appendChild(sm);
+      a.addEventListener('click', function () { rec(t.s); });
+      plist.appendChild(a); items.push(a);
+    }
+    var hit = tools.filter(function (t) { return match(t, needle); });
+    if (needle) { add('نتايج البحث (' + hit.length + ')'); hit.slice(0, 40).forEach(row); }
+    else {
+      var recs = store('lib-rec').map(function (s) { return tools.filter(function (t) { return t.s === s; })[0]; }).filter(Boolean);
+      var fs = tools.filter(function (t) { return isFav(t.s); });
+      if (recs.length) { add('آخر اللي استخدمته'); recs.forEach(row); }
+      if (fs.length) { add('المفضلة'); fs.forEach(row); }
+      add('كل الأقسام');
+      cats.forEach(function (c) {
+        var d = document.createElement('div');
+        d.className = 'library-palette-item';
+        var n = document.createElement('span'); n.textContent = c.label;
+        var sm = document.createElement('small'); sm.textContent = c.n + ' أداة';
+        d.appendChild(n); d.appendChild(sm);
+        d.addEventListener('click', function () { closePal(); cat = c.slug; [].forEach.call(catsEl.children, function (x) { x.classList.toggle('on', x.textContent.indexOf(c.label) === 0); }); render(); });
+        plist.appendChild(d);
+      });
+    }
+    sel = 0; mark();
+  }
+  function mark() { items.forEach(function (a, i) { a.classList.toggle('on', i === sel); }); if (items[sel]) items[sel].scrollIntoView({ block: 'nearest' }); }
+  pq.addEventListener('input', function () { paint(pq.value.trim()); });
+  pq.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+    else if (e.key === 'Enter' && items[sel]) { items[sel].click(); location.href = items[sel].href; }
+    else if (e.key === 'Escape') closePal();
+  });
+  pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
+  document.getElementById('openpalette').addEventListener('click', openPal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPal(); }
+    else if (e.key === 'Escape' && !pal.hidden) closePal();
+  });
+})();
+</script>
+</body>
+</html>

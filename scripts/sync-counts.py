@@ -4,7 +4,7 @@
 
 الاستخدام: python3 scripts/sync-counts.py
 """
-import io, os, re, glob
+import io, json, os, re, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -58,5 +58,18 @@ patch('studio/index.html', [
     (r'<h1>[٠-٩]+ أداة', '<h1>%s أداة' % ar(studio)),
     (r'<h2>[٠-٩]+ أداة', '<h2>%s أداة' % ar(studio)),
 ])
+
+# قسم المكتبة في الرئيسية بيتزامن مع preview/data/library.json (سجل المكتبة)
+lib_path = 'preview/data/library.json'
+if os.path.exists(lib_path):
+    reg = json.load(io.open(lib_path, encoding='utf-8'))
+    lib_total = reg.get('total') or len(reg.get('tools', []))
+    chips = ''.join('<a class="chip2" href="tools/library/#%s">%s (%d)</a>' % (c['slug'], c['label'], c['n'])
+                    for c in reg.get('categories', []))
+    patch('index.html', [
+        (r'(<h2>مكتبة الأدوات — )[\d٠-٩]+( أداة بتشتغل جوه المتصفح</h2>)', '\\g<1>%d\\g<2>' % lib_total),
+        (r'(<div class="library-cats">).*?(</div>)', '\\g<1>' + chips + '\\g<2>'),
+    ])
+    print('library:', lib_total, 'tools /', len(reg.get('categories', [])), 'cats')
 
 print('files updated:', len(changed))

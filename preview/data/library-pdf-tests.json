@@ -1,0 +1,77 @@
+[
+ {
+  "slug": "pdf-reverse",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-duplicate-page",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-add-blank-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-odd-even",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-merge",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-info",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-extract-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-delete-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-rotate",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-metadata",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-insert-blank",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-reorder",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-crop",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-fit-a4",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-validate",
+  "ok": true,
+  "errs": []
+ }
+]
