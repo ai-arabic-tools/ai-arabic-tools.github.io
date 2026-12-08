@@ -46,6 +46,16 @@ try:
 except Exception as e:
     print('warn: search-extra', e)
 
+
+# البوتات
+try:
+    tb = json.load(io.open('data/telegram-bots.json', encoding='utf-8'))
+    for b in tb.get('bots', []):
+        items.append({'t': b['name'], 'u': 'bots.html#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots',
+                      'id': b['id'], 's': b['name'] + ' ' + (b.get('name_en') or '') + ' ' + b['desc'] + ' ' + b['group']})
+except Exception as e:
+    print('warn: telegram-bots', e)
+
 seen, out = set(), []
 for it in items:
     key = (it['t'], it['u'])
@@ -59,7 +69,7 @@ for it in out:
     for c in (it.get('c') or '').split(','):
         if c:
             counts[c] += 1
-cats = [{'id': c, 'name': cat_names.get(c, c), 'n': n} for c, n in counts.most_common() if c not in ('extra', 'studio')]
+cats = [{'id': c, 'name': cat_names.get(c, c), 'n': n} for c, n in counts.most_common() if c not in ('extra', 'studio', 'bots')]
 
 data = {'count': len(out), 'cats': cats, 'items': out}
 io.open('data/search-index.json', 'w', encoding='utf-8').write(
