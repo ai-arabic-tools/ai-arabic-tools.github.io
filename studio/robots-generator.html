@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد robots.txt | قواعد زحف جاهزة</title>
+<meta name="description" content="اكتب قواعد الزحف لمحركات البحث واطلع robots.txt جاهز، مع اختبار أي مسار إذا كان مسموح أو ممنوع.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/robots-generator.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد robots.txt</h1>
+  <p class="studio-sub">حدّد وكيل المستخدم والمسارات المسموحة والممنوعة، وخُد الملف جاهز للنسخ. فيه اختبار بيطبّق قاعدة أطول تطابق، ولو التطابق متساوي المسموح بيكسب.</p>
+
+  <section class="pane">
+    <div class="tp-grid">
+      <label>وكيل المستخدم
+        <select id="rb-agent">
+          <option value="*" selected>* (كل الزواحف)</option>
+          <option value="Googlebot">Googlebot</option>
+          <option value="Bingbot">Bingbot</option>
+          <option value="GPTBot">GPTBot</option>
+          <option value="Google-Extended">Google-Extended</option>
+          <option value="CCBot">CCBot</option>
+        </select>
+      </label>
+      <label>تأخير الزحف بالثواني (اختياري)
+        <input type="text" id="rb-delay" dir="ltr" inputmode="decimal" placeholder="10">
+      </label>
+      <label>ملف الخريطة (اختياري)
+        <input type="text" id="rb-sitemap" dir="ltr" placeholder="https://example.com/sitemap.xml">
+      </label>
+    </div>
+    <div class="two">
+      <div class="ctl">
+        <label for="rb-disallow">مسارات ممنوعة (سطر لكل مسار)</label>
+        <textarea id="rb-disallow" class="tp-out" dir="ltr" rows="5" spellcheck="false">/admin
+/cart
+/search?</textarea>
+      </div>
+      <div class="ctl">
+        <label for="rb-allow">مسارات مسموحة جوه الممنوع (اختياري)</label>
+        <textarea id="rb-allow" class="tp-out" dir="ltr" rows="5" spellcheck="false">/admin/public</textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="rb-go" type="button">توليد الملف</button>
+      <button class="btn btn-ghost" id="rb-copy" type="button">نسخ</button>
+      <button class="btn btn-ghost" id="rb-dl" type="button">تنزيل robots.txt</button>
+    </div>
+    <p class="tp-say" id="rb-say" role="status"></p>
+    <p class="err" id="rb-err" role="alert"></p>
+    <textarea id="rb-out" class="tp-out" dir="ltr" rows="10" readonly spellcheck="false" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px"></textarea>
+    <h3>اختبار مسار</h3>
+    <div class="two">
+      <div class="ctl"><label for="rb-path">مسار على الموقع</label><input type="text" id="rb-path" dir="ltr" value="/admin/panel"></div>
+      <div class="ctl"><label>&nbsp;</label><button class="btn btn-ghost" id="rb-test" type="button" style="justify-self:start;align-self:end">اختبر</button></div>
+    </div>
+    <p class="tp-say" id="rb-result" role="status"></p>
+    <p class="note">القاعدة اللي بيستخدمها جوجل: أطول مسار مطابق هو اللي بيحكم، ولو مسارين بنفس الطول واحد Allow وواحد Disallow، الـ Allow بيكسب. علامة * معناها أي تسلسل حروف، و$ في الآخر معناها نهاية المسار. سطر Disallow فاضي معناه مفيش حاجة ممنوعة.</p>
+  </section>
+</main>
+<script>
+/* robots-generator — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var agent = document.getElementById('rb-agent'),
+      delay = document.getElementById('rb-delay'),
+      sitemap = document.getElementById('rb-sitemap'),
+      disallow = document.getElementById('rb-disallow'),
+      allow = document.getElementById('rb-allow'),
+      out = document.getElementById('rb-out'),
+      say = document.getElementById('rb-say'),
+      errEl = document.getElementById('rb-err'),
+      pathIn = document.getElementById('rb-path'),
+      result = document.getElementById('rb-result');
+
+  function linesOf(el) {
+    var a = el.value.split(/\r?\n/), r = [];
+    for (var i = 0; i < a.length; i++) {
+      var s = a[i].trim();
+      if (s) r.push(s.charAt(0) === '/' ? s : '/' + s);
+    }
+    return r;
+  }
+
+  function build() {
+    errEl.textContent = '';
+    var d = delay.value.trim();
+    if (d !== '' && !(/^\d+(\.\d+)?$/.test(d) && Number(d) >= 0)) {
+      errEl.textContent = 'تأخير الزحف لازم يكون رقم بالثواني، زي 10 أو 0.5';
+      return;
+    }
+    var sm = sitemap.value.trim();
+    if (sm !== '' && !/^https?:\/\/\S+$/i.test(sm)) {
+      errEl.textContent = 'رابط الخريطة لازم يبدأ بـ http:// أو https://';
+      return;
+    }
+    var L = ['User-agent: ' + agent.value];
+    var al = linesOf(allow), di = linesOf(disallow);
+    for (var i = 0; i < al.length; i++) L.push('Allow: ' + al[i]);
+    if (!di.length) L.push('Disallow:');
+    for (var j = 0; j < di.length; j++) L.push('Disallow: ' + di[j]);
+    if (d !== '') L.push('Crawl-delay: ' + d);
+    if (sm !== '') L.push('Sitemap: ' + sm);
+    out.value = L.join('\n') + '\n';
+    say.textContent = 'الملف جاهز. حُطّه في جذر الموقع على المسار /robots.txt';
+  }
+
+  function patternToRe(p) {
+    var end = p.charAt(p.length - 1) === '$';
+    var body = end ? p.slice(0, -1) : p;
+    var parts = body.split('*');
+    var esc = [];
+    for (var i = 0; i < parts.length; i++) esc.push(parts[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp('^' + esc.join('.*') + (end ? '$' : ''));
+  }
+
+  function testPath() {
+    var p = pathIn.value.trim();
+    if (!p) { result.textContent = ''; return; }
+    if (p.charAt(0) !== '/') p = '/' + p;
+    var best = null;
+    var rules = [];
+    var al = linesOf(allow), di = linesOf(disallow);
+    for (var i = 0; i < al.length; i++) rules.push({ allow: true, p: al[i] });
+    for (var j = 0; j < di.length; j++) rules.push({ allow: false, p: di[j] });
+    for (var k = 0; k < rules.length; k++) {
+      var r = rules[k];
+      if (!patternToRe(r.p).test(p)) continue;
+      var weight = r.p.replace(/[*$]/g, '').length;
+      if (!best || weight > best.weight || (weight === best.weight && r.allow && !best.allow)) {
+        best = { weight: weight, allow: r.allow, p: r.p };
+      }
+    }
+    if (!best) { result.textContent = 'المسار ' + p + ' مسموح، مفيش قاعدة بتطابقه.'; return; }
+    result.textContent = 'المسار ' + p + (best.allow ? ' مسموح' : ' ممنوع') + ' بسبب القاعدة ' + best.p;
+  }
+
+  function copyOut() {
+    if (!out.value) { say.textContent = 'ولّد الملف الأول.'; return; }
+    out.select();
+    var done = function () { say.textContent = 'اتنسخ.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } });
+    } else { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } }
+  }
+
+  function download() {
+    if (!out.value) { say.textContent = 'ولّد الملف الأول.'; return; }
+    var blob = new Blob([out.value], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'robots.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  document.getElementById('rb-go').addEventListener('click', build);
+  document.getElementById('rb-copy').addEventListener('click', copyOut);
+  document.getElementById('rb-dl').addEventListener('click', download);
+  document.getElementById('rb-test').addEventListener('click', testPath);
+  build();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

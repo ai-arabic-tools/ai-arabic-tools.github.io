@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد sitemap.xml | خريطة موقع جاهزة للبحث</title>
+<meta name="description" content="حوّل قائمة روابط موقعك لملف sitemap.xml مطابق لبروتوكول sitemaps.org، مع فحص الروابط والمضيف الواحد.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/sitemap-generator.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد sitemap.xml</h1>
+  <p class="studio-sub">الصق روابط موقعك، رابط في كل سطر. الملف بيتبع بروتوكول sitemaps.org: حتى 50000 رابط وحجم أقصى 50 ميجابايت، وكل الروابط من نفس المضيف.</p>
+
+  <section class="pane">
+    <div class="ctl">
+      <label for="sm-urls">روابط الموقع (رابط واحد في كل سطر)</label>
+      <textarea id="sm-urls" class="tp-out" dir="ltr" rows="7" spellcheck="false" placeholder="https://example.com/
+https://example.com/about
+https://example.com/blog?page=2"></textarea>
+    </div>
+    <div class="tp-grid">
+      <label>تكرار التحديث
+        <select id="sm-freq">
+          <option value="">بدون</option>
+          <option value="always">always</option>
+          <option value="hourly">hourly</option>
+          <option value="daily">daily</option>
+          <option value="weekly" selected>weekly</option>
+          <option value="monthly">monthly</option>
+          <option value="yearly">yearly</option>
+          <option value="never">never</option>
+        </select>
+      </label>
+      <label>آخر تعديل (اختياري)
+        <input type="text" id="sm-lastmod" dir="ltr" placeholder="2026-12-01">
+      </label>
+      <label>الأولوية (0.0 إلى 1.0)
+        <input type="text" id="sm-prio" dir="ltr" inputmode="decimal" placeholder="0.8">
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="sm-go" type="button">توليد الملف</button>
+      <button class="btn btn-ghost" id="sm-copy" type="button">نسخ</button>
+      <button class="btn btn-ghost" id="sm-dl" type="button">تنزيل sitemap.xml</button>
+    </div>
+    <p class="tp-say" id="sm-say" role="status"></p>
+    <p class="err" id="sm-err" role="alert"></p>
+    <div class="stats3">
+      <div class="st"><b class="num" id="sm-count">0</b><span>رابط في الملف</span></div>
+      <div class="st"><b class="num" id="sm-host">0</b><span>مضيف مختلف</span></div>
+      <div class="st"><b class="num" id="sm-size">0</b><span>بايت</span></div>
+    </div>
+    <textarea id="sm-out" class="tp-out" dir="ltr" rows="12" readonly spellcheck="false" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px"></textarea>
+    <p class="note">الحدود من بروتوكول sitemaps.org: 50000 رابط و50 ميجابايت (52428800 بايت) للملف الواحد، والأولوية من 0.0 لـ1.0 والافتراضي 0.5، وقيم التكرار المسموحة هي always وhourly وdaily وweekly وmonthly وyearly وnever. جوجل بتتجاهل الأولوية والتكرار، وبتحسب آخر تعديل لو كان مطابق للحقيقة.</p>
+  </section>
+</main>
+<script>
+/* sitemap-generator — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var src = document.getElementById('sm-urls'),
+      out = document.getElementById('sm-out'),
+      freq = document.getElementById('sm-freq'),
+      lastmod = document.getElementById('sm-lastmod'),
+      prio = document.getElementById('sm-prio'),
+      say = document.getElementById('sm-say'),
+      errEl = document.getElementById('sm-err'),
+      cntEl = document.getElementById('sm-count'),
+      hostEl = document.getElementById('sm-host'),
+      sizeEl = document.getElementById('sm-size'),
+      goBtn = document.getElementById('sm-go'),
+      copyBtn = document.getElementById('sm-copy'),
+      dlBtn = document.getElementById('sm-dl');
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+
+  function validDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/.exec(s);
+    if (!m) return false;
+    var d = new Date(s);
+    return !isNaN(d.getTime());
+  }
+
+  function build() {
+    errEl.textContent = '';
+    say.textContent = '';
+    var lines = src.value.split(/\r?\n/);
+    var seen = Object.create(null), urls = [], bad = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (!/^https?:\/\/\S+$/i.test(line)) { bad.push(i + 1); continue; }
+      var u;
+      try { u = new URL(line); } catch (e) { bad.push(i + 1); continue; }
+      if (!u.hostname) { bad.push(i + 1); continue; }
+      if (seen[line]) continue;
+      seen[line] = 1; urls.push(line);
+    }
+    if (!urls.length) {
+      errEl.textContent = 'محتاج رابط واحد على الأقل بصيغة كاملة تبدأ بـ http:// أو https://';
+      out.value = ''; cntEl.textContent = '0'; hostEl.textContent = '0'; sizeEl.textContent = '0';
+      return;
+    }
+    if (bad.length) {
+      errEl.textContent = 'سطور متجاهلة (مش رابط كامل): ' + bad.join('، ');
+    }
+    if (urls.length > 50000) {
+      errEl.textContent = 'عدد الروابط ' + urls.length + ' وأقصى حد للبروتوكول 50000 رابط في الملف الواحد. قسّمهم على أكتر من ملف.';
+      return;
+    }
+    var p = prio.value.trim();
+    if (p !== '') {
+      var pn = Number(p);
+      if (!isFinite(pn) || pn < 0 || pn > 1) {
+        errEl.textContent = 'الأولوية لازم تكون رقم من 0.0 لـ1.0';
+        return;
+      }
+      p = String(pn);
+    }
+    var lm = lastmod.value.trim();
+    if (lm !== '' && !validDate(lm)) {
+      errEl.textContent = 'تاريخ آخر تعديل لازم يكون بصيغة YYYY-MM-DD أو YYYY-MM-DDThh:mm:ss+00:00';
+      return;
+    }
+
+    var hosts = Object.create(null), hostCount = 0;
+    for (var j = 0; j < urls.length; j++) {
+      var h = new URL(urls[j]).host;
+      if (!hosts[h]) { hosts[h] = 1; hostCount++; }
+    }
+
+    var L = [];
+    L.push('<?xml version="1.0" encoding="UTF-8"?>');
+    L.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    for (var k = 0; k < urls.length; k++) {
+      L.push('  <url>');
+      L.push('    <loc>' + esc(urls[k]) + '</loc>');
+      if (lm) L.push('    <lastmod>' + esc(lm) + '</lastmod>');
+      if (freq.value) L.push('    <changefreq>' + freq.value + '</changefreq>');
+      if (p !== '') L.push('    <priority>' + p + '</priority>');
+      L.push('  </url>');
+    }
+    L.push('</urlset>');
+    var xml = L.join('\n') + '\n';
+    out.value = xml;
+    cntEl.textContent = String(urls.length);
+    hostEl.textContent = String(hostCount);
+    sizeEl.textContent = String(new TextEncoder().encode(xml).length);
+    if (hostCount > 1) {
+      say.textContent = 'تنبيه: فيه ' + hostCount + ' مضيفين مختلفين. البروتوكول بيلزم كل ملف بموقع واحد، فافصلهم في ملفات.';
+    } else {
+      say.textContent = 'الملف جاهز: ' + urls.length + ' رابط.';
+    }
+  }
+
+  function copyOut() {
+    if (!out.value) { say.textContent = 'ولّد الملف الأول.'; return; }
+    out.select();
+    var done = function () { say.textContent = 'اتنسخ. الصقه في sitemap.xml عندك.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, function () {
+        try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; }
+      });
+    } else {
+      try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; }
+    }
+  }
+
+  function download() {
+    if (!out.value) { say.textContent = 'ولّد الملف الأول.'; return; }
+    var blob = new Blob([out.value], { type: 'application/xml' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sitemap.xml';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  goBtn.addEventListener('click', build);
+  copyBtn.addEventListener('click', copyOut);
+  dlBtn.addEventListener('click', download);
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

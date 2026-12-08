@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل مقاسات ملابس | EU و US و UK</title>
+<meta name="description" content="حوّل مقاس الملابس بين الأنظمة الأمريكي والبريطاني والأوروبي، حريمي ورجالي، مع المقاس بالحروف وقياسات الجسم.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/clothing-sizes.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.cs-t{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.cs-t th,.cs-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}.cs-t th{color:var(--muted);font-weight:700}.cs-t tr.hit td{background:var(--accent-soft);color:var(--accent-ink);font-weight:800}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>محوّل مقاسات ملابس</h1>
+  <p class="studio-sub">اختار حريمي أو رجالي، وبعدين النظام والمقاس اللي معاك، وهتشوف المقابل في الأنظمة التانية.</p>
+
+  <section class="pane">
+    <div class="chips2" style="margin-bottom:12px"><button type="button" class="chip2 on" id="cw">حريمي (فساتين وبلوزات)</button><button type="button" class="chip2" id="cm">رجالي (قمصان وجاكيتات)</button></div>
+<div class="tp-grid"><label>النظام اللي معاك<select id="sys"><option value="us">US (أمريكي)</option><option value="uk">UK (بريطاني)</option><option value="eu">EU (أوروبي)</option></select></label><label>المقاس<select id="sz"></select></label></div>
+<div class="tp-big" id="res"></div>
+<p class="tp-say" id="meas"></p>
+<h3>الجدول كامل</h3>
+<div style="overflow-x:auto"><table class="cs-t" id="tbl"></table></div>
+<p class="tp-note" id="note"></p>
+  </section>
+</main>
+<script>
+/* clothing-sizes — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+function $(i){return document.getElementById(i)}
+/* حريمي: ASTM D5585 / EN 13402 / BS 3666 (item.guide). US, UK=US+4, EU=US+32, IT=US+36, حروف، صدر/وسط/ورك بالسم */
+var W=[[0,'XXS',79,58,85],[2,'XS',81,61,88],[4,'S',85,65,91],[6,'S/M',89,68,95],[8,'M',93,72,99],[10,'L',97,76,103],[12,'L',100,80,107],[14,'XL',104,84,110],[16,'XL',109,89,116],[18,'2XL',114,94,121],[20,'3XL',119,99,126]].map(function(r){return {us:r[0],uk:r[0]+4,eu:r[0]+32,it:r[0]+36,l:r[1],b:r[2],w:r[3],h:r[4]};});
+/* رجالي: US/UK = محيط الصدر بالبوصة، EU = US+10 (precisionconvert / superglobalcalculator) */
+var M=[[34,'XS'],[36,'S'],[38,'M'],[40,'M'],[42,'L'],[44,'L'],[46,'XL'],[48,'XL/XXL'],[50,'XXL'],[52,'XXL']].map(function(r){return {us:r[0],uk:r[0],eu:r[0]+10,l:r[1],c:Math.round(r[0]*2.54)};});
+var cat='w';
+function rows(){return cat==='w'?W:M;}
+function fill(){var s=$('sys').value,z=$('sz');z.innerHTML='';rows().forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[s];z.appendChild(o);});}
+function show(){var R=rows(),r=R[+$('sz').value];if(!r)return;var res=$('res');
+ var cells=[['US',r.us],['UK',r.uk],['EU',r.eu]];if(cat==='w')cells.push(['IT',r.it]);cells.push(['بالحروف',r.l]);
+ res.innerHTML=cells.map(function(c){return '<div class="tp-card'+(c[0]==='بالحروف'?' tp-next':'')+'"><b>'+c[0]+'</b><span class="num" style="direction:ltr">'+c[1]+'</span></div>';}).join('');
+ $('meas').textContent=cat==='w'?'قياسات الجسم التقريبية: صدر '+r.b+' سم، وسط '+r.w+' سم، ورك '+r.h+' سم.':'محيط الصدر التقريبي: '+r.c+' سم ('+r.us+' بوصة).';
+ var h='<tr><th>US</th><th>UK</th><th>EU</th>'+(cat==='w'?'<th>IT</th>':'')+'<th>حروف</th></tr>';
+ R.forEach(function(x){h+='<tr'+(x===r?' class="hit"':'')+'><td>'+x.us+'</td><td>'+x.uk+'</td><td>'+x.eu+'</td>'+(cat==='w'?'<td>'+x.it+'</td>':'')+'<td>'+x.l+'</td></tr>';});
+ $('tbl').innerHTML=h;
+ $('note').textContent=cat==='w'?'المصدر: جدول المقاسات الحريمي المبني على ASTM D5585 وEN 13402 (UK = US + 4، EU = US + 32، IT = US + 36). المقاسات تختلف من براند للتاني، راجع جدول البراند قبل الشراء.':'المقاسات الرجالي: الـUS والـUK هما محيط الصدر بالبوصة، والـEU = US + 10. توافق الحروف تقريبي وبيختلف بين البراندات.';}
+function setCat(c){cat=c;$('cw').classList.toggle('on',c==='w');$('cm').classList.toggle('on',c==='m');fill();$('sz').value=c==='w'?3:2;show();}
+$('cw').onclick=function(){setCat('w')};$('cm').onclick=function(){setCat('m')};
+$('sys').onchange=function(){var i=$('sz').value;fill();$('sz').value=i;show();};
+$('sz').onchange=show;
+fill();$('sz').value=3;show();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار رد الفعل | سرعة استجابتك بالملي ثانية</title>
+<meta name="description" content="اضغط أول ما الشاشة تتغيّر، والأداة تقيس زمن رد فعلك بالملي ثانية وتجمع خمس جولات وتحسب المتوسط.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/reaction-test.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>اختبار رد الفعل</h1>
+  <p class="studio-sub">اضغط على المستطيل عشان تبدأ الجولة، واستنى لما لونه يتغيّر، وبعدين اضغط بأسرع ما يمكن. خمس جولات والمتوسط هو نتيجتك.</p>
+
+  <section class="pane">
+    <button class="btn btn-primary" id="rt-pad" type="button" style="width:100%;min-height:190px;font-size:22px;line-height:1.6;padding:24px">اضغط للبدء</button>
+    <p class="tp-say" id="rt-say" role="status"></p>
+    <div class="stats3">
+      <div class="st"><b class="num" id="rt-last">—</b><span>آخر جولة (مللي ثانية)</span></div>
+      <div class="st"><b class="num" id="rt-avg">—</b><span>المتوسط</span></div>
+      <div class="st"><b class="num" id="rt-best">—</b><span>أسرع جولة</span></div>
+      <div class="st"><b class="num" id="rt-round">0/5</b><span>الجولات</span></div>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" id="rt-reset" type="button">ابدأ من جديد</button></div>
+    <p class="note">القياس بـ performance.now من لحظة تغيّر اللون لحد ضغطتك. الضغط قبل الإشارة بيتحسب بدري ومش بيتسجل، ومتوسط الشخص البالغ عادة بين 200 و300 مللي ثانية. الأرقام هنا بتقيس جهازك وشاشتك، مش رقم قياسي عالمي.</p>
+  </section>
+</main>
+<script>
+/* reaction-test — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var pad = document.getElementById('rt-pad'),
+      say = document.getElementById('rt-say'),
+      lastEl = document.getElementById('rt-last'),
+      avgEl = document.getElementById('rt-avg'),
+      bestEl = document.getElementById('rt-best'),
+      roundEl = document.getElementById('rt-round');
+  var ROUNDS = 5, state = 'idle', t0 = 0, timer = null, times = [];
+
+  function setPad(text, bg, fg) {
+    pad.textContent = text;
+    pad.style.background = bg;
+    pad.style.color = fg || '';
+  }
+
+  function reset() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    state = 'idle'; times = [];
+    setPad('اضغط للبدء', 'var(--accent)', 'var(--bg)');
+    lastEl.textContent = '—'; avgEl.textContent = '—'; bestEl.textContent = '—';
+    roundEl.textContent = '0/' + ROUNDS;
+    say.textContent = '';
+  }
+
+  function arm() {
+    state = 'waiting';
+    setPad('استنى الإشارة...', 'var(--surface-2)', 'var(--ink)');
+    say.textContent = 'الجولة ' + (times.length + 1) + ' من ' + ROUNDS + '. ما تضغطش قبل ما اللون يتغيّر.';
+    var wait = 1500 + Math.random() * 2500;
+    timer = setTimeout(function () {
+      state = 'ready';
+      t0 = performance.now();
+      setPad('اضغط الآن', 'var(--ok)', 'var(--bg)');
+    }, wait);
+  }
+
+  function record() {
+    var ms = performance.now() - t0;
+    times.push(ms);
+    state = 'idle';
+    lastEl.textContent = ms.toFixed(0);
+    roundEl.textContent = times.length + '/' + ROUNDS;
+    var sum = 0, best = Infinity;
+    for (var i = 0; i < times.length; i++) { sum += times[i]; if (times[i] < best) best = times[i]; }
+    avgEl.textContent = (sum / times.length).toFixed(0);
+    bestEl.textContent = best.toFixed(0);
+    if (times.length >= ROUNDS) {
+      setPad('خلصت. المتوسط ' + (sum / times.length).toFixed(0) + ' مللي ثانية', 'var(--accent-soft)', 'var(--accent-ink)');
+      say.textContent = 'خمس جولات خلصت. أسرع جولة ' + best.toFixed(0) + ' مللي ثانية. اضغط ابدأ من جديد لو عايز تحاول تاني.';
+    } else {
+      setPad('الجولة اللي جاية: اضغط', 'var(--accent)', 'var(--bg)');
+      say.textContent = 'الجولة ' + times.length + ' سُجلت: ' + ms.toFixed(0) + ' مللي ثانية.';
+    }
+  }
+
+  pad.addEventListener('click', function () {
+    if (state === 'idle') {
+      if (times.length >= ROUNDS) return;
+      arm();
+    } else if (state === 'waiting') {
+      if (timer) { clearTimeout(timer); timer = null; }
+      state = 'idle';
+      setPad('بدري. اضغط للبدء من تاني', 'var(--warn-soft)', 'var(--warn)');
+      say.textContent = 'ضغطت قبل الإشارة، الجولة ما اتحسبتش.';
+    } else if (state === 'ready') {
+      record();
+    }
+  });
+
+  document.getElementById('rt-reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد meta tags | وسوم وصف ومشاركة لأي صفحة</title>
+<meta name="description" content="ولّد title ووصف ووسوم Open Graph وTwitter Card لأي صفحة في ثانية، مع عدّاد حروف ونسخ بضغطة.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/meta-tags-generator.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد meta tags</h1>
+  <p class="studio-sub">املأ بيانات الصفحة واطلع الوسوم جاهزة للنسخ. الوسوم دي هي اللي بتظهر لما حد يشارك الرابط على واتساب وفيسبوك وX ولينكدإن.</p>
+
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="mt2-title">عنوان الصفحة</label><input type="text" id="mt2-title" value="مولّد meta tags"></div>
+      <div class="ctl"><label for="mt2-url">رابط الصفحة</label><input type="text" id="mt2-url" dir="ltr" value="https://example.com/tools/meta-tags.html"></div>
+    </div>
+    <div class="ctl">
+      <label for="mt2-desc">وصف الصفحة</label>
+      <textarea id="mt2-desc" rows="3" placeholder="جملة واحدة توضّح اللي في الصفحة وتخلّي القارئ يدخل.">وسوم وصف ومشاركة جاهزة لأي صفحة، مع عدّاد حروف ونسخ بضغطة.</textarea>
+    </div>
+    <div class="two">
+      <div class="ctl"><label for="mt2-img">رابط صورة المشاركة</label><input type="text" id="mt2-img" dir="ltr" value="https://example.com/assets/share.png"></div>
+      <div class="ctl"><label for="mt2-site">اسم الموقع</label><input type="text" id="mt2-site" value="أدوات عربية"></div>
+    </div>
+    <div class="tp-grid">
+      <label>نوع الصفحة
+        <select id="mt2-type">
+          <option value="website" selected>website</option>
+          <option value="article">article</option>
+          <option value="product">product</option>
+          <option value="profile">profile</option>
+        </select>
+      </label>
+      <label>حساب X (اختياري)
+        <input type="text" id="mt2-tw" dir="ltr" placeholder="@example">
+      </label>
+      <label>اللغة
+        <select id="mt2-locale">
+          <option value="ar_AR" selected>ar_AR (عربي)</option>
+          <option value="en_US">en_US</option>
+          <option value="ar_EG">ar_EG</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="mt2-go" type="button">توليد الوسوم</button>
+      <button class="btn btn-ghost" id="mt2-copy" type="button">نسخ</button>
+    </div>
+    <p class="tp-say" id="mt2-say" role="status"></p>
+    <p class="err" id="mt2-err" role="alert"></p>
+    <div class="stats3">
+      <div class="st"><b class="num" id="mt2-tlen">0</b><span>حرف في العنوان</span></div>
+      <div class="st"><b class="num" id="mt2-dlen">0</b><span>حرف في الوصف</span></div>
+      <div class="st"><b class="num" id="mt2-tags">0</b><span>وسم</span></div>
+    </div>
+    <textarea id="mt2-out" class="tp-out" dir="ltr" rows="14" readonly spellcheck="false" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px"></textarea>
+    <p class="note">جوجل مش بتنشر حد أقصى للعنوان ولا للوصف، والقطع بيحصل حسب عرض الشاشة، فالأرقام الشائعة (حوالي 60 حرف للعنوان و155 للوصف) اجتهاد مش قاعدة. صورة المشاركة المفضّل تكون 1200×630 بكسل، وTwitter Card نوع summary_large_image بتعرض صورة كبيرة.</p>
+  </section>
+</main>
+<script>
+/* meta-tags-generator — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var f = {
+    title: document.getElementById('mt2-title'),
+    desc: document.getElementById('mt2-desc'),
+    url: document.getElementById('mt2-url'),
+    img: document.getElementById('mt2-img'),
+    site: document.getElementById('mt2-site'),
+    type: document.getElementById('mt2-type'),
+    tw: document.getElementById('mt2-tw'),
+    locale: document.getElementById('mt2-locale')
+  };
+  var out = document.getElementById('mt2-out'),
+      say = document.getElementById('mt2-say'),
+      errEl = document.getElementById('mt2-err'),
+      tlen = document.getElementById('mt2-tlen'),
+      dlen = document.getElementById('mt2-dlen'),
+      tags = document.getElementById('mt2-tags');
+
+  function attr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function build() {
+    errEl.textContent = '';
+    var title = f.title.value.trim(), desc = f.desc.value.trim(),
+        url = f.url.value.trim(), img = f.img.value.trim(),
+        site = f.site.value.trim(), tw = f.tw.value.trim();
+    if (!title) { errEl.textContent = 'العنوان مطلوب.'; out.value = ''; return; }
+    if (url && !/^https?:\/\/\S+$/i.test(url)) { errEl.textContent = 'رابط الصفحة لازم يبدأ بـ http:// أو https://'; return; }
+    if (img && !/^https?:\/\/\S+$/i.test(img)) { errEl.textContent = 'رابط الصورة لازم يبدأ بـ http:// أو https://'; return; }
+    if (tw && tw.charAt(0) !== '@') tw = '@' + tw;
+
+    var L = [];
+    L.push('<title>' + attr(title) + '</title>');
+    if (desc) L.push('<meta name="description" content="' + attr(desc) + '">');
+    if (url) L.push('<link rel="canonical" href="' + attr(url) + '">');
+    L.push('');
+    L.push('<meta property="og:type" content="' + f.type.value + '">');
+    if (site) L.push('<meta property="og:site_name" content="' + attr(site) + '">');
+    L.push('<meta property="og:title" content="' + attr(title) + '">');
+    if (desc) L.push('<meta property="og:description" content="' + attr(desc) + '">');
+    if (url) L.push('<meta property="og:url" content="' + attr(url) + '">');
+    if (img) L.push('<meta property="og:image" content="' + attr(img) + '">');
+    L.push('<meta property="og:locale" content="' + f.locale.value + '">');
+    L.push('');
+    L.push('<meta name="twitter:card" content="' + (img ? 'summary_large_image' : 'summary') + '">');
+    if (tw) L.push('<meta name="twitter:site" content="' + attr(tw) + '">');
+    L.push('<meta name="twitter:title" content="' + attr(title) + '">');
+    if (desc) L.push('<meta name="twitter:description" content="' + attr(desc) + '">');
+    if (img) L.push('<meta name="twitter:image" content="' + attr(img) + '">');
+
+    out.value = L.join('\n') + '\n';
+    tlen.textContent = String(Array.from(title).length);
+    dlen.textContent = String(Array.from(desc).length);
+    tags.textContent = String(L.filter(function (x) { return x.trim() !== ''; }).length);
+    say.textContent = 'الوسوم جاهزة، حُطها جوه head.';
+  }
+
+  function copyOut() {
+    if (!out.value) { say.textContent = 'ولّد الوسوم الأول.'; return; }
+    out.select();
+    var done = function () { say.textContent = 'اتنسخت.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } });
+    } else { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } }
+  }
+
+  document.getElementById('mt2-go').addEventListener('click', build);
+  document.getElementById('mt2-copy').addEventListener('click', copyOut);
+  build();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

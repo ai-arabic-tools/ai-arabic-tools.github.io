@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منبّه متصفح | تنبيه صوتي في وقت تحدده</title>
+<meta name="description" content="اضبط منبّه صوتي في المتصفح وهيرن في الوقت اللي تحدده طول ما الصفحة مفتوحة.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/browser-alarm.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.al-ring{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--warn-soft);border:1px solid var(--warn);border-radius:14px;padding:14px;margin:10px 0;animation:alp 1s infinite}.al-ring[hidden]{display:none}.al-ring button{padding:10px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}@keyframes alp{50%{opacity:.6}}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>منبّه متصفح | تنبيه صوتي في وقت تحدده</h1>
+  <p class="studio-sub">اختار الوقت واضغط «ضبط». المنبّه بيرن طول ما الصفحة مفتوحة (ممكن تبقى في تبويب تاني). لو قفلتها مش هيرن.</p>
+
+  <section class="pane">
+    <div class="tp-grid">
+<label>وقت التنبيه<input id="tm" type="time" step="1"></label>
+<label>اسم المنبّه (اختياري)<input id="lb" type="text" maxlength="40" placeholder="مثلًا: المذاكرة"></label>
+</div>
+<div class="tp-acts"><button type="button" id="set">ضبط المنبّه</button><button type="button" class="ghost" data-in="5">بعد ٥ دقايق</button><button type="button" class="ghost" data-in="10">بعد ١٠ دقايق</button><button type="button" class="ghost" data-in="30">بعد ٣٠ دقيقة</button></div>
+<p class="tp-say" id="say" role="status"></p>
+<div id="ring" class="al-ring" hidden><b id="rl"></b><button type="button" id="stop">إيقاف الصوت</button></div>
+<h3>المنبّهات</h3>
+<div id="list" class="rows"></div>
+<p class="tp-note">الصوت بيشتغل بعد أول ضغطة منك في الصفحة (قيد من المتصفحات). الوقت بتوقيت جهازك.</p>
+  </section>
+</main>
+<script>
+/* browser-alarm — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+var K='alarm.v1';function $(i){return document.getElementById(i)}
+var A=[];try{A=JSON.parse(localStorage.getItem(K))||[];}catch(e){}
+var T0=document.title,ctx=null,beepT=0,ringing=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(A));}catch(e){}}
+function pad(n){return (n<10?'0':'')+n}
+function fmt(ts){var d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+function unlock(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}catch(e){}}
+function beep(){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=880;o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime;g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(0,t+.25);o.start(t);o.stop(t+.3);window.__beeps=(window.__beeps||0)+1;}
+function startRing(a){ringing=a;$('ring').hidden=false;$('rl').textContent='المنبّه: '+(a.label||'بدون اسم')+' — '+fmt(a.at);document.title='(رنّ) '+(a.label||'المنبّه');beep();clearInterval(beepT);beepT=setInterval(beep,700);}
+function stopRing(){clearInterval(beepT);ringing=null;$('ring').hidden=true;document.title=T0;}
+function nextAt(v){var p=v.split(':').map(Number);var d=new Date();d.setHours(p[0],p[1],p[2]||0,0);if(d.getTime()<=Date.now())d.setDate(d.getDate()+1);return d.getTime();}
+function add(at){A.push({id:Date.now()+Math.random(),at:at,label:$('lb').value.trim(),fired:false});save();draw();}
+function left(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return pad(h)+':'+pad(m)+':'+pad(s);}
+function draw(){var l=$('list');l.innerHTML='';if(!A.length){l.innerHTML='<p class="tp-note">مفيش منبّهات مضبوطة.</p>';return;}
+ A.slice().sort(function(a,b){return a.at-b.at}).forEach(function(a){var r=document.createElement('div');r.className='row';r.style.gridTemplateColumns='1fr auto';
+  var d=new Date(a.at),dayTxt=(d.toDateString()===new Date().toDateString())?'النهارده':'بكرة';
+  r.innerHTML='<div><div class="name"><span class="num">'+fmt(a.at)+'</span> '+(a.label?'— '+a.label.replace(/[<&>]/g,''):'')+'</div><div class="meta">'+(a.fired?'رنّ':dayTxt+' · فاضل <span class="num" data-l="'+a.id+'">'+left(a.at-Date.now())+'</span>')+'</div></div>';
+  var b=document.createElement('button');b.type='button';b.className='btn btn-ghost btn-sm';b.textContent='حذف';b.onclick=function(){A=A.filter(function(x){return x.id!==a.id});save();draw();};r.appendChild(b);l.appendChild(r);});}
+function tick(){var now=Date.now(),ch=false;A.forEach(function(a){if(!a.fired&&now>=a.at){a.fired=true;ch=true;if(!ringing)startRing(a);}else if(!a.fired){var e=document.querySelector('[data-l="'+a.id+'"]');if(e)e.textContent=left(a.at-now);}});if(ch){save();draw();}}
+$('set').onclick=function(){unlock();if(!$('tm').value){$('say').textContent='اختار وقت الأول.';return;}var at=nextAt($('tm').value);add(at);$('say').textContent='اتضبط المنبّه على '+fmt(at)+'.';};
+document.querySelectorAll('[data-in]').forEach(function(b){b.onclick=function(){unlock();var at=Date.now()+Number(b.dataset.in)*60000;at=Math.ceil(at/1000)*1000;add(at);$('say').textContent='اتضبط المنبّه على '+fmt(at)+'.';};});
+$('stop').onclick=function(){stopRing();};
+document.addEventListener('click',unlock);
+var d0=new Date();d0.setMinutes(d0.getMinutes()+1);$('tm').value=pad(d0.getHours())+':'+pad(d0.getMinutes())+':00';
+A.forEach(function(a){if(!a.fired&&Date.now()-a.at>60000){a.fired=true;a.label=(a.label||'')+' (فات وقته والصفحة مقفولة)';}});A=A.filter(function(a){return !a.fired||Date.now()-a.at<3600000;});save();
+draw();setInterval(tick,250);
+window.__alarms=function(){return A;};
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

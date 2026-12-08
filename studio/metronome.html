@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميترونوم أونلاين | نبضة منتظمة من المتصفح</title>
+<meta name="description" content="ميترونوم بالعربي من 20 لـ300 نبضة في الدقيقة، مع نبضة قوية أول المازورة وعدّاد. الصوت بيتولّد داخل الصفحة.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/metronome.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>ميترونوم</h1>
+  <p class="studio-sub">اضبط الإيقاع واسمعه من المتصفح. الفاصل بين النبضات = 60000 ÷ الإيقاع، فنبضة 120 تعني نبضة كل 500 مللي ثانية.</p>
+
+  <section class="pane">
+    <div class="controls">
+      <div class="ctl">
+        <label for="mt-bpm">الإيقاع: <span class="val num" id="mt-bpmval">100</span> نبضة/دقيقة</label>
+        <input type="range" id="mt-bpm" min="20" max="300" step="1" value="100">
+      </div>
+      <div class="two">
+        <div class="ctl">
+          <label for="mt-beats">نبضات المازورة</label>
+          <select id="mt-beats">
+            <option value="2">2</option><option value="3">3</option>
+            <option value="4" selected>4</option><option value="5">5</option>
+            <option value="6">6</option><option value="7">7</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label for="mt-accent">نبضة قوية أول المازورة</label>
+          <select id="mt-accent"><option value="1" selected>بنبضة قوية</option><option value="0">من غير قوية</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="stats3">
+      <div class="st"><b class="num" id="mt-interval">600</b><span>مللي ثانية بين النبضتين</span></div>
+      <div class="st"><b class="num" id="mt-per-sec">1.67</b><span>نبضة في الثانية</span></div>
+      <div class="st"><b class="num" id="mt-beat">0</b><span>نبضة من بداية التشغيل</span></div>
+      <div class="st"><b class="num" id="mt-bar">1/4</b><span>موضع النبضة في المازورة</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="mt-toggle" type="button">ابدأ</button>
+      <button class="btn btn-ghost" id="mt-tap" type="button">دقّ بالإصبع لضبط الإيقاع</button>
+    </div>
+    <p class="tp-say" id="mt-say" role="status"></p>
+    <div class="tp-big">
+      <div class="tp-card" id="mt-pulse"><b>النبضة الحالية</b><span id="mt-pulse-lbl">متوقّف</span></div>
+    </div>
+    <p class="note">العدّاد بيتحرّك على ساعة الصوت نفسها اللي بيتولّد عليها النقر، فالانتظام ما بيعتمدش على مؤقّت الصفحة. الصوت كله بيتولّد جوه المتصفح، مفيش ملف صوت ولا اتصال بأي سيرفر.</p>
+  </section>
+</main>
+<script>
+/* metronome — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var bpm = document.getElementById('mt-bpm'),
+      bpmVal = document.getElementById('mt-bpmval'),
+      beatsSel = document.getElementById('mt-beats'),
+      accentSel = document.getElementById('mt-accent'),
+      toggle = document.getElementById('mt-toggle'),
+      tapBtn = document.getElementById('mt-tap'),
+      ivOut = document.getElementById('mt-interval'),
+      psOut = document.getElementById('mt-per-sec'),
+      cntOut = document.getElementById('mt-beat'),
+      barOut = document.getElementById('mt-bar'),
+      pulse = document.getElementById('mt-pulse'),
+      pulseLbl = document.getElementById('mt-pulse-lbl'),
+      sayEl = document.getElementById('mt-say');
+
+  var ac = null, playing = false, nextTime = 0, beatIdx = 0, count = 0, timer = null;
+  var LOOKAHEAD = 25, SCHED_AHEAD = 0.12, taps = [];
+
+  function msPerBeat() { return 60000 / Number(bpm.value); }
+
+  function paintNumbers() {
+    var ms = msPerBeat();
+    ivOut.textContent = ms >= 100 ? String(Math.round(ms)) : ms.toFixed(1);
+    psOut.textContent = (1000 / ms).toFixed(2);
+  }
+
+  function ensureAudio() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    if (!ac) ac = new Ctx();
+    if (ac.state === 'suspended') ac.resume();
+    return true;
+  }
+
+  function clickAt(t, accent) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(accent ? 1568 : 1046.5, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.65 : 0.32, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.08);
+  }
+
+  function flash(accent, pos) {
+    count++;
+    cntOut.textContent = String(count);
+    barOut.textContent = pos + '/' + beatsSel.value;
+    pulseLbl.textContent = accent ? 'قوية' : 'خفيفة';
+    pulse.style.background = 'var(--accent-soft)';
+    pulse.style.borderColor = 'var(--accent)';
+    setTimeout(function () {
+      pulse.style.background = 'var(--surface-2)';
+      pulse.style.borderColor = 'var(--line)';
+    }, Math.min(160, msPerBeat() * 0.6));
+  }
+
+  function tick() {
+    if (!playing || !ac) return;
+    var step = msPerBeat() / 1000;
+    var perBar = Number(beatsSel.value);
+    var useAccent = Number(accentSel.value) === 1;
+    while (nextTime < ac.currentTime + SCHED_AHEAD) {
+      var pos = (beatIdx % perBar) + 1;
+      var accent = useAccent && pos === 1;
+      clickAt(nextTime, accent);
+      var delay = Math.max(0, (nextTime - ac.currentTime) * 1000);
+      (function (a, p) {
+        setTimeout(function () { if (playing) flash(a, p); }, delay);
+      })(accent, pos);
+      nextTime += step;
+      beatIdx++;
+    }
+  }
+
+  function start() {
+    if (!ensureAudio()) { sayEl.textContent = 'المتصفح ده مش بيدعم الصوت.'; return; }
+    playing = true; beatIdx = 0; count = 0;
+    cntOut.textContent = '0'; barOut.textContent = '1/' + beatsSel.value;
+    nextTime = ac.currentTime + 0.06;
+    toggle.textContent = 'قف';
+    toggle.className = 'btn btn-ghost';
+    sayEl.textContent = 'شغّال على ' + bpm.value + ' نبضة في الدقيقة.';
+    timer = setInterval(tick, LOOKAHEAD);
+    tick();
+  }
+
+  function stop() {
+    playing = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    toggle.textContent = 'ابدأ';
+    toggle.className = 'btn btn-primary';
+    pulseLbl.textContent = 'متوقّف';
+    sayEl.textContent = 'متوقّف.';
+  }
+
+  toggle.addEventListener('click', function () { playing ? stop() : start(); });
+  bpm.addEventListener('input', function () { bpmVal.textContent = bpm.value; paintNumbers(); });
+  beatsSel.addEventListener('change', function () { beatIdx = 0; });
+  accentSel.addEventListener('change', function () { beatIdx = 0; });
+
+  tapBtn.addEventListener('click', function () {
+    var now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+    taps.push(now);
+    if (taps.length > 6) taps.shift();
+    if (taps.length >= 2) {
+      var sum = 0;
+      for (var i = 1; i < taps.length; i++) sum += taps[i] - taps[i - 1];
+      var avg = sum / (taps.length - 1);
+      var b = Math.round(60000 / avg);
+      b = Math.min(300, Math.max(20, b));
+      bpm.value = String(b); bpmVal.textContent = String(b); paintNumbers();
+      sayEl.textContent = 'الإيقاع من الدقّات: ' + b + ' نبضة في الدقيقة.';
+    }
+  });
+
+  bpmVal.textContent = bpm.value;
+  paintNumbers();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

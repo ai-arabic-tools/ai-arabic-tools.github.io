@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة مهام يومية | محفوظة على جهازك</title>
+<meta name="description" content="أضف مهامك وعلّم على اللي خلص، والقائمة بتتحفظ في متصفحك وترجع زي ما هي لما تفتح الصفحة تاني.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/todo-list.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>قائمة مهام يومية</h1>
+  <p class="studio-sub">اكتب المهمة واضغط Enter. كل حاجة بتتحفظ في متصفحك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="td-text">مهمة جديدة</label><input type="text" id="td-text" placeholder="مثال: أرد على إيميلات الصبح"></div>
+      <div class="ctl"><label>&nbsp;</label><button class="btn btn-primary" id="td-add" type="button" style="justify-self:start">أضف</button></div>
+    </div>
+    <div class="chips2" id="td-filter" style="margin:10px 0">
+      <button class="chip2 on" type="button" data-f="all">الكل</button>
+      <button class="chip2" type="button" data-f="open">غير منجزة</button>
+      <button class="chip2" type="button" data-f="done">منجزة</button>
+    </div>
+    <div class="rows" id="td-list"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="td-clear" type="button">امسح المنجزة</button>
+    </div>
+    <p class="tp-say" id="td-say" role="status"></p>
+    <div class="stats3">
+      <div class="st"><b class="num" id="td-total">0</b><span>مهمة</span></div>
+      <div class="st"><b class="num" id="td-open">0</b><span>غير منجزة</span></div>
+      <div class="st"><b class="num" id="td-done">0</b><span>منجزة</span></div>
+    </div>
+    <p class="note">الترتيب: المهام غير المنجزة فوق، وكل مجموعة بالترتيب اللي ضفتها بيه.</p>
+  </section>
+</main>
+<script>
+/* todo-list — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var KEY = 'arabic-tools:todos:v1';
+  var textIn = document.getElementById('td-text'),
+      listEl = document.getElementById('td-list'),
+      say = document.getElementById('td-say'),
+      filterEl = document.getElementById('td-filter'),
+      totalEl = document.getElementById('td-total'),
+      openEl = document.getElementById('td-open'),
+      doneEl = document.getElementById('td-done');
+  var items = [], filter = 'all';
+
+  function load() {
+    try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
+    if (!Array.isArray(items)) items = [];
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { say.textContent = 'المتصفح رافض التخزين المحلي.'; } }
+
+  function render() {
+    listEl.innerHTML = '';
+    var open = items.filter(function (x) { return !x.done; });
+    var done = items.filter(function (x) { return x.done; });
+    totalEl.textContent = String(items.length);
+    openEl.textContent = String(open.length);
+    doneEl.textContent = String(done.length);
+    var show = filter === 'open' ? open : filter === 'done' ? done : open.concat(done);
+    if (!show.length) {
+      var p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = items.length ? 'مفيش مهام في الفلتر ده.' : 'مفيش مهام. اكتب أول مهمة فوق.';
+      listEl.appendChild(p);
+      return;
+    }
+    for (var i = 0; i < show.length; i++) {
+      (function (it) {
+        var row = document.createElement('div');
+        row.className = 'row';
+        var lbl = document.createElement('label');
+        lbl.className = 'check';
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = !!it.done;
+        cb.addEventListener('change', function () {
+          it.done = cb.checked; save(); render();
+        });
+        lbl.appendChild(cb);
+        var name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = it.text;
+        if (it.done) { name.style.textDecoration = 'line-through'; name.style.opacity = '.65'; }
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-ghost btn-sm rowbtn';
+        del.textContent = 'حذف';
+        del.addEventListener('click', function () {
+          items = items.filter(function (x) { return x.id !== it.id; });
+          save(); render();
+        });
+        row.appendChild(lbl); row.appendChild(name); row.appendChild(del);
+        listEl.appendChild(row);
+      })(show[i]);
+    }
+  }
+
+  function add() {
+    var t = textIn.value.trim();
+    if (!t) { say.textContent = 'اكتب المهمة الأول.'; return; }
+    items.push({ id: 't' + Date.now() + Math.floor(Math.random() * 1000), text: t, done: false, ts: Date.now() });
+    textIn.value = '';
+    save(); render();
+    say.textContent = 'اتضافت.';
+  }
+
+  document.getElementById('td-add').addEventListener('click', add);
+  textIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
+  filterEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-f]');
+    if (!b) return;
+    filter = b.getAttribute('data-f');
+    Array.prototype.forEach.call(filterEl.children, function (c) { c.classList.toggle('on', c === b); });
+    render();
+  });
+  document.getElementById('td-clear').addEventListener('click', function () {
+    var n = items.filter(function (x) { return x.done; }).length;
+    items = items.filter(function (x) { return !x.done; });
+    save(); render();
+    say.textContent = n ? 'اتمسحت ' + n + ' مهمة منجزة.' : 'مفيش مهام منجزة تتمسح.';
+  });
+
+  load(); render();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

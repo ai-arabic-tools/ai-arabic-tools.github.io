@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساعة إيقاف وعدّاد تنازلي | بلفات وتنبيه عند الانتهاء</title>
+<meta name="description" content="ساعة إيقاف بلفات وعدّاد تنازلي بصوت تنبيه عند الانتهاء، كله جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/stopwatch.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.sw-clk{font-size:clamp(40px,12vw,84px);font-weight:800;text-align:center;margin:12px 0;line-height:1.1;display:block}.al-ring{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--warn-soft);border:1px solid var(--warn);border-radius:14px;padding:14px;margin:10px 0}.al-ring[hidden]{display:none}.al-ring button{padding:10px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>ساعة إيقاف وعدّاد تنازلي</h1>
+  <p class="studio-sub">اختار ساعة إيقاف علشان تقيس الزمن وتسجل لفات، أو عدّاد تنازلي لمدة تحددها وهيرن لما يخلص.</p>
+
+  <section class="pane">
+    <div class="chips2" role="tablist" style="margin-bottom:12px"><button type="button" class="chip2 on" id="tabS" role="tab">ساعة إيقاف</button><button type="button" class="chip2" id="tabC" role="tab">عدّاد تنازلي</button></div>
+<div id="pS">
+<div class="sw-clk num" id="sClk" role="timer">00:00:00.00</div>
+<div class="tp-acts" style="justify-content:center"><button type="button" id="sGo">ابدأ</button><button type="button" id="sLap" class="ghost" disabled>لفّة</button><button type="button" id="sRs" class="ghost">تصفير</button></div>
+<div id="laps" class="rows"></div>
+</div>
+<div id="pC" hidden>
+<div class="tp-grid"><label>ساعات<input id="ch" type="number" min="0" max="99" value="0"></label><label>دقايق<input id="cm" type="number" min="0" max="999" value="5"></label><label>ثواني<input id="cs" type="number" min="0" max="59" value="0"></label></div>
+<div class="sw-clk num" id="cClk" role="timer">00:05:00</div>
+<div class="tp-acts" style="justify-content:center"><button type="button" id="cGo">ابدأ</button><button type="button" id="cRs" class="ghost">إعادة ضبط</button></div>
+<div id="done" class="al-ring" hidden><b>انتهى الوقت</b><button type="button" id="cStop">إيقاف الصوت</button></div>
+</div>
+<p class="tp-say" id="say" role="status"></p>
+  </section>
+</main>
+<script>
+/* stopwatch — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+function $(i){return document.getElementById(i)}
+function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
+var ctx=null;function unlock(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}catch(e){}}
+function beep(){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=880;o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime;g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(0,t+.25);o.start(t);o.stop(t+.3);window.__beeps=(window.__beeps||0)+1;}
+function fmtS(ms){var cs=Math.floor(ms/10),c=cs%100,s=Math.floor(cs/100)%60,m=Math.floor(cs/6000)%60,h=Math.floor(cs/360000);return pad(h)+':'+pad(m)+':'+pad(s)+'.'+pad(c);}
+function fmtC(ms){var s=Math.ceil(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);}
+$('tabS').onclick=function(){$('pS').hidden=false;$('pC').hidden=true;$('tabS').classList.add('on');$('tabC').classList.remove('on');};
+$('tabC').onclick=function(){$('pS').hidden=true;$('pC').hidden=false;$('tabC').classList.add('on');$('tabS').classList.remove('on');};
+// stopwatch
+var sRun=false,sBase=0,sStart=0,sT=0,laps=[],lastLap=0;
+function sNow(){return sBase+(sRun?performance.now()-sStart:0);}
+function sDraw(){$('sClk').textContent=fmtS(sNow());}
+function drawLaps(){var l=$('laps');l.innerHTML='';laps.slice().reverse().forEach(function(x,i){var r=document.createElement('div');r.className='row';r.style.gridTemplateColumns='auto 1fr auto';r.innerHTML='<b>لفّة <span class="num">'+(laps.length-i)+'</span></b><span class="num">'+fmtS(x.lap)+'</span><span class="num" style="color:var(--muted)">'+fmtS(x.total)+'</span>';l.appendChild(r);});}
+$('sGo').onclick=function(){unlock();if(sRun){sBase=sNow();sRun=false;clearInterval(sT);$('sGo').textContent='كمّل';$('sLap').disabled=true;sDraw();}else{sStart=performance.now();sRun=true;sT=setInterval(sDraw,30);$('sGo').textContent='إيقاف';$('sLap').disabled=false;}};
+$('sLap').onclick=function(){var t=sNow();laps.push({lap:t-lastLap,total:t});lastLap=t;drawLaps();};
+$('sRs').onclick=function(){sRun=false;clearInterval(sT);sBase=0;lastLap=0;laps=[];$('sGo').textContent='ابدأ';$('sLap').disabled=true;sDraw();drawLaps();};
+// countdown
+var cRun=false,cEnd=0,cRem=0,cT=0,ringT=0;
+function cSet(){var v=(parseInt($('ch').value,10)||0)*3600+(parseInt($('cm').value,10)||0)*60+(parseInt($('cs').value,10)||0);cRem=v*1000;$('cClk').textContent=fmtC(cRem);}
+['ch','cm','cs'].forEach(function(i){$(i).oninput=function(){if(!cRun){cSet();$('cGo').textContent='ابدأ';}};});
+function cDraw(){var left=cRun?Math.max(0,cEnd-Date.now()):cRem;$('cClk').textContent=fmtC(left);}
+function cFinish(){clearInterval(cT);cRun=false;cRem=0;$('cClk').textContent='00:00:00';$('done').hidden=false;$('say').textContent='انتهى العدّاد التنازلي.';beep();clearInterval(ringT);ringT=setInterval(beep,700);$('cGo').textContent='ابدأ';}
+$('cGo').onclick=function(){unlock();if(cRun){cRem=Math.max(0,cEnd-Date.now());cRun=false;clearInterval(cT);$('cGo').textContent='كمّل';cDraw();return;}
+ if(cRem<=0){cSet();}if(cRem<=0){$('say').textContent='حدد مدة أكبر من صفر.';return;}$('say').textContent='';$('done').hidden=true;clearInterval(ringT);cEnd=Date.now()+cRem;cRun=true;cT=setInterval(function(){if(Date.now()>=cEnd)cFinish();else cDraw();},100);$('cGo').textContent='إيقاف مؤقت';};
+$('cRs').onclick=function(){clearInterval(cT);clearInterval(ringT);cRun=false;$('done').hidden=true;$('say').textContent='';cSet();$('cGo').textContent='ابدأ';};
+$('cStop').onclick=function(){clearInterval(ringT);$('done').hidden=true;};
+document.addEventListener('click',unlock);
+sDraw();cSet();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

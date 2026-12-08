@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار سرعة كتابة عربي | كلمة في الدقيقة ودقة</title>
+<meta name="description" content="اختبر سرعة كتابتك بالعربي: كلمات في الدقيقة ودقة الكتابة، من غير رفع أي بيانات.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/typing-speed-ar.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.tp-target span.ok{color:var(--ok)}.tp-target span.bad{color:var(--warn);text-decoration:underline}.tp-target span.cur{background:var(--accent-soft);border-radius:4px}.tp-target span{color:var(--muted)}.tp-target span.ok{color:var(--ok)}.tp-target span.bad{color:var(--warn)}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>اختبار سرعة كتابة عربي</h1>
+  <p class="studio-sub">اكتب النص اللي قدامك بأسرع ما تقدر وبأقل أخطاء. الوقت بيبدأ مع أول حرف، والحساب كله جوه المتصفح.</p>
+
+  <section class="pane">
+    <div class="tp-card" style="margin-bottom:12px"><b>النص المطلوب</b><div id="tgt" class="tp-target" aria-live="off" style="font-size:20px;line-height:2.1"></div></div>
+<label class="tp-lbl" for="inp">اكتب هنا</label>
+<textarea id="inp" class="tp-in" rows="4" dir="rtl" autocomplete="off" spellcheck="false" placeholder="ابدأ الكتابة وهيشتغل العدّاد"></textarea>
+<div class="tp-acts"><button type="button" id="fin">إنهاء وحساب النتيجة</button><button type="button" id="again" class="ghost">نص جديد</button></div>
+<div class="tp-big">
+<div class="tp-card"><b>كلمة/دقيقة</b><span id="wpm" class="num">0</span></div>
+<div class="tp-card"><b>الدقة</b><span id="acc" class="num">100%</span></div>
+<div class="tp-card"><b>الوقت (ثانية)</b><span id="tm" class="num">0.0</span></div>
+<div class="tp-card"><b>أخطاء</b><span id="err" class="num">0</span></div>
+</div>
+<p class="tp-say" id="say" role="status"></p>
+<p class="tp-note">طريقة الحساب: الكلمة = ٥ أحرف (بالمسافات)، والسرعة = (الأحرف الصح ÷ ٥) ÷ الدقائق، والدقة = الأحرف الصح ÷ كل الأحرف المكتوبة. دي الصيغة القياسية في اختبارات الكتابة.</p>
+  </section>
+</main>
+<script>
+/* typing-speed-ar — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+var TEXTS=['القراءة غذاء العقل، ومن يقرأ كثيرا يتسع أفقه ويزداد علمه يوما بعد يوم.','العلم نور والجهل ظلام، فاطلب العلم ما دمت قادرا على الطلب.','الصبر مفتاح الفرج، ومن جد وجد ومن زرع حصد.','النيل هبة مصر، وعلى ضفافه قامت واحدة من أقدم الحضارات في التاريخ.','الوقت كالسيف إن لم تقطعه قطعك، فاغتنم كل دقيقة في ما ينفعك.'];
+var tgt=document.getElementById('tgt'),inp=document.getElementById('inp'),say=document.getElementById('say');
+var text='',t0=0,done=false,last=-1,timer=0;
+function $(i){return document.getElementById(i)}
+function render(v){var h='';for(var i=0;i<text.length;i++){var c=text[i],cls='';if(i<v.length)cls=v[i]===c?'ok':'bad';else if(i===v.length)cls='cur';h+='<span class="'+cls+'">'+(c===' '?' ':c)+'</span>';}tgt.innerHTML=h;}
+function stats(){var v=inp.value,ok=0;for(var i=0;i<v.length&&i<text.length;i++)if(v[i]===text[i])ok++;var typed=v.length,el=t0?(performance.now()-t0)/1000:0;
+ var wpm=el>0?(ok/5)/(Math.max(el,1)/60):0;var acc=typed?ok/typed*100:100;
+ $('wpm').textContent=Math.round(wpm*10)/10;$('acc').textContent=(Math.round(acc*10)/10)+'%';$('tm').textContent=el.toFixed(1);$('err').textContent=typed-ok;return {ok:ok,typed:typed,el:el,wpm:wpm,acc:acc};}
+function finish(){if(done||!t0)return;done=true;clearInterval(timer);var s=stats();inp.readOnly=true;say.textContent='النتيجة النهائية: '+(Math.round(s.wpm*10)/10)+' كلمة/دقيقة بدقة '+(Math.round(s.acc*10)/10)+'%';}
+function reset(){var n;do{n=Math.floor(Math.random()*TEXTS.length)}while(TEXTS.length>1&&TEXTS[n]===text);text=TEXTS[n];t0=0;done=false;clearInterval(timer);inp.value='';inp.readOnly=false;say.textContent='';render('');stats();inp.focus();}
+inp.addEventListener('input',function(){if(done)return;if(!t0){t0=performance.now();timer=setInterval(stats,100);}if(inp.value.length>text.length)inp.value=inp.value.slice(0,text.length);render(inp.value);stats();if(inp.value.length>=text.length)finish();});
+$('fin').onclick=function(){if(!t0){say.textContent='ابدأ الكتابة الأول.';return;}finish();};
+$('again').onclick=reset;
+window.__setText=function(t){text=t;render('');};
+reset();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

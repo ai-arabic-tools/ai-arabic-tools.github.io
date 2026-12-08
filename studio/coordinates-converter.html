@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل إحداثيات | بين العشري ودرجات دقائق ثواني</title>
+<meta name="description" content="حوّل أي إحداثي بين الصيغة العشرية وصيغة درجات دقائق ثواني وصيغة درجات ودقائق عشرية، مع فحص المدى.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/coordinates-converter.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>محوّل إحداثيات</h1>
+  <p class="studio-sub">الصيغة العشرية زي 30.0444، وصيغة الدرجات زي 30° 2′ 39.84″ شمالًا. التحويل: الدرجة + الدقائق÷60 + الثواني÷3600.</p>
+
+  <section class="pane">
+    <div class="chips2" style="margin-bottom:12px">
+      <button class="chip2 on" type="button" data-m="dd">إدخال عشري</button>
+      <button class="chip2" type="button" data-m="dms">إدخال درجات دقائق ثواني</button>
+    </div>
+    <div id="cv-dd">
+      <div class="two">
+        <div class="ctl"><label for="cv-lat">خط العرض (من -90 لـ90)</label><input type="text" id="cv-lat" dir="ltr" inputmode="decimal" value="30.0444"></div>
+        <div class="ctl"><label for="cv-lon">خط الطول (من -180 لـ180)</label><input type="text" id="cv-lon" dir="ltr" inputmode="decimal" value="31.2357"></div>
+      </div>
+    </div>
+    <div id="cv-dms" hidden>
+      <div class="two">
+        <div>
+          <label class="tp-lbl">خط العرض</label>
+          <div class="tp-grid" style="grid-template-columns:repeat(4,minmax(60px,1fr))">
+            <label>درجة<input type="text" id="cv-latd" dir="ltr" inputmode="numeric" value="30"></label>
+            <label>دقيقة<input type="text" id="cv-latm" dir="ltr" inputmode="numeric" value="2"></label>
+            <label>ثانية<input type="text" id="cv-lats" dir="ltr" inputmode="decimal" value="39.84"></label>
+            <label>اتجاه<select id="cv-latdir"><option value="N" selected>شمال N</option><option value="S">جنوب S</option></select></label>
+          </div>
+        </div>
+        <div>
+          <label class="tp-lbl">خط الطول</label>
+          <div class="tp-grid" style="grid-template-columns:repeat(4,minmax(60px,1fr))">
+            <label>درجة<input type="text" id="cv-lond" dir="ltr" inputmode="numeric" value="31"></label>
+            <label>دقيقة<input type="text" id="cv-lonm" dir="ltr" inputmode="numeric" value="14"></label>
+            <label>ثانية<input type="text" id="cv-lons" dir="ltr" inputmode="decimal" value="8.52"></label>
+            <label>اتجاه<select id="cv-londir"><option value="E" selected>شرق E</option><option value="W">غرب W</option></select></label>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn btn-primary" id="cv-go" type="button">حوّل</button></div>
+    </div>
+    <p class="err" id="cv-err" role="alert"></p>
+    <div class="tp-big">
+      <div class="tp-card"><b>عشري</b><span class="num" id="cv-o-dd">—</span></div>
+      <div class="tp-card"><b>درجات دقائق ثواني</b><span class="num" id="cv-o-dms">—</span></div>
+      <div class="tp-card"><b>درجات ودقائق عشرية</b><span class="num" id="cv-o-ddm">—</span></div>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" id="cv-copy" type="button">نسخ الإحداثي</button></div>
+    <p class="tp-say" id="cv-say" role="status"></p>
+    <p class="note">الدرجة الواحدة = 60 دقيقة، والدقيقة = 60 ثانية، يعني الدرجة = 3600 ثانية. الإشارة السالبة في الصيغة العشرية معناها جنوب أو غرب. المدى: خط العرض من -90 لـ90 وخط الطول من -180 لـ180.</p>
+  </section>
+</main>
+<script>
+/* coordinates-converter — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var lat = document.getElementById('cv-lat'), lon = document.getElementById('cv-lon'),
+      latd = document.getElementById('cv-latd'), latm = document.getElementById('cv-latm'), lats = document.getElementById('cv-lats'),
+      latdir = document.getElementById('cv-latdir'),
+      lond = document.getElementById('cv-lond'), lonm = document.getElementById('cv-lonm'), lons = document.getElementById('cv-lons'),
+      londir = document.getElementById('cv-londir'),
+      outDD = document.getElementById('cv-o-dd'), outDMS = document.getElementById('cv-o-dms'), outDDM = document.getElementById('cv-o-ddm'),
+      errEl = document.getElementById('cv-err'), say = document.getElementById('cv-say');
+  var mode = 'dd', last = '';
+
+  function num(v) { var n = Number(String(v).trim().replace(',', '.')); return isFinite(n) ? n : NaN; }
+
+  function toDMS(v) {
+    var sign = v < 0 ? -1 : 1, abs = Math.abs(v);
+    var d = Math.floor(abs);
+    var mFull = (abs - d) * 60;
+    var m = Math.floor(mFull);
+    var s = (mFull - m) * 60;
+    s = Math.round(s * 100) / 100;
+    if (s >= 60) { s -= 60; m += 1; }
+    if (m >= 60) { m -= 60; d += 1; }
+    return { sign: sign, d: d, m: m, s: s };
+  }
+
+  function fmtDMS(v, pos, neg) {
+    var t = toDMS(v);
+    var h = t.sign < 0 ? neg : pos;
+    return t.d + '° ' + t.m + '′ ' + t.s.toFixed(2) + '″ ' + h;
+  }
+  function fmtDDM(v, pos, neg) {
+    var t = toDMS(v);
+    var dec = t.m + t.s / 60;
+    var mm = Math.floor(dec), ss = (dec - mm) * 60;
+    if (ss >= 59.995) { ss = 0; mm += 1; }
+    if (mm >= 60) { mm -= 60; t.d += 1; }
+    return t.d + '° ' + (mm + ss / 60).toFixed(4) + '′ ' + (t.sign < 0 ? neg : pos);
+  }
+
+  function show(la, lo) {
+    outDD.textContent = la.toFixed(6) + ' , ' + lo.toFixed(6);
+    outDMS.textContent = fmtDMS(la, 'N', 'S') + ' , ' + fmtDMS(lo, 'E', 'W');
+    outDDM.textContent = fmtDDM(la, 'N', 'S') + ' , ' + fmtDDM(lo, 'E', 'W');
+    last = la.toFixed(6) + ',' + lo.toFixed(6);
+  }
+
+  function fromDecimal() {
+    errEl.textContent = '';
+    var la = num(lat.value), lo = num(lon.value);
+    if (isNaN(la) || isNaN(lo)) { errEl.textContent = 'اكتب رقمين للعرض والطول.'; return; }
+    if (la < -90 || la > 90) { errEl.textContent = 'خط العرض لازم يكون بين -90 و90.'; return; }
+    if (lo < -180 || lo > 180) { errEl.textContent = 'خط الطول لازم يكون بين -180 و180.'; return; }
+    show(la, lo);
+  }
+
+  function fromDMS() {
+    errEl.textContent = '';
+    var d1 = num(latd.value), m1 = num(latm.value), s1 = num(lats.value);
+    var d2 = num(lond.value), m2 = num(lonm.value), s2 = num(lons.value);
+    if ([d1, m1, s1, d2, m2, s2].some(function (x) { return isNaN(x); })) {
+      errEl.textContent = 'كل خانات الدرجات والدقائق والثواني لازم تكون أرقام.'; return;
+    }
+    if (m1 < 0 || m1 >= 60 || s1 < 0 || s1 >= 60 || m2 < 0 || m2 >= 60 || s2 < 0 || s2 >= 60) {
+      errEl.textContent = 'الدقائق والثواني لازم تكون من 0 لأقل من 60.'; return;
+    }
+    if (d1 < 0 || d1 > 90 || d2 < 0 || d2 > 180) {
+      errEl.textContent = 'الدرجات خارج المدى: العرض 0 لـ90 والطول 0 لـ180.'; return;
+    }
+    var la = (d1 + m1 / 60 + s1 / 3600) * (latdir.value === 'S' ? -1 : 1);
+    var lo = (d2 + m2 / 60 + s2 / 3600) * (londir.value === 'W' ? -1 : 1);
+    if (la > 90 || lo > 180) { errEl.textContent = 'الإحداثي الناتج خارج المدى.'; return; }
+    show(la, lo);
+    lat.value = la.toFixed(6); lon.value = lo.toFixed(6);
+  }
+
+  document.getElementById('cv-go').addEventListener('click', fromDMS);
+  document.getElementById('cv-copy').addEventListener('click', function () {
+    if (!last) { say.textContent = 'مفيش ناتج للنسخ.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(last).then(function () { say.textContent = 'اتنسخ: ' + last; },
+        function () { say.textContent = 'النسخ مش متاح، حدّد الناتج وانسخه يدويًا.'; });
+    } else { say.textContent = 'النسخ مش متاح، حدّد الناتج وانسخه يدويًا.'; }
+  });
+
+  document.querySelector('.chips2').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-m]');
+    if (!b) return;
+    mode = b.getAttribute('data-m');
+    Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('on', c === b); });
+    document.getElementById('cv-dd').hidden = mode !== 'dd';
+    document.getElementById('cv-dms').hidden = mode !== 'dms';
+    if (mode === 'dms') fromDecimal(); else fromDMS();
+  });
+
+  lat.addEventListener('input', fromDecimal);
+  lon.addEventListener('input', fromDecimal);
+  fromDecimal();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

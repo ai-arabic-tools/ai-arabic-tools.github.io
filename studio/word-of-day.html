@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة كلمة اليوم العربية | خمّن كلمة من خمس حروف</title>
+<meta name="description" content="خمّن كلمة اليوم العربية من خمس حروف في ست محاولات، والألوان بتوريك الحروف الصح.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/word-of-day.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.wd-grid{display:grid;gap:8px;max-width:360px;margin:6px auto 12px}.wd-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.wd-c{aspect-ratio:1;border:2px solid var(--line-strong);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:var(--surface-2);color:var(--ink)}.wd-c.g{background:var(--ok);border-color:var(--ok);color:var(--bg)}.wd-c.y{background:var(--warn);border-color:var(--warn);color:var(--bg)}.wd-c.x{background:var(--surface);border-color:var(--line);color:var(--muted)}.wd-kb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.wd-kb button{min-width:36px;height:42px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font:700 16px inherit;font-family:inherit;cursor:pointer}.wd-kb button.g{background:var(--ok);color:var(--bg);border-color:var(--ok)}.wd-kb button.y{background:var(--warn);color:var(--bg);border-color:var(--warn)}.wd-kb button.x{opacity:.4}.wd-kb button.wide{padding:0 12px}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>لعبة كلمة اليوم العربية</h1>
+  <p class="studio-sub">كلمة واحدة كل يوم من خمس حروف، وعندك ست محاولات. الأخضر حرف صح في مكانه، الأصفر حرف موجود في مكان تاني، والرمادي مش موجود.</p>
+
+  <section class="pane">
+    <div id="grid" class="wd-grid" dir="rtl" aria-label="لوحة التخمين"></div>
+<p class="tp-say" id="say" role="status"></p>
+<div class="tp-grid" style="grid-template-columns:1fr auto"><label>تخمينك (٥ حروف)<input id="g" type="text" maxlength="12" autocomplete="off" spellcheck="false" inputmode="text" dir="rtl"></label><button type="button" id="ok" class="btn btn-primary" style="align-self:end">خمّن</button></div>
+<div id="kb" class="wd-kb" dir="rtl"></div>
+<div class="tp-acts"><button type="button" id="share" class="ghost" hidden>نسخ النتيجة</button></div>
+<p class="tp-note">الهمزات (أ إ آ) بتتعامل كألف، والياء والألف المقصورة واحد، والتاء المربوطة والهاء واحد. اللعبة مش بتراجع إن كانت الكلمة موجودة في قاموس، أي ٥ حروف عربية مقبولة. الكلمة بتتغير كل يوم حسب تاريخ جهازك.</p>
+  </section>
+</main>
+<script>
+/* word-of-day — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+var WORDS=['مدرسة','مكتبة','حديقة','سيارة','طائرة','نافذة','مفتاح','صحراء','حاسوب','بحيرة','جزيرة','فراشة','عصفور','زرافة','دجاجة','تفاحة','طماطم','غزالة','خزانة','ستارة','سجادة','حقيبة','ملعقة','فنجان','صندوق','ميزان','مسطرة','ممحاة','مقلمة','سبورة','معلمة','طالبة','صديقة','عائلة','جريدة','رسالة','حكاية','قصيدة','ذاكرة','سعادة','صداقة','مدينة','كوبري','ميدان','مزرعة','بستان','ينبوع','سحابة','عاصفة','صاعقة','رياضة','بطولة','هندسة','حضارة','طبيعة','تجربة','معرفة','خريطة','بوابة','مصباح','ثلاجة','غسالة','مروحة','مكنسة','زجاجة','سفينة','دراجة','محفظة'];
+var MAX=6,L=5,K='wotd.v1';
+function $(i){return document.getElementById(i)}
+function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');}
+function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function dayIdx(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
+var answer=WORDS[dayIdx()%WORDS.length],ans=norm(answer);
+var S={day:dayKey(),w:answer,guesses:[],over:false};
+try{var o=JSON.parse(localStorage.getItem(K));if(o&&o.day===S.day&&o.w===answer)S=o;}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}}
+function score(g){var r=[0,0,0,0,0],cnt={},i;for(i=0;i<L;i++)if(g[i]===ans[i])r[i]=2;else cnt[ans[i]]=(cnt[ans[i]]||0)+1;
+ for(i=0;i<L;i++)if(r[i]!==2&&cnt[g[i]]>0){r[i]=1;cnt[g[i]]--;}return r;}
+var CL=['x','y','g'];
+function draw(){var gr=$('grid');gr.innerHTML='';var keys={};
+ for(var r=0;r<MAX;r++){var row=document.createElement('div');row.className='wd-row';var g=S.guesses[r],sc=g?score(g):null;
+  for(var i=0;i<L;i++){var c=document.createElement('div');c.className='wd-c'+(g?' '+CL[sc[i]]:'');c.textContent=g?g[i]:'';row.appendChild(c);if(g){var k=g[i];if(keys[k]===undefined||sc[i]>keys[k])keys[k]=sc[i];}}
+  gr.appendChild(row);}
+ var kb=$('kb');kb.innerHTML='';'ضصثقفغعهخحجد شسيبلاتنمكط ئءؤرىةوزظذ'.split('').forEach(function(ch){if(ch===' ')return;var n=norm(ch);if(n!==ch&&'أإآىةؤئ'.indexOf(ch)>=0&&ch!=='ء')return;var b=document.createElement('button');b.type='button';b.textContent=ch;if(keys[ch]!==undefined)b.className=CL[keys[ch]];b.onclick=function(){var v=$('g');if(norm(v.value).length<L)v.value+=ch;v.focus();};kb.appendChild(b);});
+ var bk=document.createElement('button');bk.type='button';bk.className='wide';bk.textContent='مسح حرف';bk.onclick=function(){var v=$('g');v.value=v.value.slice(0,-1);};kb.appendChild(bk);
+ var done=S.over;$('g').disabled=done;$('ok').disabled=done;$('share').hidden=!done;}
+function msg(t){$('say').textContent=t;}
+function submit(){if(S.over)return;var g=norm($('g').value.trim());
+ if(!/^[\u0621-\u063A\u0641-\u064A]+$/.test(g)){msg('اكتب حروف عربية بس.');return;}
+ if(g.length!==L){msg('الكلمة لازم تبقى '+L+' حروف.');return;}
+ S.guesses.push(g);$('g').value='';
+ if(g===ans){S.over=true;msg('برافو! الكلمة هي «'+answer+'» وعرفتها في '+S.guesses.length+' من '+MAX+'.');}
+ else if(S.guesses.length>=MAX){S.over=true;msg('خلصت المحاولات. الكلمة كانت «'+answer+'».');}
+ else msg('باقي '+(MAX-S.guesses.length)+' محاولات.');
+ save();draw();}
+$('ok').onclick=submit;$('g').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
+$('share').onclick=function(){var t='كلمة اليوم '+S.guesses.length+'/'+MAX+'\n'+S.guesses.map(function(g){return score(g).map(function(x){return ['⬜','🟨','🟩'][x]}).join('')}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg('اتنسخت النتيجة.')},function(){});};
+if(S.over)msg(S.guesses[S.guesses.length-1]===ans?'حليتها النهارده. ارجع بكرة لكلمة جديدة.':'الكلمة كانت «'+answer+'». ارجع بكرة.');
+window.__t={words:WORDS,norm:norm,ans:function(){return answer},setAns:function(w){answer=w;ans=norm(w);S={day:dayKey(),w:w,guesses:[],over:false};draw();}};
+draw();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

@@ -295,7 +295,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 1424, BAR_TEXT = 'ابحث في 1424 أداة…';
+  var TOOLS_TOTAL = 1444, BAR_TEXT = 'ابحث في 1444 أداة…';
 
   function N(s){
     return (s || '').toString()

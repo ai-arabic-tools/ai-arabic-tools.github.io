@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد بايو بقوالب | بايوهات جاهزة لإنستغرام وX</title>
+<meta name="description" content="اكتب مهنتك واهتماماتك واطلع ستة بايوهات جاهزة، كل واحد بعدّاد حروف مقابل حد إنستغرام 150 وX 160.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/bio-templates.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد بايو بقوالب</h1>
+  <p class="studio-sub">بايوهات قصيرة جاهزة للنسخ. حد البايو في إنستغرام 150 حرف، وفي X 160 حرف، والعدّاد جانب كل قالب بيوريك الباقي.</p>
+
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="bt-prof">مهنتك أو تخصصك</label><input type="text" id="bt-prof" value="مصمم جرافيك" placeholder="مثال: مصمم جرافيك"></div>
+      <div class="ctl"><label for="bt-name">اسمك (اختياري)</label><input type="text" id="bt-name" placeholder="مثال: أسامة"></div>
+    </div>
+    <div class="ctl">
+      <label for="bt-int">اهتماماتك (فاصلة بين كل واحد)</label>
+      <input type="text" id="bt-int" value="تصوير، قهوة، خط عربي">
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="bt-go" type="button">توليد البايوهات</button>
+    </div>
+    <p class="tp-say" id="bt-say" role="status"></p>
+    <div class="rows" id="bt-out"></div>
+    <p class="note">الحدود من صفحات المساعدة الرسمية: إنستغرام 150 حرف للبايو، وX 160 حرف. الأرقام دي بتتحسب بعدد الحروف اللي بتشوفها، والإيموجي في العدّاد الرسمي لبعض المنصات بيتحسب أكتر من واحد.</p>
+  </section>
+</main>
+<script>
+/* bio-templates — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var prof = document.getElementById('bt-prof'),
+      nameIn = document.getElementById('bt-name'),
+      ints = document.getElementById('bt-int'),
+      outBox = document.getElementById('bt-out'),
+      say = document.getElementById('bt-say');
+
+  var IG = 150, X = 160;
+
+  var TPL = [
+    '{p} — {i1} و{i2}. بشارك شغل جديد كل أسبوع.\nللتعاون: رسالة خاصة',
+    '{n}{p}. بكتب عن {i1} وأشرح {i2} بطريقة بسيطة.',
+    '{p} | {i1} • {i2}\nبحوّل الاهتمام لشغل تشوفه.',
+    'بساعد الناس تفهم {i1} من غير تعقيد.\n{p}، وبحب {i2}.',
+    '{p}\nالملف: {i1}، {i2}، وشغل على الطلب.',
+    '{p} • {i1}\nكل أسبوع فكرة واحدة تنفعك في {i2}.'
+  ];
+
+  function fill(t, d) {
+    return t.replace(/\{p\}/g, d.p).replace(/\{n\}/g, d.n)
+            .replace(/\{i1\}/g, d.i1).replace(/\{i2\}/g, d.i2);
+  }
+
+  function build() {
+    var p = prof.value.trim(), n = nameIn.value.trim();
+    var parts = ints.value.split(/[،,]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!p) { say.textContent = 'اكتب مهنتك الأول.'; outBox.innerHTML = ''; return; }
+    var i1 = parts[0] || 'شغلي', i2 = parts[1] || 'التصميم';
+    var d = { p: p, n: n ? n + '، ' : '', i1: i1, i2: i2 };
+    outBox.innerHTML = '';
+    for (var k = 0; k < TPL.length; k++) {
+      var txt = fill(TPL[k], d);
+      var len = Array.from(txt).length;
+      var row = document.createElement('div');
+      row.className = 'row';
+      var body = document.createElement('div');
+      var pre = document.createElement('div');
+      pre.className = 'name';
+      pre.style.whiteSpace = 'pre-wrap';
+      pre.textContent = txt;
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = 'إنستغرام: ' + len + '/' + IG + (len <= IG ? ' ✓' : ' أطول من الحد') +
+                          ' • X: ' + len + '/' + X + (len <= X ? ' ✓' : ' أطول من الحد');
+      body.appendChild(pre); body.appendChild(meta);
+      var btn = document.createElement('button');
+      btn.className = 'btn btn-ghost btn-sm rowbtn';
+      btn.type = 'button';
+      btn.textContent = 'نسخ';
+      (function (t) {
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(function () { say.textContent = 'اتنسخ.'; },
+              function () { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; });
+          } else { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; }
+        });
+      })(txt);
+      row.appendChild(btn); row.appendChild(body);
+      outBox.appendChild(row);
+    }
+    say.textContent = 'جاهز ' + TPL.length + ' قوالب. عدّل فيهم زي ما تحب.';
+  }
+
+  document.getElementById('bt-go').addEventListener('click', build);
+  build();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
