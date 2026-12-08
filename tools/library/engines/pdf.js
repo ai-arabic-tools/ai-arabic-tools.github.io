@@ -210,6 +210,7 @@
       SEL('pos', 'المكان', [['bc', 'تحت في النص'], ['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tc', 'فوق في النص']], 'bc'), NUM('size', 'حجم الخط', 10, 4, 40)],
     run: function (v) {
       var L = lib();
+      if (!String(v.header || '').trim() && !String(v.footer || '').trim()) return { error: 'اكتب نص الهيدر أو الفوتر الأول.' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
@@ -281,6 +282,7 @@
     fields: [PDF('file', 'ملف PDF'), TXT('title', 'العنوان', ''), TXT('author', 'المؤلف', ''), TXT('subject', 'الموضوع', ''), TXT('keywords', 'كلمات مفتاحية', '')],
     run: function (v) {
       var L = lib();
+      if (!String(v.title || '').trim() && !String(v.author || '').trim() && !String(v.subject || '').trim() && !String(v.keywords || '').trim()) return { error: 'اكتب قيمة واحدة على الأقل (العنوان مثلًا).' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           if (v.title) doc.setTitle(v.title);
@@ -346,6 +348,7 @@
     fields: [PDF('file', 'ملف PDF'), NUM('top', 'من فوق (نقطة)', 0, 0), NUM('right', 'من اليمين', 0, 0), NUM('bottom', 'من تحت', 0, 0), NUM('left', 'من الشمال', 0, 0)],
     run: function (v) {
       var L = lib();
+      if (!(Number(v.top) || 0) && !(Number(v.bottom) || 0) && !(Number(v.left) || 0) && !(Number(v.right) || 0)) return { error: 'حدّد هامش واحد على الأقل (مثال: ٢٠ نقطة من كل ناحية).' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           doc.getPages().forEach(function (p) {
@@ -398,6 +401,7 @@
     fields: [PDF('file', 'ملف PDF'), TXT('header', 'نص فوق', ''), TXT('footer', 'نص تحت', ''), NUM('size', 'حجم الخط', 9, 4, 30)],
     run: function (v) {
       var L = lib();
+      if (!String(v.header || '').trim() && !String(v.footer || '').trim()) return { error: 'اكتب نص الهيدر أو الفوتر الأول.' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {

@@ -180,7 +180,7 @@
           return chain.then(function () {
             return f.arrayBuffer().then(function (buf) {
               var bytes = new Uint8Array(buf);
-              var isPng = /png/i.test(f.type || '') || /\.png$/i.test(f.name || '');
+              var isPng = (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) || /png/i.test(f.type || '') || /\.png$/i.test(f.name || '');
               var embed = isPng ? doc.embedPng(bytes) : doc.embedJpg(bytes);
               return embed.then(function (img) {
                 var m = Number(v.margin) || 0;
