@@ -33,13 +33,6 @@ _studio_html = io.open('studio/index.html', encoding='utf-8').read()
 for _m in re.finditer(r'<a class="tile" href="([a-z0-9-]+)[.]html"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', _studio_html):
     _studio_desc[_m.group(1)] = _m.group(3).strip()
 
-for m in re.finditer(r'<a class="jpill[^"]*" href="(studio/#[a-z0-9-]+)">(?:<span class="jd"></span>)?([^<]+)</a>', html):
-    _slug = m.group(1).split('#')[-1]
-    items.append({'t': m.group(2).strip(), 'u': m.group(1), 'k': 'أداة استوديو',
-                  'c': 'studio', 'd': _studio_desc.get(_slug, ''),
-                  'id': _slug,
-                  's': m.group(2).strip() + ' أداة داخل الصفحة studio'})
-
 # أدوات الاستوديو من صفحة الاستوديو نفسها
 studio = io.open('studio/index.html', encoding='utf-8').read()
 for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
@@ -100,9 +93,18 @@ try:
 except Exception as e:
     print('warn: library', e)
 
+def dedupe_key(it):
+    """مفتاح واحد لكل أداة: نفس الاسم = صف واحد، حتى لو الاستوديو والمكتبة عندهم نسختين.
+    البوتات منفصلة عن الأدوات لأنها صفحات مختلفة."""
+    k = it.get('k') or ''
+    if k == 'بوت تيليجرام':
+        return 'bot:' + (it.get('id') or it.get('t') or '')
+    name = re.sub(r'\s+', ' ', (it.get('t') or '')).strip()
+    return 'tool:' + name
+
 seen, out = set(), []
 for it in items:
-    key = (it['t'], it['u'])
+    key = dedupe_key(it)
     if not it['t'] or key in seen:
         continue
     seen.add(key)
