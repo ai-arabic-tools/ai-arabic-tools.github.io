@@ -9510,5 +9510,7 @@
 "＋ فتح PDF": "＋ Abrir PDF",
 "＋ فتح صورة": "＋ Abrir imagen",
 "＋ نص": "＋ Texto",
-"كود مفتوح المصدر للمطورين": "Código abierto para desarrolladores"
+"كود مفتوح المصدر للمطورين": "Código abierto para desarrolladores",
+"الكود على GitHub ↗": "Código en GitHub ↗",
+"للمطورين: الكود بيتشغّل على جهازك، مش خدمة جاهزة تفتحها في المتصفح.": "Para desarrolladores: el código se ejecuta en tu equipo, no es un servicio listo para abrir en el navegador."
 }
