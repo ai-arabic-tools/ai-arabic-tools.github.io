@@ -137,7 +137,7 @@ h1{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}
     var h = '<h2 style="font-size:18px;margin:22px 0 10px">أنسب ' + out.length + ' أدوات لمهمتك</h2><div style="display:grid;gap:10px">';
     out.forEach(function(o){
       var tl = o.tl;
-      h += '<div class="card" style="display:flex;gap:12px;align-items:center;margin:0">'
+      h += '<div class="rrow" style="display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px">'
         + '<div style="flex:0 0 auto">' + (tl.ic ? '<img class="ci" src="' + (tl.u.indexOf('studio/')===0?'':'') + 'assets/tool-icons/' + tl.u.split('/').pop().replace('.html','') + '.webp" alt="" width="34" height="34" loading="lazy" decoding="async" style="width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff;padding:3px">' : '') + '</div>'
         + '<div style="flex:1 1 auto;min-width:0"><b style="display:block">' + tl.n + '</b><small style="color:var(--muted)">' + (tl.d||'') + '</small></div>'
         + '<a class="btn" href="' + tl.u + '">افتح</a></div>';
