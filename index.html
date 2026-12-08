@@ -795,6 +795,8 @@ Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json
     if (state.ar !== 'all') p.set('ar', state.ar);
     const th = new URLSearchParams(location.search).get('theme');
     if (th) p.set('theme', th);
+    const lg = new URLSearchParams(location.search).get('lang');
+    if (lg) p.set('lang', lg);
     const qs = p.toString();
     const next = location.pathname + (qs ? '?' + qs : '');
     if (location.pathname + location.search !== next){
@@ -936,5 +938,6 @@ Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json
 document.getElementById("salawat-close").onclick=function(){s.classList.add("hide")};
 setTimeout(function(){s.classList.add("hide")},12000);})();
 </script>
+<script src="i18n.js?v=1" defer></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
     { code: 'ar', name: 'العربية', dir: 'rtl' },
     { code: 'en', name: 'English', dir: 'ltr' },
     { code: 'es', name: 'Español', dir: 'ltr' },
-    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
     { code: 'ru', name: 'Русский', dir: 'ltr' },
+    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
     { code: 'fr', name: 'Français', dir: 'ltr' },
     { code: 'nl', name: 'Nederlands', dir: 'ltr' },
     { code: 'de', name: 'Deutsch', dir: 'ltr' }
@@ -105,7 +105,7 @@
       if (ar.attr === '__text') ar.el.textContent = (typeof av === 'string') ? av : ar.orig;
       else ar.el.setAttribute(ar.attr, (typeof av === 'string') ? av : ar.orig);
     }
-    showMiss(current, miss);
+    /* شريط «ناقص X مفتاح» داخلي بس — مش بيظهر للزائر */
   }
 
   function showMiss(code, n) {
