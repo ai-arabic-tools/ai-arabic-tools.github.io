@@ -100,7 +100,7 @@
     <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
   </footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="../theme.js?v=36" defer></script>
 <script src="studio.js?v=2"></script>
 <script>
@@ -108,9 +108,10 @@
   var S = window.Studio;
   var tab = 'text';
   var canvas = document.getElementById('qr');
+  var box = document.querySelector('.qrbox');
   var msg = document.getElementById('msg');
   var pngBtn = document.getElementById('png'), svgBtn = document.getElementById('svg');
-  var lastText = '';
+  var lastText = '', svgStr = '';
 
   document.querySelectorAll('#tabs .chip2').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -139,29 +140,57 @@
   var timer = null;
   function schedule() { clearTimeout(timer); timer = setTimeout(build, 220); }
 
-  async function build() {
+  function build() {
     var text = payload();
     lastText = text;
+    svgStr = '';
     if (!text) {
-      var ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      box.hidden = true;
       pngBtn.disabled = true; svgBtn.disabled = true;
       S.say(msg, '');
       return;
     }
-    if (!window.QRCode) { S.say(msg, 'مكتبة QR مش متحمّلة — حدّث الصفحة.'); return; }
-    var size = parseInt(document.getElementById('size').value, 10);
+    if (typeof qrcode !== 'function') { S.say(msg, 'مكتبة QR مش متحمّلة — حدّث الصفحة.'); return; }
+    box.hidden = false;
     try {
-      await QRCode.toCanvas(canvas, text, {
-        width: size, margin: 2,
-        errorCorrectionLevel: document.getElementById('ecc').value,
-        color: { dark: '#000000ff', light: '#ffffffff' }
-      });
+      if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      }
+      var size = parseInt(document.getElementById('size').value, 10);
+      var qr = qrcode(0, document.getElementById('ecc').value);
+      qr.addData(text);
+      qr.make();
+
+      var n = qr.getModuleCount();
+      var margin = 4;
+      var cell = Math.max(1, Math.floor(size / (n + margin * 2)));
+      var total = cell * (n + margin * 2);
+      canvas.width = total;
+      canvas.height = total;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, total, total);
+      ctx.fillStyle = '#000000';
+      var path = '';
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+            path += 'M' + ((c + margin) * cell) + ' ' + ((r + margin) * cell) + 'h' + cell + 'v' + cell + 'h-' + cell + 'z';
+          }
+        }
+      }
+      svgStr = '<svg xmlns="http://www.w3.org/2000/svg" width="' + total + '" height="' + total +
+        '" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">' +
+        '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+        '<path d="' + path + '" fill="#000000"/></svg>';
+
       pngBtn.disabled = false; svgBtn.disabled = false;
-      S.say(msg, 'جاهز — ' + text.length + ' حرف في الكود.', true);
+      S.say(msg, 'جاهز — ' + n + '×' + n + ' وحدة، ' + text.length + ' حرف في الكود.', true);
     } catch (err) {
-      S.say(msg, 'النص طويل أوي على كود QR. جرّب نص أقصر أو مستوى تصحيح أقل.');
+      box.hidden = true;
       pngBtn.disabled = true; svgBtn.disabled = true;
+      S.say(msg, 'النص طويل أوي على كود QR. جرّب نص أقصر أو مستوى تصحيح أقل.');
     }
   }
 
@@ -172,19 +201,12 @@
   });
 
   pngBtn.addEventListener('click', function () {
-    canvas.toBlob(function (b) {
-      if (b) S.download(b, 'qr-code.png');
-    }, 'image/png');
+    canvas.toBlob(function (b) { if (b) S.download(b, 'qr-code.png'); }, 'image/png');
   });
 
-  svgBtn.addEventListener('click', async function () {
-    if (!lastText) return;
-    var svg = await QRCode.toString(lastText, {
-      type: 'svg', margin: 2,
-      errorCorrectionLevel: document.getElementById('ecc').value,
-      color: { dark: '#000000ff', light: '#ffffffff' }
-    });
-    S.download(new Blob([svg], { type: 'image/svg+xml' }), 'qr-code.svg');
+  svgBtn.addEventListener('click', function () {
+    if (!svgStr) return;
+    S.download(new Blob([svgStr], { type: 'image/svg+xml' }), 'qr-code.svg');
   });
 
   document.getElementById('txt').value = 'https://ai-arabic-tools.github.io';
