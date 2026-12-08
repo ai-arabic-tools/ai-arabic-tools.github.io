@@ -65,7 +65,7 @@
 /* ---------- لوحة الأدوات ---------- */
 .wb-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
   box-shadow:var(--sh-2);overflow:hidden;min-width:0;display:flex;flex-direction:column;
-  max-height:calc(var(--wb-stage-h) + 116px)}
+  max-height:calc(var(--wb-stage-h) + 156px)}
 .wb-tabs{flex:0 0 auto;display:flex;gap:4px;padding:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--surface-2)}
 .wb-tabs::-webkit-scrollbar{display:none}
 .wb-tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--muted);
@@ -190,7 +190,7 @@
 .wb-anno-num{position:absolute;font-weight:700;pointer-events:none;white-space:nowrap;direction:rtl}
 .wb-drawlayer{position:absolute;inset:0;cursor:crosshair;touch-action:none;background:rgba(198,242,78,.05)}
 .wb-pad{border:1px solid var(--line-strong);border-radius:var(--r-sm);background:#fff;touch-action:none;
-  width:100%;height:150px;display:block;cursor:crosshair}
+  width:100%;height:126px;display:block;cursor:crosshair}
 .wb-siglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wb-sigchip{position:relative;width:78px;height:44px;border-radius:8px;border:1px solid var(--line);
   background:#fff;padding:2px;cursor:pointer}
