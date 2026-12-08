@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css?v=38">
-<link rel="stylesheet" href="studio.css?v=7">
+<link rel="stylesheet" href="studio.css?v=8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 </head>
@@ -84,7 +84,7 @@
 
   function show(slug,push){
     var t=tools[slug]; if(!t)return false;
-    if(frame.getAttribute('data-slug')!==slug){frame.src=t.file;frame.setAttribute('data-slug',slug);}
+    if(frame.getAttribute('data-slug')!==slug){frame.src=t.file+'?embed=1';frame.setAttribute('data-slug',slug);}
     frame.title=t.name; nameEl.textContent=t.name;
     pane.hidden=true; panel.hidden=false;
     if(push){var h='#'+slug; if(location.hash!==h)history.pushState({slug:slug},'',h);}
@@ -110,7 +110,7 @@
       var d=frame.contentDocument;
       if(!d||!d.head)return;
       var st=d.createElement('style');
-      st.textContent='.sitenav,footer.foot{display:none!important}';
+      st.textContent='.sitenav,footer.foot,h1,.studio-sub{display:none!important}html,body{background:transparent!important}';
       d.head.appendChild(st);
     }catch(e){}
   });
