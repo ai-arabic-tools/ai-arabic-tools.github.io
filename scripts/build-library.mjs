@@ -74,7 +74,9 @@ const registry = {
   tools: passed.map(t => ({
     slug: t.slug, name_ar: t.name, cat: t.cat, cat_label: CATS[t.cat],
     desc: t.desc, kw: t.kw, page: 'tools/library/' + t.slug + '.html',
-    engine: t.engine, tests: t.tests_n
+    engine: t.engine, tests: t.tests_n,
+    /* مفاتيح توافق جاهزة لأي سكربت بحث: name / url / cats */
+    name: t.name, url: 'tools/library/' + t.slug + '.html', cats: t.cat
   })).sort((a, b) => catOrder.indexOf(a.cat) - catOrder.indexOf(b.cat) || a.slug.localeCompare(b.slug))
 };
 fs.mkdirSync(path.join(ROOT, 'preview/data'), { recursive: true });

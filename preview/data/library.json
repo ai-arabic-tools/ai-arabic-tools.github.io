@@ -1,11 +1,11 @@
 {
  "generated": "2026-12-08",
- "total": 104,
+ "total": 131,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 38
+   "n": 65
   },
   {
    "slug": "text",
@@ -33,7 +33,24 @@
    "kw": "ascii تحويل أرقام",
    "page": "tools/library/ascii-converter.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "نص ⇄ ASCII",
+   "url": "tools/library/ascii-converter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "ascii-table",
+   "name_ar": "جدول ASCII",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "كل حروف ASCII مع العشري والهيكس والثماني والثنائي.",
+   "kw": "ascii جدول حروف اكواد",
+   "page": "tools/library/ascii-table.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "جدول ASCII",
+   "url": "tools/library/ascii-table.html",
+   "cats": "developer"
   },
   {
    "slug": "base32-encoder",
@@ -44,7 +61,10 @@
    "kw": "base32 totp ترميز فك",
    "page": "tools/library/base32-encoder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "Base32 ترميز وفك",
+   "url": "tools/library/base32-encoder.html",
+   "cats": "developer"
   },
   {
    "slug": "base64",
@@ -55,7 +75,10 @@
    "kw": "base64 ترميز encode",
    "page": "tools/library/base64.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "ترميز Base64",
+   "url": "tools/library/base64.html",
+   "cats": "developer"
   },
   {
    "slug": "base64-decode",
@@ -66,7 +89,10 @@
    "kw": "base64 فك decode",
    "page": "tools/library/base64-decode.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك Base64",
+   "url": "tools/library/base64-decode.html",
+   "cats": "developer"
   },
   {
    "slug": "binary-converter",
@@ -77,7 +103,94 @@
    "kw": "binary ثنائي تحويل",
    "page": "tools/library/binary-converter.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "نص ⇄ ثنائي",
+   "url": "tools/library/binary-converter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "chmod-calculator",
+   "name_ar": "حاسبة chmod",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "صلاحيات الملفات: مربعات اختيار ورقم ثماني وumask.",
+   "kw": "chmod صلاحيات لينكس octal",
+   "page": "tools/library/chmod-calculator.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "حاسبة chmod",
+   "url": "tools/library/chmod-calculator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "code-point-converter",
+   "name_ar": "نقاط كود Unicode",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يحوّل النص لصيغة U+0041 أو العكس.",
+   "kw": "unicode code point تحويل",
+   "page": "tools/library/code-point-converter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "نقاط كود Unicode",
+   "url": "tools/library/code-point-converter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "conventional-commit",
+   "name_ar": "رسالة كوميت منظمة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يبني رسالة كوميت بمعيار Conventional Commits مع النطاق والتغيير الكاسر.",
+   "kw": "commit كوميت git رسالة",
+   "page": "tools/library/conventional-commit.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "رسالة كوميت منظمة",
+   "url": "tools/library/conventional-commit.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "cron-helper",
+   "name_ar": "شرح تعبير Cron",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يشرح تعبير cron ويحسب المواعيد الجاية.",
+   "kw": "cron جدولة تعبير شرح",
+   "page": "tools/library/cron-helper.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "شرح تعبير Cron",
+   "url": "tools/library/cron-helper.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-formatter",
+   "name_ar": "تنسيق CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يرتّب قواعد CSS وmedia queries بمسافات بادئة.",
+   "kw": "css تنسيق beautify",
+   "page": "tools/library/css-formatter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "تنسيق CSS",
+   "url": "tools/library/css-formatter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-minifier",
+   "name_ar": "ضغط CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يشيل التعليقات والمسافات من CSS من غير ما يبوّظ النصوص.",
+   "kw": "css ضغط minify",
+   "page": "tools/library/css-minifier.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "ضغط CSS",
+   "url": "tools/library/css-minifier.html",
+   "cats": "developer"
   },
   {
    "slug": "csv-to-sql",
@@ -88,7 +201,80 @@
    "kw": "csv sql insert تحويل",
    "page": "tools/library/csv-to-sql.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "CSV ← SQL",
+   "url": "tools/library/csv-to-sql.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "curl-generator",
+   "name_ar": "مولّد أوامر cURL",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يبني أمر cURL من الطريقة والرابط والهيدرز والجسم.",
+   "kw": "curl امر http طلب",
+   "page": "tools/library/curl-generator.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "مولّد أوامر cURL",
+   "url": "tools/library/curl-generator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "diff-checker",
+   "name_ar": "مقارنة نصين",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يقارن نصين سطر بسطر ويوضّح اللي اتضاف واتشال.",
+   "kw": "diff مقارنة نص اختلاف",
+   "page": "tools/library/diff-checker.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "مقارنة نصين",
+   "url": "tools/library/diff-checker.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "git-branch-name",
+   "name_ar": "اسم فرع Git",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يطلع اسم فرع نضيف من رقم التذكرة والوصف.",
+   "kw": "git branch فرع اسم تذكرة",
+   "page": "tools/library/git-branch-name.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "اسم فرع Git",
+   "url": "tools/library/git-branch-name.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "github-url-parser",
+   "name_ar": "تفكيك رابط GitHub",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يطلّع المالك والريبو والفرع والمسار وروابط raw وclone وzip.",
+   "kw": "github رابط ريبو clone raw",
+   "page": "tools/library/github-url-parser.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "تفكيك رابط GitHub",
+   "url": "tools/library/github-url-parser.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "gitignore-generator",
+   "name_ar": "مولّد .gitignore",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يجمّع قوالب .gitignore لـNode وPython وGo وRust وIDE وأنظمة التشغيل.",
+   "kw": "gitignore قوالب node python",
+   "page": "tools/library/gitignore-generator.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "مولّد .gitignore",
+   "url": "tools/library/gitignore-generator.html",
+   "cats": "developer"
   },
   {
    "slug": "hash-generator",
@@ -99,7 +285,10 @@
    "kw": "hash sha256 sha1 تشفير بصمة",
    "page": "tools/library/hash-generator.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "توليد Hash",
+   "url": "tools/library/hash-generator.html",
+   "cats": "developer"
   },
   {
    "slug": "hex-decoder",
@@ -110,7 +299,10 @@
    "kw": "hex decode فك سداسي",
    "page": "tools/library/hex-decoder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك Hex",
+   "url": "tools/library/hex-decoder.html",
+   "cats": "developer"
   },
   {
    "slug": "hex-encoder",
@@ -121,7 +313,10 @@
    "kw": "hex ترميز سداسي",
    "page": "tools/library/hex-encoder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ترميز Hex",
+   "url": "tools/library/hex-encoder.html",
+   "cats": "developer"
   },
   {
    "slug": "html-decode",
@@ -132,7 +327,10 @@
    "kw": "html decode فك entities",
    "page": "tools/library/html-decode.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "فك ترميز HTML",
+   "url": "tools/library/html-decode.html",
+   "cats": "developer"
   },
   {
    "slug": "html-entities",
@@ -143,7 +341,66 @@
    "kw": "html entities escape ترميز",
    "page": "tools/library/html-entities.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ترميز HTML",
+   "url": "tools/library/html-entities.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-formatter",
+   "name_ar": "تنسيق HTML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يرتّب وسوم HTML بمسافات بادئة مفهومة.",
+   "kw": "html تنسيق beautify",
+   "page": "tools/library/html-formatter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "تنسيق HTML",
+   "url": "tools/library/html-formatter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-minifier",
+   "name_ar": "ضغط HTML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يشيل التعليقات والمسافات الزيادة من HTML.",
+   "kw": "html ضغط minify",
+   "page": "tools/library/html-minifier.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "ضغط HTML",
+   "url": "tools/library/html-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "http-status",
+   "name_ar": "أكواد HTTP",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "كل أكواد حالة HTTP بمعناها واستخدامها.",
+   "kw": "http status اكواد 404 500",
+   "page": "tools/library/http-status.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "أكواد HTTP",
+   "url": "tools/library/http-status.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "ip-converter",
+   "name_ar": "محوّل عناوين IP",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "IPv4 كرقم عشري وهيكس وثنائي وIPv6 mapped.",
+   "kw": "ip تحويل ipv4 hex ثنائي",
+   "page": "tools/library/ip-converter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "محوّل عناوين IP",
+   "url": "tools/library/ip-converter.html",
+   "cats": "developer"
   },
   {
    "slug": "json-escape",
@@ -154,7 +411,10 @@
    "kw": "json escape string literal نص",
    "page": "tools/library/json-escape.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تحويل نص لـJSON String",
+   "url": "tools/library/json-escape.html",
+   "cats": "developer"
   },
   {
    "slug": "json-flatten",
@@ -165,7 +425,10 @@
    "kw": "تسطيح json flatten dot path",
    "page": "tools/library/json-flatten.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تسطيح JSON",
+   "url": "tools/library/json-flatten.html",
+   "cats": "developer"
   },
   {
    "slug": "json-minifier",
@@ -176,7 +439,24 @@
    "kw": "تصغير json minify ضغط",
    "page": "tools/library/json-minifier.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تصغير JSON",
+   "url": "tools/library/json-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "json-path",
+   "name_ar": "مسارات JSON",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يسحب قيمة من JSON بمسار زي $.store.book[0].title أو * لكل العناصر.",
+   "kw": "jsonpath مسار سحب قيمة",
+   "page": "tools/library/json-path.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "مسارات JSON",
+   "url": "tools/library/json-path.html",
+   "cats": "developer"
   },
   {
    "slug": "json-sort-keys",
@@ -187,7 +467,10 @@
    "kw": "ترتيب مفاتيح json sort keys",
    "page": "tools/library/json-sort-keys.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ترتيب مفاتيح JSON",
+   "url": "tools/library/json-sort-keys.html",
+   "cats": "developer"
   },
   {
    "slug": "json-to-sql",
@@ -198,7 +481,10 @@
    "kw": "sql insert json تحويل قاعدة بيانات",
    "page": "tools/library/json-to-sql.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "JSON ← SQL INSERT",
+   "url": "tools/library/json-to-sql.html",
+   "cats": "developer"
   },
   {
    "slug": "json-to-typescript",
@@ -209,7 +495,10 @@
    "kw": "typescript interface توليد json",
    "page": "tools/library/json-to-typescript.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "JSON ← TypeScript",
+   "url": "tools/library/json-to-typescript.html",
+   "cats": "developer"
   },
   {
    "slug": "json-unescape",
@@ -220,7 +509,10 @@
    "kw": "json unescape string فك",
    "page": "tools/library/json-unescape.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك JSON String",
+   "url": "tools/library/json-unescape.html",
+   "cats": "developer"
   },
   {
    "slug": "json-unflatten",
@@ -231,7 +523,10 @@
    "kw": "فك تسطيح json unflatten nested",
    "page": "tools/library/json-unflatten.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك تسطيح JSON",
+   "url": "tools/library/json-unflatten.html",
+   "cats": "developer"
   },
   {
    "slug": "jwt-decoder",
@@ -242,7 +537,38 @@
    "kw": "jwt decode توكن فك",
    "page": "tools/library/jwt-decoder.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك JWT",
+   "url": "tools/library/jwt-decoder.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "mime-lookup",
+   "name_ar": "أنواع MIME",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "تلاقي نوع MIME من امتداد الملف أو العكس.",
+   "kw": "mime type امتداد ملف",
+   "page": "tools/library/mime-lookup.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "أنواع MIME",
+   "url": "tools/library/mime-lookup.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "mock-json",
+   "name_ar": "بيانات تجريبية JSON",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد صفوف JSON وهمية (اسم، إيميل، عمر، مدينة) للاختبار.",
+   "kw": "mock بيانات تجريبية faker json",
+   "page": "tools/library/mock-json.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "بيانات تجريبية JSON",
+   "url": "tools/library/mock-json.html",
+   "cats": "developer"
   },
   {
    "slug": "morse-code",
@@ -253,7 +579,10 @@
    "kw": "morse مورس تحويل",
    "page": "tools/library/morse-code.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "شفرة مورس",
+   "url": "tools/library/morse-code.html",
+   "cats": "developer"
   },
   {
    "slug": "nanoid-generator",
@@ -264,7 +593,10 @@
    "kw": "nanoid توليد معرّف قصير",
    "page": "tools/library/nanoid-generator.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "مولّد Nano ID",
+   "url": "tools/library/nanoid-generator.html",
+   "cats": "developer"
   },
   {
    "slug": "query-string-builder",
@@ -275,7 +607,10 @@
    "kw": "query string builder استعلام",
    "page": "tools/library/query-string-builder.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "بناء Query String",
+   "url": "tools/library/query-string-builder.html",
+   "cats": "developer"
   },
   {
    "slug": "query-string-parser",
@@ -286,7 +621,10 @@
    "kw": "query string parse باراميتر",
    "page": "tools/library/query-string-parser.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك Query String",
+   "url": "tools/library/query-string-parser.html",
+   "cats": "developer"
   },
   {
    "slug": "regex-escape",
@@ -297,7 +635,66 @@
    "kw": "regex escape تهريب تعبير نمطي",
    "page": "tools/library/regex-escape.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تهريب Regex",
+   "url": "tools/library/regex-escape.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "regex-library",
+   "name_ar": "مكتبة تعبيرات جاهزة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "تعبيرات نمطية جاهزة للإيميل والرابط والتاريخ والجوال والـIP.",
+   "kw": "regex جاهز ايميل رابط تاريخ",
+   "page": "tools/library/regex-library.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "مكتبة تعبيرات جاهزة",
+   "url": "tools/library/regex-library.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "regex-match-extractor",
+   "name_ar": "استخراج مطابقات Regex",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يسحب كل مطابقة أو مجموعة التقاط في قائمة منفصلة.",
+   "kw": "regex استخراج مطابقة مجموعة",
+   "page": "tools/library/regex-match-extractor.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "استخراج مطابقات Regex",
+   "url": "tools/library/regex-match-extractor.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "regex-splitter",
+   "name_ar": "تقسيم بـRegex",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يقسّم النص على تعبير نمطي ويرتّب النتيجة في أسطر.",
+   "kw": "regex تقسيم split",
+   "page": "tools/library/regex-splitter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "تقسيم بـRegex",
+   "url": "tools/library/regex-splitter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "regex-tester",
+   "name_ar": "اختبار Regex",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يجرّب تعبير نمطي على النص، ويعرض المطابقات ومجموعات الالتقاط.",
+   "kw": "regex تعبير نمطي اختبار",
+   "page": "tools/library/regex-tester.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "اختبار Regex",
+   "url": "tools/library/regex-tester.html",
+   "cats": "developer"
   },
   {
    "slug": "rot13",
@@ -308,7 +705,10 @@
    "kw": "rot13 شيفرة تشفير",
    "page": "tools/library/rot13.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ROT13",
+   "url": "tools/library/rot13.html",
+   "cats": "developer"
   },
   {
    "slug": "semver-calculator",
@@ -319,7 +719,10 @@
    "kw": "semver version إصدار مقارنة",
    "page": "tools/library/semver-calculator.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة SemVer",
+   "url": "tools/library/semver-calculator.html",
+   "cats": "developer"
   },
   {
    "slug": "sql-formatter",
@@ -330,7 +733,10 @@
    "kw": "sql format تنسيق",
    "page": "tools/library/sql-formatter.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تنسيق SQL",
+   "url": "tools/library/sql-formatter.html",
+   "cats": "developer"
   },
   {
    "slug": "sql-in-clause",
@@ -341,7 +747,10 @@
    "kw": "sql in clause قائمة",
    "page": "tools/library/sql-in-clause.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "قايمة SQL IN",
+   "url": "tools/library/sql-in-clause.html",
+   "cats": "developer"
   },
   {
    "slug": "sql-minifier",
@@ -352,7 +761,24 @@
    "kw": "sql minify ضغط سطر",
    "page": "tools/library/sql-minifier.html",
    "engine": "engines/dev-json.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ضغط SQL",
+   "url": "tools/library/sql-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "subnet-calculator",
+   "name_ar": "حاسبة الشبكات CIDR",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "الشبكة والبث ونطاق المضيفين والقناع لأي CIDR IPv4.",
+   "kw": "subnet cidr شبكة ip",
+   "page": "tools/library/subnet-calculator.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "حاسبة الشبكات CIDR",
+   "url": "tools/library/subnet-calculator.html",
+   "cats": "developer"
   },
   {
    "slug": "timestamp-converter",
@@ -363,7 +789,10 @@
    "kw": "unix timestamp epoch تحويل وقت",
    "page": "tools/library/timestamp-converter.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "محوّل الوقت Unix",
+   "url": "tools/library/timestamp-converter.html",
+   "cats": "developer"
   },
   {
    "slug": "unicode-converter",
@@ -374,7 +803,24 @@
    "kw": "unicode escape ترميز",
    "page": "tools/library/unicode-converter.html",
    "engine": "engines/dev-encode.js",
-   "tests": 2
+   "tests": 2,
+   "name": "ترميز Unicode",
+   "url": "tools/library/unicode-converter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "unicode-inspector",
+   "name_ar": "فحص حروف Unicode",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "لكل حرف: الكود بوينت وUTF-8 وUTF-16 والنوع.",
+   "kw": "unicode حرف كود بوينت utf8",
+   "page": "tools/library/unicode-inspector.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "فحص حروف Unicode",
+   "url": "tools/library/unicode-inspector.html",
+   "cats": "developer"
   },
   {
    "slug": "url-cleaner",
@@ -385,7 +831,10 @@
    "kw": "url cleaner utm fbclid gclid تتبع",
    "page": "tools/library/url-cleaner.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تنظيف روابط التتبع",
+   "url": "tools/library/url-cleaner.html",
+   "cats": "developer"
   },
   {
    "slug": "url-decoder",
@@ -396,7 +845,10 @@
    "kw": "url decode فك رابط",
    "page": "tools/library/url-decoder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فك ترميز URL",
+   "url": "tools/library/url-decoder.html",
+   "cats": "developer"
   },
   {
    "slug": "url-encoder",
@@ -407,7 +859,10 @@
    "kw": "url encode ترميز رابط",
    "page": "tools/library/url-encoder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ترميز URL",
+   "url": "tools/library/url-encoder.html",
+   "cats": "developer"
   },
   {
    "slug": "url-parser",
@@ -418,7 +873,10 @@
    "kw": "url parse تفكيك رابط",
    "page": "tools/library/url-parser.html",
    "engine": "engines/dev-misc.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تفكيك URL",
+   "url": "tools/library/url-parser.html",
+   "cats": "developer"
   },
   {
    "slug": "utm-builder",
@@ -429,7 +887,10 @@
    "kw": "utm builder حملة تسويق لينك",
    "page": "tools/library/utm-builder.html",
    "engine": "engines/dev-encode.js",
-   "tests": 1
+   "tests": 1,
+   "name": "بناء لينك UTM",
+   "url": "tools/library/utm-builder.html",
+   "cats": "developer"
   },
   {
    "slug": "uuid-generator",
@@ -440,7 +901,38 @@
    "kw": "uuid v4 توليد معرّف",
    "page": "tools/library/uuid-generator.html",
    "engine": "engines/dev-misc.js",
-   "tests": 2
+   "tests": 2,
+   "name": "مولّد UUID",
+   "url": "tools/library/uuid-generator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "xml-formatter",
+   "name_ar": "تنسيق XML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يرتّب XML بمسافات بادئة أو يضغطه، ويتحقق من سلامته.",
+   "kw": "xml تنسيق تحقق",
+   "page": "tools/library/xml-formatter.html",
+   "engine": "engines/dev2.js",
+   "tests": 1,
+   "name": "تنسيق XML",
+   "url": "tools/library/xml-formatter.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "xml-validator",
+   "name_ar": "التحقق من XML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يتأكد إن XML سليم (كل عنصر متقفل صح) ويبيّن أول غلط.",
+   "kw": "xml تحقق صالح",
+   "page": "tools/library/xml-validator.html",
+   "engine": "engines/dev2.js",
+   "tests": 2,
+   "name": "التحقق من XML",
+   "url": "tools/library/xml-validator.html",
+   "cats": "developer"
   },
   {
    "slug": "camel-case",
@@ -451,7 +943,10 @@
    "kw": "camelcase حالة الجمل متغير",
    "page": "tools/library/camel-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "camelCase",
+   "url": "tools/library/camel-case.html",
+   "cats": "text"
   },
   {
    "slug": "character-counter",
@@ -462,7 +957,10 @@
    "kw": "حروف حروف بدون مسافات bytes",
    "page": "tools/library/character-counter.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "عداد الحروف",
+   "url": "tools/library/character-counter.html",
+   "cats": "text"
   },
   {
    "slug": "constant-case",
@@ -473,7 +971,10 @@
    "kw": "constant case ثوابت",
    "page": "tools/library/constant-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "CONSTANT_CASE",
+   "url": "tools/library/constant-case.html",
+   "cats": "text"
   },
   {
    "slug": "dot-case",
@@ -484,7 +985,10 @@
    "kw": "dot case نقطة",
    "page": "tools/library/dot-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "dot.case",
+   "url": "tools/library/dot-case.html",
+   "cats": "text"
   },
   {
    "slug": "extract-emails",
@@ -495,7 +999,10 @@
    "kw": "استخراج ايميل email",
    "page": "tools/library/extract-emails.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "استخراج الإيميلات",
+   "url": "tools/library/extract-emails.html",
+   "cats": "text"
   },
   {
    "slug": "extract-hashtags",
@@ -506,7 +1013,10 @@
    "kw": "هاشتاج hashtag استخراج",
    "page": "tools/library/extract-hashtags.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "استخراج الهاشتاجات",
+   "url": "tools/library/extract-hashtags.html",
+   "cats": "text"
   },
   {
    "slug": "extract-mentions",
@@ -517,7 +1027,10 @@
    "kw": "منشن mention استخراج",
    "page": "tools/library/extract-mentions.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "استخراج المنشن",
+   "url": "tools/library/extract-mentions.html",
+   "cats": "text"
   },
   {
    "slug": "extract-numbers",
@@ -528,7 +1041,10 @@
    "kw": "استخراج أرقام numbers مجموع",
    "page": "tools/library/extract-numbers.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "استخراج الأرقام",
+   "url": "tools/library/extract-numbers.html",
+   "cats": "text"
   },
   {
    "slug": "extract-urls",
@@ -539,7 +1055,10 @@
    "kw": "استخراج روابط url links",
    "page": "tools/library/extract-urls.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "استخراج الروابط",
+   "url": "tools/library/extract-urls.html",
+   "cats": "text"
   },
   {
    "slug": "find-replace",
@@ -550,7 +1069,10 @@
    "kw": "بحث استبدال replace regex",
    "page": "tools/library/find-replace.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "بحث واستبدال",
+   "url": "tools/library/find-replace.html",
+   "cats": "text"
   },
   {
    "slug": "kebab-case",
@@ -561,7 +1083,10 @@
    "kw": "kebab case شرطة سلاج",
    "page": "tools/library/kebab-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "kebab-case",
+   "url": "tools/library/kebab-case.html",
+   "cats": "text"
   },
   {
    "slug": "line-counter",
@@ -572,7 +1097,10 @@
    "kw": "أسطر عدد أطول سطر",
    "page": "tools/library/line-counter.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "عداد الأسطر",
+   "url": "tools/library/line-counter.html",
+   "cats": "text"
   },
   {
    "slug": "line-numbers",
@@ -583,7 +1111,10 @@
    "kw": "ترقيم أسطر numbers",
    "page": "tools/library/line-numbers.html",
    "engine": "engines/text-lines.js",
-   "tests": 2
+   "tests": 2,
+   "name": "ترقيم الأسطر",
+   "url": "tools/library/line-numbers.html",
+   "cats": "text"
   },
   {
    "slug": "lowercase",
@@ -594,7 +1125,10 @@
    "kw": "lowercase صغيرة",
    "page": "tools/library/lowercase.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حروف صغيرة",
+   "url": "tools/library/lowercase.html",
+   "cats": "text"
   },
   {
    "slug": "pascal-case",
@@ -605,7 +1139,10 @@
    "kw": "pascalcase حالة باسكال",
    "page": "tools/library/pascal-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "PascalCase",
+   "url": "tools/library/pascal-case.html",
+   "cats": "text"
   },
   {
    "slug": "path-case",
@@ -616,7 +1153,10 @@
    "kw": "path case مسار ملفات",
    "page": "tools/library/path-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "path/case",
+   "url": "tools/library/path-case.html",
+   "cats": "text"
   },
   {
    "slug": "reading-time",
@@ -627,7 +1167,10 @@
    "kw": "زمن قراءة دقايق",
    "page": "tools/library/reading-time.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "زمن القراءة",
+   "url": "tools/library/reading-time.html",
+   "cats": "text"
   },
   {
    "slug": "remove-duplicate-lines",
@@ -638,7 +1181,10 @@
    "kw": "تكرار أسطر unique فريد",
    "page": "tools/library/remove-duplicate-lines.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "شيل الأسطر المكررة",
+   "url": "tools/library/remove-duplicate-lines.html",
+   "cats": "text"
   },
   {
    "slug": "remove-empty-lines",
@@ -649,7 +1195,10 @@
    "kw": "أسطر فاضية فراغات",
    "page": "tools/library/remove-empty-lines.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "شيل الأسطر الفاضية",
+   "url": "tools/library/remove-empty-lines.html",
+   "cats": "text"
   },
   {
    "slug": "remove-extra-spaces",
@@ -660,7 +1209,10 @@
    "kw": "مسافات زيادة collapse",
    "page": "tools/library/remove-extra-spaces.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "شيل المسافات الزيادة",
+   "url": "tools/library/remove-extra-spaces.html",
+   "cats": "text"
   },
   {
    "slug": "reverse-lines",
@@ -671,7 +1223,10 @@
    "kw": "عكس أسطر reverse",
    "page": "tools/library/reverse-lines.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "عكس ترتيب الأسطر",
+   "url": "tools/library/reverse-lines.html",
+   "cats": "text"
   },
   {
    "slug": "sentence-case",
@@ -682,7 +1237,10 @@
    "kw": "sentence case جملة",
    "page": "tools/library/sentence-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "Sentence case",
+   "url": "tools/library/sentence-case.html",
+   "cats": "text"
   },
   {
    "slug": "slug-generator",
@@ -693,7 +1251,10 @@
    "kw": "slug رابط عنوان seo",
    "page": "tools/library/slug-generator.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "مولّد Slug",
+   "url": "tools/library/slug-generator.html",
+   "cats": "text"
   },
   {
    "slug": "snake-case",
@@ -704,7 +1265,10 @@
    "kw": "snake case شرطة سفلية",
    "page": "tools/library/snake-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "snake_case",
+   "url": "tools/library/snake-case.html",
+   "cats": "text"
   },
   {
    "slug": "sort-lines",
@@ -715,7 +1279,10 @@
    "kw": "ترتيب أسطر sort",
    "page": "tools/library/sort-lines.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "ترتيب الأسطر",
+   "url": "tools/library/sort-lines.html",
+   "cats": "text"
   },
   {
    "slug": "strip-html-tags",
@@ -726,7 +1293,10 @@
    "kw": "html نصوص وسوم strip",
    "page": "tools/library/strip-html-tags.html",
    "engine": "engines/text-extra.js",
-   "tests": 1
+   "tests": 1,
+   "name": "شيل وسوم HTML",
+   "url": "tools/library/strip-html-tags.html",
+   "cats": "text"
   },
   {
    "slug": "text-cleaner",
@@ -737,7 +1307,10 @@
    "kw": "تنظيف نص عربي تشكيل تطويل",
    "page": "tools/library/text-cleaner.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تنظيف نص عربي",
+   "url": "tools/library/text-cleaner.html",
+   "cats": "text"
   },
   {
    "slug": "title-case",
@@ -748,7 +1321,10 @@
    "kw": "title case عنوان",
    "page": "tools/library/title-case.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "Title Case",
+   "url": "tools/library/title-case.html",
+   "cats": "text"
   },
   {
    "slug": "trim-whitespace",
@@ -759,7 +1335,10 @@
    "kw": "مسافات trim قص",
    "page": "tools/library/trim-whitespace.html",
    "engine": "engines/text-lines.js",
-   "tests": 1
+   "tests": 1,
+   "name": "قص المسافات",
+   "url": "tools/library/trim-whitespace.html",
+   "cats": "text"
   },
   {
    "slug": "uppercase",
@@ -770,7 +1349,10 @@
    "kw": "uppercase كبيرة",
    "page": "tools/library/uppercase.html",
    "engine": "engines/text-case.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حروف كبيرة",
+   "url": "tools/library/uppercase.html",
+   "cats": "text"
   },
   {
    "slug": "word-counter",
@@ -781,7 +1363,10 @@
    "kw": "عدد كلمات حروف count",
    "page": "tools/library/word-counter.html",
    "engine": "engines/text-extract.js",
-   "tests": 1
+   "tests": 1,
+   "name": "عداد الكلمات",
+   "url": "tools/library/word-counter.html",
+   "cats": "text"
   },
   {
    "slug": "csv-delimiter-converter",
@@ -792,7 +1377,10 @@
    "kw": "csv delimiter فاصل تحويل",
    "page": "tools/library/csv-delimiter-converter.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تغيير فاصل CSV",
+   "url": "tools/library/csv-delimiter-converter.html",
+   "cats": "data"
   },
   {
    "slug": "csv-duplicates",
@@ -803,7 +1391,10 @@
    "kw": "تكرار صفوف csv duplicates",
    "page": "tools/library/csv-duplicates.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "الصفوف المكررة",
+   "url": "tools/library/csv-duplicates.html",
+   "cats": "data"
   },
   {
    "slug": "csv-formatter",
@@ -814,7 +1405,10 @@
    "kw": "csv تنسيق quote",
    "page": "tools/library/csv-formatter.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تنسيق CSV",
+   "url": "tools/library/csv-formatter.html",
+   "cats": "data"
   },
   {
    "slug": "csv-merge-columns",
@@ -825,7 +1419,10 @@
    "kw": "csv دمج أعمدة merge",
    "page": "tools/library/csv-merge-columns.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "دمج أعمدة",
+   "url": "tools/library/csv-merge-columns.html",
+   "cats": "data"
   },
   {
    "slug": "csv-missing",
@@ -836,7 +1433,10 @@
    "kw": "csv خلايا فاضية missing",
    "page": "tools/library/csv-missing.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "الخلايا الفاضية",
+   "url": "tools/library/csv-missing.html",
+   "cats": "data"
   },
   {
    "slug": "csv-split-column",
@@ -847,7 +1447,10 @@
    "kw": "csv تقسيم عمود split",
    "page": "tools/library/csv-split-column.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تقسيم عمود",
+   "url": "tools/library/csv-split-column.html",
+   "cats": "data"
   },
   {
    "slug": "csv-to-json",
@@ -858,7 +1461,10 @@
    "kw": "csv json تحويل",
    "page": "tools/library/csv-to-json.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "CSV ← JSON",
+   "url": "tools/library/csv-to-json.html",
+   "cats": "data"
   },
   {
    "slug": "csv-to-tsv",
@@ -869,7 +1475,10 @@
    "kw": "csv tsv tab تحويل",
    "page": "tools/library/csv-to-tsv.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "CSV ← TSV",
+   "url": "tools/library/csv-to-tsv.html",
+   "cats": "data"
   },
   {
    "slug": "json-formatter",
@@ -880,7 +1489,10 @@
    "kw": "json تنسيق beautify validate",
    "page": "tools/library/json-formatter.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "تنسيق JSON",
+   "url": "tools/library/json-formatter.html",
+   "cats": "data"
   },
   {
    "slug": "json-to-csv",
@@ -891,7 +1503,10 @@
    "kw": "json csv تحويل جدول",
    "page": "tools/library/json-to-csv.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "JSON ← CSV",
+   "url": "tools/library/json-to-csv.html",
+   "cats": "data"
   },
   {
    "slug": "json-validator",
@@ -902,7 +1517,10 @@
    "kw": "json validate غلط سطر",
    "page": "tools/library/json-validator.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "التحقق من JSON",
+   "url": "tools/library/json-validator.html",
+   "cats": "data"
   },
   {
    "slug": "percentile-calculator",
@@ -913,7 +1531,10 @@
    "kw": "مئين ربيعي iqr percentile",
    "page": "tools/library/percentile-calculator.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة المئينات",
+   "url": "tools/library/percentile-calculator.html",
+   "cats": "data"
   },
   {
    "slug": "statistics-calculator",
@@ -924,7 +1545,10 @@
    "kw": "احصاء متوسط وسيط انحراف معياري",
    "page": "tools/library/statistics-calculator.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة الإحصاء",
+   "url": "tools/library/statistics-calculator.html",
+   "cats": "data"
   },
   {
    "slug": "tsv-to-csv",
@@ -935,7 +1559,10 @@
    "kw": "tsv csv tab تحويل",
    "page": "tools/library/tsv-to-csv.html",
    "engine": "engines/data.js",
-   "tests": 1
+   "tests": 1,
+   "name": "TSV ← CSV",
+   "url": "tools/library/tsv-to-csv.html",
+   "cats": "data"
   },
   {
    "slug": "add-days",
@@ -946,7 +1573,10 @@
    "kw": "اضافة ايام تاريخ حساب",
    "page": "tools/library/add-days.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "إضافة أيام لتاريخ",
+   "url": "tools/library/add-days.html",
+   "cats": "utilities"
   },
   {
    "slug": "age-calculator",
@@ -957,7 +1587,10 @@
    "kw": "عمر سنين ميلاد age",
    "page": "tools/library/age-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة العمر",
+   "url": "tools/library/age-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "aspect-ratio",
@@ -968,7 +1601,10 @@
    "kw": "aspect ratio نسبة ابعاد صورة",
    "page": "tools/library/aspect-ratio.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة نسبة العرض",
+   "url": "tools/library/aspect-ratio.html",
+   "cats": "utilities"
   },
   {
    "slug": "average-calculator",
@@ -979,7 +1615,10 @@
    "kw": "متوسط معدل average مجموع",
    "page": "tools/library/average-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة المتوسط",
+   "url": "tools/library/average-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "cagr-calculator",
@@ -990,7 +1629,10 @@
    "kw": "cagr نمو سنوي استثمار",
    "page": "tools/library/cagr-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "معدل النمو السنوي",
+   "url": "tools/library/cagr-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "date-difference",
@@ -1001,7 +1643,10 @@
    "kw": "فرق تواريخ أيام عمل",
    "page": "tools/library/date-difference.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فرق التواريخ",
+   "url": "tools/library/date-difference.html",
+   "cats": "utilities"
   },
   {
    "slug": "discount-calculator",
@@ -1012,7 +1657,10 @@
    "kw": "خصم تخفيض discount سعر",
    "page": "tools/library/discount-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة الخصم",
+   "url": "tools/library/discount-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "factorial-calculator",
@@ -1023,7 +1671,10 @@
    "kw": "مضروب factorial n",
    "page": "tools/library/factorial-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة المضروب",
+   "url": "tools/library/factorial-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "fraction-calculator",
@@ -1034,7 +1685,10 @@
    "kw": "كسر كسور جمع طرح",
    "page": "tools/library/fraction-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة الكسور",
+   "url": "tools/library/fraction-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "gcd-lcm",
@@ -1045,7 +1699,10 @@
    "kw": "قاسم مشترك مضاعف gcd lcm",
    "page": "tools/library/gcd-lcm.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "القاسم والمضاعف المشترك",
+   "url": "tools/library/gcd-lcm.html",
+   "cats": "utilities"
   },
   {
    "slug": "loan-calculator",
@@ -1056,7 +1713,10 @@
    "kw": "قرض قسط فايدة loan",
    "page": "tools/library/loan-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة القرض",
+   "url": "tools/library/loan-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "number-base-converter",
@@ -1067,7 +1727,10 @@
    "kw": "اساس ثنائي هيكس تحويل ارقام",
    "page": "tools/library/number-base-converter.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "محوّل أنظمة الأرقام",
+   "url": "tools/library/number-base-converter.html",
+   "cats": "utilities"
   },
   {
    "slug": "percentage-calculator",
@@ -1078,7 +1741,10 @@
    "kw": "نسبة مئوية percent حساب",
    "page": "tools/library/percentage-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة النسبة المئوية",
+   "url": "tools/library/percentage-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "percentage-change",
@@ -1089,7 +1755,10 @@
    "kw": "تغير نسبة زيادة نقصان",
    "page": "tools/library/percentage-change.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "نسبة التغيّر",
+   "url": "tools/library/percentage-change.html",
+   "cats": "utilities"
   },
   {
    "slug": "prime-checker",
@@ -1100,7 +1769,10 @@
    "kw": "عدد أولي prime تحليل عوامل",
    "page": "tools/library/prime-checker.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "فحص الأعداد الأولية",
+   "url": "tools/library/prime-checker.html",
+   "cats": "utilities"
   },
   {
    "slug": "quadratic-solver",
@@ -1111,7 +1783,10 @@
    "kw": "معادلة تربيعية جذور quadratic",
    "page": "tools/library/quadratic-solver.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حل المعادلة التربيعية",
+   "url": "tools/library/quadratic-solver.html",
+   "cats": "utilities"
   },
   {
    "slug": "ratio-calculator",
@@ -1122,7 +1797,10 @@
    "kw": "نسبة تبسيط ratio",
    "page": "tools/library/ratio-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة النسب",
+   "url": "tools/library/ratio-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "roman-numerals",
@@ -1133,7 +1811,10 @@
    "kw": "رومانية roman تحويل",
    "page": "tools/library/roman-numerals.html",
    "engine": "engines/utilities.js",
-   "tests": 2
+   "tests": 2,
+   "name": "الأرقام الرومانية",
+   "url": "tools/library/roman-numerals.html",
+   "cats": "utilities"
   },
   {
    "slug": "time-calculator",
@@ -1144,7 +1825,10 @@
    "kw": "وقت ساعات دقايق جمع طرح",
    "page": "tools/library/time-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة الوقت",
+   "url": "tools/library/time-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "tip-calculator",
@@ -1155,7 +1839,10 @@
    "kw": "بقشيش تيب تقسيم فاتورة",
    "page": "tools/library/tip-calculator.html",
    "engine": "engines/utilities.js",
-   "tests": 1
+   "tests": 1,
+   "name": "حاسبة البقشيش",
+   "url": "tools/library/tip-calculator.html",
+   "cats": "utilities"
   },
   {
    "slug": "unit-converter",
@@ -1166,7 +1853,10 @@
    "kw": "وحدات تحويل طول وزن حرارة",
    "page": "tools/library/unit-converter.html",
    "engine": "engines/utilities.js",
-   "tests": 2
+   "tests": 2,
+   "name": "محوّل وحدات",
+   "url": "tools/library/unit-converter.html",
+   "cats": "utilities"
   }
  ]
 }

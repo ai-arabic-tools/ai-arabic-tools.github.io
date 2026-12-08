@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-104';
+const VERSION = 'v20261208-131';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -75,6 +75,33 @@ const PRECACHE = [
  "/tools/library/timestamp-converter.html",
  "/tools/library/hash-generator.html",
  "/tools/library/semver-calculator.html",
+ "/tools/library/json-path.html",
+ "/tools/library/mock-json.html",
+ "/tools/library/regex-tester.html",
+ "/tools/library/regex-match-extractor.html",
+ "/tools/library/regex-splitter.html",
+ "/tools/library/regex-library.html",
+ "/tools/library/http-status.html",
+ "/tools/library/mime-lookup.html",
+ "/tools/library/ascii-table.html",
+ "/tools/library/gitignore-generator.html",
+ "/tools/library/conventional-commit.html",
+ "/tools/library/git-branch-name.html",
+ "/tools/library/github-url-parser.html",
+ "/tools/library/chmod-calculator.html",
+ "/tools/library/subnet-calculator.html",
+ "/tools/library/ip-converter.html",
+ "/tools/library/xml-formatter.html",
+ "/tools/library/xml-validator.html",
+ "/tools/library/cron-helper.html",
+ "/tools/library/unicode-inspector.html",
+ "/tools/library/code-point-converter.html",
+ "/tools/library/diff-checker.html",
+ "/tools/library/html-minifier.html",
+ "/tools/library/css-minifier.html",
+ "/tools/library/css-formatter.html",
+ "/tools/library/html-formatter.html",
+ "/tools/library/curl-generator.html",
  "/tools/library/camel-case.html",
  "/tools/library/pascal-case.html",
  "/tools/library/snake-case.html",
@@ -131,6 +158,7 @@ const PRECACHE = [
  "/tools/library/engines/dev-encode.js",
  "/tools/library/engines/dev-json.js",
  "/tools/library/engines/dev-misc.js",
+ "/tools/library/engines/dev2.js",
  "/tools/library/engines/text-case.js",
  "/tools/library/engines/text-extra.js",
  "/tools/library/engines/text-extract.js",
