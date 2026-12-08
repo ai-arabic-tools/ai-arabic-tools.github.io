@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-626';
+const VERSION = 'v20261208-646';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -251,6 +251,26 @@ const PRECACHE = [
  "/tools/library/css-border-radius.html",
  "/tools/library/js-date-format-snippet.html",
  "/tools/library/sql-index-builder.html",
+ "/tools/library/toc-dots.html",
+ "/tools/library/capitalize-first-word.html",
+ "/tools/library/remove-first-word.html",
+ "/tools/library/remove-last-word.html",
+ "/tools/library/avg-word-length.html",
+ "/tools/library/unique-words-order.html",
+ "/tools/library/csv-join-side.html",
+ "/tools/library/csv-header-case.html",
+ "/tools/library/json-key-case.html",
+ "/tools/library/json-to-tsv.html",
+ "/tools/library/csv-trim-cells.html",
+ "/tools/library/json-array-to-map.html",
+ "/tools/library/percentage-diff.html",
+ "/tools/library/minutes-to-hours.html",
+ "/tools/library/weeks-to-months.html",
+ "/tools/library/day-of-year.html",
+ "/tools/library/date-from-day-of-year.html",
+ "/tools/library/css-placeholder-style.html",
+ "/tools/library/css-focus-ring.html",
+ "/tools/library/html-noscript-fallback.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -657,6 +677,7 @@ const PRECACHE = [
  "/tools/library/engines/batch15.js",
  "/tools/library/engines/batch16.js",
  "/tools/library/engines/batch17.js",
+ "/tools/library/engines/batch18.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",

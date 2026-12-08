@@ -1,26 +1,26 @@
 {
  "generated": "2026-12-08",
- "total": 626,
+ "total": 646,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 154
+   "n": 157
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 164
+   "n": 170
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 112
+   "n": 118
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 131
+   "n": 136
   },
   {
    "slug": "security",
@@ -376,6 +376,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-focus-ring",
+   "name_ar": "حلقة التركيز",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود حلقة تركيز واضحة للوصول (a11y).",
+   "kw": "a11y focus تركيز وصول css",
+   "page": "tools/library/css-focus-ring.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "حلقة التركيز",
+   "url": "tools/library/css-focus-ring.html",
+   "cats": "developer"
+  },
+  {
    "slug": "css-font-stack",
    "name_ar": "خطوط النظام",
    "cat": "developer",
@@ -457,6 +471,20 @@
    "tests": 1,
    "name": "ضغط CSS",
    "url": "tools/library/css-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-placeholder-style",
+   "name_ar": "تنسيق placeholder",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود CSS لتنسيق نص placeholder في الحقول.",
+   "kw": "css placeholder حقل تنسيق",
+   "page": "tools/library/css-placeholder-style.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "تنسيق placeholder",
+   "url": "tools/library/css-placeholder-style.html",
    "cats": "developer"
   },
   {
@@ -989,6 +1017,20 @@
    "tests": 1,
    "name": "ضغط HTML",
    "url": "tools/library/html-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-noscript-fallback",
+   "name_ar": "بديل بدون JS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد بلوك noscript برسالة واضحة.",
+   "kw": "html noscript جافاسكربت بديل",
+   "page": "tools/library/html-noscript-fallback.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "بديل بدون JS",
+   "url": "tools/library/html-noscript-fallback.html",
    "cats": "developer"
   },
   {
@@ -2308,6 +2350,20 @@
    "cats": "text"
   },
   {
+   "slug": "avg-word-length",
+   "name_ar": "متوسط طول الكلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحسب متوسط طول الكلمات وأطولها.",
+   "kw": "متوسط طول كلمة احصاء",
+   "page": "tools/library/avg-word-length.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "متوسط طول الكلمة",
+   "url": "tools/library/avg-word-length.html",
+   "cats": "text"
+  },
+  {
    "slug": "bidi-check",
    "name_ar": "فحص خلط الاتجاهات",
    "cat": "text",
@@ -2403,6 +2459,20 @@
    "tests": 1,
    "name": "camelCase",
    "url": "tools/library/camel-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "capitalize-first-word",
+   "name_ar": "تكبير أول كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يخلّي أول حرف في أول كلمة كابيتال فقط.",
+   "kw": "تكبير اول كلمة حرف",
+   "page": "tools/library/capitalize-first-word.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "تكبير أول كلمة",
+   "url": "tools/library/capitalize-first-word.html",
    "cats": "text"
   },
   {
@@ -3442,6 +3512,34 @@
    "cats": "text"
   },
   {
+   "slug": "remove-first-word",
+   "name_ar": "شيل أول كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل أول كلمة من كل سطر.",
+   "kw": "حذف اول كلمة",
+   "page": "tools/library/remove-first-word.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "شيل أول كلمة",
+   "url": "tools/library/remove-first-word.html",
+   "cats": "text"
+  },
+  {
+   "slug": "remove-last-word",
+   "name_ar": "شيل آخر كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل آخر كلمة من كل سطر.",
+   "kw": "حذف اخر كلمة",
+   "page": "tools/library/remove-last-word.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "شيل آخر كلمة",
+   "url": "tools/library/remove-last-word.html",
+   "cats": "text"
+  },
+  {
    "slug": "remove-lines-matching",
    "name_ar": "شيل سطور مطابقة",
    "cat": "text",
@@ -4296,6 +4394,20 @@
    "cats": "text"
   },
   {
+   "slug": "toc-dots",
+   "name_ar": "فهرس بنقط",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل سطور «عنوان رقم صفحة» لفهرس بنقط متحركة.",
+   "kw": "فهرس نقاط محتويات toc",
+   "page": "tools/library/toc-dots.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "فهرس بنقط",
+   "url": "tools/library/toc-dots.html",
+   "cats": "text"
+  },
+  {
    "slug": "trim-blank-edges",
    "name_ar": "شيل السطور الفاضية",
    "cat": "text",
@@ -4349,6 +4461,20 @@
    "tests": 1,
    "name": "الحروف الفريدة",
    "url": "tools/library/unique-chars.html",
+   "cats": "text"
+  },
+  {
+   "slug": "unique-words-order",
+   "name_ar": "كلمات فريدة بترتيب الظهور",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يسرد الكلمات مرة واحدة بترتيب ظهورها.",
+   "kw": "كلمات فريدة ترتيب ظهور",
+   "page": "tools/library/unique-words-order.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "كلمات فريدة بترتيب الظهور",
+   "url": "tools/library/unique-words-order.html",
    "cats": "text"
   },
   {
@@ -4800,6 +4926,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-header-case",
+   "name_ar": "حالة حروف العناوين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يغيّر حالة حروف عناوين أعمدة CSV.",
+   "kw": "csv عناوين حالة حروف",
+   "page": "tools/library/csv-header-case.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "حالة حروف العناوين",
+   "url": "tools/library/csv-header-case.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-header-normalize",
    "name_ar": "تنسيق عناوين CSV",
    "cat": "data",
@@ -4825,6 +4965,20 @@
    "tests": 1,
    "name": "عناوين CSV",
    "url": "tools/library/csv-header-only.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-join-side",
+   "name_ar": "دمج ملفين جنب بعض",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحط أعمدة ملفين CSV جنب بعض صفًا بصف.",
+   "kw": "csv دمج ملفين اعمدة",
+   "page": "tools/library/csv-join-side.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "دمج ملفين جنب بعض",
+   "url": "tools/library/csv-join-side.html",
    "cats": "data"
   },
   {
@@ -5164,6 +5318,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-trim-cells",
+   "name_ar": "تنظيف خلايا CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يشيل المسافات الزيادة من كل الخلايا.",
+   "kw": "csv مسافات تنظيف خلايا",
+   "page": "tools/library/csv-trim-cells.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "تنظيف خلايا CSV",
+   "url": "tools/library/csv-trim-cells.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-validator",
    "name_ar": "التحقق من CSV",
    "cat": "data",
@@ -5360,6 +5528,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-array-to-map",
+   "name_ar": "مصفوفة ← خريطة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة كائنات لكائن مفاتيحه من حقل.",
+   "kw": "json خريطة map مفاتيح",
+   "page": "tools/library/json-array-to-map.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "مصفوفة ← خريطة",
+   "url": "tools/library/json-array-to-map.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-to-object",
    "name_ar": "مصفوفة JSON ← كائن",
    "cat": "data",
@@ -5455,6 +5637,20 @@
    "tests": 1,
    "name": "تنسيق JSON",
    "url": "tools/library/json-formatter.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-key-case",
+   "name_ar": "حالة حروف المفاتيح",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مفاتيح JSON بين snake وcamel وkebab.",
+   "kw": "json مفاتيح حالة snake camel",
+   "page": "tools/library/json-key-case.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "حالة حروف المفاتيح",
+   "url": "tools/library/json-key-case.html",
    "cats": "data"
   },
   {
@@ -5791,6 +5987,20 @@
    "tests": 1,
    "name": "JSON ← Query String",
    "url": "tools/library/json-to-query-string.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-to-tsv",
+   "name_ar": "JSON ← TSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة كائنات لملف TSV (تابات).",
+   "kw": "json tsv excel تحويل",
+   "page": "tools/library/json-to-tsv.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "JSON ← TSV",
+   "url": "tools/library/json-to-tsv.html",
    "cats": "data"
   },
   {
@@ -6536,6 +6746,34 @@
    "cats": "utilities"
   },
   {
+   "slug": "date-from-day-of-year",
+   "name_ar": "تاريخ من رقم اليوم",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يطلع التاريخ من رقم اليوم في السنة.",
+   "kw": "تاريخ يوم سنة تحويل",
+   "page": "tools/library/date-from-day-of-year.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "تاريخ من رقم اليوم",
+   "url": "tools/library/date-from-day-of-year.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "day-of-year",
+   "name_ar": "ترتيب اليوم في السنة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يطلع رقم اليوم في السنة والفاضل منها.",
+   "kw": "يوم سنة ترتيب",
+   "page": "tools/library/day-of-year.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "ترتيب اليوم في السنة",
+   "url": "tools/library/day-of-year.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "days-in-month",
    "name_ar": "أيام الشهر",
    "cat": "utilities",
@@ -6984,6 +7222,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "minutes-to-hours",
+   "name_ar": "دقايق ← ساعات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل الدقايق لساعات عشرية وصيغة ساعة:دقيقة.",
+   "kw": "دقايق ساعات تحويل وقت",
+   "page": "tools/library/minutes-to-hours.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "دقايق ← ساعات",
+   "url": "tools/library/minutes-to-hours.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "modulo-calculator",
    "name_ar": "حاسبة باقي القسمة",
    "cat": "utilities",
@@ -7191,6 +7443,20 @@
    "tests": 1,
    "name": "نسبة التغيّر",
    "url": "tools/library/percentage-change.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "percentage-diff",
+   "name_ar": "الفرق بين قيمتين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الفرق المطلق والنسبة بين قيمتين.",
+   "kw": "فرق نسبة قيمتين مقارنة",
+   "page": "tools/library/percentage-diff.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "الفرق بين قيمتين",
+   "url": "tools/library/percentage-diff.html",
    "cats": "utilities"
   },
   {
@@ -7835,6 +8101,20 @@
    "tests": 1,
    "name": "يوم الأسبوع",
    "url": "tools/library/weekday-of-date.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "weeks-to-months",
+   "name_ar": "أسابيع ← شهور",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل عدد الأسابيع لشهور وأيام.",
+   "kw": "اسابيع شهور تحويل",
+   "page": "tools/library/weeks-to-months.html",
+   "engine": "engines/batch18.js",
+   "tests": 1,
+   "name": "أسابيع ← شهور",
+   "url": "tools/library/weeks-to-months.html",
    "cats": "utilities"
   },
   {
