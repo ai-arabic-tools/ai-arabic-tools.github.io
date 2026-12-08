@@ -62,24 +62,19 @@ try:
     lib_path = 'preview/data/library.json'
     if os.path.exists(lib_path):
         lib = json.load(io.open(lib_path, encoding='utf-8'))
-        if isinstance(lib, list):
-            arr = lib
-        else:
-            arr = lib.get('tools') or lib.get('items') or lib.get('library') or lib.get('data') or []
-        for t in arr:
+        arr = lib.get('tools') if isinstance(lib, dict) else lib
+        for t in (arr or []):
             if not isinstance(t, dict):
                 continue
-            name = t.get('name') or t.get('title') or t.get('ar') or ''
-            tid = t.get('id') or t.get('slug') or ''
-            url = t.get('url') or t.get('href') or t.get('path') or ('tools/%s.html' % tid if tid else '')
+            name = t.get('name_ar') or t.get('name') or t.get('title') or ''
+            url = t.get('url') or t.get('page') or ''
             if not name or not url:
                 continue
-            s_text = ' '.join([str(name), str(t.get('name_en') or t.get('en') or ''),
-                               str(t.get('desc') or t.get('description') or ''),
-                               str(t.get('group') or t.get('cat') or t.get('category') or '')])
-            items.append({'t': name, 'u': url, 'k': 'أداة مكتبة',
-                          'c': t.get('cats') or t.get('cat') or t.get('category') or 'library',
-                          'id': tid or url, 's': s_text})
+            s_text = ' '.join(str(x) for x in [name, t.get('name') or '', t.get('desc') or '',
+                                               t.get('kw') or '', t.get('cat_label') or '',
+                                               t.get('cat') or ''])
+            items.append({'t': name, 'u': url, 'k': 'أداة مكتبة', 'c': 'library',
+                          'id': t.get('slug') or url, 's': s_text})
 except Exception as e:
     print('warn: library', e)
 
@@ -96,7 +91,7 @@ for it in out:
     for c in (it.get('c') or '').split(','):
         if c:
             counts[c] += 1
-cats = [{'id': c, 'name': cat_names.get(c, c), 'n': n} for c, n in counts.most_common() if c not in ('extra', 'studio', 'bots')]
+cats = [{'id': c, 'name': cat_names.get(c, c), 'n': n} for c, n in counts.most_common() if c not in ('extra', 'studio', 'bots', 'library')]
 
 data = {'count': len(out), 'cats': cats, 'items': out}
 io.open('data/search-index.json', 'w', encoding='utf-8').write(
