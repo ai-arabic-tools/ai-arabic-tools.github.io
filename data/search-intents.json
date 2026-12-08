@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.2.0",
  "locale": "ar-EG",
  "updated": "2026-12-08",
  "target": "ai-arabic-tools",
@@ -20,7 +20,7 @@
    "id": "remove-bg",
    "label": "إزالة خلفية صورة",
    "category": "bg",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اشيل خلفية الصورة",
     "امسح خلفية الصورة",
@@ -51,7 +51,7 @@
    "id": "compress-image",
    "label": "ضغط صورة وتصغير حجمها",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اضغط صورة",
     "اصغر حجم الصورة",
@@ -76,7 +76,7 @@
    "id": "resize-image",
    "label": "تغيير مقاس صورة",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اغير مقاس الصورة",
     "اصغر ابعاد الصورة",
@@ -98,7 +98,7 @@
    "id": "convert-image",
    "label": "تحويل صيغة صورة",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احول صورة لصيغة تانية",
     "احول الصورة من png لjpg",
@@ -120,7 +120,7 @@
    "id": "images-to-pdf",
    "label": "تحويل صور لملف PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1.15,
    "phrases": [
     "احول صور لpdf",
     "اعمل من الصور pdf",
@@ -128,7 +128,11 @@
     "الصور دي في ملف pdf واحد",
     "احول صورة لملف pdf",
     "اعمل pdf من كام صورة",
-    "عندي صور وعايزهم مستند pdf"
+    "عندي صور وعايزهم مستند pdf",
+    "تحويل صورة الى pdf",
+    "صورة الى pdf",
+    "صور الى بي دي اف",
+    "تحويل صور لملف pdf"
    ],
    "targets": [
     "images-to-pdf.html",
@@ -142,7 +146,7 @@
    "id": "pdf-to-images",
    "label": "تحويل PDF لصور",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احول pdf لصور",
     "اطلع الصور من pdf",
@@ -160,7 +164,7 @@
    "id": "merge-pdf",
    "label": "دمج ملفات PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اجمع ملفين pdf",
     "ادمج pdf",
@@ -181,7 +185,7 @@
    "id": "split-pdf",
    "label": "تقسيم PDF وحذف صفحات",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اقسم pdf",
     "اطلع صفحة معينة من pdf",
@@ -203,7 +207,7 @@
    "id": "compress-pdf",
    "label": "ضغط PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اضغط pdf",
     "حجم الpdf كبير",
@@ -224,7 +228,7 @@
    "id": "edit-pdf",
    "label": "تعديل على ملف PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعدل على pdf",
     "اكتب على pdf",
@@ -253,7 +257,7 @@
    "id": "sign-pdf",
    "label": "توقيع PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "امضي pdf",
     "احط توقيعي على ملف",
@@ -273,7 +277,7 @@
    "id": "ocr-image",
    "label": "قراءة نص من صورة (OCR)",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1.05,
    "phrases": [
     "اقرا نص من صورة",
     "اسحب الكلام من صورة",
@@ -282,7 +286,12 @@
     "صورة فيها كلام عايز انسخه",
     "اقرا صورة سكانر",
     "ocr بالعربي",
-    "كلام في صورة عايز اكتبه"
+    "كلام في صورة عايز اكتبه",
+    "الصوره فيها ورقه مكتوبه عايز الكلام منها",
+    "ورقه مكتوبه عايز الكلام اللي فيها",
+    "الكلام اللي في الورقه",
+    "صورة ورقة فيها كلام",
+    "عايز انسخ كلام من ورقه مصوره"
    ],
    "targets": [
     "ocr.html",
@@ -291,13 +300,19 @@
     "datalab",
     "ocrmypdf"
    ],
-   "kind": "extract"
+   "kind": "extract",
+   "signals": [
+    "ورقه",
+    "مكتوب",
+    "سكانر",
+    "صوره"
+   ]
   },
   {
    "id": "pdf-text",
    "label": "سحب نص من PDF",
    "category": "pdf",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اطلع النص من pdf",
     "انسخ كلام من pdf",
@@ -327,7 +342,6 @@
     "تفريغ محاضرة",
     "عايز نص من فيديو يوتيوب",
     "افرغ المكالمة نص",
-    "الكلام اللي فيه مكتوب",
     "عايز الكلام اللي في الفيديو مكتوب",
     "فيديو طويل عايز الكلام اللي فيه مكتوب",
     "الكلام اللي في الفيديو مكتوب",
@@ -351,7 +365,13 @@
     "shortwave",
     "veed"
    ],
-   "kind": "extract"
+   "kind": "extract",
+   "signals": [
+    "نص",
+    "مكتوب",
+    "تفريغ",
+    "تسجيل"
+   ]
   },
   {
    "id": "subtitle",
@@ -377,7 +397,7 @@
    "id": "summarize-text",
    "label": "تلخيص مقال أو نص",
    "category": "writing",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "الخص مقال",
     "اختصر المقال",
@@ -405,7 +425,7 @@
    "id": "summarize-pdf",
    "label": "تلخيص PDF أو بحث",
    "category": "research",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "الخص pdf",
     "ملخص بحث طويل",
@@ -432,7 +452,7 @@
    "id": "cv",
    "label": "عمل سيرة ذاتية",
    "category": "cv",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل سيرة ذاتية",
     "محتاج cv",
@@ -465,7 +485,7 @@
    "id": "interview",
    "label": "تدريب على مقابلة عمل",
    "category": "cv",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اتدرب على مقابلة عمل",
     "اسئلة انترفيو",
@@ -485,7 +505,7 @@
    "id": "translate-text",
    "label": "ترجمة نص",
    "category": "translate",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "ترجم نص",
     "احول النص للعربي",
@@ -500,7 +520,7 @@
     "libretranslate",
     "argos",
     "lara",
-    "translatebot",
+    "bot-translatebot",
     "recipes/translate-edit.html",
     "matecat"
    ],
@@ -515,7 +535,7 @@
    "id": "translate-doc",
    "label": "ترجمة مستند أو صفحة",
    "category": "translate",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "ترجم مستند",
     "ترجم pdf",
@@ -536,7 +556,7 @@
    "id": "logo",
    "label": "عمل شعار/لوجو",
    "category": "design",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل شعار",
     "عايز لوجو",
@@ -558,7 +578,7 @@
    "id": "upscale-image",
    "label": "تكبير صورة وتحسين دقتها",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اكبر صورة",
     "ارفع دقة الصورة",
@@ -590,7 +610,7 @@
    "id": "restore-photo",
    "label": "ترميم صورة قديمة",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "ارمم صورة قديمة",
     "صلح وش في صورة قديمة",
@@ -609,7 +629,7 @@
    "id": "mute-video",
    "label": "إزالة الصوت من فيديو",
    "category": "editing",
-   "weight": 1.15,
+   "weight": 1,
    "gap": true,
    "phrases": [
     "اشيل الصوت من الفيديو",
@@ -637,7 +657,7 @@
     "clideo",
     "descript"
    ],
-   "note": "مفيش أداة كتم مخصصة في الموقع. أقرب حاجة محرر فيديو (كاب كت/فيد) أو صفحة مقارنة المونتاج. لو اتضافت أداة in-page للكتم تتحط أول target.",
+   "note": "الصفحة tools/workbench/mute.html موجودة وبقت أول target. الوزن 1.0 مش 1.15: رفعه كان بيخطف استعلامات فيها «موسيقى/فيديو» ومقصودها حاجة تانية (زي عمل موسيقى خلفية لفيديو).",
    "signals": [
     "كتم",
     "سايلنت",
@@ -650,7 +670,7 @@
    "id": "trim-video",
    "label": "قص فيديو",
    "category": "editing",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اقص فيديو",
     "اقطع جزء من الفيديو",
@@ -673,14 +693,18 @@
    "id": "tts",
    "label": "تحويل نص إلى كلام",
    "category": "audio",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احول النص لكلام",
     "عايز صوت يقرا النص",
     "تحويل نص لصوت",
     "اعمل تعليق صوتي",
     "صوت يقرالي الكلام",
-    "اقرا النص بصوت واضح"
+    "اقرا النص بصوت واضح",
+    "صوت يحكي النص بدالي",
+    "صوت يحكي النص",
+    "عايز صوت يحكي الكلام",
+    "صوت يقرا الكلام بدالي"
    ],
    "targets": [
     "text-to-speech.html",
@@ -705,7 +729,7 @@
    "id": "voice-clone",
    "label": "استنساخ صوت",
    "category": "audio",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "استنسخ صوتي",
     "اقلد صوت حد",
@@ -731,7 +755,11 @@
     "توليد موسيقى بالذكاء الاصطناعي",
     "اعمل مؤثرات صوتيه",
     "اعمل اغنيه",
-    "مزيكا لفيديو"
+    "مزيكا لفيديو",
+    "موسيقى خلفيه لفيديو",
+    "عايز موسيقى خلفيه لفيديو",
+    "موسيقى خلفيه",
+    "مزيكا خلفيه لفيديو"
    ],
    "targets": [
     "loudly",
@@ -756,7 +784,7 @@
    "id": "separate-vocals",
    "label": "فصل الغنا عن الموسيقى",
    "category": "music",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اشيل الغنا من الاغنية",
     "افصل المزيكا عن الكلام",
@@ -781,7 +809,7 @@
    "id": "fix-audio",
    "label": "تنقية وتحسين صوت",
    "category": "audio",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "انضف الصوت",
     "التسجيل فيه ضوضاء",
@@ -801,7 +829,7 @@
    "id": "image-gen",
    "label": "توليد صورة بالذكاء الاصطناعي",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل صورة بالذكاء الاصطناعي",
     "توليد صورة من كلام",
@@ -827,7 +855,7 @@
    "id": "social-design",
    "label": "تصميم بوست ومنشورات",
    "category": "design",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل بوست",
     "تصميم منشور للسوشيال",
@@ -851,7 +879,7 @@
    "id": "slides",
    "label": "عمل عرض تقديمي",
    "category": "design",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل عرض تقديمي",
     "محتاج بريزنتيشن",
@@ -871,7 +899,7 @@
    "id": "chat-assistant",
    "label": "شات بوت ومساعد عربي",
    "category": "chat",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "شات بوت عربي",
     "مساعد ذكي يجاوبني",
@@ -894,7 +922,7 @@
    "id": "writing",
    "label": "كتابة وتحسين نص",
    "category": "writing",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اكتب مقال",
     "اعادة صياغة",
@@ -918,7 +946,7 @@
    "id": "grammar",
    "label": "تصحيح لغوي",
    "category": "writing",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "صحح الانجليزي",
     "تصحيح القواعد",
@@ -940,7 +968,7 @@
    "id": "code",
    "label": "مساعدة في البرمجة",
    "category": "code",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اكتب كود",
     "مساعد برمجة",
@@ -974,7 +1002,7 @@
    "id": "website",
    "label": "عمل موقع أو صفحة هبوط",
    "category": "code",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل موقع",
     "ابني لاندينج بيدج",
@@ -996,7 +1024,7 @@
    "id": "data-analysis",
    "label": "تحليل بيانات",
    "category": "data",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "حلل بيانات",
     "افهم الارقام دي",
@@ -1027,7 +1055,7 @@
    "id": "invoice",
    "label": "عمل فاتورة",
    "category": "money",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل فاتورة",
     "عايز فاتورة pdf",
@@ -1054,7 +1082,7 @@
    "id": "qr",
    "label": "توليد QR",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل qr",
     "مولد qr",
@@ -1077,7 +1105,7 @@
    "id": "barcode",
    "label": "توليد باركود",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل باركود",
     "باركود للمنتج",
@@ -1094,7 +1122,7 @@
    "id": "count-text",
    "label": "عد الكلمات والحروف",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "عد الكلمات",
     "عدد الحروف",
@@ -1122,7 +1150,7 @@
    "id": "clean-arabic-text",
    "label": "تنظيف النص العربي",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "شيل التشكيل",
     "نضف النص العربي",
@@ -1154,7 +1182,7 @@
    "id": "password",
    "label": "توليد كلمة سر",
    "category": "security",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل كلمة سر",
     "مولد باسورد",
@@ -1174,7 +1202,7 @@
    "id": "units",
    "label": "تحويل وحدات",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احول وحدات",
     "تحويل متر لقدم",
@@ -1195,7 +1223,7 @@
    "id": "percent",
    "label": "حساب نسبة مئوية وخصم",
    "category": "money",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احسب نسبة مئوية",
     "كام في المية",
@@ -1218,7 +1246,7 @@
    "id": "study",
    "label": "مذاكرة وبطاقات مراجعة",
    "category": "edu",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اذاكر من محاضرة",
     "اعمل اسئلة على المادة",
@@ -1239,7 +1267,7 @@
    "id": "research",
    "label": "بحث أكاديمي ومصادر",
    "category": "research",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "ابحث عن اوراق علمية",
     "مراجعة مصادر",
@@ -1262,7 +1290,7 @@
    "id": "watermark",
    "label": "علامة مائية",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "احط علامة مائية على صورة",
     "حط واترمارك",
@@ -1280,7 +1308,7 @@
    "id": "product-photo",
    "label": "صورة منتج للمتجر",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "صورة منتج بخلفية شفافة",
     "اظبط صورة المنتج",
@@ -1301,7 +1329,7 @@
    "id": "meeting-notes",
    "label": "ملاحظات اجتماع",
    "category": "productivity",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "ملاحظات اجتماع",
     "سجل الاجتماع ولخصه",
@@ -1322,7 +1350,7 @@
    "id": "crop-image",
    "label": "قص صورة",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اقص صورة",
     "قص الصورة من الجناب",
@@ -1343,7 +1371,7 @@
    "id": "image-privacy",
    "label": "شيل بيانات الصورة",
    "category": "images",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اشيل بيانات الصورة",
     "امسح الميتاداتا",
@@ -1361,7 +1389,7 @@
    "id": "avatar-video",
    "label": "فيديو بمقدم افتراضي",
    "category": "video",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اعمل فيديو بشخص بيتكلم",
     "افاتار ناطق",
@@ -1382,7 +1410,7 @@
    "id": "short-clips",
    "label": "تقطيع فيديو طويل لشورتس",
    "category": "video",
-   "weight": 1.0,
+   "weight": 1,
    "phrases": [
     "اطلع شورتس من فيديو طويل",
     "اقطع فيديو لمقاطع قصيرة",
