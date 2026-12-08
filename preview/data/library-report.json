@@ -1,15 +1,46 @@
 {
- "total": 714,
+ "total": 805,
  "counts": {
-  "developer": 165,
-  "data": 138,
-  "utilities": 157,
-  "text": 189,
+  "developer": 183,
+  "data": 159,
+  "utilities": 182,
+  "text": 216,
   "security": 23,
   "images": 23,
   "pdf": 19
  },
- "failed": [],
- "precache": 769,
- "sw_version": "v20261208-714"
+ "failed": [
+  {
+   "slug": "csv-column-uppercase",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
+   "slug": "sql-create-table",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
+   "slug": "html-meta-viewport",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
+   "slug": "word-frequency",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
+   "slug": "json-to-typescript",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  }
+ ],
+ "precache": 865,
+ "sw_version": "v20261208-805"
 }
