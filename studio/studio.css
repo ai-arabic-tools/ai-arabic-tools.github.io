@@ -44,6 +44,7 @@ textarea{min-height:150px;resize:vertical}
 .btn-ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
 .btn-ghost:hover{border-color:var(--accent)}
 .btn-sm{padding:7px 12px;min-height:38px;font-size:var(--f-sm)}
+.iconbtn{min-width:40px;height:40px;padding:0;font-size:17px;font-weight:700;line-height:1;flex:0 0 auto}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}
 .chip2{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:var(--r-full);padding:7px 14px;font-family:inherit;font-size:var(--f-sm);font-weight:700;cursor:pointer;min-height:38px}
