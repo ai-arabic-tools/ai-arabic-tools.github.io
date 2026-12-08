@@ -34,10 +34,21 @@ def patch(path, subs):
 footer_num = (r'<span class="num">\d+</span> أداة في <span class="num">\d+</span> مجال',
               '<span class="num">%d</span> أداة في <span class="num">%d</span> مجال' % (tools, cats))
 
+LIB = json.load(io.open('preview/data/library.json', encoding='utf-8'))['total'] if os.path.exists('preview/data/library.json') else 0
+INPAGE = LIB + studio
+
+meta_rules = [
+    (r'\d+ أداة ذكاء اصطناعي مجانية في \d+ مجالًا', '%d أداة ذكاء اصطناعي مجانية في %d مجالًا' % (tools, cats)),
+    (r'لـ\d+ أداة ذكاء اصطناعي', 'لـ%d أداة ذكاء اصطناعي' % tools),
+    (r'<span class="num">\d+</span> أداة داخل الصفحة', '<span class="num">%d</span> أداة داخل الصفحة' % INPAGE),
+    (r'<span class="num">\d+</span> أداة في المكتبة', '<span class="num">%d</span> أداة في المكتبة' % LIB),
+    (r'<span class="num">\d+</span> أداة في الاستوديو', '<span class="num">%d</span> أداة في الاستوديو' % studio),
+]
+
 for p in glob.glob('**/*.html', recursive=True):
     if p.startswith(('preview/', 'vendor/')):
         continue
-    patch(p, [footer_num,
+    patch(p, meta_rules + [footer_num,
               (r'\b\d+ أداة ذكاء اصطناعي مجانية في \d+ مجالًا',
                '%d أداة ذكاء اصطناعي مجانية في %d مجالًا' % (tools, cats))])
 

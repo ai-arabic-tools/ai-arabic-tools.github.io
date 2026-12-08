@@ -77,7 +77,6 @@
    ]
   ],
   "tools": [
-   "tools/erasebg.html",
    "studio/remove-solid-bg.html",
    "tools/rembg.html",
    "tools/pixelcut.html"
@@ -110,7 +109,6 @@
   ],
   "tools": [
    "tools/whisperx.html",
-   "tools/openaiwhisper.html",
    "tools/subtitleedit.html"
   ]
  },
@@ -165,7 +163,6 @@
   ],
   "tools": [
    "tools/flowcv.html",
-   "tools/kickresume.html",
    "tools/resumeio.html"
   ]
  },
@@ -186,8 +183,7 @@
   ],
   "tools": [
    "tools/gtranslate.html",
-   "tools/deepl.html",
-   "tools/mstranslator.html"
+   "tools/deepl.html"
   ]
  },
  {
