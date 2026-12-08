@@ -225,10 +225,13 @@
         ctx.globalAlpha = v.opacity / 100;
         ctx.fillStyle = v.color || '#ffffff';
         ctx.font = '400 ' + v.size + 'px ' + AR_STACK;
-        ctx.direction = arDir(v.text); ctx.textAlign = 'left';
+        var rtl = arDir(v.text) === 'rtl';
+        ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = rtl ? 'right' : 'left';
         ctx.textBaseline = 'middle';
         var pad = Math.round(v.size * 0.4), tw = ctx.measureText(v.text).width;
-        var x = v.pos === 'bl' || v.pos === 'tl' ? pad : v.pos === 'c' ? (c.width - tw) / 2 : c.width - tw - pad;
+        var x;
+        if (rtl) { x = v.pos === 'bl' || v.pos === 'tl' ? tw + pad : v.pos === 'c' ? (c.width + tw) / 2 : c.width - pad; }
+        else { x = v.pos === 'bl' || v.pos === 'tl' ? pad : v.pos === 'c' ? (c.width - tw) / 2 : c.width - tw - pad; }
         var y = v.pos === 'tr' || v.pos === 'tl' ? pad + v.size / 2 : v.pos === 'c' ? c.height / 2 : c.height - pad - v.size / 2;
         ctx.fillText(v.text, x, y);
         return { canvas: c, msg: 'اتحطت العلامة المائية.' };
