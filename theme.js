@@ -388,7 +388,7 @@ document.documentElement.classList.add('js');
       .then(function(j){
         CATS = j.cats || [];
         IDX = (j.items || []).map(function(x){
-          return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, id: x.id,
+          return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });
         loading = false; cb();
@@ -406,10 +406,12 @@ document.documentElement.classList.add('js');
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === c) return CATS[i].name;
     return r.k || '';
   }
+  function slugOf(u){ try { return String(u||'').split('/').pop().replace(/\.html.*$/,''); } catch(e){ return ''; } }
   function rowHTML(r, i){
     var h = hue(r.g || r.c || r.k || 'x');
     return '<a class="cmdk-row' + (i === 0 ? ' on' : '') + '" role="option" data-i="' + i + '" href="' + ROOT + r.u + '">' +
-      '<i class="cmdk-ic" style="--h:' + h + '">' + esc(String(r.t || '').trim().charAt(0)) + '</i>' +
+      (r.ic ? '<span class="icw"><img class="ci" src="' + ROOT + 'assets/tool-icons/' + esc(slugOf(r.u)) + '.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></span>'
+            : '<i class="cmdk-ic" style="--h:' + h + '">' + esc(String(r.t || '').trim().charAt(0)) + '</i>') +
       '<span class="cmdk-txt"><b>' + esc(r.t) + '</b>' + (r.d ? '<small>' + esc(r.d) + '</small>' : '') + '</span>' +
       '<em class="cmdk-badge" style="--h:' + h + '">' + esc(catName(r)) + '</em></a>';
   }
@@ -428,14 +430,14 @@ document.documentElement.classList.add('js');
       if (rec.length){
         html += section('آخر ما فتحت');
         rec.forEach(function(x){
-          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g});
+          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic});
           html += rowHTML(x, rows.length - 1);
         });
       }
       if (favs.length){
         html += section('المفضلة');
         favs.forEach(function(x){
-          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g});
+          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic});
           html += rowHTML(x, rows.length - 1);
         });
       }
@@ -461,7 +463,7 @@ document.documentElement.classList.add('js');
         .filter(function(o){ return o.sc > 0; })
         .sort(function(a, b){ return b.sc - a.sc; })
         .slice(0, 14)
-        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g}; });
+        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g, ic: o.x.ic}; });
       rows = out; cur = out.length ? 0 : -1;
       if (!out.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
       list.innerHTML = out.map(rowHTML).join('');

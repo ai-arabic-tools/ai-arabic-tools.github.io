@@ -168,7 +168,7 @@
 
   /* ---------- نصوص ---------- */
   t({
-    slug: 'palindrome-check', cat: 'text', name: 'فحص الجناس (Palindrome)', action: 'افحص',
+    slug: 'palindrome-check', cat: 'text',name: 'فحص التناظر العكسي (Palindrome)', action: 'افحص',
     desc: 'يتأكد إن الكلمة أو الجملة تتقرا زي ما هي من الاتجاهين.',
     kw: 'جناس palindrome مقلوب',
     fields: [TXT('text', 'النص', 'سلسلة'), CHK('ignore', 'تجاهل المسافات والعلامات', true)],
@@ -184,7 +184,7 @@
   });
 
   t({
-    slug: 'anagram-check', cat: 'text', name: 'فحص الجناس اللفظي (Anagram)', action: 'افحص',
+    slug: 'anagram-check', cat: 'text',name: 'فحص تطابق حروف كلمتين (Anagram)', action: 'افحص',
     desc: 'يتأكد إن كلمتين فيهم نفس الحروف بترتيب مختلف.',
     kw: 'anagram جناس حروف',
     fields: [TXT('a', 'الكلمة الأولى', 'listen'), TXT('b', 'الكلمة التانية', 'silent')],
@@ -393,7 +393,7 @@
 
   /* ---------- حسابات ---------- */
   t({
-    slug: 'salary-convert', cat: 'utilities', name: 'تحويل الراتب', action: 'حوّل',
+    slug: 'salary-convert', cat: 'utilities',name: 'تحويل الراتب بين الفترات', action: 'حوّل',
     desc: 'يحوّل بين أجر الساعة واليوم والشهر والسنة.',
     kw: 'راتب اجر ساعة شهر سنة',
     fields: [NUM('amount', 'المبلغ', 100, 0, 1e9), SEL('from', 'الوحدة', [['hour', 'في الساعة'], ['day', 'في اليوم'], ['month', 'في الشهر'], ['year', 'في السنة']], 'hour'), NUM('hours', 'ساعات العمل في اليوم', 8, 1, 24), NUM('days', 'أيام العمل في الشهر', 22, 1, 31)],

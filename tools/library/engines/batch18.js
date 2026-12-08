@@ -54,7 +54,7 @@
     fields: [A('text', 'CSV', 'a , b\n 1 , 2 ', 6)],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'مفيش بيانات.' }; return { out: r.map(function (x) { return x.map(function (c) { return c.trim(); }).join(','); }).join('\n'), msg: (r.length - 1) + ' صف' }; },
     tests: [{ in: { text: 'a , b\n 1 , 2 ' }, out: 'a,b\n1,2' }] });
-  t({ slug: 'json-array-to-map', cat: 'data', name: 'مصفوفة ← خريطة', action: 'حوّل', desc: 'يحوّل مصفوفة كائنات لكائن مفاتيحه من حقل.', kw: 'json خريطة map مفاتيح',
+  t({ slug: 'json-array-to-map', cat: 'data',name: 'مصفوفة JSON ← كائن خريطة', action: 'حوّل', desc: 'يحوّل مصفوفة كائنات لكائن مفاتيحه من حقل.', kw: 'json خريطة map مفاتيح',
     fields: [A('text', 'JSON', '[{"id":1,"n":"a"}]', 6), F('key', 'حقل المفتاح', 'id')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var out = {}; d.forEach(function (o) { if (o && o[v.key] != null) out[o[v.key]] = o; }); return { out: JSON.stringify(out, null, 2), msg: Object.keys(out).length + ' مفتاح' }; },
     tests: [{ in: { text: '[{"id":1,"n":"a"}]', key: 'id' }, has: '"1"' }] });
@@ -71,11 +71,11 @@
     fields: [N('weeks', 'عدد الأسابيع', 6, 0, 500)],
     run: function (v) { var w = Number(v.weeks) || 0; return { out: 'أيام: ' + rd(w * 7, 1) + '\nشهور تقريبية: ' + rd(w * 7 / 30.44, 2) + '\n\n(الشهر ≈ ٤.٣٤ أسبوع)' }; },
     tests: [{ in: { weeks: 4 }, has: 'أيام: 28' }] });
-  t({ slug: 'day-of-year', cat: 'utilities', name: 'ترتيب اليوم في السنة', action: 'احسب', desc: 'يطلع رقم اليوم في السنة والفاضل منها.', kw: 'يوم سنة ترتيب',
+  t({ slug: 'day-of-year', cat: 'utilities',name: 'رقم اليوم في السنة', action: 'احسب', desc: 'يطلع رقم اليوم في السنة والفاضل منها.', kw: 'يوم سنة ترتيب',
     fields: [F('date', 'التاريخ (YYYY-MM-DD)', '2026-12-08')],
     run: function (v) { var m = String(v.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return { error: 'اكتب التاريخ بصيغة YYYY-MM-DD.' }; var d = Date.UTC(+m[1], +m[2] - 1, +m[3]), start = Date.UTC(+m[1], 0, 1); var day = Math.floor((d - start) / 86400000) + 1; var total = ((+m[1] % 4 === 0 && +m[1] % 100 !== 0) || +m[1] % 400 === 0) ? 366 : 365; return { out: 'اليوم رقم: ' + day + ' من ' + total + '\nفاضل: ' + (total - day) + ' يوم\nالنسبة: ' + rd(day / total * 100, 1) + '%' }; },
     tests: [{ in: { date: '2026-12-08' }, has: 'اليوم رقم: 342' }] });
-  t({ slug: 'date-from-day-of-year', cat: 'utilities', name: 'تاريخ من رقم اليوم', action: 'احسب', desc: 'يطلع التاريخ من رقم اليوم في السنة.', kw: 'تاريخ يوم سنة تحويل',
+  t({ slug: 'date-from-day-of-year', cat: 'utilities',name: 'تاريخ من ترتيب اليوم بالسنة', action: 'احسب', desc: 'يطلع التاريخ من رقم اليوم في السنة.', kw: 'تاريخ يوم سنة تحويل',
     fields: [N('year', 'السنة', 2026, 1900, 2200), N('day', 'رقم اليوم', 342, 1, 366)],
     run: function (v) { var y = Number(v.year) || 2026, d = Math.max(1, Math.min(366, Number(v.day) || 1)); var dt = new Date(Date.UTC(y, 0, d)); if (dt.getUTCFullYear() !== y) return { error: 'السنة دي مش فيها اليوم ده.' }; return { out: dt.toISOString().slice(0, 10) }; },
     tests: [{ in: { year: 2026, day: 1 }, out: '2026-01-01' }] });

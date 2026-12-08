@@ -8,7 +8,7 @@
   var R = function (s) { return L(s).filter(function (x) { return x.trim(); }).map(function (x) { return x.split(','); }); };
   var rd = function (x, n) { var p = Math.pow(10, n == null ? 2 : n); return Math.round(x * p) / p; };
 
-  t({ slug: 'arabic-digits-normalize', cat: 'text', name: 'أرقام عربية ← لاتينية', action: 'حوّل', desc: 'يحوّل الأرقام العربية الهندية (٠١٢) لأرقام لاتينية والعكس.', kw: 'ارقام عربية تحويل هندية',
+  t({ slug: 'arabic-digits-normalize', cat: 'text',name: 'أرقام هندية ← لاتينية', action: 'حوّل', desc: 'يحوّل الأرقام العربية الهندية (٠١٢) لأرقام لاتينية والعكس.', kw: 'ارقام عربية تحويل هندية',
     fields: [A('text', 'النص', 'السعر ١٥٠ جنيه', 4), F('dir', 'الاتجاه', 'toLatin')],
     run: function (v) { var ar = '٠١٢٣٤٥٦٧٨٩', la = '0123456789', out = String(v.text || '').split('').map(function (c) { var i = ar.indexOf(c); if (v.dir === 'toArabic') { var j = la.indexOf(c); return j >= 0 ? ar[j] : c; } return i >= 0 ? la[i] : c; }).join(''); return { out: out }; },
     tests: [{ in: { text: '١٥٠', dir: 'toLatin' }, out: '150' }] });
@@ -40,7 +40,7 @@
     fields: [N('old', 'السعر الأصلي', 500, 0, 100000000), N('now', 'السعر الحالي', 350, 0, 100000000)],
     run: function (v) { var o = Number(v.old) || 0, n = Number(v.now) || 0; if (!o) return { error: 'السعر الأصلي لازم أكبر من صفر.' }; return { out: 'الخصم: ' + rd(o - n) + '\nالنسبة: ' + rd((o - n) / o * 100) + '%\n\n' + (n > o ? '⚠️ السعر الحالي أعلى من الأصلي!' : '') }; },
     tests: [{ in: { old: 500, now: 350 }, has: 'النسبة: 30%' }] });
-  t({ slug: 'markup-from-margin', cat: 'utilities', name: 'السعر من الهامش', action: 'احسب', desc: 'يحسب سعر البيع من التكلفة ونسبة الهامش المطلوبة.', kw: 'تسعير هامش سعر تكلفة',
+  t({ slug: 'markup-from-margin', cat: 'utilities',name: 'حساب السعر من الهامش', action: 'احسب', desc: 'يحسب سعر البيع من التكلفة ونسبة الهامش المطلوبة.', kw: 'تسعير هامش سعر تكلفة',
     fields: [N('cost', 'التكلفة', 100, 0, 100000000), N('margin', 'الهامش المطلوب %', 30, 0, 95)],
     run: function (v) { var c = Number(v.cost) || 0, m = (Number(v.margin) || 0) / 100; if (m >= 1) return { error: 'الهامش لازم أقل من ١٠٠٪.' }; var price = c / (1 - m); return { out: 'سعر البيع: ' + rd(price) + '\nالربح: ' + rd(price - c) + '\nالزيادة على التكلفة: ' + rd((price - c) / (c || 1) * 100) + '%' }; },
     tests: [{ in: { cost: 100, margin: 30 }, has: 'سعر البيع: 142.86' }] });

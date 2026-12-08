@@ -12,7 +12,7 @@
     fields: [A('text', 'النص', 'فاتورة ١٢٣ بـ 456 جنيه', 4)],
     run: function (v) { var s = String(v.text || ''); var d = s.match(/[0-9٠-٩]/g) || []; return { out: 'عدد الأرقام: ' + d.length + '\nحروف: ' + (s.match(/[\p{L}]/gu) || []).length + '\nطول النص: ' + s.length }; },
     tests: [{ in: { text: 'a12' }, has: 'عدد الأرقام: 2' }] });
-  t({ slug: 'truncate-middle', cat: 'text', name: 'قص النص من النص', action: 'اقص', desc: 'يقص النص من النص ويسيب الأول والآخر (زي عناوين الملفات).', kw: 'قص نص من النص ellipsis عنوان',
+  t({ slug: 'truncate-middle', cat: 'text',name: 'قص النص من الوسط', action: 'اقص', desc: 'يقص النص من النص ويسيب الأول والآخر (زي عناوين الملفات).', kw: 'قص نص من النص ellipsis عنوان',
     fields: [F('text', 'النص', 'تقرير-المبيعات-الشهري-ديسمبر-2026.pdf'), N('keep', 'عدد الحروف في كل طرف', 8, 1, 200)],
     run: function (v) { var s = String(v.text || ''), k = Math.max(1, Math.floor(Number(v.keep) || 8)); if (s.length <= k * 2 + 1) return { out: s, msg: 'النص قصير مش محتاج قص.' }; return { out: s.slice(0, k) + '…' + s.slice(-k), msg: 'اتقص ' + (s.length - k * 2) + ' حرف' }; },
     tests: [{ in: { text: 'abcdefghijkl', keep: 3 }, out: 'abc…jkl' }] });
@@ -24,11 +24,11 @@
     fields: [A('text', 'JSON', '[{"a":1,"b":null},{"a":2}]', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var keys = {}, total = 0; d.forEach(function (o) { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(function (k) { keys[k] = keys[k] || { n: 0, empty: 0 }; keys[k].n++; total++; var x = o[k]; if (x === null || x === undefined || x === '') keys[k].empty++; }); }); var out = Object.keys(keys).map(function (k) { return k + ': ' + keys[k].empty + ' فاضي من ' + keys[k].n; }); if (!out.length) return { error: 'مفيش كائنات.' }; return { out: out.join('\n'), msg: total + ' قيمة إجمالًا' }; },
     tests: [{ in: { text: '[{"a":null}]' }, has: 'a: 1 فاضي من 1' }] });
-  t({ slug: 'json-sum-key', cat: 'data', name: 'جمع حقل في مصفوفة', action: 'اجمع', desc: 'يجمع قيم حقل رقمي في مصفوفة كائنات JSON.', kw: 'json جمع حقل مجموع',
+  t({ slug: 'json-sum-key', cat: 'data',name: 'جمع حقل رقمي في مصفوفة', action: 'اجمع', desc: 'يجمع قيم حقل رقمي في مصفوفة كائنات JSON.', kw: 'json جمع حقل مجموع',
     fields: [A('text', 'JSON', '[{"v":10},{"v":20}]', 6), F('key', 'المفتاح', 'v')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var nums = d.map(function (o) { return Number(o && o[v.key]); }).filter(function (n) { return !isNaN(n); }); if (!nums.length) return { error: 'مفيش أرقام في المفتاح ده.' }; var s = nums.reduce(function (a, b) { return a + b; }, 0); return { out: 'المجموع: ' + rd(s) + '\nالمتوسط: ' + rd(s / nums.length) + '\nالعدد: ' + nums.length + ' من ' + d.length }; },
     tests: [{ in: { text: '[{"v":10},{"v":20}]', key: 'v' }, has: 'المجموع: 30' }] });
-  t({ slug: 'monthly-to-hourly', cat: 'utilities', name: 'المرتب بالساعة', action: 'احسب', desc: 'يحوّل مرتب شهري لأجر بالساعة والعكس.', kw: 'مرتب شهري ساعة اجر تحويل',
+  t({ slug: 'monthly-to-hourly', cat: 'utilities',name: 'تحويل المرتب إلى أجر ساعة', action: 'احسب', desc: 'يحوّل مرتب شهري لأجر بالساعة والعكس.', kw: 'مرتب شهري ساعة اجر تحويل',
     fields: [N('monthly', 'المرتب الشهري', 15000, 0, 100000000), N('hours', 'ساعات العمل شهريًا', 176, 1, 400)],
     run: function (v) { var m = Number(v.monthly) || 0, h = Number(v.hours) || 1; return { out: 'أجر الساعة: ' + rd(m / h) + '\nأجر اليوم (٨ ساعات): ' + rd(m / h * 8) + '\nسنويًا: ' + rd(m * 12) }; },
     tests: [{ in: { monthly: 17600, hours: 176 }, has: 'أجر الساعة: 100' }] });
@@ -52,7 +52,7 @@
     fields: [F('table', 'الجدول', 'logs')],
     run: function (v) { return { out: '-- ⚠️ ده بيمسح كل صفوف الجدول. اعمل نسخة احتياطية الأول.\nTRUNCATE TABLE ' + v.table + ';', lang: 'sql', msg: 'مش ممكن الرجوع بعد التنفيذ من غير باك أب.' }; },
     tests: [{ in: { table: 'logs' }, has: 'TRUNCATE TABLE logs;' }] });
-  t({ slug: 'html-figure-caption', cat: 'developer', name: 'صورة مع تعليق', action: 'ولّد', desc: 'يولّد كود figure مع صورة وتعليق ونص بديل.', kw: 'html figure صورة تعليق caption',
+  t({ slug: 'html-figure-caption', cat: 'developer',name: 'صورة مع تعليق ونص بديل', action: 'ولّد', desc: 'يولّد كود figure مع صورة وتعليق ونص بديل.', kw: 'html figure صورة تعليق caption',
     fields: [F('src', 'رابط الصورة', 'https://example.com/a.jpg'), F('alt', 'النص البديل', 'صورة توضيحية'), F('cap', 'التعليق', 'شكل ١')],
     run: function (v) { return { out: '<figure>\n  <img src="' + v.src + '" alt="' + (v.alt || '') + '" loading="lazy" decoding="async">\n  <figcaption>' + (v.cap || '') + '</figcaption>\n</figure>\n\n<style>\nfigure{margin:0}\nfigure img{max-width:100%;height:auto;border-radius:12px;display:block}\nfigcaption{margin-top:8px;font-size:13px;opacity:.75}\n</style>', lang: 'html' }; },
     tests: [{ in: { src: 'https://x.com/a.jpg', alt: 'a', cap: 'c' }, has: '<figcaption>c</figcaption>' }] });

@@ -92,7 +92,7 @@
   });
 
   t({
-    slug: 'sql-update-builder', cat: 'developer', name: 'بناء UPDATE', action: 'ولّد',
+    slug: 'sql-update-builder', cat: 'developer',name: 'بناء استعلام UPDATE', action: 'ولّد',
     desc: 'يبني استعلام UPDATE من التعيينات والشرط.',
     kw: 'sql update تعديل استعلام',
     fields: [TXT('table', 'الجدول', 'users'), TXT('set', 'التعيينات (col=val)', 'name=\'أسامة\', age=22'), TXT('where', 'الشرط', 'id=1')],
@@ -266,7 +266,7 @@
   });
 
   t({
-    slug: 'csv-column-rename', cat: 'data', name: 'إعادة تسمية أعمدة', action: 'غيّر',
+    slug: 'csv-column-rename', cat: 'data',name: 'إعادة تسمية أعمدة CSV', action: 'غيّر',
     desc: 'يغيّر أسماء أعمدة CSV بقائمة قديم=جديد.',
     kw: 'csv تسمية اعمدة rename',
     fields: [TXT('text', 'CSV', 'a,b\n1,2', 6), TXT('map', 'الخريطة', 'a=الاسم,b=العمر')],
@@ -525,7 +525,7 @@
 
   t({
     slug: 'split-by-delimiter', cat: 'text', name: 'تقسيم بفاصل', action: 'قسّم',
-    desc: 'يقسّم النص لفاصل ويحط كل جزء في سطر.',
+   desc: 'يقسّم النص على فاصل ويحط كل جزء في سطر.',
     kw: 'تقسيم فاصل سطور split',
     fields: [TXT('text', 'النص', 'أ,ب,ج', 5), TXT('sep', 'الفاصل', ','), CHK('trim', 'شيل المسافات الزيادة', true)],
     run: function (v) {
@@ -538,7 +538,7 @@
 
   t({
     slug: 'text-ellipsis-middle', cat: 'text', name: 'اختصار وسط النص', action: 'اختصر',
-    desc: 'يختصر النص الطويل من النص ويسيب البداية والنهاية.',
+   desc: 'يختصر النص الطويل من الوسط ويسيب البداية والنهاية.',
     kw: 'اختصار نص ellipsis قص',
     fields: [TXT('text', 'النص', 'abcdefghijklmnop', 3), NUM('max', 'أقصى طول', 10, 5, 200)],
     run: function (v) {

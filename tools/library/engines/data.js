@@ -191,7 +191,7 @@
   });
 
   t({
-    slug: 'csv-missing', cat: 'data', name: 'الخلايا الفاضية', action: 'افحص',
+    slug: 'csv-missing', cat: 'data',name: 'نسبة الخلايا الفاضية في CSV', action: 'افحص',
     desc: 'يوضّح كل عمود فيه كام خلية فاضية ونسبتها.',
     kw: 'csv خلايا فاضية missing',
     fields: [TA('input', 'CSV', 'a,b\n1,\n,2\n,')],

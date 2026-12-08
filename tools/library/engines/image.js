@@ -237,7 +237,7 @@
   });
 
   t({
-    slug: 'image-merge', cat: 'images', name: 'دمج صور', action: 'ادمج',
+    slug: 'image-merge', cat: 'images',name: 'دمج صور بترتيب مخصص', action: 'ادمج',
     desc: 'يجمع كذا صورة في صورة واحدة: فوق بعض، جنب بعض، أو شبكة.',
     kw: 'دمج صور merge تجميع',
     fields: [FILE('file', 'الصور', 'اسحب كذا صورة (٢ على الأقل)', true), SEL('layout', 'الترتيب', [['v', 'فوق بعض'], ['h', 'جنب بعض'], ['grid', 'شبكة']], 'v'), NUM('cols', 'عدد الأعمدة (للشبكة)', 2, 1, 8), { k: 'gap', type: 'number', label: 'المسافة بين الصور (بكسل)', value: 0, min: 0 }, { k: 'bg', type: 'text', label: 'لون الخلفية', value: '#ffffff', dir: 'ltr' }],

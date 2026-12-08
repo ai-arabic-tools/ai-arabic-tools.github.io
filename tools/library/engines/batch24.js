@@ -21,7 +21,7 @@
     fields: [A('text', 'السطور', 'a\nb\nc', 5)],
     run: function (v) { var ls = L(v.text); if (ls.length < 2) return { out: ls.join('\n') }; var tmp = ls[0]; ls[0] = ls[ls.length - 1]; ls[ls.length - 1] = tmp; return { out: ls.join('\n') }; },
     tests: [{ in: { text: 'a\nb\nc' }, out: 'c\nb\na' }] });
-  t({ slug: 'wrap-in-brackets', cat: 'text', name: 'تحط النص بين قوسين', action: 'غلّف', desc: 'يحط النص كله بين قوسين أو علامتين تختارهم.', kw: 'اقواس تغليف نص',
+  t({ slug: 'wrap-in-brackets', cat: 'text',name: 'تغليف النص بقوسين', action: 'غلّف', desc: 'يحط النص كله بين قوسين أو علامتين تختارهم.', kw: 'اقواس تغليف نص',
     fields: [A('text', 'النص', 'نص', 3), S('type', 'النوع', [['()', '( )'], ['[]', '[ ]'], ['{}', '{ }'], ['<>', '< >']], '()')],
     run: function (v) { var map = { '()': ['(', ')'], '[]': ['[', ']'], '{}': ['{', '}'], '<>': ['<', '>'] }; var p = map[v.type] || map['()']; return { out: p[0] + String(v.text || '').trim() + p[1] }; },
     tests: [{ in: { text: 'x', type: '[]' }, out: '[x]' }] });
@@ -59,7 +59,7 @@
     fields: [N('rate', 'أجر الساعة', 100, 0, 1000000), N('hours', 'عدد الساعات', 160, 0, 1000), N('extra', 'ساعات إضافية (١.٥×)', 0, 0, 500)],
     run: function (v) { var base = (Number(v.rate) || 0) * (Number(v.hours) || 0); var ot = (Number(v.rate) || 0) * 1.5 * (Number(v.extra) || 0); return { out: 'الأساسي: ' + rd(base) + '\nالإضافي: ' + rd(ot) + '\nالإجمالي: ' + rd(base + ot) }; },
     tests: [{ in: { rate: 100, hours: 10, extra: 0 }, has: 'الإجمالي: 1000' }] });
-  t({ slug: 'loan-interest-total', cat: 'utilities', name: 'إجمالي فوايد القرض', action: 'احسب', desc: 'يحسب القسط وإجمالي الفوايد على قرض.', kw: 'قرض فوايد قسط اجمالي',
+  t({ slug: 'loan-interest-total', cat: 'utilities',name: 'إجمالي فوائد القرض', action: 'احسب', desc: 'يحسب القسط وإجمالي الفوايد على قرض.', kw: 'قرض فوايد قسط اجمالي',
     fields: [N('amount', 'مبلغ القرض', 100000, 0, 100000000), N('rate', 'الفايدة السنوية %', 18, 0, 100), N('years', 'المدة (سنة)', 3, 0.1, 50)],
     run: function (v) { var p = Number(v.amount) || 0, r = (Number(v.rate) || 0) / 100 / 12, n = (Number(v.years) || 0) * 12; var pay = r > 0 ? p * r / (1 - Math.pow(1 + r, -n)) : p / (n || 1); var total = pay * n; return { out: 'القسط الشهري: ' + rd(pay) + '\nإجمالي المدفوع: ' + rd(total) + '\nإجمالي الفوايد: ' + rd(total - p) + '\n\nنسبة الفوايد: ' + rd((total - p) / (p || 1) * 100) + '%' }; },
     tests: [{ in: { amount: 12000, rate: 0, years: 1 }, has: 'القسط الشهري: 1000' }] });

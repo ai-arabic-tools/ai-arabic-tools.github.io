@@ -208,7 +208,7 @@ function page(t) {
     </nav>
   </footer>
 </main>
-<script src="${rel}theme.js?v=54" defer></script>
+<script src="${rel}theme.js?v=${require_hash('theme.js')}" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
 ${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
@@ -237,7 +237,7 @@ try {
 /* PWA: قائمة precache بتتولّد مع كل بناء */
 /* sw.js بيتولّد من scripts/build-sw.py — مش من هنا، عشان النسخ والprecache تفضل متزامنة مع theme.css/theme.js */
 
-const report = { total: passed.length, counts, failed, precache: precache.length, sw_version: version };
+const report = { total: passed.length, counts, failed };
 fs.writeFileSync(path.join(ROOT, 'preview/data/library-report.json'), JSON.stringify(report, null, 1));
 console.log('نجحت:', passed.length, '| فشلت:', failed.length);
 console.log('الأقسام:', JSON.stringify(counts));

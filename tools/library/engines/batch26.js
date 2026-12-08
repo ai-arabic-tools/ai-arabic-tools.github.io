@@ -30,7 +30,7 @@
     run: function (v) { var s = String(v.text || '').replace(/\s/g, ''), n = Math.max(1, Math.floor(Number(v.n) || 1)), ch = v.ch || '-', out = []; for (var i = 0; i < s.length; i += n) out.push(s.slice(i, i + n)); return { out: out.join(ch) }; },
     tests: [{ in: { text: '12345678', n: 4, ch: '-' }, out: '1234-5678' }] });
 
-  t({ slug: 'csv-drop-column', cat: 'data', name: 'شيل عمود من CSV', action: 'شيل', desc: 'يشيل عمود بالاسم من ملف CSV.', kw: 'csv عمود حذف شيل',
+  t({ slug: 'csv-drop-column', cat: 'data',name: 'حذف عمود من CSV', action: 'شيل', desc: 'يشيل عمود بالاسم من ملف CSV.', kw: 'csv عمود حذف شيل',
     fields: [A('text', 'CSV', 'a,b,c\n1,2,3', 6), F('col', 'اسم العمود', 'b')],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var h = r[0].map(function (x) { return x.trim(); }), i = h.indexOf(String(v.col || '').trim()); if (i < 0) return { error: 'العمود مش موجود.' }; if (h.length < 2) return { error: 'مش ممكن تشيل العمود الوحيد.' }; return { out: r.map(function (row) { return row.filter(function (_, j) { return j !== i; }).join(','); }).join('\n') }; },
     tests: [{ in: { text: 'a,b\n1,2', col: 'b' }, out: 'a\n1' }] });
@@ -42,7 +42,7 @@
     fields: [A('text', 'JSON', '{\n  "a": 1\n}', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || 'null'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } var out = JSON.stringify(d); return { out: out, msg: 'الطول: ' + out.length + ' حرف' }; },
     tests: [{ in: { text: '{ "a" : 1 }' }, out: '{"a":1}' }] });
-  t({ slug: 'bmi-index', cat: 'utilities', name: 'مؤشر كتلة الجسم', action: 'احسب', desc: 'يحسب BMI من الوزن والطول ويقول التصنيف.', kw: 'bmi كتلة الجسم وزن طول',
+  t({ slug: 'bmi-index', cat: 'utilities',name: 'حساب مؤشر كتلة الجسم', action: 'احسب', desc: 'يحسب BMI من الوزن والطول ويقول التصنيف.', kw: 'bmi كتلة الجسم وزن طول',
     fields: [N('kg', 'الوزن (كجم)', 75, 20, 300), N('cm', 'الطول (سم)', 175, 100, 250)],
     run: function (v) { var m = (Number(v.cm) || 0) / 100; if (!m) return { error: 'الطول غلط.' }; var b = (Number(v.kg) || 0) / (m * m); var cat = b < 18.5 ? 'نقص وزن' : b < 25 ? 'وزن طبيعي' : b < 30 ? 'زيادة وزن' : 'سمنة'; return { out: 'BMI: ' + rd(b, 1) + '\nالتصنيف: ' + cat + '\n\nالوزن الصحي للمدى: ' + rd(18.5 * m * m, 1) + ' – ' + rd(24.9 * m * m, 1) + ' كجم' }; },
     tests: [{ in: { kg: 70, cm: 175 }, has: 'BMI: 22.9' }] });
@@ -50,11 +50,11 @@
     fields: [N('num', 'الرقم', 1200, -1000000000, 1000000000), N('pct', 'النسبة %', 15, -1000, 1000)],
     run: function (v) { var n = Number(v.num) || 0, p = Number(v.pct) || 0; return { out: p + '% من ' + n + ' = ' + rd(n * p / 100) + '\nالرقم بعد الزيادة: ' + rd(n * (1 + p / 100)) + '\nبعد النقص: ' + rd(n * (1 - p / 100)) }; },
     tests: [{ in: { num: 200, pct: 10 }, has: '= 20' }] });
-  t({ slug: 'percent-change', cat: 'utilities', name: 'نسبة التغير', action: 'احسب', desc: 'يحسب نسبة الزيادة أو النقص بين رقمين.', kw: 'نسبة تغير زيادة نقص',
+  t({ slug: 'percent-change', cat: 'utilities',name: 'نسبة التغير بين رقمين', action: 'احسب', desc: 'يحسب نسبة الزيادة أو النقص بين رقمين.', kw: 'نسبة تغير زيادة نقص',
     fields: [N('a', 'القيمة القديمة', 200, -1000000000, 1000000000), N('b', 'القيمة الجديدة', 250, -1000000000, 1000000000)],
     run: function (v) { var a = Number(v.a) || 0, b = Number(v.b) || 0; if (!a) return { error: 'القيمة القديمة مش ممكن تكون صفر.' }; var ch = (b - a) / Math.abs(a) * 100; return { out: 'التغير: ' + rd(b - a) + '\nالنسبة: ' + rd(ch) + '%\n' + (ch > 0 ? '📈 زيادة' : ch < 0 ? '📉 نقص' : 'ثابت') }; },
     tests: [{ in: { a: 200, b: 250 }, has: 'النسبة: 25%' }] });
-  t({ slug: 'compound-savings', cat: 'utilities', name: 'توفير بفايدة مركبة', action: 'احسب', desc: 'يحسب قيمة مبلغ توفير بعد سنوات بفايدة مركبة وإضافة شهرية.', kw: 'توفير فايدة مركبة استثمار',
+  t({ slug: 'compound-savings', cat: 'utilities',name: 'حاسبة الادخار بفائدة مركبة', action: 'احسب', desc: 'يحسب قيمة مبلغ توفير بعد سنوات بفايدة مركبة وإضافة شهرية.', kw: 'توفير فايدة مركبة استثمار',
     fields: [N('start', 'المبلغ الابتدائي', 20000, 0, 100000000), N('monthly', 'إضافة شهرية', 2000, 0, 10000000), N('rate', 'الفايدة السنوية %', 12, 0, 100), N('years', 'عدد السنين', 5, 0.1, 60)],
     run: function (v) { var s = Number(v.start) || 0, m = Number(v.monthly) || 0, r = (Number(v.rate) || 0) / 100 / 12, n = Math.round((Number(v.years) || 0) * 12); var bal = s; for (var i = 0; i < n; i++) bal = bal * (1 + r) + m; var paid = s + m * n; return { out: 'القيمة بعد المدة: ' + rd(bal) + '\nاللي دفعته: ' + rd(paid) + '\nمكسب الفايدة: ' + rd(bal - paid) }; },
     tests: [{ in: { start: 1000, monthly: 0, rate: 0, years: 1 }, has: 'القيمة بعد المدة: 1000' }] });
@@ -71,7 +71,7 @@
     fields: [F('bg', 'اللون', '#c6f24e'), F('fg', 'لون النص', '#0b0f0a'), N('radius', 'الاستدارة (px)', 10, 0, 50)],
     run: function (v) { return { out: '.btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 10px 18px;\n  border: 0;\n  border-radius: ' + v.radius + 'px;\n  background: ' + v.bg + ';\n  color: ' + v.fg + ';\n  font: inherit;\n  font-weight: 700;\n  cursor: pointer;\n  transition: filter .15s, transform .15s;\n}\n\n.btn:hover { filter: brightness(1.08); }\n\n.btn:active { transform: translateY(1px); }\n\n.btn:focus-visible { outline: 2px solid ' + v.fg + '; outline-offset: 2px; }\n\n.btn:disabled { opacity: .5; cursor: not-allowed; }', lang: 'css' }; },
     tests: [{ in: { bg: '#fff', fg: '#000', radius: 8 }, has: '.btn:focus-visible' }] });
-  t({ slug: 'sql-update-statement', cat: 'developer', name: 'بناء أمر UPDATE', action: 'ولّد', desc: 'يبني أمر UPDATE آمن مع شرط WHERE إجباري.', kw: 'sql update تعديل بناء',
+  t({ slug: 'sql-update-statement', cat: 'developer',name: 'أمر UPDATE آمن بـWHERE', action: 'ولّد', desc: 'يبني أمر UPDATE آمن مع شرط WHERE إجباري.', kw: 'sql update تعديل بناء',
     fields: [F('table', 'الجدول', 'users'), F('set', 'التعديل (col = value)', "status = 'active'"), F('where', 'الشرط', 'id = 1')],
     run: function (v) { if (!String(v.where || '').trim()) return { error: 'الشرط WHERE مطلوب — من غيره هتعدّل كل الصفوف.' }; return { out: 'UPDATE ' + v.table + '\nSET ' + v.set + '\nWHERE ' + v.where + ';', lang: 'sql', msg: 'شغّل SELECT بنفس الشرط الأول للتأكد.' }; },
     tests: [{ in: { table: 't', set: 'a = 1', where: 'id = 1' }, has: 'WHERE id = 1;' }] });

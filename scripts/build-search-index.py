@@ -102,12 +102,22 @@ def dedupe_key(it):
     name = re.sub(r'\s+', ' ', (it.get('t') or '')).strip()
     return 'tool:' + name
 
+_have_icons = set()
+try:
+    _have_icons = {os.path.basename(x)[:-5] for x in glob.glob('assets/tool-icons/*.webp')}
+except Exception:
+    pass
+
 seen, out = set(), []
 for it in items:
     key = dedupe_key(it)
     if not it['t'] or key in seen:
         continue
     seen.add(key)
+    u = it.get('u') or ''
+    mm = re.search(r'(?:tools/|tools/library/|studio/)([a-z0-9-]+?)(?:[.]html)?$', u)
+    if mm and mm.group(1) in _have_icons:
+        it['ic'] = 1
     out.append(it)
 
 counts = Counter()

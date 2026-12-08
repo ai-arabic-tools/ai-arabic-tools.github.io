@@ -139,7 +139,7 @@
   });
 
   t({
-    slug: 'uuid-validate', cat: 'developer', name: 'تحقق من صيغة', action: 'افحص',
+    slug: 'uuid-validate', cat: 'developer',name: 'فحص صيغة UUID والبريد والترميز', action: 'افحص',
     desc: 'يتأكد إن النص UUID أو Base64 أو Hex أو بريد إلكتروني صحيح.',
     kw: 'تحقق uuid base64 hex email',
     fields: [TXT('text', 'النص', '550e8400-e29b-41d4-a716-446655440000'), SEL('type', 'النوع', [['uuid', 'UUID'], ['base64', 'Base64'], ['hex', 'Hex'], ['email', 'بريد إلكتروني'], ['url', 'لينك']], 'uuid')],
@@ -217,7 +217,7 @@
   });
 
   t({
-    slug: 'caesar-cipher', cat: 'security', name: 'شيفرة قيصر', action: 'نفّذ',
+    slug: 'caesar-cipher', cat: 'security',name: 'شيفرة قيصر (إنجليزي)', action: 'نفّذ',
     desc: 'يشفّر أو يفك شيفرة قيصر بإزاحة تحددها (الإنجليزي).',
     kw: 'شيفرة قيصر تشفير ازاحة',
     fields: [TXT('text', 'النص', 'Hello World', 4), NUM('shift', 'الإزاحة', 3, 1, 25), SEL('dir', 'العملية', [['enc', 'تشفير'], ['dec', 'فك']], 'enc')],
@@ -327,7 +327,7 @@
   });
 
   t({
-    slug: 'json-array-to-object', cat: 'data', name: 'مصفوفة JSON ← كائن', action: 'حوّل',
+    slug: 'json-array-to-object', cat: 'data',name: 'مصفوفة JSON ← كائن مفهرس', action: 'حوّل',
     desc: 'يحوّل مصفوفة كائنات لكائن مفهرس بمفتاح تختاره.',
     kw: 'json مصفوفة كائن فهرسة',
     fields: [TXT('text', 'JSON', '[{"id":"a","v":1},{"id":"b","v":2}]', 6), TXT('key', 'المفتاح', 'id')],

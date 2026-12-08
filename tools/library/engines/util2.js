@@ -129,7 +129,7 @@
   });
 
   t({
-    slug: 'split-bill', cat: 'utilities', name: 'تقسيم الحساب', action: 'احسب',
+    slug: 'split-bill', cat: 'utilities',name: 'تقسيم الفاتورة على الأشخاص', action: 'احسب',
     desc: 'يقسّم الفاتورة على عدد الأشخاص مع البقشيش.',
     kw: 'تقسيم فاتورة حساب',
     fields: [N('total', 'الإجمالي', 450), N('people', 'عدد الأشخاص', 4), N('tip', 'بقشيش %', 10)],
@@ -142,7 +142,7 @@
   });
 
   t({
-    slug: 'proportion-calculator', cat: 'utilities', name: 'حاسبة التناسب', action: 'احسب',
+    slug: 'proportion-calculator', cat: 'utilities',name: 'حل التناسب والنسب', action: 'احسب',
     desc: 'يحل a : b = c : x ويبسّط النسبة.',
     kw: 'تناسب نسبة حل',
     fields: [N('a', 'a', 3), N('b', 'b', 4), N('c', 'c', 15)],
@@ -367,7 +367,7 @@
   });
 
   t({
-    slug: 'bmi-calculator', cat: 'utilities', name: 'حاسبة كتلة الجسم', action: 'احسب',
+    slug: 'bmi-calculator', cat: 'utilities',name: 'حاسبة كتلة الجسم BMI', action: 'احسب',
     desc: 'مؤشر كتلة الجسم والمدى الصحي لوزنك.',
     kw: 'bmi وزن طول كتلة',
     fields: [N('kg', 'الوزن (كجم)', 70), N('cm', 'الطول (سم)', 175)],
@@ -412,7 +412,7 @@
   });
 
   t({
-    slug: 'fuel-cost-calculator', cat: 'utilities', name: 'تكلفة البنزين', action: 'احسب',
+    slug: 'fuel-cost-calculator', cat: 'utilities',name: 'تكلفة بنزين الرحلة', action: 'احسب',
     desc: 'تكلفة وقود الرحلة من المسافة والاستهلاك والسعر.',
     kw: 'بنزين وقود رحلة تكلفة',
     fields: [N('km', 'المسافة (كم)', 300), N('per100', 'الاستهلاك (لتر/١٠٠كم)', 8), N('price', 'سعر اللتر', 13)],

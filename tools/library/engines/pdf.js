@@ -296,7 +296,7 @@
   });
 
   t({
-    slug: 'pdf-insert-blank', cat: 'pdf', name: 'إضافة صفحة فاضية', action: 'ضيف',
+    slug: 'pdf-insert-blank', cat: 'pdf',name: 'إدراج صفحة فاضية بـPDF', action: 'ضيف',
     desc: 'يحط صفحة فاضية قبل أو بعد صفحة تحددها.',
     kw: 'صفحة فاضية pdf اضافة',
     fields: [PDF('file', 'ملف PDF'), NUM('after', 'بعد صفحة رقم', 1, 1, 500), SEL('where', 'المكان', [['after', 'بعدها'], ['before', 'قبلها']], 'after')],
@@ -422,7 +422,7 @@
 
   t({
     slug: 'pdf-validate', cat: 'pdf', name: 'فحص سلامة PDF', action: 'افحص',
-    desc: 'يتأكد إن الملف PDF سليم ويوريك أي مشكلة في البنية.',
+   desc: 'يتأكد إن ملف PDF سليم ويوريك أي مشكلة في البنية.',
     kw: 'فحص pdf تالف تحقق',
     fields: [PDF('file', 'ملف PDF')],
     run: function (v) {

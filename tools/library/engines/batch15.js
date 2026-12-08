@@ -10,7 +10,7 @@
   var R = function (s) { return L(s).filter(function (x) { return x.trim(); }).map(function (x) { return x.split(','); }); };
   var rd = function (x, n) { var p = Math.pow(10, n == null ? 2 : n); return Math.round(x * p) / p; };
 
-  t({ slug: 'lines-to-json-array', cat: 'data', name: 'سطور ← مصفوفة JSON', action: 'حوّل', desc: 'يحوّل كل سطر لعنصر في مصفوفة JSON.', kw: 'سطور json مصفوفة تحويل',
+  t({ slug: 'lines-to-json-array', cat: 'data',name: 'تحويل سطور لمصفوفة JSON', action: 'حوّل', desc: 'يحوّل كل سطر لعنصر في مصفوفة JSON.', kw: 'سطور json مصفوفة تحويل',
     fields: [A('text', 'السطور', 'أول\nتاني', 6), C('trim', 'شيل المسافات', true)],
     run: function (v) { var a = L(v.text).filter(function (x) { return x.trim(); }).map(function (x) { return v.trim ? x.trim() : x; }); return { out: JSON.stringify(a, null, 2), msg: a.length + ' عنصر' }; },
     tests: [{ in: { text: 'a\nb', trim: true }, out: '[\n  "a",\n  "b"\n]' }] });
@@ -26,7 +26,7 @@
     fields: [A('text', 'CSV', 'a,b\n1,2\n3', 6)],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'مفيش بيانات.' }; var cols = r[0].length; var bad = r.slice(1).map(function (x, i) { return x.length !== cols ? i + 2 : 0; }).filter(Boolean); return { out: 'الصفوف: ' + (r.length - 1) + '\nالأعمدة: ' + cols + '\n\n' + (bad.length ? 'صفوف ناقصة: ' + bad.join(', ') : 'كل الصفوف مظبوطة ✅') }; },
     tests: [{ in: { text: 'a,b\n1,2\n3' }, has: 'الأعمدة: 2' }] });
-  t({ slug: 'csv-empty-cells', cat: 'data', name: 'خلايا فاضية', action: 'احسب', desc: 'يعد الخلايا الفاضية في كل عمود.', kw: 'csv خلايا فاضية نقص بيانات',
+  t({ slug: 'csv-empty-cells', cat: 'data',name: 'عد الخلايا الفاضية في CSV', action: 'احسب', desc: 'يعد الخلايا الفاضية في كل عمود.', kw: 'csv خلايا فاضية نقص بيانات',
     fields: [A('text', 'CSV', 'a,b\n1,\n,2', 6)],
     run: function (v) { var r = R(v.text); if (r.length < 2) return { error: 'محتاج بيانات.' }; var out = r[0].map(function (h, i) { var n = r.slice(1).filter(function (x) { return !(x[i] || '').trim(); }).length; return h.trim() + ': ' + n + ' خلية فاضية'; }); return { out: out.join('\n') }; },
     tests: [{ in: { text: 'a,b\n1,\n,2' }, has: 'a: 1 خلية' }] });
@@ -55,7 +55,7 @@
     fields: [A('text', 'السطور', 'أول\nتاني', 5)],
     run: function (v) { var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }; return { out: L(v.text).filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x.trim()) + '</p>'; }).join('\n'), lang: 'html' }; },
     tests: [{ in: { text: 'a' }, out: '<p>a</p>' }] });
-  t({ slug: 'newlines-to-br', cat: 'text', name: 'سطور ← br', action: 'حوّل', desc: 'يحوّل نهايات السطور لوسم br في HTML.', kw: 'html br سطور تحويل',
+  t({ slug: 'newlines-to-br', cat: 'text', name: 'سطور ← br', action: 'حوّل',desc: 'يحوّل نهايات السطور لوسم <br> في HTML.', kw: 'html br سطور تحويل',
     fields: [A('text', 'النص', 'a\nb', 5)],
     run: function (v) { var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }; return { out: esc(v.text).replace(/\n/g, '<br>\n'), lang: 'html' }; },
     tests: [{ in: { text: 'a\nb' }, out: 'a<br>\nb' }] });

@@ -58,7 +58,7 @@
     fields: [A('text', 'JSON', '[{"a":1,"b":"x"}]', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d) || !d.length) return { error: 'لازم مصفوفة فيها عناصر.' }; var cols = Object.keys(d[0]); var rows = d.map(function (o) { return '(' + cols.map(function (c) { var x = o[c]; return typeof x === 'number' ? x : x === null ? 'NULL' : "'" + String(x).replace(/'/g, "''") + "'"; }).join(', ') + ')'; }); return { out: 'INSERT INTO table (' + cols.join(', ') + ') VALUES\n' + rows.join(',\n') + ';', lang: 'sql', msg: d.length + ' صف' }; },
     tests: [{ in: { text: '[{"a":1,"b":"x"}]' }, has: "(1, 'x')" }] });
-  t({ slug: 'json-keys-rename-map', cat: 'data', name: 'إعادة تسمية مفاتيح', action: 'غيّر', desc: 'يعيد تسمية مفاتيح JSON بخريطة قديم=جديد.', kw: 'json تسمية مفاتيح rename',
+  t({ slug: 'json-keys-rename-map', cat: 'data',name: 'إعادة تسمية مفاتيح JSON بخريطة', action: 'غيّر', desc: 'يعيد تسمية مفاتيح JSON بخريطة قديم=جديد.', kw: 'json تسمية مفاتيح rename',
     fields: [A('text', 'JSON', '{"a":1,"b":2}', 6), F('map', 'الخريطة', 'a=x,b=y')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '{}'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } var m = {}; String(v.map || '').split(',').forEach(function (p) { var i = p.indexOf('='); if (i > 0) m[p.slice(0, i).trim()] = p.slice(i + 1).trim(); }); var walk = function (o) { if (Array.isArray(o)) return o.map(walk); if (!o || typeof o !== 'object') return o; var out = {}; Object.keys(o).forEach(function (k) { out[m[k] || k] = walk(o[k]); }); return out; }; return { out: JSON.stringify(walk(d), null, 2) }; },
     tests: [{ in: { text: '{"a":1}', map: 'a=x' }, has: '"x": 1' }] });
@@ -75,7 +75,7 @@
     fields: [N('lat1', 'خط عرض ١', 30.0444, -90, 90), N('lon1', 'خط طول ١', 31.2357, -180, 180), N('lat2', 'خط عرض ٢', 31.2001, -90, 90), N('lon2', 'خط طول ٢', 29.9187, -180, 180)],
     run: function (v) { var toRad = function (x) { return x * Math.PI / 180; }; var R0 = 6371; var dLat = toRad(v.lat2 - v.lat1), dLon = toRad(v.lon2 - v.lon1); var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(v.lat1)) * Math.cos(toRad(v.lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2); var km = 2 * R0 * Math.asin(Math.sqrt(a)); return { out: 'المسافة: ' + rd(km, 2) + ' كم\nبالميل: ' + rd(km * 0.621371, 2) + ' ميل\n\nبالسيارة تقريبًا: ' + Math.round(km * 1.25) + ' كم' }; },
     tests: [{ in: { lat1: 30.0444, lon1: 31.2357, lat2: 31.2001, lon2: 29.9187 }, has: 'المسافة: ' }] });
-  t({ slug: 'cost-per-use', cat: 'utilities', name: 'تكلفة الاستخدامة', action: 'احسب', desc: 'يحسب تكلفة كل مرة استخدام ومقارنة بعمر المنتج.', kw: 'تكلفة استخدام منتج عمر',
+  t({ slug: 'cost-per-use', cat: 'utilities',name: 'تكلفة الاستخدام الواحد', action: 'احسب', desc: 'يحسب تكلفة كل مرة استخدام ومقارنة بعمر المنتج.', kw: 'تكلفة استخدام منتج عمر',
     fields: [N('price', 'السعر', 1200, 0, 100000000), N('uses', 'عدد مرات الاستخدام المتوقعة', 300, 1, 1000000), N('years', 'عدد السنوات (اختياري)', 2, 0, 50)],
     run: function (v) { var cpu = (Number(v.price) || 0) / (Number(v.uses) || 1); return { out: 'تكلفة الاستخدامة: ' + rd(cpu, 2) + '\nفي الشهر: ' + (Number(v.years) > 0 ? rd((Number(v.price) || 0) / (Number(v.years) * 12), 2) : '—') + '\nفي السنة: ' + (Number(v.years) > 0 ? rd((Number(v.price) || 0) / Number(v.years), 2) : '—') }; },
     tests: [{ in: { price: 600, uses: 300, years: 2 }, has: 'تكلفة الاستخدامة: 2' }] });

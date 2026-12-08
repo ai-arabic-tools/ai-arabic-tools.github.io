@@ -2158,3 +2158,11 @@ html,body{overflow-x:clip;max-width:100%}
   color:rgba(242,238,255,.8);font-size:15px;line-height:1;cursor:pointer}
 .cmdk-x:hover{background:rgba(198,242,78,.14);border-color:rgba(198,242,78,.45);color:#fff}
 @media (max-width:600px){.cmdk-logo{padding:10px 12px 0}.cmdk-x{width:44px;height:44px}}
+/* أيقونات الأدوات: مربعة ١:١ بحواف مدورة، والحرف بديل بس */
+.card .logo .ci{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff;padding:3px;display:block}
+.logo .mono{width:34px;height:34px;aspect-ratio:1/1;border-radius:10px;display:grid;place-items:center;line-height:1}
+.toolic{width:40px;height:40px;border-radius:11px;object-fit:contain;background:#fff;padding:3px;
+  vertical-align:-11px;margin-inline-end:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cmdk-row .icw{display:grid;place-items:center;width:34px;height:34px}
+.cmdk-row .icw .ci{width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;padding:2px;display:block}
+h1 img.h1logo{object-fit:contain;display:inline-block}

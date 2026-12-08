@@ -42,7 +42,7 @@
     fields: [A('text', 'CSV', 'd,v\nA,10\nB,40', 6), F('col', 'العمود', 'v')],
     run: function (v) { var r = R(v.text); if (r.length < 2) return { error: 'محتاج بيانات.' }; var h = r[0].map(function (x) { return x.trim(); }), i = h.indexOf(String(v.col || '').trim()); if (i < 0) return { error: 'العمود مش موجود.' }; var best = null, bv = -Infinity; r.slice(1).forEach(function (x) { var n = Number(String(x[i] || '').replace(/,/g, '')); if (!isNaN(n) && n > bv) { bv = n; best = x; } }); if (!best) return { error: 'مفيش أرقام.' }; return { out: h.map(function (k, j) { return k + ': ' + (best[j] || '').trim(); }).join('\n'), msg: 'أعلى قيمة: ' + bv }; },
     tests: [{ in: { text: 'd,v\nA,10\nB,40', col: 'v' }, has: 'd: B' }] });
-  t({ slug: 'json-invert-map', cat: 'data', name: 'تبديل المفاتيح والقيم', action: 'بدّل', desc: 'يبدّل مفاتيح كائن JSON مع قيمه.', kw: 'json تبديل مفاتيح قيم',
+  t({ slug: 'json-invert-map', cat: 'data',name: 'تبديل مفاتيح وقيم JSON', action: 'بدّل', desc: 'يبدّل مفاتيح كائن JSON مع قيمه.', kw: 'json تبديل مفاتيح قيم',
     fields: [A('text', 'JSON', '{"a":"1","b":"2"}', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || '{}'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!d || typeof d !== 'object' || Array.isArray(d)) return { error: 'محتاج كائن.' }; var o = {}; Object.keys(d).forEach(function (k) { var val = d[k]; if (val !== null && typeof val === 'object') return; o[String(val)] = k; }); return { out: JSON.stringify(o, null, 2) }; },
     tests: [{ in: { text: '{"a":"1"}' }, has: '"1": "a"' }] });
@@ -50,7 +50,7 @@
     fields: [A('text', 'JSON', '[{"id":1},{"id":2}]', 6), F('key', 'المفتاح', 'id'), F('value', 'القيمة', '2')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var want = v.value, idx = -1; for (var i = 0; i < d.length; i++) { var o = d[i]; var got = o && typeof o === 'object' ? o[v.key] : o; if (String(got) === String(want)) { idx = i; break; } } if (idx < 0) return { error: 'مش موجود.' }; return { out: 'الترتيب (يبدأ من صفر): ' + idx + '\nالترتيب الطبيعي: ' + (idx + 1) }; },
     tests: [{ in: { text: '[{"id":1},{"id":2}]', key: 'id', value: '2' }, has: 'الترتيب (يبدأ من صفر): 1' }] });
-  t({ slug: 'csv-rename-column', cat: 'data', name: 'تغيير اسم عمود', action: 'غيّر', desc: 'يغيّر اسم عمود في رأس CSV.', kw: 'csv عمود اسم تغيير',
+  t({ slug: 'csv-rename-column', cat: 'data',name: 'تغيير اسم عمود CSV', action: 'غيّر', desc: 'يغيّر اسم عمود في رأس CSV.', kw: 'csv عمود اسم تغيير',
     fields: [A('text', 'CSV', 'a,b\n1,2', 6), F('old', 'الاسم القديم', 'a'), F('new', 'الاسم الجديد', 'x')],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var o = String(v.old || '').trim(), n = String(v.new || '').trim(); if (!n) return { error: 'اكتب الاسم الجديد.' }; var found = false; r[0] = r[0].map(function (x) { if (x.trim() === o) { found = true; return n; } return x; }); if (!found) return { error: 'العمود مش موجود.' }; return { out: r.map(function (x) { return x.join(','); }).join('\n') }; },
     tests: [{ in: { text: 'a,b\n1,2', old: 'a', new: 'x' }, out: 'x,b\n1,2' }] });
@@ -63,15 +63,15 @@
     fields: [N('km', 'المسافة (كم)', 300, 0, 100000), N('cons', 'الاستهلاك (لتر/١٠٠كم)', 8, 1, 50), N('price', 'سعر اللتر', 15, 0, 1000)],
     run: function (v) { var l = (Number(v.km) || 0) * (Number(v.cons) || 0) / 100; return { out: 'اللترات: ' + rd(l, 2) + '\nالتكلفة: ' + rd(l * (Number(v.price) || 0)) + '\nللذهاب والعودة: ' + rd(l * (Number(v.price) || 0) * 2) }; },
     tests: [{ in: { km: 100, cons: 10, price: 15 }, has: 'التكلفة: 150' }] });
-  t({ slug: 'split-tip', cat: 'utilities', name: 'تقسيم الحساب بالبقشيش', action: 'احسب', desc: 'يقسم الحساب على عدد الأفراد بعد إضافة بقشيش.', kw: 'بقشيش تقسيم حساب افراد',
+  t({ slug: 'split-tip', cat: 'utilities',name: 'تقسيم الحساب مع البقشيش', action: 'احسب', desc: 'يقسم الحساب على عدد الأفراد بعد إضافة بقشيش.', kw: 'بقشيش تقسيم حساب افراد',
     fields: [N('total', 'الحساب', 600, 0, 10000000), N('tip', 'البقشيش %', 12, 0, 100), N('people', 'عدد الأفراد', 4, 1, 100)],
     run: function (v) { var tot = Number(v.total) || 0, tip = tot * (Number(v.tip) || 0) / 100, n = Math.max(1, Math.floor(Number(v.people) || 1)); return { out: 'الإجمالي: ' + rd(tot + tip) + '\nالبقشيش: ' + rd(tip) + '\nنصيب الفرد: ' + rd((tot + tip) / n) }; },
     tests: [{ in: { total: 100, tip: 10, people: 2 }, has: 'نصيب الفرد: 55' }] });
-  t({ slug: 'paint-liters', cat: 'utilities', name: 'لترات الدهان', action: 'احسب', desc: 'يحسب لترات الدهان المطلوبة لمساحة حوائط بعدد وشين.', kw: 'دهان لترات حوائط مساحة',
+  t({ slug: 'paint-liters', cat: 'utilities',name: 'حساب لترات الدهان', action: 'احسب', desc: 'يحسب لترات الدهان المطلوبة لمساحة حوائط بعدد وشين.', kw: 'دهان لترات حوائط مساحة',
     fields: [N('area', 'مساحة الحوائط (م²)', 120, 0, 100000), N('coats', 'عدد الأوشية', 2, 1, 5), N('cover', 'تغطية اللتر (م²)', 10, 1, 30)],
     run: function (v) { var need = (Number(v.area) || 0) * (Number(v.coats) || 1) / (Number(v.cover) || 10); return { out: 'اللترات المطلوبة: ' + rd(need, 1) + '\nبالجردل (١٨ لتر): ' + rd(need / 18, 2) + '\n\nزود ١٠٪ احتياطي: ' + rd(need * 1.1, 1) + ' لتر' }; },
     tests: [{ in: { area: 100, coats: 2, cover: 10 }, has: 'اللترات المطلوبة: 20' }] });
-  t({ slug: 'tile-count', cat: 'utilities', name: 'عدد البلاطات', action: 'احسب', desc: 'يحسب عدد البلاطات لمقاس أرضية مع الهالك.', kw: 'بلاط عدد سيراميك ارضية',
+  t({ slug: 'tile-count', cat: 'utilities',name: 'حساب عدد البلاطات', action: 'احسب', desc: 'يحسب عدد البلاطات لمقاس أرضية مع الهالك.', kw: 'بلاط عدد سيراميك ارضية',
     fields: [N('w', 'عرض الأرضية (م)', 4, 0.1, 1000), N('h', 'طول الأرضية (م)', 5, 0.1, 1000), N('tw', 'عرض البلاطة (سم)', 60, 1, 500), N('th', 'طول البلاطة (سم)', 60, 1, 500), N('waste', 'الهالك %', 10, 0, 50)],
     run: function (v) { var area = (Number(v.w) || 0) * (Number(v.h) || 0); var tile = (Number(v.tw) || 0) * (Number(v.th) || 0) / 10000; if (!tile) return { error: 'مقاس البلاطة غلط.' }; var n = area / tile; return { out: 'مساحة الأرضية: ' + rd(area) + ' م²\nعدد البلاطات: ' + Math.ceil(n) + '\nمع الهالك ' + v.waste + '%: ' + Math.ceil(n * (1 + (Number(v.waste) || 0) / 100)) }; },
     tests: [{ in: { w: 4, h: 5, tw: 60, th: 60, waste: 0 }, has: 'عدد البلاطات: 56' }] });
@@ -83,7 +83,7 @@
     fields: [F('from', 'من جدول', 'orders_old'), F('to', 'لجدول', 'orders_new'), F('cols', 'الأعمدة', 'id, total'), F('where', 'شرط (اختياري)', 'total > 0')],
     run: function (v) { var w = String(v.where || '').trim(); return { out: 'INSERT INTO ' + v.to + ' (' + v.cols + ')\nSELECT ' + v.cols + '\nFROM ' + v.from + (w ? '\nWHERE ' + w : '') + ';', lang: 'sql', msg: 'راجع الأعمدة قبل التنفيذ، وشغّله في ترانزاكشن.' }; },
     tests: [{ in: { from: 'a', to: 'b', cols: 'id', where: '' }, has: 'FROM a;' }] });
-  t({ slug: 'html-video-embed', cat: 'developer', name: 'تضمين فيديو', action: 'ولّد', desc: 'يولّد كود HTML لفيديو متجاوب مع صورة غلاف.', kw: 'html video فيديو تضمين',
+  t({ slug: 'html-video-embed', cat: 'developer',name: 'فيديو متجاوب بـHTML', action: 'ولّد', desc: 'يولّد كود HTML لفيديو متجاوب مع صورة غلاف.', kw: 'html video فيديو تضمين',
     fields: [F('src', 'رابط الفيديو (mp4)', 'https://example.com/v.mp4'), F('poster', 'صورة الغلاف (اختياري)', '')],
     run: function (v) { return { out: '<div class="video">\n  <video controls preload="metadata" playsinline' + (v.poster ? ' poster="' + v.poster + '"' : '') + '>\n    <source src="' + v.src + '" type="video/mp4">\n    متصفحك مش بيدعم الفيديو.\n  </video>\n</div>\n\n<style>\n.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}\n.video video{width:100%;height:100%;display:block}\n</style>', lang: 'html' }; },
     tests: [{ in: { src: 'https://x.com/v.mp4', poster: '' }, has: 'type="video/mp4"' }] });

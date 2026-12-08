@@ -120,7 +120,7 @@
     tests: [{ in: { url: 'https://x/y', ratio: '16/9', title: 't', lazy: true }, has: 'loading="lazy"' }]
   });
   t({
-    slug: 'html-video-tag', cat: 'developer', name: 'كود فيديو HTML', action: 'ولّد',
+    slug: 'html-video-tag', cat: 'developer',name: 'وسم فيديو HTML', action: 'ولّد',
     desc: 'يولّد وسم video مع مصادره وخياراته.',
     kw: 'video html فيديو وسم',
     fields: [F('src', 'رابط الفيديو', 'video.mp4'), F('poster', 'صورة الغلاف', ''), C('controls', 'أدوات التحكم', true), C('loop', 'تكرار', false), C('muted', 'صامت', false), C('autoplay', 'تشغيل تلقائي', false), F('w', 'العرض', '100%')],
@@ -159,7 +159,7 @@
     tests: [{ in: { axis: 'x', align: 'start', gap: '8px', size: '80%' }, has: 'scroll-snap-type: x mandatory' }]
   });
   t({
-    slug: 'css-truncate-text', cat: 'developer', name: 'قص النص بعدد سطور', action: 'ولّد',
+    slug: 'css-truncate-text', cat: 'developer',name: 'اقتطاع النص بعدد سطور', action: 'ولّد',
     desc: 'يولّد كود CSS لقص النص بعدد سطور مع نقط.',
     kw: 'css truncate line clamp قص نص',
     fields: [N('lines', 'عدد السطور', 2, 1, 10), F('selector', 'المحدد', '.clamp')],

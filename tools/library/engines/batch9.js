@@ -160,7 +160,7 @@
   });
 
   t({
-    slug: 'quote-lines', cat: 'text', name: 'تحط نص بين علامات', action: 'غلّف',
+    slug: 'quote-lines', cat: 'text',name: 'تغليف السطور بعلامات', action: 'غلّف',
     desc: 'يغلّف كل سطر بعلامات تنصيص أو أقواس.',
     kw: 'علامات تنصيص quotes سطور',
     fields: [TXT('text', 'السطور', 'a\nb', 6), SEL('type', 'النوع', [['double', '" "'], ['single', "' '"], ['backtick', '` `'], ['paren', '( )'], ['bracket', '[ ]']], 'double')],
@@ -389,7 +389,7 @@
   });
 
   t({
-    slug: 'paint-calculator', cat: 'utilities', name: 'حاسبة دهان', action: 'احسب',
+    slug: 'paint-calculator', cat: 'utilities',name: 'حاسبة كمية الدهان', action: 'احسب',
     desc: 'يحسب كمية الدهان المطلوبة لمساحة الحوائط وعدد الأوجه.',
     kw: 'دهان حاسبة حوائط لتر',
     fields: [NUM('w', 'طول الغرفة (م)', 5, 1, 100), NUM('l', 'عرض الغرفة (م)', 4, 1, 100), NUM('h', 'ارتفاع الحوائط (م)', 3, 1, 20), NUM('coats', 'عدد الأوجه', 2, 1, 5), NUM('cover', 'تغطية اللتر (م²)', 10, 3, 20)],

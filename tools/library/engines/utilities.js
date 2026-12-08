@@ -60,7 +60,7 @@
   });
 
   t({
-    slug: 'aspect-ratio', cat: 'utilities', name: 'حاسبة نسبة العرض', action: 'احسب',
+    slug: 'aspect-ratio', cat: 'utilities',name: 'حاسبة نسبة العرض للارتفاع', action: 'احسب',
     desc: 'تحسب الأبعاد المكافئة لأي نسبة عرض لارتفاع.',
     kw: 'aspect ratio نسبة ابعاد صورة',
     fields: [N('w', 'العرض', 1920), N('h', 'الارتفاع', 1080), N('newW', 'العرض الجديد', 1280)],
@@ -88,7 +88,7 @@
   });
 
   t({
-    slug: 'percentage-change', cat: 'utilities', name: 'نسبة التغيّر', action: 'احسب',
+    slug: 'percentage-change', cat: 'utilities',name: 'نسبة التغيّر المئوية', action: 'احسب',
     desc: 'الزيادة أو النقصان بين قيمتين بنسبة مئوية.',
     kw: 'تغير نسبة زيادة نقصان',
     fields: [N('from', 'القيمة القديمة', 100), N('to', 'القيمة الجديدة', 125)],
@@ -102,7 +102,7 @@
   });
 
   t({
-    slug: 'ratio-calculator', cat: 'utilities', name: 'حاسبة النسب', action: 'احسب',
+    slug: 'ratio-calculator', cat: 'utilities',name: 'تبسيط وحل النسب', action: 'احسب',
     desc: 'تبسّط النسب وتحل a : b = c : x.',
     kw: 'نسبة تبسيط ratio',
     fields: [N('a', 'a', 4), N('b', 'b', 6), N('c', 'c', 10)],
@@ -131,7 +131,7 @@
   });
 
   t({
-    slug: 'loan-calculator', cat: 'utilities', name: 'حاسبة القرض', action: 'احسب',
+    slug: 'loan-calculator', cat: 'utilities',name: 'حاسبة القرض والأقساط', action: 'احسب',
     desc: 'القسط الشهري وإجمالي الفوايد وجدول السداد.',
     kw: 'قرض قسط فايدة loan',
     fields: [N('amount', 'مبلغ القرض', 100000), N('rate', 'الفايدة السنوية %', 12), N('years', 'المدة بالسنين', 5)],
@@ -147,7 +147,7 @@
   });
 
   t({
-    slug: 'discount-calculator', cat: 'utilities', name: 'حاسبة الخصم', action: 'احسب',
+    slug: 'discount-calculator', cat: 'utilities',name: 'حاسبة الخصم والتوفير', action: 'احسب',
     desc: 'السعر بعد الخصم، وقيمة التوفير، وخصمين متتاليين.',
     kw: 'خصم تخفيض discount سعر',
     fields: [N('price', 'السعر', 500), N('disc', 'الخصم %', 20), N('disc2', 'خصم إضافي % (اختياري)', 0)],

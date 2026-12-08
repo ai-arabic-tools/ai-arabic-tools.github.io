@@ -117,7 +117,7 @@
     fields: [A('text', 'JSON', '[{"a":1},{"a":2}]', 6), F('name', 'اسم الحقل', 'row'), N('start', 'يبدأ من', 1, 0, 100000)],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var n = Number(v.start) || 1; var out = d.map(function (o, i) { var c = Object.assign({}, o); c[v.name || 'row'] = n + i; return c; }); return { out: JSON.stringify(out, null, 2), msg: out.length + ' عنصر' }; },
     tests: [{ in: { text: '[{"a":1}]', name: 'row', start: 1 }, has: '"row": 1' }] });
-  t({ slug: 'json-swap-keys-values', cat: 'data', name: 'عكس المفاتيح والقيم', action: 'اعكس', desc: 'يخلي القيم مفاتيح والمفاتيح قيم.', kw: 'json عكس مفاتيح قيم',
+  t({ slug: 'json-swap-keys-values', cat: 'data',name: 'عكس مفاتيح وقيم JSON', action: 'اعكس', desc: 'يخلي القيم مفاتيح والمفاتيح قيم.', kw: 'json عكس مفاتيح قيم',
     fields: [A('text', 'JSON', '{"a":"1","b":"2"}', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || '{}'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!d || typeof d !== 'object' || Array.isArray(d)) return { error: 'محتاج كائن JSON.' }; var out = {}; Object.keys(d).forEach(function (k) { out[String(d[k])] = k; }); return { out: JSON.stringify(out, null, 2), msg: Object.keys(out).length + ' مفتاح' }; },
     tests: [{ in: { text: '{"a":"1"}' }, has: '"1": "a"' }] });
@@ -125,7 +125,7 @@
     fields: [A('text', 'JSON', '{"a":1,"b":2}', 6), F('k1', 'اسم عمود المفتاح', 'key'), F('k2', 'اسم عمود القيمة', 'value')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '{}'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!d || typeof d !== 'object' || Array.isArray(d)) return { error: 'محتاج كائن JSON.' }; var out = [(v.k1 || 'key') + ',' + (v.k2 || 'value')]; Object.keys(d).forEach(function (k) { out.push(k + ',' + (typeof d[k] === 'object' ? JSON.stringify(d[k]) : d[k])); }); return { out: out.join('\n') }; },
     tests: [{ in: { text: '{"a":1}', k1: 'k', k2: 'v' }, out: 'k,v\na,1' }] });
-  t({ slug: 'json-to-html-list', cat: 'data', name: 'مصفوفة ← قائمة HTML', action: 'حوّل', desc: 'يحوّل مصفوفة JSON لقائمة HTML.', kw: 'json html قائمة ul تحويل',
+  t({ slug: 'json-to-html-list', cat: 'data',name: 'مصفوفة JSON ← قائمة HTML', action: 'حوّل', desc: 'يحوّل مصفوفة JSON لقائمة HTML.', kw: 'json html قائمة ul تحويل',
     fields: [A('text', 'JSON', '["أول","تاني"]', 6), F('key', 'مفتاح العنصر (اختياري)', ''), S('tag', 'النوع', [['ul', 'ul'], ['ol', 'ol']], 'ul')],
     run: function (v) { var d; try { d = JSON.parse(v.text || '[]'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } if (!Array.isArray(d)) return { error: 'لازم مصفوفة.' }; var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }; var tag = v.tag === 'ol' ? 'ol' : 'ul'; var items = d.map(function (o) { return v.key && o && typeof o === 'object' ? o[v.key] : o; }); return { out: '<' + tag + '>\n' + items.map(function (x) { return '  <li>' + esc(x) + '</li>'; }).join('\n') + '\n</' + tag + '>', lang: 'html', msg: items.length + ' عنصر' }; },
     tests: [{ in: { text: '["a"]', key: '', tag: 'ul' }, out: '<ul>\n  <li>a</li>\n</ul>' }] });
@@ -135,11 +135,11 @@
     tests: [{ in: { text: 'a,b\n10,2', x: 'a', y: 'b', name: 'r' }, out: 'a,b,r\n10,2,5' }] });
 
   /* ===== حسابات (١٣) ===== */
-  t({ slug: 'compound-interest', cat: 'utilities', name: 'الفايدة المركبة', action: 'احسب', desc: 'يحسب نمو مبلغ بفايدة مركبة سنويًا أو شهريًا.', kw: 'فايدة مركبة استثمار نمو',
+  t({ slug: 'compound-interest', cat: 'utilities',name: 'حاسبة الفائدة المركبة', action: 'احسب', desc: 'يحسب نمو مبلغ بفايدة مركبة سنويًا أو شهريًا.', kw: 'فايدة مركبة استثمار نمو',
     fields: [N('p', 'المبلغ', 10000, 0, 100000000), N('rate', 'الفايدة السنوية %', 12, 0, 100), N('years', 'عدد السنوات', 5, 0, 60), S('per', 'التكرار', [['1', 'سنوي'], ['12', 'شهري'], ['4', 'ربع سنوي']], '12')],
     run: function (v) { var n = Number(v.per) || 1, r = (Number(v.rate) || 0) / 100 / n, t = (Number(v.years) || 0) * n; var amount = (Number(v.p) || 0) * Math.pow(1 + r, t); return { out: 'المبلغ النهائي: ' + rd(amount) + '\nالأرباح: ' + rd(amount - (Number(v.p) || 0)) + '\nمعامل النمو: ×' + rd(amount / (Number(v.p) || 1), 3) }; },
     tests: [{ in: { p: 1000, rate: 10, years: 1, per: '1' }, has: '1100' }] });
-  t({ slug: 'roi-calculator', cat: 'utilities', name: 'العائد على الاستثمار', action: 'احسب', desc: 'يحسب نسبة العائد (ROI) وسنويًا.', kw: 'roi عائد استثمار ربح',
+  t({ slug: 'roi-calculator', cat: 'utilities', name: 'العائد على الاستثمار', action: 'احسب',desc: 'يحسب نسبة العائد (ROI) والعائد السنوي.', kw: 'roi عائد استثمار ربح',
     fields: [N('cost', 'التكلفة', 10000, 0, 100000000), N('value', 'القيمة النهائية', 13500, 0, 100000000), N('months', 'المدة (شهر)', 18, 1, 600)],
     run: function (v) { var cost = Number(v.cost) || 0, val = Number(v.value) || 0; if (!cost) return { error: 'التكلفة لازم أكبر من صفر.' }; var roi = (val - cost) / cost * 100, months = Number(v.months) || 1; return { out: 'الربح: ' + rd(val - cost) + '\nROI: ' + rd(roi) + '%\nسنويًا: ' + rd(roi * 12 / months) + '%' }; },
     tests: [{ in: { cost: 100, value: 150, months: 12 }, has: 'ROI: 50%' }] });
@@ -147,11 +147,11 @@
     fields: [N('fixed', 'التكاليف الثابتة', 50000, 0, 100000000), N('price', 'سعر الوحدة', 250, 0, 1000000), N('var', 'التكلفة المتغيرة للوحدة', 100, 0, 1000000)],
     run: function (v) { var margin = (Number(v.price) || 0) - (Number(v.var) || 0); if (margin <= 0) return { error: 'سعر البيع لازم يكون أكبر من التكلفة المتغيرة.' }; var units = (Number(v.fixed) || 0) / margin; return { out: 'نقطة التعادل: ' + Math.ceil(units) + ' وحدة\nبالإيراد: ' + rd(Math.ceil(units) * (Number(v.price) || 0)) + '\nهامش الوحدة: ' + rd(margin) }; },
     tests: [{ in: { fixed: 5000, price: 250, var: 100 }, has: '34 وحدة' }] });
-  t({ slug: 'markup-margin', cat: 'utilities', name: 'هامش وربح', action: 'احسب', desc: 'يحوّل بين سعر التكلفة وسعر البيع والهامش.', kw: 'هامش ربح ماركب تسعير',
+  t({ slug: 'markup-margin', cat: 'utilities',name: 'حاسبة الهامش والربح', action: 'احسب', desc: 'يحوّل بين سعر التكلفة وسعر البيع والهامش.', kw: 'هامش ربح ماركب تسعير',
     fields: [N('cost', 'التكلفة', 100, 0, 100000000), N('price', 'سعر البيع', 150, 0, 100000000)],
     run: function (v) { var c = Number(v.cost) || 0, p = Number(v.price) || 0; if (!p) return { error: 'سعر البيع لازم أكبر من صفر.' }; return { out: 'الربح: ' + rd(p - c) + '\nالهامش (Margin): ' + rd((p - c) / p * 100) + '%\nالزيادة (Markup): ' + rd((p - c) / (c || 1) * 100) + '%' }; },
     tests: [{ in: { cost: 100, price: 150 }, has: 'Margin): 33.33%' }] });
-  t({ slug: 'currency-convert-rate', cat: 'utilities', name: 'تحويل بعملة بسعر', action: 'حوّل', desc: 'يحوّل مبلغ بسعر صرف تكتبه إنت.', kw: 'عملة تحويل سعر صرف دولار',
+  t({ slug: 'currency-convert-rate', cat: 'utilities',name: 'تحويل عملة بسعر مخصص', action: 'حوّل', desc: 'يحوّل مبلغ بسعر صرف تكتبه إنت.', kw: 'عملة تحويل سعر صرف دولار',
     fields: [N('amount', 'المبلغ', 100, 0, 100000000), N('rate', 'سعر الصرف', 48.5, 0.000001, 1000000), F('from', 'من عملة', 'USD'), F('to', 'لعملة', 'EGP')],
     run: function (v) { var out = (Number(v.amount) || 0) * (Number(v.rate) || 0); return { out: rd(out, 2) + ' ' + (v.to || ''), msg: v.amount + ' ' + (v.from || '') + ' × ' + v.rate }; },
     tests: [{ in: { amount: 100, rate: 50, from: 'USD', to: 'EGP' }, has: '5000 EGP' }] });

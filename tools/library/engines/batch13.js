@@ -18,7 +18,7 @@
 
   /* ---------- data ---------- */
   t({
-    slug: 'csv-column-sum', cat: 'data', name: 'مجموع عمود', action: 'احسب',
+    slug: 'csv-column-sum', cat: 'data',name: 'مجموع ومتوسط عمود CSV', action: 'احسب',
     desc: 'يجمع القيم الرقمية في عمود CSV ويطلع المتوسط.',
     kw: 'csv مجموع عمود جمع متوسط',
     fields: [A('text', 'CSV', 'v\n1\n2\n3', 7), F('col', 'اسم العمود', 'v')],
@@ -198,7 +198,7 @@
     tests: [{ in: { steps: 10000, cm: 70, kg: 75 }, has: '7 كم' }]
   });
   t({
-    slug: 'tile-calculator', cat: 'utilities', name: 'حاسبة البلاط', action: 'احسب',
+    slug: 'tile-calculator', cat: 'utilities',name: 'حاسبة كمية البلاط', action: 'احسب',
     desc: 'يحسب عدد البلاط المطلوب لمساحة مع نسبة هدر.',
     kw: 'بلاط سيراميك عدد حساب مساحة',
     fields: [N('w', 'عرض المكان (م)', 4, 0.5, 100), N('l', 'طوله (م)', 5, 0.5, 100), N('tw', 'عرض البلاطة (سم)', 60, 5, 200), N('tl', 'طولها (سم)', 60, 5, 200), N('waste', 'نسبة الهدر %', 10, 0, 40)],

@@ -34,11 +34,11 @@
     run: function (v) { return { out: '<!--\n' + String(v.text || '') + '\n-->', lang: 'html' }; },
     tests: [{ in: { text: 'x' }, out: '<!--\nx\n-->' }] });
 
-  t({ slug: 'csv-first-rows', cat: 'data', name: 'أول صفوف CSV', action: 'اقتطع', desc: 'يطلع أول عدد من الصفوف مع العناوين.', kw: 'csv اول صفوف اقتطاع',
+  t({ slug: 'csv-first-rows', cat: 'data',name: 'أول N صف من CSV', action: 'اقتطع', desc: 'يطلع أول عدد من الصفوف مع العناوين.', kw: 'csv اول صفوف اقتطاع',
     fields: [A('text', 'CSV', 'a\n1\n2\n3', 6), N('n', 'عدد الصفوف', 2, 1, 1000)],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'مفيش بيانات.' }; var n = Number(v.n) || 1; return { out: [r[0].join(',')].concat(r.slice(1, n + 1).map(function (x) { return x.join(','); })).join('\n'), msg: Math.min(n, r.length - 1) + ' صف' }; },
     tests: [{ in: { text: 'a\n1\n2\n3', n: 2 }, out: 'a\n1\n2' }] });
-  t({ slug: 'csv-last-rows', cat: 'data', name: 'آخر صفوف CSV', action: 'اقتطع', desc: 'يطلع آخر عدد من الصفوف مع العناوين.', kw: 'csv اخر صفوف اقتطاع',
+  t({ slug: 'csv-last-rows', cat: 'data',name: 'آخر N صف من CSV', action: 'اقتطع', desc: 'يطلع آخر عدد من الصفوف مع العناوين.', kw: 'csv اخر صفوف اقتطاع',
     fields: [A('text', 'CSV', 'a\n1\n2\n3', 6), N('n', 'عدد الصفوف', 2, 1, 1000)],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'مفيش بيانات.' }; var n = Number(v.n) || 1; return { out: [r[0].join(',')].concat(r.slice(Math.max(1, r.length - n)).map(function (x) { return x.join(','); })).join('\n') }; },
     tests: [{ in: { text: 'a\n1\n2\n3', n: 2 }, out: 'a\n2\n3' }] });
@@ -71,7 +71,7 @@
     fields: [N('w', 'العرض (سم)', 30, 0.1, 1000), N('h', 'الارتفاع (سم)', 20, 0.1, 1000), N('d', 'العمق (سم)', 40, 0.1, 1000)],
     run: function (v) { var cm3 = (Number(v.w) || 0) * (Number(v.h) || 0) * (Number(v.d) || 0); return { out: 'الحجم: ' + rd(cm3 / 1000, 2) + ' لتر\n= ' + Math.round(cm3) + ' سم³\n= ' + rd(cm3 / 1000000, 4) + ' م³' }; },
     tests: [{ in: { w: 30, h: 20, d: 40 }, has: '24 لتر' }] });
-  t({ slug: 'aspect-resize', cat: 'utilities', name: 'تحجيم بنسبة أبعاد', action: 'احسب', desc: 'يحسب الأبعاد الجديدة مع الحفاظ على نسبة الأبعاد.', kw: 'ابعاد نسبة تحجيم صورة',
+  t({ slug: 'aspect-resize', cat: 'utilities',name: 'تحجيم أبعاد بنسبة ثابتة', action: 'احسب', desc: 'يحسب الأبعاد الجديدة مع الحفاظ على نسبة الأبعاد.', kw: 'ابعاد نسبة تحجيم صورة',
     fields: [N('w', 'العرض الأصلي', 1920, 1, 20000), N('h', 'الارتفاع الأصلي', 1080, 1, 20000), N('new', 'المقاس الجديد (عرض أو ارتفاع)', 800, 1, 20000), S('by', 'المقاس ده', [['w', 'عرض'], ['h', 'ارتفاع']], 'w')],
     run: function (v) { var w = Number(v.w) || 1, h = Number(v.h) || 1, nw = v.by === 'h' ? (Number(v.new) || 1) * w / h : (Number(v.new) || 1), nh = v.by === 'h' ? (Number(v.new) || 1) : (Number(v.new) || 1) * h / w; return { out: 'الأبعاد الجديدة: ' + Math.round(nw) + '×' + Math.round(nh) + '\nالنسبة: ' + rd(w / h, 3) + ':1' }; },
     tests: [{ in: { w: 1920, h: 1080, new: 800, by: 'w' }, has: '800×450' }] });

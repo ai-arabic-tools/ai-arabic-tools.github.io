@@ -17,7 +17,7 @@
     fields: [N('liters', 'لتر بنزين', 5, 0.1, 200), S('ratio', 'النسبة', [['50', '1:50'], ['40', '1:40'], ['33', '1:33'], ['25', '1:25']], '50')],
     run: function (v) { var oil = (Number(v.liters) || 0) * 1000 / (Number(v.ratio) || 50); return { out: 'الزيت المطلوب: ' + rd(oil, 1) + ' مل\nللخلطة 1:' + v.ratio + '\n\nامزج الزيت في البنزين وارجّع الخليط كويس.' }; },
     tests: [{ in: { liters: 5, ratio: '50' }, has: '100 مل' }] });
-  t({ slug: 'discount-stack', cat: 'utilities', name: 'خصمين متتاليين', action: 'احسب', desc: 'يحسب السعر النهائي بعد خصمين متتاليين.', kw: 'خصم خصمين تخفيض سعر',
+  t({ slug: 'discount-stack', cat: 'utilities',name: 'حاسبة خصمين متتاليين', action: 'احسب', desc: 'يحسب السعر النهائي بعد خصمين متتاليين.', kw: 'خصم خصمين تخفيض سعر',
     fields: [N('price', 'السعر', 1000, 0, 100000000), N('d1', 'الخصم الأول %', 20, 0, 100), N('d2', 'الخصم التاني %', 10, 0, 100)],
     run: function (v) { var p = Number(v.price) || 0; var after1 = p * (1 - (Number(v.d1) || 0) / 100); var after2 = after1 * (1 - (Number(v.d2) || 0) / 100); return { out: 'بعد الخصم الأول: ' + rd(after1) + '\nبعد الخصم التاني: ' + rd(after2) + '\n\nإجمالي التوفير: ' + rd(p - after2) + ' (' + rd((p - after2) / (p || 1) * 100) + '%)\n⚠️ الخصمين مش بيجمعوا — ٢٠٪+١٠٪ مش ٣٠٪.' }; },
     tests: [{ in: { price: 1000, d1: 20, d2: 10 }, has: 'بعد الخصم التاني: 720' }] });

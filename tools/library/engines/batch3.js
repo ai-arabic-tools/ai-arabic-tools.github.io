@@ -168,7 +168,7 @@
   });
 
   t({
-    slug: 'arabic-numerals', cat: 'text', name: 'تحويل الأرقام العربية', action: 'حوّل',
+    slug: 'arabic-numerals', cat: 'text',name: 'تحويل الأرقام الهندية واللاتينية', action: 'حوّل',
     desc: 'يحوّل بين الأرقام الهندية (١٢٣) والأرقام اللاتينية (123).',
     kw: 'ارقام عربية هندية تحويل',
     fields: [TXT('text', 'النص', 'السنة ٢٠٢٦ والعدد ١٥', 4), SEL('dir', 'الاتجاه', [['to-latin', 'عربية ← لاتينية'], ['to-arabic', 'لاتينية ← عربية']], 'to-latin')],
@@ -202,7 +202,7 @@
 
   t({
     slug: 'justify-text', cat: 'text', name: 'تنسيق النص بعرض ثابت', action: 'نسّق',
-    desc: 'يضيف مسافات في نص ثابت العرض (زي تنسيق الكود).',
+   desc: 'يضبط عرض النص بمسافات أو يوزع المسافات في سطور ثابتة العرض.',
     kw: 'تنسيق عرض ثابت pad justify',
     fields: [TXT('text', 'النص', 'الاسم: أسامة\nالمدينة: القاهرة\nالعمل: مطوّر', 6), NUM('width', 'العرض', 30, 5, 200), SEL('align', 'المحاذاة', [['left', 'شمال'], ['right', 'يمين'], ['center', 'نص']], 'left')],
     run: function (v) {
@@ -231,7 +231,7 @@
   });
 
   t({
-    slug: 'lines-to-json', cat: 'data', name: 'سطور ← JSON', action: 'حوّل',
+    slug: 'lines-to-json', cat: 'data',name: 'تحويل سطور لـJSON', action: 'حوّل',
     desc: 'يحوّل كل سطر لعنصر في مصفوفة JSON.',
     kw: 'json مصفوفة سطور تحويل',
     fields: [TXT('text', 'السطور', 'تفاح\nموز\nعنب', 6), { k: 'trim', type: 'checkbox', label: 'شيل الفراغات', value: true }, { k: 'dropEmpty', type: 'checkbox', label: 'استبعد السطور الفاضية', value: true }],

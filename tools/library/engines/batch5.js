@@ -36,7 +36,7 @@
   });
 
   t({
-    slug: 'image-grid', cat: 'images', name: 'دمج شبكي للصور', action: 'ادمج',
+    slug: 'image-grid', cat: 'images',name: 'دمج صور في شبكة', action: 'ادمج',
     desc: 'يرتّب كذا صورة في شبكة بأعمدة ومسافات محددة.',
     kw: 'شبكة صور grid دمج',
     fields: [IMG('file', 'الصور', true), NUM('cols', 'عدد الأعمدة', 2, 1, 8), NUM('cell', 'مقاس الخلية (px)', 200, 32, 2000), NUM('gap', 'المسافة (px)', 8, 0, 100), TXT('bg', 'الخلفية', '#ffffff')],
@@ -101,7 +101,7 @@
 
   t({
     slug: 'image-adjust', cat: 'images', name: 'تعديل إضاءة وألوان', action: 'عدّل',
-    desc: 'يظبط السطوع والتباين والتشبّع والسطوع اللوني.',
+   desc: 'يظبط السطوع والتباين والتشبّع والدرجة اللونية.',
     kw: 'سطوع تباين تشبع صورة تعديل',
     fields: [IMG('file', 'الصورة'), RANGE('bright', 'السطوع %', 110, 20, 200), RANGE('contrast', 'التباين %', 110, 20, 200), RANGE('sat', 'التشبّع %', 100, 0, 300), RANGE('gray', 'تدرّج رمادي %', 0, 0, 100)],
     run: function (v) {
@@ -246,7 +246,7 @@
   });
 
   t({
-    slug: 'pdf-add-blank-pages', cat: 'pdf', name: 'إضافة صفحات فاضية', action: 'ضيف',
+    slug: 'pdf-add-blank-pages', cat: 'pdf',name: 'إضافة صفحات فاضية لنهاية PDF', action: 'ضيف',
     desc: 'يضيف عدد صفحات فاضية في آخر الملف.',
     kw: 'صفحات فاضية pdf اضافة',
     fields: [{ k: 'file', type: 'file', label: 'ملف PDF', hint: 'اسحب ملف PDF', accept: 'application/pdf', required: true }, NUM('count', 'عدد الصفحات', 1, 1, 100)],
