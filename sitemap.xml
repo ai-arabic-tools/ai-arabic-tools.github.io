@@ -62,7 +62,9 @@
   <url><loc>https://ai-arabic-tools.github.io/sections/devops.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/documents.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/finance.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/sections/health.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/images.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/sections/kids.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/marketing.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/music.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/pdf.html</loc></url>
@@ -71,7 +73,9 @@
   <url><loc>https://ai-arabic-tools.github.io/sections/resume.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/security.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/study.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/sections/threed.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/translate.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/sections/travel.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/video-edit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/video-gen.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/sections/writing.html</loc></url>
@@ -116,8 +120,10 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/2short.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/activepieces.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/actual.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/ada.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/adobe-podcast.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/affine.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/agno.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ahrefs.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/aider.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/airtable.html</loc></url>
@@ -126,57 +132,78 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/alphaxiv.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/alsoasked.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/amazonq.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/anima.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/animatediff.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/animoto.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/anki.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/answerthepublic.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/anythingllm.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/anythingworld.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/anytype.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/apify.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/appflowy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/appsmith.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/argos.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/art.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/arxiv.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/asana.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/assemblyai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/audacity.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/audiocraft.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/audiopen.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/auphonic.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/autogen.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/avoma.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/bandlab.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bardeen.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bark.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/base44.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/baserow.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bear.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/bearable.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/bedtimestory.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/beehiiv.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/befunky.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bigjpg.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bingimage.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/birefnet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bitly.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/boddle.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/bolt.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/boodlebox.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/booking.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/boomy.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/boostcamp.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/braintrust.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/braveleo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/brevo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/brightdata.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/browseai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/browseruse.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/budibase.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/buffer.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/buzz.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/calcom.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/canva.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cap.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/capacities.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/capcut.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/captions.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/carbmanager.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/careerflow.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/carrd.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cartesia.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/characterai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/chatgpt.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/chatpdf.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/chatterbox.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/chroma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cisoassistant.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/claude.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cleanup.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cleanvoice.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/clearml.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/cleo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/clickup.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/clideo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cline.html</loc></url>
@@ -188,17 +215,23 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/codeformer.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cohere.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/colab.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/colossyan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/comet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/comfyui.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/composio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/connectedpapers.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/consensus.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/controlnet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/coolors.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/copilot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/coquitts.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/counterfit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/craft.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/craiyon.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/crawl4ai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/creditkarma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/crewai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/cronometer.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/crowdin.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/cursor.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/datalab.html</loc></url>
@@ -209,13 +242,18 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/deepnote.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/deepseek.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/deepteam.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/demucs.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/descript.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/desmos.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/dezgo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/dia.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/did.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/dify.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/docling.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/doclingo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/drawio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/dreamina.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/dspy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/dub.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/duckai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/duolingo.html</loc></url>
@@ -225,8 +263,12 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/elevenlabs.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/elicit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/emailoctopus.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/emma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/erasebg.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/excalidraw.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/expedia.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/f5tts.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/fabric.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fathom.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/figma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/firebasestudio.html</loc></url>
@@ -235,19 +277,27 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/firefly.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fireflyiii.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fishaudio.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/fiton.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/flexclip.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fliki.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/flo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/flowcv.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/flowise.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fooocus.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/fotor.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/framepack.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/framer.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/freeletics.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/freepik.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gamma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/garak.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gdocs.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gemini.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/geminicli.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/genmo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/gentlerstreak.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/geogebra.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/gfpgan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ghost.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gladia.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/glasp.html</loc></url>
@@ -255,37 +305,49 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/gnucash.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/goose.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gpt4all.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/gptengineer.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gradio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/grammarly.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/granola.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/grok.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/gtranslate.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/guardrails.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hackmd.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/happyscribe.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hatchful.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/haystack.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hemingway.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/hevy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/heygen.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hfpapers.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/holmesgpt.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/honeydue.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/hopper.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/hopscotch.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hubspot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/huemint.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/huggingchat.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/huggingface.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/huginn.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/humata.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/hunyuanvideo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/hyperwrite.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ideogram.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ifttt.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ilovepdf.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/immersive.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/inciteful.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/insighttimer.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/instructor.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/integrately.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/invideo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/invoiceninja.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/invokeai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/iopaint.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/jam.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/jan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/jenni.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/jina.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/joplin.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/jules.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/julius.html</loc></url>
@@ -294,9 +356,12 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/kahoot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/kapwing.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/karakeep.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kayak.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/kdenlive.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kestra.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/khan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/khanmigo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/khoj.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/khroma.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/kickresume.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/kimi.html</loc></url>
@@ -305,13 +370,23 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/klap.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/knime.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/knowt.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/koboldcpp.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kodable.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kokoro.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kotaemon.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/krea.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/kritadiffusion.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/lakera.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lalal.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lancedb.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/landr.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/langflow.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/langfuse.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/langgraph.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/langsmith.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/languagetool.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lara.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/layla.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/leonardo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/library/</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/library/acronym.html</loc></url>
@@ -1128,6 +1203,9 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/listmonk.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/litellm.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/litmaps.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/liveportrait.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/llamacpp.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/llamafile.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/llamaindex.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/llmguard.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lmarena.html</loc></url>
@@ -1135,7 +1213,9 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/localai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/logseq.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/loom.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/loseit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/losslesscut.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/loudly.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lovable.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ltx.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/lummi.html</loc></url>
@@ -1150,19 +1230,27 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/marker.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/matecat.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/mathway.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/medisafe.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/meetgeek.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/merlin.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/meshy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/metaai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/metabase.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/metagpt.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/metricool.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/milvus.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/mindtrip.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/mineru.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/minimax.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/miro.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/mistral.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/mlflow.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/modelscan.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/mods.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/moises.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/monday.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/monica.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/morphic.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ms-copilot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/mstranslator.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/msty.html</loc></url>
@@ -1173,34 +1261,44 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/napkin.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/naturalreader.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/nightcafe.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/nike.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/nocodb.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/nodered.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/notebooklm.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/notegpt.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/notion.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/notta.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/nougat.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/novoresume.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/nuclino.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/obs.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/obsidian.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/obsidiancopilot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ocoya.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ocrmypdf.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ollama.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/olmocr.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/omegat.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/onlyoffice.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/onyx.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openaiwhisper.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openart.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/opencode.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/opencommit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openhands.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openinterpreter.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openllmetry.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openresume.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openrouter.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openshot.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/openvoice.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/openwebui.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/opusclip.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/orange.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/otter.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/outline.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/overleaf.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/packpoint.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/paddleocr.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/padlet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pageree.html</loc></url>
@@ -1209,8 +1307,12 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/pdf2go.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pdfcandy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pdfgear.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/peloton.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/penpot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pentestgpt.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/perplexica.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/perplexity.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/pgvector.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/phet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/phind.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/phoenix.html</loc></url>
@@ -1221,6 +1323,7 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/pika.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/piktochart.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pinecone.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/piper.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pitch.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pixai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pixelcut.html</loc></url>
@@ -1230,25 +1333,35 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/playground.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/podcastle.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/poe.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/pokpok.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/polycam.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/polymer.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/portfoliovisualizer.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/powerdrill.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/privategpt.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/prodigy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/promptfoo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/prowritingaid.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/publer.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/pydanticai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/pyrit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/qdrant.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/quadratic.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/quillbot.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/quizgecko.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/quizlet.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/qwen.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/ragflow.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/raindrop.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ramp.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/raycast.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/readai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/realesrgan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/rebuff.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/reclaim.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/recraft.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/redash.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/refact.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/relume.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/rembg.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/renderforest.html</loc></url>
@@ -1260,35 +1373,55 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/reverso.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/rezi.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/riffusion.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/rime.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/riverside.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/rocketmoney.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/rome2rio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/rows.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/runway.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/rvc.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/rxresume.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sadtalker.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sam2.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/sassbook.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/scholar.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/scholarcy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/schoolai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/scratchjr.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/screenity.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/scribens.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/sdwebui.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/sejda.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/semanticscholar.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sglang.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/shortwave.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/shotcut.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sillytavern.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/sim.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/simplywallst.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/skyscanner.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/skyvern.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/slab.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/slidesai.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sloyd.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/smallpdf.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/snapedit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/softr.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/sonix.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/speechify.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/spendee.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/splitwise.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/spokenplan.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/stagehand.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/standardresume.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/steveai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/stirling.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/strava.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/streamlit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/stripeinvoicing.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/strong.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/studyfetch.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/subframe.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/substack.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/subtitleedit.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/suno.html</loc></url>
@@ -1296,6 +1429,7 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/supernormal.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/superset.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/surya.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/sweagent.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/symbolab.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/synthesia.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/tabby.html</loc></url>
@@ -1306,6 +1440,7 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/teal.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/tensorart.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/tesseract.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/tgwebui.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/thrivea.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ticktick.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/tldraw.html</loc></url>
@@ -1313,21 +1448,31 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/todoist.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/together.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/tooljet.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/toshl.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/trae.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/trellis.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/trello.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/triggerdev.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/trinka.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/tripit.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/tripo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/tripsy.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ttsmaker.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ttsmp3.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/tynker.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/typeai.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/typst.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/ubersuggest.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/udio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/uizard.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/undermind.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/unstract.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/unstructured.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/upscalemedia.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/upscayl.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/v0.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/veed.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/vibe.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/vidu.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/vidyard.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/vigil.html</loc></url>
@@ -1344,23 +1489,30 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/voideditor.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/voxily.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/waifu2x.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/wan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wandb.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/wanderlog.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/warmup.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wave.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wavevideo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/wayground.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/weaviate.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/whimsical.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/whispercpp.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/whisperx.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/windmill.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/windsurf.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/withone.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wolframalpha.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/wonderplan.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wordtune.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/workbench/</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/workbench/pdf.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/workbench/photo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/wrike.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/wysa.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/xodo.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/yazio.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/yoodli.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/youcom.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zai.html</loc></url>
@@ -1368,6 +1520,7 @@
   <url><loc>https://ai-arabic-tools.github.io/tools/zed.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zeemo.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zencastr.html</loc></url>
+  <url><loc>https://ai-arabic-tools.github.io/tools/zero.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zety.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zilliz.html</loc></url>
   <url><loc>https://ai-arabic-tools.github.io/tools/zohobooks.html</loc></url>
