@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/convert-image.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css?v=36">
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -114,7 +114,13 @@
         item.outName = S.baseName(item.file.name) + '.' + extFor(mime);
         var from = (S.ext(item.file.name) || 'img').toUpperCase();
         var diff = S.saved(item.file.size, blob.size);
-        item.metaEl.textContent = from + ' ← ' + extFor(mime).toUpperCase() + ' · ' + img.naturalWidth + '×' + img.naturalHeight + ' · ' + S.fmt(item.file.size) + ' ← ' + S.fmt(blob.size);
+        item.metaEl.textContent = '';
+        item.metaEl.appendChild(document.createTextNode('من ' + from + ' إلى ' + extFor(mime).toUpperCase() + ' · '));
+        item.metaEl.appendChild(S.el('span', 'num', img.naturalWidth + '×' + img.naturalHeight));
+        item.metaEl.appendChild(document.createTextNode(' · من '));
+        item.metaEl.appendChild(S.el('span', 'num', S.fmt(item.file.size)));
+        item.metaEl.appendChild(document.createTextNode(' إلى '));
+        item.metaEl.appendChild(S.el('span', 'num', S.fmt(blob.size)));
         item.metaEl.appendChild(S.el('span', diff > 0 ? 'save' : 'grow', diff > 0 ? ' (−' + diff + '%)' : ' (+' + Math.abs(diff) + '%)'));
         item.btn.disabled = false;
         item.done = true;

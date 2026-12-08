@@ -22,6 +22,7 @@
 .row .name{font-weight:700;overflow-wrap:anywhere;font-size:var(--f-md)}
 .row .meta{color:var(--muted);font-size:var(--f-xs);margin-top:2px}
 .row .nums{font-variant-numeric:tabular-nums;font-size:var(--f-sm);color:var(--muted)}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
 .save{color:var(--ok);font-weight:800}
 .grow{color:var(--warn);font-weight:800}
 .controls{display:grid;gap:var(--s3);margin-top:var(--s4)}

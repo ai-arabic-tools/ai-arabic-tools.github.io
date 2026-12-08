@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/compress-image.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css?v=36">
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -121,8 +121,13 @@
     if (!item.out) { item.metaEl.textContent = item.error || 'حصل خطأ'; return; }
     var before = item.file.size, after = item.out.size;
     var diff = S.saved(before, after);
-    var parts = S.fmt(before) + ' ← ' + S.fmt(after);
-    item.metaEl.textContent = parts + ' · ' + item.outW + '×' + item.outH + ' · ' + extFor(item.outMime).toUpperCase();
+    item.metaEl.textContent = '';
+    item.metaEl.appendChild(S.el('span', 'num', item.outW + '×' + item.outH));
+    item.metaEl.appendChild(document.createTextNode(' · من '));
+    item.metaEl.appendChild(S.el('span', 'num', S.fmt(before)));
+    item.metaEl.appendChild(document.createTextNode(' إلى '));
+    item.metaEl.appendChild(S.el('span', 'num', S.fmt(after)));
+    item.metaEl.appendChild(document.createTextNode(' · ' + extFor(item.outMime).toUpperCase()));
     var tag = S.el('span', diff > 0 ? 'save' : 'grow', diff > 0 ? ' (−' + diff + '%)' : ' (مفيش توفير)');
     item.metaEl.appendChild(tag);
     item.btn.disabled = false;
