@@ -84,11 +84,12 @@
 
   function applyDict(d) {
     dict = d || {};
-    var i, miss = 0;
+    var i, miss = 0, hit = 0, msample = [];
     for (i = 0; i < textRecs.length; i++) {
       var r = textRecs[i];
       var k = norm(r.orig), v = dict[k];
-      if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) miss++; continue; }
+      if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) { miss++; if (msample.length < 6000) msample.push(k); } continue; }
+      hit++;
       var lead = r.orig.match(/^\s*/)[0], tail = r.orig.match(/\s*$/)[0];
       r.node.nodeValue = lead + v + tail;
     }
@@ -105,6 +106,7 @@
       if (ar.attr === '__text') ar.el.textContent = (typeof av === 'string') ? av : ar.orig;
       else ar.el.setAttribute(ar.attr, (typeof av === 'string') ? av : ar.orig);
     }
+    window.__i18n = { code: current, changed: hit, missed: miss, keys: Object.keys(dict).length, blocks: blockRecs.length, attrs: attrRecs.length, sample: msample };
     /* شريط «ناقص X مفتاح» داخلي بس — مش بيظهر للزائر */
   }
 
