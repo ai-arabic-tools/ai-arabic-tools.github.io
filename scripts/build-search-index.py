@@ -98,3 +98,7 @@ io.open('data/search-index.json', 'w', encoding='utf-8').write(
     json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 print('items:', len(out), '| cats:', len(cats))
 print(cats[:4])
+
+# مزامنة الأرقام المكتوبة في الصفحات مع الـregistry (عدد الأدوات والمجالات وأدوات الاستوديو)
+import subprocess
+subprocess.run(['python3', os.path.join('scripts', 'sync-counts.py')], check=False)

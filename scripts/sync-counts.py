@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""مصدر واحد للأرقام: بيقرأ الكروت والـtiles ويصلّح كل رقم مكتوب في الصفحات.
+
+الاستخدام: python3 scripts/sync-counts.py
+"""
+import io, os, re, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+AR = '٠١٢٣٤٥٦٧٨٩'
+def ar(n):
+    return ''.join(AR[int(d)] for d in str(n))
+
+index = io.open('index.html', encoding='utf-8').read()
+tools = len(re.findall(r'<article class="card"', index))
+cats = len(re.findall(r'<section class="group" data-cat=', index))
+studio = len(re.findall(r'class="tile"', io.open('studio/index.html', encoding='utf-8').read()))
+print('registry: tools=%d cats=%d studio=%d' % (tools, cats, studio))
+if not (tools and cats and studio):
+    raise SystemExit('registry read failed, nothing written')
+
+changed = []
+def patch(path, subs):
+    s = io.open(path, encoding='utf-8').read()
+    orig = s
+    for pat, rep in subs:
+        s = re.sub(pat, rep, s)
+    if s != orig:
+        io.open(path, 'w', encoding='utf-8').write(s)
+        changed.append(path)
+
+footer_num = (r'<span class="num">\d+</span> أداة في <span class="num">\d+</span> مجال',
+              '<span class="num">%d</span> أداة في <span class="num">%d</span> مجال' % (tools, cats))
+
+for p in glob.glob('**/*.html', recursive=True):
+    if p.startswith(('preview/', 'vendor/')):
+        continue
+    patch(p, [footer_num,
+              (r'\b\d+ أداة ذكاء اصطناعي مجانية في \d+ مجالًا',
+               '%d أداة ذكاء اصطناعي مجانية في %d مجالًا' % (tools, cats))])
+
+patch('index.html', [
+    (r'<b id="stat-tools">\d+</b>', '<b id="stat-tools">%d</b>' % tools),
+    (r'<b id="stat-cats">\d+</b>', '<b id="stat-cats">%d</b>' % cats),
+    (r'<span id="footer-count">\d+</span>', '<span id="footer-count">%d</span>' % tools),
+    (r'<span id="footer-cats">\d+</span>', '<span id="footer-cats">%d</span>' % cats),
+    (r'لـ\d+ أداة ذكاء اصطناعي', 'لـ%d أداة ذكاء اصطناعي' % tools),
+    (r'وفهرس [٠-٩\d]+ أداة', 'وفهرس %s أداة' % ar(tools)),
+    (r'[٠-٩]+ أداة في <span class="jlime">جيبك', '%s أداة في <span class="jlime">جيبك' % ar(studio)),
+    (r'كل الـ ?[٠-٩]+ أداة', 'كل الـ %s أداة' % ar(studio)),
+])
+
+patch('studio/index.html', [
+    (r'<title>[٠-٩]+ أداة', '<title>%s أداة' % ar(studio)),
+    (r'content="[٠-٩]+ أداة', 'content="%s أداة' % ar(studio)),
+    (r'<h1>[٠-٩]+ أداة', '<h1>%s أداة' % ar(studio)),
+    (r'<h2>[٠-٩]+ أداة', '<h2>%s أداة' % ar(studio)),
+])
+
+print('files updated:', len(changed))
