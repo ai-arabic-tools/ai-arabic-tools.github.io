@@ -58,10 +58,10 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* الأصول: cache-first */
+  /* الأصول: cache-first بمطابقة دقيقة (بتحترم ?v= عشان أي تحديث يوصل فورًا) */
   if (isAsset(url)) {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      caches.match(req).then(function (hit) {
         if (hit) return hit;
         return fetch(req).then(function (res) {
           if (res && res.status === 200) {
@@ -69,6 +69,9 @@ self.addEventListener('fetch', function (event) {
             caches.open(ASSET_CACHE).then(function (c) { c.put(req, copy); });
           }
           return res;
+        }).catch(function () {
+          /* أوفلاين: نرجع أي نسخة محفوظة لنفس الملف بأي ?v= */
+          return caches.match(req, { ignoreSearch: true });
         });
       })
     );

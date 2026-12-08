@@ -1,6 +1,7 @@
 /* يبني مكتبة الأدوات: يختبر كل أداة، ويكتب الـregistry وصفحات الأدوات وصفحة المكتبة.
    التشغيل: node scripts/build-library.mjs */
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -265,7 +266,9 @@ const shells = ['/', '/tools/library/',
 const pageUrls = passed.map(t => '/tools/library/' + t.slug);
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
 const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
-const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;
+let commit = '';
+try { commit = execSync('git rev-parse --short=8 HEAD', { cwd: ROOT }).toString().trim(); } catch { /* مش ريبو git */ }
+const version = 'v' + (commit || registry.generated.replace(/-/g, '')) + '-' + passed.length;
 const sw = fs.readFileSync(path.join(ROOT, 'scripts/sw.template.js'), 'utf8')
   .replace('__SW_VERSION__', version)
   .replace('__SW_PRECACHE__', JSON.stringify(precache, null, 1));
