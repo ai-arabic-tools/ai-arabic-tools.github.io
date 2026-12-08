@@ -195,6 +195,12 @@ document.documentElement.classList.add('js');
   var box = null, last = 0, i = Math.floor(Math.random() * ADH.length);
   function busy() {
     if (document.querySelector('.studio, .grid-cards, #gridpane')) return true;
+    // ميقفش فوق عناصر بيتفاعل معاها المستخدم: عمود البحث والفلاتر
+    var side = document.getElementById('searchbar') || document.querySelector('.side');
+    if (side) {
+      var sr = side.getBoundingClientRect();
+      if (sr.bottom > 0 && sr.top < (window.innerHeight || 800)) return true;
+    }
     var f = document.querySelectorAll('input[type=file]');
     for (var k = 0; k < f.length; k++) { if (f[k].files && f[k].files.length) return true; }
     if (document.querySelector('[data-tool-busy="1"]')) return true;
@@ -232,6 +238,15 @@ document.documentElement.classList.add('js');
     var wait = 10 * 60000;
     setTimeout(function () { show(); next(); }, wait);
   }
+  // لو المستخدم لمس البحث أو الفلاتر، الكارت يختفي فورًا
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#searchbar, .side, #q')) hide();
+  }, true);
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#searchbar, .side, #q')) hide();
+  }, true);
   setTimeout(show, 5000);
   next();
   var navE = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
