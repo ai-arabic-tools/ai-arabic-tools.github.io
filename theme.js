@@ -170,10 +170,15 @@ document.documentElement.classList.add('js');
   } else { cards.forEach(function(c){ c.classList.add('in'); }); }
   ['#stat-tools','#stat-cats'].forEach(function(sel){
     var el=document.querySelector(sel); if(!el) return;
-    var target=parseInt(el.textContent,10)||0, t0=null;
-    function step(t){ if(t0===null) t0=t; var p=Math.min(1,(t-t0)/900);
+    var target=parseInt(el.textContent,10)||0, t0=null, done=false;
+    function finish(){ if(done) return; done=true; el.textContent=target; }
+    var reduce=false;
+    try{ reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+    if(reduce||!window.requestAnimationFrame){ finish(); return; }
+    function step(t){ if(done) return; if(t0===null) t0=t; var p=Math.min(1,(t-t0)/900);
       el.textContent=Math.round(target*(0.25+0.75*p));
-      if(p<1) requestAnimationFrame(step); else el.textContent=target; }
+      if(p<1) requestAnimationFrame(step); else finish(); }
+    setTimeout(finish,1200);
     requestAnimationFrame(step);
   });
 })();
