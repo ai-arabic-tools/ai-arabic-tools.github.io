@@ -1,0 +1,71 @@
+<svg viewBox="0 0 600 580" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-label="شكل جيلي بنفسجي">
+  <defs>
+    <radialGradient id="jb" cx="34%" cy="22%" r="86%">
+      <stop offset="0" stop-color="#E4D6FF"/><stop offset=".26" stop-color="#B08CFF"/>
+      <stop offset=".62" stop-color="#7A3BE8"/><stop offset=".88" stop-color="#4C1D9E"/><stop offset="1" stop-color="#38117C"/>
+    </radialGradient>
+    <radialGradient id="jb2" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#F0E8FF"/><stop offset=".4" stop-color="#9E76FF"/><stop offset="1" stop-color="#5A21BC"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#EAFFA8"/><stop offset=".5" stop-color="#CBFF3F" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#CBFF3F" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1=".2" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="limeg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEFFB0"/><stop offset=".6" stop-color="#CBFF3F"/><stop offset="1" stop-color="#9BD90A"/>
+    </linearGradient>
+    <filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="b26" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <ellipse cx="300" cy="300" rx="258" ry="232" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 12" stroke-width="1.5"/>
+  <ellipse cx="300" cy="500" rx="170" ry="26" fill="#3B1C7A" fill-opacity=".55" filter="url(#b26)"/>
+  <path d="M292 58c80-10 156 38 178 114 22 78-10 164-78 220-70 58-178 70-244 18C86 362 66 276 96 206 126 136 196 76 292 58Z"
+        fill="#7534E8" opacity=".5" filter="url(#b40)"/>
+
+  <!-- main lobe -->
+  <path d="M292 58c80-10 156 38 178 114 22 78-10 164-78 220-70 58-178 70-244 18C86 362 66 276 96 206 126 136 196 76 292 58Z"
+        fill="url(#jb)"/>
+  <path d="M292 58c80-10 156 38 178 114 22 78-10 164-78 220-70 58-178 70-244 18C86 362 66 276 96 206 126 136 196 76 292 58Z"
+        stroke="url(#rim)" stroke-width="3.5"/>
+  <!-- bottom inner shadow -->
+  <path d="M120 330c40 70 140 100 220 66 50-21 80-58 96-96-4 74-40 130-104 168-70 42-160 40-212-6-24-21-38-52-42-84 12 16 26 30 42 42Z"
+        fill="#2B0F63" fill-opacity=".45" filter="url(#b8)"/>
+  <!-- specular -->
+  <ellipse cx="228" cy="146" rx="96" ry="58" fill="url(#gloss)" filter="url(#b8)" transform="rotate(-20 228 146)"/>
+  <ellipse cx="196" cy="176" rx="22" ry="11" fill="#fff" fill-opacity=".85" filter="url(#b8)" transform="rotate(-20 196 176)"/>
+
+  <!-- second lobe -->
+  <path d="M402 352c34-14 76 2 88 34 12 33-8 72-42 84-34 11-72-8-82-40-10-32 4-64 36-78Z" fill="url(#jb2)" opacity=".95"/>
+  <ellipse cx="410" cy="374" rx="22" ry="13" fill="#fff" fill-opacity=".55" filter="url(#b8)" transform="rotate(-24 410 374)"/>
+
+  <!-- lime droplet -->
+  <path d="M470 300c20 4 30 24 24 43-6 19-30 29-50 20-19-9-25-34-13-49 10-13 22-13 39-14Z" fill="url(#limeg)"/>
+  <ellipse cx="462" cy="318" rx="12" ry="7" fill="#fff" fill-opacity=".7" filter="url(#b8)" transform="rotate(-18 462 318)"/>
+
+  <!-- glass chips -->
+  <g>
+    <rect x="336" y="96" width="204" height="60" rx="30" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".22"/>
+    <rect x="340" y="100" width="196" height="26" rx="13" fill="#fff" fill-opacity=".10"/>
+    <circle cx="372" cy="126" r="13" fill="url(#limeg)"/>
+    <rect x="396" y="116" width="106" height="9" rx="4.5" fill="#fff" fill-opacity=".55"/>
+    <rect x="396" y="132" width="64" height="7" rx="3.5" fill="#fff" fill-opacity=".26"/>
+  </g>
+  <g>
+    <rect x="44" y="392" width="222" height="64" rx="32" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+    <rect x="48" y="396" width="214" height="28" rx="14" fill="#fff" fill-opacity=".09"/>
+    <rect x="72" y="410" width="36" height="28" rx="9" fill="#8B5CF6" fill-opacity=".9"/>
+    <rect x="120" y="412" width="100" height="9" rx="4.5" fill="#fff" fill-opacity=".5"/>
+    <rect x="120" y="428" width="60" height="7" rx="3.5" fill="#fff" fill-opacity=".22"/>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M104 132l7 20 20 7-20 7-7 20-7-20-20-7 20-7 7-20Z" fill="#CBFF3F"/>
+  <path d="M486 214l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Z" fill="#fff" fill-opacity=".8"/>
+  <path d="M150 452l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#D8C6FF" fill-opacity=".85"/>
+</svg>
