@@ -31,6 +31,12 @@ for m in re.finditer(r'<a class="jpill[^"]*" href="(studio/#[a-z0-9-]+)">(?:<spa
                   'c': 'studio', 'id': m.group(1).split('#')[-1],
                   's': m.group(2).strip() + ' أداة داخل الصفحة studio'})
 
+# أدوات الاستوديو من صفحة الاستوديو نفسها
+studio = io.open('studio/index.html', encoding='utf-8').read()
+for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
+    items.append({'t': m.group(2).strip(), 'u': 'studio/' + m.group(1), 'k': 'أداة استوديو',
+                  'c': 'studio', 'id': m.group(1), 's': m.group(2).strip() + ' ' + m.group(3).strip() + ' أداة داخل الصفحة'})
+
 try:
     extra = json.load(io.open('data/search-extra.json', encoding='utf-8'))
     for x in extra.get('items', []):

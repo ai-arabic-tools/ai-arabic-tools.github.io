@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صورة ← برومبت — حوّل صورة لوصف جاهز</title>
+<meta name="description" content="ارفع صورة وطلع برومبت ووصف وتاجز جاهزين تستخدمهم في أي مولّد صور. الصورة بتتبعت للسيرفر مرة واحدة بس لما تضغط الزرار.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/image-to-prompt.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=57">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+.drop{border:2px dashed rgba(198,242,78,.42);border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;
+  background:rgba(198,242,78,.05);transition:background .15s,border-color .15s}
+.drop.over{background:rgba(198,242,78,.14);border-color:#c6f24e}
+.drop b{display:block;font-size:15px;margin-bottom:4px}
+.drop span{font-size:12px;color:var(--muted,#9c98ad)}
+.preview{margin-top:14px;display:none;gap:12px;align-items:center}
+.preview.on{display:flex}
+.preview img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.preview .meta{font-size:12px;color:var(--muted,#9c98ad);line-height:1.7}
+.res{margin-top:14px}
+.res .box{position:relative;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+.res .box h3{margin:0 0 6px;font-size:12.5px;color:var(--muted,#9c98ad);font-weight:600}
+.res .box p{margin:0;font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+.res .box .cp{position:absolute;top:8px;inset-inline-start:10px;font-size:11.5px;padding:5px 10px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags i{font-style:normal;font-size:12px;padding:4px 9px;border-radius:9px;background:rgba(198,242,78,.14);color:#eafbb9}
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);margin-inline-start:8px;font-weight:600}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#141029;border-radius:50%;
+  display:inline-block;vertical-align:-3px;margin-inline-end:6px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:#ffb4b4}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>صورة ← برومبت</h1>
+  <p class="studio-sub">ارفع صورة، واضغط الزرار، وطلع برومبت ووصف وتاجز جاهزين. الصورة مش بتتبعت غير لما تضغط بنفسك.</p>
+
+  <section class="pane">
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="اختيار صورة">
+      <b>اسحب صورة هنا</b>
+      <span>PNG أو JPG أو WebP — لحد ٦ ميجا (الأكبر بيتضغط تلقائيًا)</span>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+
+    <div class="preview" id="prev">
+      <img id="thumb" alt="">
+      <div class="meta" id="pmeta"></div>
+    </div>
+
+    <div class="ctl" style="margin-top:14px">
+      <label for="hint">تلميح اختياري</label>
+      <input type="text" id="hint" placeholder="مثال: صورة لمنتج، أو ستايل سينمائي" autocomplete="off">
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="go" disabled>طلّع البرومبت</button>
+      <button class="btn btn-ghost" id="reset">صورة تانية</button>
+    </div>
+    <p class="note" id="msg"></p>
+
+    <div class="res" id="res" hidden>
+      <div class="box"><button class="cp" data-copy="out-prompt">نسخ</button><h3>البرومبت <span class="badge" id="model"></span></h3><p id="out-prompt"></p></div>
+      <div class="box"><button class="cp" data-copy="out-desc">نسخ</button><h3>الوصف</h3><p id="out-desc"></p></div>
+      <div class="box"><button class="cp" data-copy="out-tags">نسخ</button><h3>تاجز</h3><div class="tags" id="out-tags"></div></div>
+      <p class="note" id="usage"></p>
+    </div>
+  </section>
+  <footer class="foot">
+    <p>الأداة بتستخدم خدمة تحليل صور خارجية، والصورة بتتبعت مرة واحدة عند الضغط على الزرار.</p>
+    <p><a href="../privacy.html">الخصوصية</a> · <a href="../contact.html">اتصل بنا</a></p>
+  </footer>
+</main>
+<script src="../theme.js?v=52" defer></script>
+<script>
+(function(){
+  var API = 'https://image-to-prompt.osama-wolf-team.workers.dev';
+  var MAX = 6 * 1024 * 1024;
+  var file = null, dataUrl = null, busy = false;
+  var drop = document.getElementById('drop'), input = document.getElementById('file');
+  var prev = document.getElementById('prev'), thumb = document.getElementById('thumb'), pmeta = document.getElementById('pmeta');
+  var go = document.getElementById('go'), reset = document.getElementById('reset'), msg = document.getElementById('msg');
+  var res = document.getElementById('res'), outP = document.getElementById('out-prompt'), outD = document.getElementById('out-desc'),
+      outT = document.getElementById('out-tags'), model = document.getElementById('model'), usage = document.getElementById('usage');
+
+  function say(t, bad){ msg.textContent = t || ''; msg.className = 'note' + (bad ? ' err' : ''); }
+  function human(n){ return n > 1048576 ? (n / 1048576).toFixed(1) + ' ميجا' : Math.round(n / 1024) + ' كيلو'; }
+
+  drop.addEventListener('click', function(){ input.click(); });
+  drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  ['dragenter', 'dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) take(f);
+  });
+  input.addEventListener('change', function(){ if (input.files[0]) take(input.files[0]); });
+
+  function take(f){
+    if (!/^image\//.test(f.type)) return say('الملف مش صورة. اختار PNG أو JPG أو WebP.', true);
+    file = f; dataUrl = null;
+    var url = URL.createObjectURL(f);
+    thumb.src = url;
+    pmeta.textContent = f.name + ' — ' + human(f.size);
+    prev.classList.add('on');
+    go.disabled = false;
+    res.hidden = true; usage.textContent = '';
+    say(f.size > MAX ? 'الصورة أكبر من ٦ ميجا، هتتضغط تلقائيًا قبل الإرسال.' : '');
+  }
+
+  reset.addEventListener('click', function(){
+    file = null; dataUrl = null; input.value = '';
+    prev.classList.remove('on'); res.hidden = true; go.disabled = true; say('');
+  });
+
+  // ضغط محلي لأي صورة أكبر من ٦ ميجا
+  function shrink(f){
+    return new Promise(function(resolve){
+      if (f.size <= MAX) return resolve(f);
+      var img = new Image();
+      img.onload = function(){
+        var scale = Math.min(1, Math.sqrt(MAX / f.size) * 0.92);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function(b){
+          if (!b || b.size > MAX) return resolve(f);
+          resolve(new File([b], 'image.jpg', {type: 'image/jpeg'}));
+        }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function(){ resolve(f); };
+      img.src = URL.createObjectURL(f);
+    });
+  }
+
+  go.addEventListener('click', async function(){
+    if (!file || busy) return;
+    busy = true; go.disabled = true;
+    var old = go.innerHTML;
+    go.innerHTML = '<span class="spin"></span>بيجهّز…';
+    say('');
+    try {
+      var f = await shrink(file);
+      if (f.size > MAX) throw {kind: 'big'};
+      var fd = new FormData();
+      fd.append('image', f, f.name || 'image.jpg');
+      var hint = document.getElementById('hint').value.trim();
+      if (hint) fd.append('prompt', hint);
+      go.innerHTML = '<span class="spin"></span>بيحلّل الصورة…';
+      var r = await fetch(API, {method: 'POST', body: fd});
+      var j = null;
+      try { j = await r.json(); } catch (e) {}
+      if (r.status === 429){
+        var quota = j && /quota|daily|limit reached|exceed/i.test(JSON.stringify(j));
+        throw {kind: quota ? 'quota' : 'rate'};
+      }
+      if (r.status === 413) throw {kind: 'big'};
+      if (r.status >= 500 || (j && j.status >= 500)) throw {kind: 'busy'};
+      if (!r.ok || !j || j.ok === false) throw {kind: 'fail', detail: (j && (j.error || j.message)) || ('HTTP ' + r.status)};
+      show(j);
+    } catch (e) {
+      if (e.kind === 'rate') say('الحد ١٠ في الدقيقة، استنى شوية وجرّب تاني.', true);
+      else if (e.kind === 'busy') say('الخدمة مشغولة دلوقتي، جرّب تاني بعد شوية.', true);
+      else if (e.kind === 'quota') say('الحصة المجانية خلصت النهاردة، جرّب بكرة.', true);
+      else if (e.kind === 'big') say('الصورة لسه أكبر من ٦ ميجا بعد الضغط. جرّب صورة أصغر.', true);
+      else say('مش قادر أطلّع البرومبت دلوقتي. جرّب تاني بعد شوية.' + (e.detail ? ' (' + e.detail + ')' : ''), true);
+    } finally {
+      busy = false; go.disabled = !file; go.innerHTML = old;
+    }
+  });
+
+  function show(j){
+    outP.textContent = j.prompt || '—';
+    outD.textContent = j.description || '—';
+    outT.innerHTML = (j.tags || []).map(function(t){ return '<i>' + String(t).replace(/</g, '&lt;') + '</i>'; }).join('') || '<i>—</i>';
+    model.textContent = j.model || '';
+    var u = [];
+    if (j.style) u.push('الستايل: ' + j.style);
+    if (j.usage && (j.usage.total_tokens || j.usage.remaining)) {
+      if (j.usage.remaining !== undefined) u.push('الباقي النهاردة: ' + j.usage.remaining);
+      if (j.usage.total_tokens) u.push('توكنز: ' + j.usage.total_tokens);
+    }
+    usage.textContent = u.join(' · ');
+    res.hidden = false;
+    say('تم. انسخ اللي تحت.');
+    res.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.cp');
+    if (!b) return;
+    var el = document.getElementById(b.dataset.copy);
+    var text = el.tagName === 'DIV' ? Array.prototype.map.call(el.children, function(i){ return i.textContent; }).join(', ') : el.textContent;
+    navigator.clipboard.writeText(text).then(function(){
+      var old = b.textContent; b.textContent = 'اتنسخ'; setTimeout(function(){ b.textContent = old; }, 1200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
