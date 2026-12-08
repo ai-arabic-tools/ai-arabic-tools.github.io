@@ -20,6 +20,7 @@
   var BASE = script ? script.src.replace(/i18n\.js.*$/, '') : '/';
   var dict = null, current = 'ar';
   var textRecs = null, blockRecs = null, attrRecs = null;
+  var origT = new WeakMap(), origA = new WeakMap();
 
   var GLOBE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>';
   function langByCode(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === c) return LANGS[i]; return null; }
@@ -57,7 +58,11 @@
       }
     });
     var n;
-    while ((n = walker.nextNode())) textRecs.push({ node: n, orig: n.nodeValue });
+    while ((n = walker.nextNode())) {
+      var o = origT.get(n);
+      if (o === undefined) { o = n.nodeValue; origT.set(n, o); }
+      textRecs.push({ node: n, orig: o });
+    }
 
     var els = document.body.querySelectorAll('p,li,h1,h2,h3,b,span,div,a,button,label,td,th,figcaption');
     for (var i = 0; i < els.length; i++) {
@@ -76,15 +81,29 @@
     var attrs = ['placeholder', 'aria-label', 'title', 'alt'];
     var tagged = document.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
     for (var t = 0; t < tagged.length; t++) {
+      var seen = origA.get(tagged[t]) || {};
+      origA.set(tagged[t], seen);
       for (var a = 0; a < attrs.length; a++) {
         var v = tagged[t].getAttribute(attrs[a]);
-        if (v) attrRecs.push({ el: tagged[t], attr: attrs[a], orig: v });
+        if (!v) continue;
+        if (seen[attrs[a]] === undefined) seen[attrs[a]] = v;
+        attrRecs.push({ el: tagged[t], attr: attrs[a], orig: seen[attrs[a]] });
       }
     }
     var metas = document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[name="twitter:title"]');
-    for (var m = 0; m < metas.length; m++) attrRecs.push({ el: metas[m], attr: 'content', orig: metas[m].getAttribute('content') || '' });
+    for (var m = 0; m < metas.length; m++) {
+      var mv = metas[m].getAttribute('content') || '', mseen = origA.get(metas[m]) || {};
+      if (mseen.content === undefined) mseen.content = mv;
+      origA.set(metas[m], mseen);
+      attrRecs.push({ el: metas[m], attr: 'content', orig: mseen.content });
+    }
     var titleEl = document.querySelector('title');
-    if (titleEl) attrRecs.push({ el: titleEl, attr: '__text', orig: titleEl.textContent });
+    if (titleEl) {
+      var tseen = origA.get(titleEl) || {};
+      if (tseen.__text === undefined) tseen.__text = titleEl.textContent;
+      origA.set(titleEl, tseen);
+      attrRecs.push({ el: titleEl, attr: '__text', orig: tseen.__text });
+    }
   }
 
   var OKTAG = /^(B|STRONG|I|EM|BR|SMALL)$/;
@@ -97,13 +116,51 @@
     return true;
   }
 
+  /* الأرقام بتتغير مع البناء (عدّادات)، فبنطابق القالب اللي فيه # ونرجّع الرقم الأصلي */
+  var DRE = /[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*/g;
+  var dictT = null, dictTFor = null;
+  function templ(x) { return x.replace(DRE, '#'); }
+  function buildTempl(d) {
+    dictT = Object.create(null); dictTFor = d;
+    var amb = Object.create(null), k, t;
+    for (k in d) {
+      DRE.lastIndex = 0;
+      if (!DRE.test(k)) continue;
+      DRE.lastIndex = 0;
+      t = templ(norm(k));
+      var tv = templ(d[k]);
+      if (dictT[t] === undefined) dictT[t] = tv;
+      else if (dictT[t] !== tv) amb[t] = 1;
+    }
+    for (t in amb) delete dictT[t];
+  }
+  function lookup(k) {
+    var v = dict[k];
+    if (typeof v === 'string') return v;
+    DRE.lastIndex = 0;
+    if (!DRE.test(k)) return undefined;
+    DRE.lastIndex = 0;
+    if (dictTFor !== dict) buildTempl(dict);
+    var tv = dictT[templ(k)];
+    if (typeof tv !== 'string') return undefined;
+    var src = k.match(DRE) || [], holes = tv.split('#').length - 1;
+    if (!src.length || holes !== src.length) return undefined;
+    var i = 0;
+    var out = tv.replace(/#/g, function () { return src[i++]; });
+    /* لو الترجمة لاتينية، الأرقام العربية-الهندية بتتحول لاتينية */
+    if (/[A-Za-z]/.test(out)) out = out.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {
+      return String(ch.charCodeAt(0) - (ch.charCodeAt(0) >= 0x06F0 ? 0x06F0 : 0x0660));
+    });
+    return out;
+  }
+
   function applyDict(d) {
     dict = d || {};
     var i, miss = 0, hit = 0, msample = [], covNum = 0, covDen = 0;
     /* الكتل الأول: عناصر نصها كله نص. اللي مالوش ترجمة بنسيبه زي ما هو،
        فتمر عليه مرحلة النصوص تحت وتترجم اللي جواه بدل ما ترجعه عربي تاني. */
     for (i = 0; i < blockRecs.length; i++) {
-      var b = blockRecs[i], bv = dict[b.key];
+      var b = blockRecs[i], bv = lookup(b.key);
       if (typeof bv !== 'string') {
         if (b.applied) { b.el.innerHTML = b.orig; b.applied = false; }
         miss++;
@@ -120,7 +177,7 @@
     for (i = 0; i < textRecs.length; i++) {
       var r = textRecs[i];
       if (!r.node.isConnected) continue; /* جوه كتلة اتستبدلت خلاص */
-      var k = norm(r.orig), v = dict[k];
+      var k = norm(r.orig), v = lookup(k);
       covDen += k.length;
       if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) { miss++; if (msample.length < 6000) msample.push(k); } continue; }
       hit++; covNum += v.length;
@@ -128,7 +185,7 @@
       r.node.nodeValue = lead + v + tail;
     }
     for (i = 0; i < attrRecs.length; i++) {
-      var ar = attrRecs[i], av = dict[norm(ar.orig)];
+      var ar = attrRecs[i], av = lookup(norm(ar.orig));
       if (typeof av !== 'string' && norm(ar.orig).length > 2) miss++;
       if (ar.attr === '__text') ar.el.textContent = (typeof av === 'string') ? av : ar.orig;
       else ar.el.setAttribute(ar.attr, (typeof av === 'string') ? av : ar.orig);
@@ -191,6 +248,14 @@
     if (code === 'ar') { applyDict({}); return Promise.resolve(); }
     return loadDict(code).then(function (d) {
       applyDict(d);
+      /* بعض العدّادات والقوالب بتترسم بالجافاسكريبت بعد الترجمة، فبنعيد مرة تانية بعد شوية */
+      [900, 2200].forEach(function (ms) {
+        setTimeout(function () {
+          if (current !== code) return;
+          collect();
+          applyDict(d);
+        }, ms);
+      });
       var st = window.__i18n;
       /* صفحة نصها العربي لسه كتير: نرجّع العربي بدل صفحة عربي مقلوب لـLTR بنص لاتيني */
       if (st && st.covDen > 300 && st.cov < 0.6) {
