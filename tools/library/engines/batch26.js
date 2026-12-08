@@ -9,10 +9,6 @@
   var R = function (s) { return L(s).filter(function (x) { return x.trim(); }).map(function (x) { return x.split(','); }); };
   var rd = function (x, n) { var p = Math.pow(10, n == null ? 2 : n); return Math.round(x * p) / p; };
 
-  t({ slug: 'vowels-counter', cat: 'text', name: 'عدّ حروف العلة', action: 'احسب', desc: 'يعد حروف العلة الإنجليزية (a e i o u) في النص.', kw: 'حروف علة عد vowels',
-    fields: [A('text', 'النص', 'hello world', 4)],
-    run: function (v) { var s = String(v.text || ''), m = s.match(/[aeiouAEIOU]/g) || []; var cons = (s.match(/[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]/g) || []).length; return { out: 'حروف العلة: ' + m.length + '\nالحروف الساكنة: ' + cons + '\nالنسبة: ' + (m.length + cons ? rd(m.length / (m.length + cons) * 100, 1) : 0) + '%' }; },
-    tests: [{ in: { text: 'ae' }, has: 'حروف العلة: 2' }] });
   t({ slug: 'vowels-remover', cat: 'text', name: 'شيل حروف العلة', action: 'شيل', desc: 'يشيل حروف العلة الإنجليزية من النص.', kw: 'حروف علة حذف',
     fields: [A('text', 'النص', 'hello world', 4)],
     run: function (v) { return { out: String(v.text || '').replace(/[aeiouAEIOU]/g, '') }; },
@@ -25,10 +21,6 @@
     fields: [A('text', 'النص', 'Hello', 4), N('shift', 'عدد الخطوات', 13, -25, 25)],
     run: function (v) { var n = Number(v.shift) || 0, out = String(v.text || '').replace(/[a-zA-Z]/g, function (c) { var base = c <= 'Z' ? 65 : 97; return String.fromCharCode(((c.charCodeAt(0) - base + n + 26) % 26 + 26) % 26 + base); }); return { out: out, msg: 'نفس الأداة تفك لو أدخلت الرقم بالسالب.' }; },
     tests: [{ in: { text: 'Hello', shift: 13 }, out: 'Uryyb' }] });
-  t({ slug: 'brackets-stripper', cat: 'text', name: 'شيل الأقواس', action: 'شيل', desc: 'يشيل الأقواس بكل أنواعها ويسيب اللي جواها.', kw: 'اقواس حذف نص',
-    fields: [A('text', 'النص', 'كلام (ملاحظة) [كمان]', 4)],
-    run: function (v) { return { out: String(v.text || '').replace(/[()\[\]{}<>«»]/g, '') }; },
-    tests: [{ in: { text: 'a(b)c' }, out: 'abc' }] });
   t({ slug: 'count-paragraphs', cat: 'text', name: 'عدّ الفقرات', action: 'احسب', desc: 'يعد الفقرات (البلوكات المفصولة بسطر فاضي).', kw: 'فقرات عد نص',
     fields: [A('text', 'النص', 'فقرة أولى\n\nفقرة تانية', 6)],
     run: function (v) { var ps = String(v.text || '').split(/\n\s*\n/).filter(function (x) { return x.trim(); }); var words = String(v.text || '').split(/\s+/).filter(Boolean).length; return { out: 'عدد الفقرات: ' + ps.length + '\nمتوسط الكلمات للفقرة: ' + (ps.length ? Math.round(words / ps.length) : 0) }; },
@@ -42,15 +34,7 @@
     fields: [A('text', 'CSV', 'a,b,c\n1,2,3', 6), F('col', 'اسم العمود', 'b')],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var h = r[0].map(function (x) { return x.trim(); }), i = h.indexOf(String(v.col || '').trim()); if (i < 0) return { error: 'العمود مش موجود.' }; if (h.length < 2) return { error: 'مش ممكن تشيل العمود الوحيد.' }; return { out: r.map(function (row) { return row.filter(function (_, j) { return j !== i; }).join(','); }).join('\n') }; },
     tests: [{ in: { text: 'a,b\n1,2', col: 'b' }, out: 'a\n1' }] });
-  t({ slug: 'csv-head-rows', cat: 'data', name: 'أول صفوف CSV', action: 'طلع', desc: 'يطلع أول عدد صفوف من CSV مع العناوين.', kw: 'csv اول صفوف head',
-    fields: [A('text', 'CSV', 'v\n1\n2\n3', 6), N('n', 'عدد الصفوف', 2, 1, 10000)],
-    run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var n = Math.max(1, Math.floor(Number(v.n) || 1)); var out = [r[0].join(',')].concat(r.slice(1, n + 1).map(function (x) { return x.join(','); })); return { out: out.join('\n'), msg: (out.length - 1) + ' صف من ' + (r.length - 1) }; },
-    tests: [{ in: { text: 'v\n1\n2\n3', n: 1 }, out: 'v\n1' }] });
-  t({ slug: 'csv-tail-rows', cat: 'data', name: 'آخر صفوف CSV', action: 'طلع', desc: 'يطلع آخر عدد صفوف من CSV مع العناوين.', kw: 'csv اخر صفوف tail',
-    fields: [A('text', 'CSV', 'v\n1\n2\n3', 6), N('n', 'عدد الصفوف', 2, 1, 10000)],
-    run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var n = Math.max(1, Math.floor(Number(v.n) || 1)); var out = [r[0].join(',')].concat(r.slice(Math.max(1, r.length - n)).map(function (x) { return x.join(','); })); return { out: out.join('\n'), msg: (out.length - 1) + ' صف من ' + (r.length - 1) }; },
-    tests: [{ in: { text: 'v\n1\n2\n3', n: 2 }, out: 'v\n2\n3' }] });
-  t({ slug: 'json-merge-arrays', cat: 'data', name: 'دمج مصفوفتين', action: 'ادمج', desc: 'يدمج مصفوفتين JSON في مصفوفة واحدة.', kw: 'json دمج مصفوفات merge',
+  t({ slug: 'json-merge-arrays', cat: 'data', name: 'ضم مصفوفتين', action: 'ادمج', desc: 'يدمج مصفوفتين JSON في مصفوفة واحدة.', kw: 'json دمج مصفوفات merge',
     fields: [A('a', 'المصفوفة الأولى', '[1,2]', 4), A('b', 'المصفوفة التانية', '[3]', 4), S('mode', 'الطريقة', [['concat', 'ضم'], ['unique', 'ضم مع شيل المكرر']], 'concat')],
     run: function (v) { var p = function (s) { try { var d = JSON.parse(s || '[]'); return Array.isArray(d) ? d : null; } catch (e) { return null; } }; var x = p(v.a), y = p(v.b); if (!x || !y) return { error: 'لازم مصفوفتين JSON صالحتين.' }; var out = x.concat(y); if (v.mode === 'unique') { var seen = {}; out = out.filter(function (o) { var k = JSON.stringify(o); if (seen[k]) return false; seen[k] = 1; return true; }); } return { out: JSON.stringify(out), msg: out.length + ' عنصر' }; },
     tests: [{ in: { a: '[1]', b: '[2]', mode: 'concat' }, out: '[1,2]' }] });
@@ -58,11 +42,6 @@
     fields: [A('text', 'JSON', '{\n  "a": 1\n}', 6)],
     run: function (v) { var d; try { d = JSON.parse(v.text || 'null'); } catch (e) { return { error: 'JSON مش صالح: ' + e.message }; } var out = JSON.stringify(d); return { out: out, msg: 'الطول: ' + out.length + ' حرف' }; },
     tests: [{ in: { text: '{ "a" : 1 }' }, out: '{"a":1}' }] });
-  t({ slug: 'csv-value-frequency', cat: 'data', name: 'تكرار القيم في عمود', action: 'احسب', desc: 'يطلع كل قيمة في عمود وكام مرة اتكررت.', kw: 'csv تكرار قيم عدد frequency',
-    fields: [A('text', 'CSV', 'd\nA\nB\nA', 6), F('col', 'العمود', 'd')],
-    run: function (v) { var r = R(v.text); if (r.length < 2) return { error: 'محتاج بيانات.' }; var h = r[0].map(function (x) { return x.trim(); }), i = h.indexOf(String(v.col || '').trim()); if (i < 0) return { error: 'العمود مش موجود.' }; var m = {}, order = []; r.slice(1).forEach(function (x) { var k = (x[i] || '').trim(); if (!(k in m)) { m[k] = 0; order.push(k); } m[k]++; }); order.sort(function (a, b) { return m[b] - m[a]; }); return { out: order.map(function (k) { return k + ': ' + m[k]; }).join('\n'), msg: order.length + ' قيمة مختلفة' }; },
-    tests: [{ in: { text: 'd\nA\nA\nB', col: 'd' }, has: 'A: 2' }] });
-
   t({ slug: 'bmi-index', cat: 'utilities', name: 'مؤشر كتلة الجسم', action: 'احسب', desc: 'يحسب BMI من الوزن والطول ويقول التصنيف.', kw: 'bmi كتلة الجسم وزن طول',
     fields: [N('kg', 'الوزن (كجم)', 75, 20, 300), N('cm', 'الطول (سم)', 175, 100, 250)],
     run: function (v) { var m = (Number(v.cm) || 0) / 100; if (!m) return { error: 'الطول غلط.' }; var b = (Number(v.kg) || 0) / (m * m); var cat = b < 18.5 ? 'نقص وزن' : b < 25 ? 'وزن طبيعي' : b < 30 ? 'زيادة وزن' : 'سمنة'; return { out: 'BMI: ' + rd(b, 1) + '\nالتصنيف: ' + cat + '\n\nالوزن الصحي للمدى: ' + rd(18.5 * m * m, 1) + ' – ' + rd(24.9 * m * m, 1) + ' كجم' }; },

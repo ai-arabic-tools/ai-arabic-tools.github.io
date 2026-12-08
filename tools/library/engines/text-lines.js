@@ -63,7 +63,7 @@
   });
 
   t({
-    slug: 'trim-whitespace', cat: 'text', name: 'قص المسافات', action: 'نظّف',
+    slug: 'trim-whitespace', cat: 'text', name: 'شيل المسافات الزيادة', action: 'نظّف',
     desc: 'يشيل المسافات من أول وآخر كل سطر.',
     kw: 'مسافات trim قص',
     fields: [TA('input', 'الأسطر', '  a  \n\tb\t')],

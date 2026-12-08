@@ -1,10 +1,10 @@
 {
  "total": 805,
  "counts": {
-  "developer": 183,
-  "data": 159,
-  "utilities": 182,
-  "text": 216,
+  "developer": 184,
+  "data": 157,
+  "utilities": 185,
+  "text": 214,
   "security": 23,
   "images": 23,
   "pdf": 19
@@ -29,7 +29,19 @@
    ]
   },
   {
+   "slug": "concrete-volume",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
    "slug": "word-frequency",
+   "problems": [
+    "سلاج مكرر"
+   ]
+  },
+  {
+   "slug": "json-to-markdown-table",
    "problems": [
     "سلاج مكرر"
    ]
@@ -41,6 +53,6 @@
    ]
   }
  ],
- "precache": 865,
+ "precache": 867,
  "sw_version": "v20261208-805"
 }

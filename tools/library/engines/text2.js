@@ -119,7 +119,7 @@
   });
 
   t({
-    slug: 'text-diff', cat: 'text', name: 'مقارنة نصين', action: 'قارن',
+    slug: 'text-diff', cat: 'text', name: 'فرق موحّد (Unified diff)', action: 'قارن',
     desc: 'يقارن نصين ويوضّح السطور اللي اتغيرت.',
     kw: 'مقارنة نص اختلاف diff',
     fields: [TA('a', 'النص القديم', 'سطر أول\nسطر تاني'), TA('b', 'النص الجديد', 'سطر أول\nسطر تالت')],

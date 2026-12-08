@@ -25,10 +25,6 @@
     fields: [A('text', 'النص', 'a|b|c', 4), F('ch', 'الحرف', '|')],
     run: function (v) { var ch = v.ch || '|'; return { out: String(v.text || '').split(ch).map(function (x) { return x.trim(); }).join('\n') }; },
     tests: [{ in: { text: 'a|b', ch: '|' }, out: 'a\nb' }] });
-  t({ slug: 'repeat-text', cat: 'text', name: 'تكرار النص', action: 'كرر', desc: 'يكرر النص عدد مرات، بفاصل أو من غيره.', kw: 'تكرار نص مرات',
-    fields: [F('text', 'النص', 'مرحبا'), N('times', 'عدد المرات', 3, 1, 1000), F('sep', 'الفاصل', ' ')],
-    run: function (v) { var n = Math.min(Number(v.times) || 1, 1000); var arr = []; for (var i = 0; i < n; i++) arr.push(String(v.text || '')); return { out: arr.join(v.sep == null ? ' ' : v.sep), msg: (v.text || '').length * n + ' حرف' }; },
-    tests: [{ in: { text: 'a', times: 3, sep: '-' }, out: 'a-a-a' }] });
   t({ slug: 'count-char-occurrences', cat: 'text', name: 'عدّ تكرار حرف', action: 'احسب', desc: 'يعد كام مرة اتكرر حرف أو كلمة في النص.', kw: 'عد تكرار حرف كلمة',
     fields: [A('text', 'النص', 'القاهرة أكبر مدينة في مصر والقاهرة حلوة', 5), F('needle', 'الحرف/الكلمة', 'القاهرة')],
     run: function (v) { var n = String(v.needle || ''); if (!n) return { error: 'اكتب حاجة تتعده.' }; var s = String(v.text || ''); var c = 0, i = 0; while ((i = s.indexOf(n, i)) !== -1) { c++; i += n.length; } return { out: 'اتكررت: ' + c + ' مرة\nطول النص: ' + s.length + ' حرف' }; },
@@ -79,19 +75,10 @@
     fields: [N('w', 'عرض الأرضية (م)', 4, 0.1, 1000), N('h', 'طول الأرضية (م)', 5, 0.1, 1000), N('tw', 'عرض البلاطة (سم)', 60, 1, 500), N('th', 'طول البلاطة (سم)', 60, 1, 500), N('waste', 'الهالك %', 10, 0, 50)],
     run: function (v) { var area = (Number(v.w) || 0) * (Number(v.h) || 0); var tile = (Number(v.tw) || 0) * (Number(v.th) || 0) / 10000; if (!tile) return { error: 'مقاس البلاطة غلط.' }; var n = area / tile; return { out: 'مساحة الأرضية: ' + rd(area) + ' م²\nعدد البلاطات: ' + Math.ceil(n) + '\nمع الهالك ' + v.waste + '%: ' + Math.ceil(n * (1 + (Number(v.waste) || 0) / 100)) }; },
     tests: [{ in: { w: 4, h: 5, tw: 60, th: 60, waste: 0 }, has: 'عدد البلاطات: 56' }] });
-  t({ slug: 'daily-water-liters', cat: 'utilities', name: 'احتياج الماء اليومي', action: 'احسب', desc: 'يقدّر لترات الماء اليومية من الوزن والنشاط.', kw: 'ماء شرب لترات وزن يومي',
-    fields: [N('kg', 'الوزن (كجم)', 75, 20, 300), S('act', 'النشاط', [['low', 'قليل'], ['mid', 'متوسط'], ['high', 'عالي']], 'mid')],
-    run: function (v) { var base = (Number(v.kg) || 0) * 35; var add = v.act === 'high' ? 800 : (v.act === 'mid' ? 400 : 0); var ml = base + add; return { out: 'الماء اليومي: ' + rd(ml / 1000, 2) + ' لتر\n= ' + Math.round(ml / 250) + ' كوباية (٢٥٠ مل)\n\nده تقدير عام، مش نصيحة طبية.' }; },
-    tests: [{ in: { kg: 70, act: 'low' }, has: '2.45 لتر' }] });
-
   t({ slug: 'html-striped-table', cat: 'developer', name: 'جدول مخطط HTML', action: 'ولّد', desc: 'يولّد جدول HTML بصفوف مخططة من بيانات CSV.', kw: 'html table جدول مخطط',
     fields: [A('text', 'CSV', 'a,b\n1,2', 6)],
     run: function (v) { var r = R(v.text); if (!r.length) return { error: 'محتاج بيانات.' }; var out = ['<table class="striped">', '  <thead>', '    <tr>' + r[0].map(function (h) { return '<th>' + h.trim() + '</th>'; }).join('') + '</tr>', '  </thead>', '  <tbody>']; r.slice(1).forEach(function (row) { out.push('    <tr>' + row.map(function (c) { return '<td>' + c.trim() + '</td>'; }).join('') + '</tr>'); }); out.push('  </tbody>', '</table>', '', '<style>', '.striped{border-collapse:collapse;width:100%}', '.striped th,.striped td{padding:8px 12px;text-align:start;border-bottom:1px solid rgba(255,255,255,.08)}', '.striped tbody tr:nth-child(even){background:rgba(255,255,255,.04)}', '</style>'); return { out: out.join('\n'), lang: 'html' }; },
     tests: [{ in: { text: 'a\n1' }, has: '<th>a</th>' }] });
-  t({ slug: 'css-truncate-lines', cat: 'developer', name: 'قص النص بعدد سطور', action: 'ولّد', desc: 'يولّد CSS لقص النص بعدد سطور مع نقط.', kw: 'css قص نص سطور ellipsis',
-    fields: [N('lines', 'عدد السطور', 2, 1, 10)],
-    run: function (v) { var n = Math.max(1, Math.floor(Number(v.lines) || 2)); return { out: '.clamp {\n  display: -webkit-box;\n  -webkit-line-clamp: ' + n + ';\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}', lang: 'css' }; },
-    tests: [{ in: { lines: 3 }, has: '-webkit-line-clamp: 3' }] });
   t({ slug: 'sql-insert-select', cat: 'developer', name: 'نسخ صفوف بين جدولين', action: 'ولّد', desc: 'يبني أمر INSERT INTO ... SELECT لنسخ صفوف.', kw: 'sql insert select نسخ صفوف',
     fields: [F('from', 'من جدول', 'orders_old'), F('to', 'لجدول', 'orders_new'), F('cols', 'الأعمدة', 'id, total'), F('where', 'شرط (اختياري)', 'total > 0')],
     run: function (v) { var w = String(v.where || '').trim(); return { out: 'INSERT INTO ' + v.to + ' (' + v.cols + ')\nSELECT ' + v.cols + '\nFROM ' + v.from + (w ? '\nWHERE ' + w : '') + ';', lang: 'sql', msg: 'راجع الأعمدة قبل التنفيذ، وشغّله في ترانزاكشن.' }; },

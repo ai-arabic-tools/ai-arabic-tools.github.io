@@ -278,7 +278,7 @@
   });
 
   t({
-    slug: 'json-array-split', cat: 'data', name: 'تقسيم مصفوفة JSON', action: 'قسّم',
+    slug: 'json-array-split', cat: 'data', name: 'تقسيم مصفوفة لعدد مجموعات', action: 'قسّم',
     desc: 'يقسّم مصفوفة كبيرة لمجموعات بحجم محدد.',
     kw: 'json مصفوفة تقسيم مجموعات',
     fields: [TXT('text', 'JSON', '[1,2,3,4,5]', 6), NUM('size', 'حجم المجموعة', 2, 1, 1000)],
