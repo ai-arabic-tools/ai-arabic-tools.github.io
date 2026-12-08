@@ -1,31 +1,31 @@
 {
  "generated": "2026-12-08",
- "total": 504,
+ "total": 555,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 138
+   "n": 144
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 125
+   "n": 141
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 81
+   "n": 93
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 102
+   "n": 115
   },
   {
    "slug": "security",
    "label": "أمان وتشفير",
-   "n": 16
+   "n": 20
   },
   {
    "slug": "images",
@@ -429,6 +429,34 @@
    "tests": 1,
    "name": "ضغط CSS",
    "url": "tools/library/css-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-print-styles",
+   "name_ar": "تنسيق الطباعة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود CSS لطباعة الصفحة بشكل نضيف.",
+   "kw": "css print طباعة تنسيق",
+   "page": "tools/library/css-print-styles.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تنسيق الطباعة",
+   "url": "tools/library/css-print-styles.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-reset-minimal",
+   "name_ar": "إعادة ضبط CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود إعادة ضبط بسيط للـCSS.",
+   "kw": "css reset ضبط تصفير",
+   "page": "tools/library/css-reset-minimal.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "إعادة ضبط CSS",
+   "url": "tools/library/css-reset-minimal.html",
    "cats": "developer"
   },
   {
@@ -1006,6 +1034,20 @@
    "cats": "developer"
   },
   {
+   "slug": "js-clipboard-snippet",
+   "name_ar": "كود نسخ للحافظة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود JS لنسخ نص للحافظة مع بديل قديم.",
+   "kw": "js clipboard نسخ حافظة كود",
+   "page": "tools/library/js-clipboard-snippet.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "كود نسخ للحافظة",
+   "url": "tools/library/js-clipboard-snippet.html",
+   "cats": "developer"
+  },
+  {
    "slug": "js-debounce-snippet",
    "name_ar": "كود debounce",
    "cat": "developer",
@@ -1017,6 +1059,34 @@
    "tests": 1,
    "name": "كود debounce",
    "url": "tools/library/js-debounce-snippet.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "js-sleep-snippet",
+   "name_ar": "كود انتظار JS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد دالة انتظار promise مع مثال استخدام.",
+   "kw": "js sleep انتظار تأخير كود",
+   "page": "tools/library/js-sleep-snippet.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "كود انتظار JS",
+   "url": "tools/library/js-sleep-snippet.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "js-throttle-snippet",
+   "name_ar": "كود throttle",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد دالة throttle تحدّ من تكرار التنفيذ.",
+   "kw": "js throttle كود دالة",
+   "page": "tools/library/js-throttle-snippet.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "كود throttle",
+   "url": "tools/library/js-throttle-snippet.html",
    "cats": "developer"
   },
   {
@@ -1748,6 +1818,20 @@
    "cats": "developer"
   },
   {
+   "slug": "sql-where-builder",
+   "name_ar": "بناء شرط WHERE",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يبني شرط WHERE من عدة شروط بأي رابط.",
+   "kw": "sql where شرط بناء شروط",
+   "page": "tools/library/sql-where-builder.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "بناء شرط WHERE",
+   "url": "tools/library/sql-where-builder.html",
+   "cats": "developer"
+  },
+  {
    "slug": "subnet-calculator",
    "name_ar": "حاسبة الشبكات CIDR",
    "cat": "developer",
@@ -2252,6 +2336,20 @@
    "cats": "text"
   },
   {
+   "slug": "count-per-line",
+   "name_ar": "عدّ الكلمات لكل سطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع عدد الكلمات والحروف في كل سطر.",
+   "kw": "عد كلمات سطر احصاء",
+   "page": "tools/library/count-per-line.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "عدّ الكلمات لكل سطر",
+   "url": "tools/library/count-per-line.html",
+   "cats": "text"
+  },
+  {
    "slug": "count-vowels",
    "name_ar": "عدّ حروف العلة",
    "cat": "text",
@@ -2280,6 +2378,20 @@
    "cats": "text"
   },
   {
+   "slug": "dedupe-lines-ci",
+   "name_ar": "شيل المكرر (بدون حساسية)",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل السطور المكررة مع تجاهل حالة الحروف.",
+   "kw": "مكرر سطور ازالة unique",
+   "page": "tools/library/dedupe-lines-ci.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل المكرر (بدون حساسية)",
+   "url": "tools/library/dedupe-lines-ci.html",
+   "cats": "text"
+  },
+  {
    "slug": "detect-script",
    "name_ar": "كشف نوع الحروف",
    "cat": "text",
@@ -2305,6 +2417,34 @@
    "tests": 1,
    "name": "dot.case",
    "url": "tools/library/dot-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "drop-first-line",
+   "name_ar": "شيل أول سطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل أول عدد من السطور.",
+   "kw": "حذف اول سطر",
+   "page": "tools/library/drop-first-line.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل أول سطر",
+   "url": "tools/library/drop-first-line.html",
+   "cats": "text"
+  },
+  {
+   "slug": "drop-last-line",
+   "name_ar": "شيل آخر سطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل آخر عدد من السطور.",
+   "kw": "حذف اخر سطر",
+   "page": "tools/library/drop-last-line.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل آخر سطر",
+   "url": "tools/library/drop-last-line.html",
    "cats": "text"
   },
   {
@@ -2560,6 +2700,20 @@
    "cats": "text"
   },
   {
+   "slug": "keep-letters-only",
+   "name_ar": "حروف بس",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يسيب الحروف العربية والإنجليزية بس ويشيل أي حاجة تانية.",
+   "kw": "حروف تنظيف نص فلترة",
+   "page": "tools/library/keep-letters-only.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "حروف بس",
+   "url": "tools/library/keep-letters-only.html",
+   "cats": "text"
+  },
+  {
    "slug": "keep-only-numbers",
    "name_ar": "الأرقام بس",
    "cat": "text",
@@ -2602,6 +2756,20 @@
    "cats": "text"
   },
   {
+   "slug": "lines-to-csv-row",
+   "name_ar": "سطور ← صف CSV",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل كل سطر لخلية في صف CSV مع علامات التنصيص.",
+   "kw": "csv صف تحويل سطور",
+   "page": "tools/library/lines-to-csv-row.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "سطور ← صف CSV",
+   "url": "tools/library/lines-to-csv-row.html",
+   "cats": "text"
+  },
+  {
    "slug": "longest-line",
    "name_ar": "أطول سطر",
    "cat": "text",
@@ -2613,6 +2781,20 @@
    "tests": 1,
    "name": "أطول سطر",
    "url": "tools/library/longest-line.html",
+   "cats": "text"
+  },
+  {
+   "slug": "longest-word",
+   "name_ar": "أطول كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع أطول كلمة في النص وطولها.",
+   "kw": "اطول كلمة نص",
+   "page": "tools/library/longest-word.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "أطول كلمة",
+   "url": "tools/library/longest-word.html",
    "cats": "text"
   },
   {
@@ -2742,6 +2924,20 @@
    "cats": "text"
   },
   {
+   "slug": "normalize-newlines",
+   "name_ar": "توحيد نهايات السطور",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يوحّد نهايات السطور CRLF/LF ويشيل المسافات في آخر السطر.",
+   "kw": "crlf newlines توحيد سطور",
+   "page": "tools/library/normalize-newlines.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "توحيد نهايات السطور",
+   "url": "tools/library/normalize-newlines.html",
+   "cats": "text"
+  },
+  {
    "slug": "number-format",
    "name_ar": "تنسيق الأرقام",
    "cat": "text",
@@ -2753,6 +2949,20 @@
    "tests": 1,
    "name": "تنسيق الأرقام",
    "url": "tools/library/number-format.html",
+   "cats": "text"
+  },
+  {
+   "slug": "pad-lines",
+   "name_ar": "تسوية عرض السطور",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يضيف مسافات لآخر كل سطر لعرض ثابت.",
+   "kw": "تسوية سطور عرض padding",
+   "page": "tools/library/pad-lines.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تسوية عرض السطور",
+   "url": "tools/library/pad-lines.html",
    "cats": "text"
   },
   {
@@ -2851,6 +3061,34 @@
    "tests": 1,
    "name": "زمن القراءة",
    "url": "tools/library/reading-time.html",
+   "cats": "text"
+  },
+  {
+   "slug": "remove-accents",
+   "name_ar": "شيل علامات اللاتيني",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل علامات التشكيل اللاتينية (é → e) من النص.",
+   "kw": "اكسنت تشكيل لاتيني normalize",
+   "page": "tools/library/remove-accents.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل علامات اللاتيني",
+   "url": "tools/library/remove-accents.html",
+   "cats": "text"
+  },
+  {
+   "slug": "remove-brackets",
+   "name_ar": "شيل الأقواس",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل الأقواس وكل اللي جواها أو الأقواس بس.",
+   "kw": "اقواس حذف نص",
+   "page": "tools/library/remove-brackets.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل الأقواس",
+   "url": "tools/library/remove-brackets.html",
    "cats": "text"
   },
   {
@@ -3190,6 +3428,20 @@
    "cats": "text"
   },
   {
+   "slug": "spaces-to-tabs",
+   "name_ar": "مسافات ← تاب",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل مجموعات المسافات لتابات.",
+   "kw": "مسافات تاب تحويل مسافة بادئة",
+   "page": "tools/library/spaces-to-tabs.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "مسافات ← تاب",
+   "url": "tools/library/spaces-to-tabs.html",
+   "cats": "text"
+  },
+  {
    "slug": "split-by-delimiter",
    "name_ar": "تقسيم بفاصل",
    "cat": "text",
@@ -3201,6 +3453,20 @@
    "tests": 1,
    "name": "تقسيم بفاصل",
    "url": "tools/library/split-by-delimiter.html",
+   "cats": "text"
+  },
+  {
+   "slug": "split-half",
+   "name_ar": "تقسيم نص نصفين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقسّم النص لنصين متساويين تقريبًا على حدود الكلمات.",
+   "kw": "تقسيم نص نصف",
+   "page": "tools/library/split-half.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تقسيم نص نصفين",
+   "url": "tools/library/split-half.html",
    "cats": "text"
   },
   {
@@ -3257,6 +3523,34 @@
    "tests": 1,
    "name": "قلب حالة الحروف",
    "url": "tools/library/swap-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "tab-to-csv",
+   "name_ar": "تاب ← CSV",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل النص المقسوم بتابات لـCSV بفواصل.",
+   "kw": "tsv csv تحويل تاب",
+   "page": "tools/library/tab-to-csv.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تاب ← CSV",
+   "url": "tools/library/tab-to-csv.html",
+   "cats": "text"
+  },
+  {
+   "slug": "tabs-to-spaces",
+   "name_ar": "تاب ← مسافات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل التابات لعدد مسافات تختاره.",
+   "kw": "تاب مسافات تحويل",
+   "page": "tools/library/tabs-to-spaces.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تاب ← مسافات",
+   "url": "tools/library/tabs-to-spaces.html",
    "cats": "text"
   },
   {
@@ -3582,6 +3876,20 @@
    "cats": "text"
   },
   {
+   "slug": "trim-blank-edges",
+   "name_ar": "شيل السطور الفاضية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل السطور الفاضية من أول وآخر النص.",
+   "kw": "سطور فاضية تنظيف",
+   "page": "tools/library/trim-blank-edges.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل السطور الفاضية",
+   "url": "tools/library/trim-blank-edges.html",
+   "cats": "text"
+  },
+  {
    "slug": "trim-whitespace",
    "name_ar": "قص المسافات",
    "cat": "text",
@@ -3750,6 +4058,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-chunk-rows",
+   "name_ar": "تقسيم CSV لدفعات",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يقسّم صفوف CSV لمجموعات بحجم ثابت مع العناوين.",
+   "kw": "csv تقسيم دفعات صفوف",
+   "page": "tools/library/csv-chunk-rows.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تقسيم CSV لدفعات",
+   "url": "tools/library/csv-chunk-rows.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-column",
    "name_ar": "استخراج عمود من CSV",
    "cat": "data",
@@ -3778,6 +4100,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-column-join",
+   "name_ar": "دمج عمودين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يدمج عمودين في عمود واحد بفاصل.",
+   "kw": "csv دمج اعمدة",
+   "page": "tools/library/csv-column-join.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "دمج عمودين",
+   "url": "tools/library/csv-column-join.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-column-min-max",
    "name_ar": "أقل وأكبر قيمة",
    "cat": "data",
@@ -3789,6 +4125,20 @@
    "tests": 1,
    "name": "أقل وأكبر قيمة",
    "url": "tools/library/csv-column-min-max.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-column-ratio",
+   "name_ar": "نسبة عمودين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضيف عمود بنسبة عمودين (أ ÷ ب).",
+   "kw": "csv نسبة قسمة عمودين",
+   "page": "tools/library/csv-column-ratio.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "نسبة عمودين",
+   "url": "tools/library/csv-column-ratio.html",
    "cats": "data"
   },
   {
@@ -3918,6 +4268,34 @@
    "cats": "data"
   },
   {
+   "slug": "csv-keep-columns",
+   "name_ar": "اختيار أعمدة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يسيب أعمدة محددة بس ويرتّبها زي ما تكتبها.",
+   "kw": "csv اختيار اعمدة فلترة",
+   "page": "tools/library/csv-keep-columns.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "اختيار أعمدة",
+   "url": "tools/library/csv-keep-columns.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-map-values",
+   "name_ar": "استبدال قيم عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يستبدل قيم في عمود بخريطة قديم=جديد.",
+   "kw": "csv استبدال قيم عمود",
+   "page": "tools/library/csv-map-values.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "استبدال قيم عمود",
+   "url": "tools/library/csv-map-values.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-merge",
    "name_ar": "دمج ملفين CSV",
    "cat": "data",
@@ -4013,6 +4391,20 @@
    "tests": 1,
    "name": "ترتيب CSV",
    "url": "tools/library/csv-sort.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-sort-numeric",
+   "name_ar": "ترتيب CSV رقميًا",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يرتّب صفوف CSV حسب عمود رقمي.",
+   "kw": "csv ترتيب رقمي عمود",
+   "page": "tools/library/csv-sort-numeric.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "ترتيب CSV رقميًا",
+   "url": "tools/library/csv-sort-numeric.html",
    "cats": "data"
   },
   {
@@ -4240,6 +4632,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-array-add-index",
+   "name_ar": "إضافة رقم صف",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضيف حقل رقم لكل عنصر في المصفوفة.",
+   "kw": "json ترقيم صفوف حقل",
+   "page": "tools/library/json-array-add-index.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "إضافة رقم صف",
+   "url": "tools/library/json-array-add-index.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-chunk",
    "name_ar": "تقسيم مصفوفة JSON",
    "cat": "data",
@@ -4310,6 +4716,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-array-sum-key",
+   "name_ar": "مجموع حقل في مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يجمع قيم حقل رقمي في مصفوفة كائنات.",
+   "kw": "json مجموع حقل مصفوفة",
+   "page": "tools/library/json-array-sum-key.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "مجموع حقل في مصفوفة",
+   "url": "tools/library/json-array-sum-key.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-to-object",
    "name_ar": "مصفوفة JSON ← كائن",
    "cat": "data",
@@ -4321,6 +4741,20 @@
    "tests": 1,
    "name": "مصفوفة JSON ← كائن",
    "url": "tools/library/json-array-to-object.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-array-unique-key",
+   "name_ar": "شيل التكرار بمفتاح",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يشيل الكائنات المكررة حسب قيمة مفتاح.",
+   "kw": "json تكرار ازالة مفتاح unique",
+   "page": "tools/library/json-array-unique-key.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "شيل التكرار بمفتاح",
+   "url": "tools/library/json-array-unique-key.html",
    "cats": "data"
   },
   {
@@ -4520,6 +4954,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-swap-keys-values",
+   "name_ar": "عكس المفاتيح والقيم",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يخلي القيم مفاتيح والمفاتيح قيم.",
+   "kw": "json عكس مفاتيح قيم",
+   "page": "tools/library/json-swap-keys-values.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "عكس المفاتيح والقيم",
+   "url": "tools/library/json-swap-keys-values.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-to-csv",
    "name_ar": "JSON ← CSV",
    "cat": "data",
@@ -4545,6 +4993,20 @@
    "tests": 1,
    "name": "JSON ← متغيّرات بيئة",
    "url": "tools/library/json-to-env.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-to-html-list",
+   "name_ar": "مصفوفة ← قائمة HTML",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة JSON لقائمة HTML.",
+   "kw": "json html قائمة ul تحويل",
+   "page": "tools/library/json-to-html-list.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "مصفوفة ← قائمة HTML",
+   "url": "tools/library/json-to-html-list.html",
    "cats": "data"
   },
   {
@@ -4601,6 +5063,20 @@
    "tests": 1,
    "name": "JSON ← NDJSON",
    "url": "tools/library/json-to-ndjson.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-to-pairs-csv",
+   "name_ar": "كائن ← CSV مفتاح/قيمة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل كائن JSON لجدول CSV بعمودين.",
+   "kw": "json csv مفتاح قيمة تحويل",
+   "page": "tools/library/json-to-pairs-csv.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "كائن ← CSV مفتاح/قيمة",
+   "url": "tools/library/json-to-pairs-csv.html",
    "cats": "data"
   },
   {
@@ -4940,6 +5416,34 @@
    "cats": "utilities"
   },
   {
+   "slug": "bandwidth-convert",
+   "name_ar": "تحويل سرعة النت",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل بين ميجابت/ث وميجابايت/ث وميجابايت/دقيقة.",
+   "kw": "سرعة نت ميجابت ميجابايت تحويل",
+   "page": "tools/library/bandwidth-convert.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تحويل سرعة النت",
+   "url": "tools/library/bandwidth-convert.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "battery-life",
+   "name_ar": "عمر البطارية",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب مدة تشغيل جهاز من سعة البطارية والسحب.",
+   "kw": "بطارية عمر سعة سحب امبير",
+   "page": "tools/library/battery-life.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "عمر البطارية",
+   "url": "tools/library/battery-life.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "bmi-calculator",
    "name_ar": "حاسبة كتلة الجسم",
    "cat": "utilities",
@@ -4965,6 +5469,48 @@
    "tests": 1,
    "name": "نطاق الوزن الصحي",
    "url": "tools/library/bmi-range.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "bread-hydration",
+   "name_ar": "نسبة ماء العجين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الماء والملح والخميرة من وزن الدقيق.",
+   "kw": "عجين خبز ماء نسبة هيدريشن",
+   "page": "tools/library/bread-hydration.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "نسبة ماء العجين",
+   "url": "tools/library/bread-hydration.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "break-even",
+   "name_ar": "نقطة التعادل",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب عدد الوحدات اللي تغطي التكاليف.",
+   "kw": "تعادل تكاليف مبيعات نقطة",
+   "page": "tools/library/break-even.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "نقطة التعادل",
+   "url": "tools/library/break-even.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "business-days-add",
+   "name_ar": "إضافة أيام عمل",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يضيف عدد أيام عمل لتاريخ ويتخطى الجمعة والسبت.",
+   "kw": "ايام عمل تاريخ اضافة",
+   "page": "tools/library/business-days-add.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "إضافة أيام عمل",
+   "url": "tools/library/business-days-add.html",
    "cats": "utilities"
   },
   {
@@ -5007,6 +5553,20 @@
    "tests": 1,
    "name": "السعرات المحروقة",
    "url": "tools/library/calorie-burn.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "calorie-deficit",
+   "name_ar": "عجز السعرات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب العجز اليومي المطلوب لخسارة وزن في مدة.",
+   "kw": "دايت خسارة وزن سعرات عجز",
+   "page": "tools/library/calorie-deficit.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "عجز السعرات",
+   "url": "tools/library/calorie-deficit.html",
    "cats": "utilities"
   },
   {
@@ -5080,6 +5640,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "compound-interest",
+   "name_ar": "الفايدة المركبة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب نمو مبلغ بفايدة مركبة سنويًا أو شهريًا.",
+   "kw": "فايدة مركبة استثمار نمو",
+   "page": "tools/library/compound-interest.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "الفايدة المركبة",
+   "url": "tools/library/compound-interest.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "concrete-volume",
    "name_ar": "حجم الخرسانة",
    "cat": "utilities",
@@ -5091,6 +5665,20 @@
    "tests": 1,
    "name": "حجم الخرسانة",
    "url": "tools/library/concrete-volume.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "currency-convert-rate",
+   "name_ar": "تحويل بعملة بسعر",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل مبلغ بسعر صرف تكتبه إنت.",
+   "kw": "عملة تحويل سعر صرف دولار",
+   "page": "tools/library/currency-convert-rate.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تحويل بعملة بسعر",
+   "url": "tools/library/currency-convert-rate.html",
    "cats": "utilities"
   },
   {
@@ -5189,6 +5777,20 @@
    "tests": 1,
    "name": "حاسبة الخصم",
    "url": "tools/library/discount-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "download-time",
+   "name_ar": "زمن التنزيل",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب وقت تنزيل ملف من حجمه وسرعة النت.",
+   "kw": "تنزيل وقت تحميل سرعة حجم",
+   "page": "tools/library/download-time.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "زمن التنزيل",
+   "url": "tools/library/download-time.html",
    "cats": "utilities"
   },
   {
@@ -5514,6 +6116,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "markup-margin",
+   "name_ar": "هامش وربح",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل بين سعر التكلفة وسعر البيع والهامش.",
+   "kw": "هامش ربح ماركب تسعير",
+   "page": "tools/library/markup-margin.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "هامش وربح",
+   "url": "tools/library/markup-margin.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "meeting-cost",
    "name_ar": "تكلفة الاجتماع",
    "cat": "utilities",
@@ -5766,6 +6382,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "protein-needs",
+   "name_ar": "احتياج البروتين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب جرامات البروتين اليومية حسب الوزن والنشاط.",
+   "kw": "بروتين احتياج جيم تغذية",
+   "page": "tools/library/protein-needs.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "احتياج البروتين",
+   "url": "tools/library/protein-needs.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "px-rem",
    "name_ar": "تحويل px وrem",
    "cat": "utilities",
@@ -5920,6 +6550,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "roi-calculator",
+   "name_ar": "العائد على الاستثمار",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب نسبة العائد (ROI) وسنويًا.",
+   "kw": "roi عائد استثمار ربح",
+   "page": "tools/library/roi-calculator.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "العائد على الاستثمار",
+   "url": "tools/library/roi-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "roman-numerals",
    "name_ar": "الأرقام الرومانية",
    "cat": "utilities",
@@ -5973,6 +6617,20 @@
    "tests": 1,
    "name": "هدف التوفير",
    "url": "tools/library/savings-goal.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "screen-ppi",
+   "name_ar": "كثافة الشاشة PPI",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب كثافة البكسل من الأبعاد ومقاس الشاشة.",
+   "kw": "ppi شاشة بكسل كثافة",
+   "page": "tools/library/screen-ppi.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "كثافة الشاشة PPI",
+   "url": "tools/library/screen-ppi.html",
    "cats": "utilities"
   },
   {
@@ -6312,6 +6970,20 @@
    "cats": "security"
   },
   {
+   "slug": "caesar-brute",
+   "name_ar": "فك شفرة قيصر",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يعرض النص بكل الـ٢٦ إزاحة لفك شفرة قيصر.",
+   "kw": "قيصر caesar فك شفرة ازاحة",
+   "page": "tools/library/caesar-brute.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "فك شفرة قيصر",
+   "url": "tools/library/caesar-brute.html",
+   "cats": "security"
+  },
+  {
    "slug": "caesar-cipher",
    "name_ar": "شيفرة قيصر",
    "cat": "security",
@@ -6354,6 +7026,20 @@
    "cats": "security"
   },
   {
+   "slug": "hash-compare",
+   "name_ar": "مقارنة هاشين",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يقارن هاشين ويتأكد إنهم متطابقين (مع تجاهل حالة الحروف).",
+   "kw": "هاش مقارنة تحقق hash",
+   "page": "tools/library/hash-compare.html",
+   "engine": "engines/batch14.js",
+   "tests": 2,
+   "name": "مقارنة هاشين",
+   "url": "tools/library/hash-compare.html",
+   "cats": "security"
+  },
+  {
    "slug": "hash-file",
    "name_ar": "بصمة ملف (SHA-256)",
    "cat": "security",
@@ -6393,6 +7079,20 @@
    "tests": 1,
    "name": "تحقق من JWT (HS256)",
    "url": "tools/library/jwt-verify.html",
+   "cats": "security"
+  },
+  {
+   "slug": "otp-secret",
+   "name_ar": "مفتاح TOTP",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يولّد مفتاح base32 عشوائي لتطبيقات المصادقة.",
+   "kw": "totp 2fa مفتاح base32 مصادقة",
+   "page": "tools/library/otp-secret.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "مفتاح TOTP",
+   "url": "tools/library/otp-secret.html",
    "cats": "security"
   },
   {
@@ -6505,6 +7205,20 @@
    "tests": 1,
    "name": "شيفرة فيجينير",
    "url": "tools/library/vigenere-cipher.html",
+   "cats": "security"
+  },
+  {
+   "slug": "xor-cipher",
+   "name_ar": "تشفير XOR",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "تشفير وفك تشفير XOR بمفتاح نصي (نفس العملية).",
+   "kw": "xor تشفير مفتاح",
+   "page": "tools/library/xor-cipher.html",
+   "engine": "engines/batch14.js",
+   "tests": 1,
+   "name": "تشفير XOR",
+   "url": "tools/library/xor-cipher.html",
    "cats": "security"
   },
   {
