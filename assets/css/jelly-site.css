@@ -276,3 +276,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .jhero .jtop { padding-top: 78px; }
 
 .themebtn .tlabel, .themebtn * { white-space: nowrap; }
+
+/* موبايل: سطر الأرقام المكرر يتخفي وكروت الأرقام ٢×٢ (theme.css بيجبر display:flex) */
+@media (max-width: 760px) {
+  .jhero .sub.deck-split { display: none !important; }
+  .stats { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; }
+}
