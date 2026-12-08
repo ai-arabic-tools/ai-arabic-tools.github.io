@@ -1468,3 +1468,16 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
   .side{box-sizing:border-box !important; max-width:100vw !important; margin-inline:0 !important}
   .side .searchrow,.side .input-wrap,.side .seg,.side .filterbtn,.side .filters2{max-width:100% !important; box-sizing:border-box !important}
 }
+
+/* موبايل: تخطيط صريح للنافبار + مفيش أي عنصر أوسع من الشاشة */
+@media (max-width:640px){
+  .hero:has(> .sitenav){display:grid !important;grid-template-columns:minmax(0,1fr) !important;
+    justify-items:center !important;align-items:center !important;row-gap:0 !important}
+  .hero:has(> .sitenav) > .wrap{grid-column:1/-1 !important;width:100% !important;min-width:0 !important}
+  .hero:has(> .sitenav) > .sitenav{grid-column:1/-1 !important;display:flex !important;flex-wrap:wrap !important;
+    justify-content:center !important;gap:6px !important;min-width:0 !important;max-width:100% !important;margin:8px 0 0 !important}
+  .hero:has(> .sitenav) > .sitenav > *{min-width:0 !important;max-width:100% !important;flex:0 1 auto !important}
+  .hero:has(> .sitenav) > .qlink{grid-column:1/-1 !important;justify-self:center !important;margin:6px 0 0 !important;
+    white-space:nowrap !important;max-width:100% !important;overflow:hidden !important;text-overflow:ellipsis !important}
+  .side{width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin-inline:0 !important}
+}
