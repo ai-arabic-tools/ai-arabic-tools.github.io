@@ -240,15 +240,15 @@
   });
 
   t({
-    slug: 'base32-encoder', cat: 'developer', name: 'ترميز وفك Base32', action: 'حوّل',
-    desc: 'يحوّل النص لـBase32 (RFC 4648) والعكس — نفس الترميز اللي بيتستخدم في مفاتيح TOTP.',
-    kw: 'base32 totp ترميز فك',
-    fields: [TA('input', 'المدخل', 'hello'), { k: 'dir', type: 'select', label: 'الاتجاه', options: [{ value: 'enc', label: 'ترميز' }, { value: 'dec', label: 'فك' }], value: 'enc' }],
+    slug: 'base32-encoder', cat: 'developer', name: 'ترميز Base32', action: 'حوّل',
+    desc: 'يحوّل النص لـBase32 (RFC 4648) — نفس الترميز اللي بيتستخدم في مفاتيح TOTP. للفك استخدم أداة «فك Base32».',
+    kw: 'base32 totp ترميز',
+    fields: [TA('input', 'المدخل', 'hello')],
     run: function (v) {
-      try { return { out: v.dir === 'enc' ? b32enc(v.input) : b32dec(v.input) }; }
+      try { return { out: b32enc(v.input) }; }
       catch (e) { return { error: e.message }; }
     },
-    tests: [{ in: { input: 'hello', dir: 'enc' }, out: 'NBSWY3DP' }, { in: { input: 'NBSWY3DP', dir: 'dec' }, out: 'hello' }]
+    tests: [{ in: { input: 'hello' }, out: 'NBSWY3DP' }]
   });
 
   t({
