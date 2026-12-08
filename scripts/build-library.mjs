@@ -13,7 +13,8 @@ const CATS = {
   developer: 'أدوات المطوّرين',
   text: 'نصوص وكتابة',
   data: 'بيانات وجداول',
-  utilities: 'حسابات وأدوات مساعدة'
+  utilities: 'حسابات وأدوات مساعدة',
+  images: 'صور'
 };
 
 global.LIB_REG = [];
@@ -33,6 +34,10 @@ function require_hash(rel) {
 const LIBV = require_hash('tools/library/lib.js');
 const CSSV = require_hash('tools/library/library.css');
 
+/* نتائج اختبار أدوات الصور (canvas) اللي بتتشغّل في متصفح حقيقي عبر scripts/library-selftest.html */
+let browserTests = {};
+try { browserTests = JSON.parse(fs.readFileSync(path.join(ROOT, 'preview/data/library-browser-tests.json'), 'utf8')).reduce((a, r) => (a[r.slug] = r, a), {}); } catch { browserTests = {}; }
+
 const norm = s => String(s).replace(/\r\n/g, '\n').trim();
 const seen = new Set();
 const passed = [], failed = [];
@@ -51,6 +56,12 @@ for (const t of tools) {
   if (problems.length) { failed.push({ slug: t.slug, problems }); continue; }
   let ok = 0, errs = [];
   for (const tc of t.tests) {
+    if (tc.kind === 'image') {
+      const b = browserTests[t.slug];
+      if (b && b.ok) ok++;
+      else errs.push('اختبار المتصفح: ' + (b ? b.errs.join(', ') : 'مش متسجل — شغّل سيلف تست المتصفح'));
+      continue;
+    }
     let r;
     try { r = await t.run(tc.in || {}); } catch (e) { errs.push('رمى خطأ: ' + e.message); continue; }
     if (!r || r.error) { errs.push('رجّع خطأ: ' + (r && r.error)); continue; }
@@ -63,7 +74,7 @@ for (const t of tools) {
   else passed.push(Object.assign({}, t, { tests_n: ok, engine: fileOf[t.slug] }));
 }
 
-const catOrder = ['developer', 'text', 'data', 'utilities'];
+const catOrder = ['developer', 'text', 'data', 'utilities', 'images'];
 const counts = {};
 for (const t of passed) counts[t.cat] = (counts[t.cat] || 0) + 1;
 

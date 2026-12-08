@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "image-compress",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-resize",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-convert",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-rotate",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-crop",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-grayscale",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-invert",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-blur",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-sepia",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-watermark",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-merge",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-border",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-thumbnail",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-placeholder",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-to-base64",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "image-metadata",
+  "ok": true,
+  "errs": []
+ }
+]

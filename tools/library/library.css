@@ -42,3 +42,11 @@
 .library-band h2{font-size:var(--f-xl);margin:0 0 var(--s2);font-weight:800}
 .library-band .library-head{align-items:flex-start}
 .library-band .library-card{max-width:280px}
+
+/* معاينة الصور والملفات */
+.library-preview{display:flex;justify-content:center;padding:var(--s3);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);min-height:120px;align-items:center;overflow:auto}
+.library-preview img,.library-preview canvas{border-radius:var(--r-sm);background:repeating-conic-gradient(var(--surface) 0% 25%, var(--bg-2) 0% 50%) 50% / 18px 18px}
+.library-json-tree{font-size:var(--f-sm);direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+.library-json-tree details{margin:2px 0}
+.library-json-tree summary{cursor:pointer}
+.library-json-tree small{color:var(--muted)}
