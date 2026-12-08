@@ -1485,3 +1485,14 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
   main.wrap{width:100% !important;max-width:100% !important;margin-inline:0 !important;box-sizing:border-box !important;padding-inline:12px !important}
   main.wrap .results,main.wrap .toolbar,main.wrap .group,main.wrap .grid{max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
 }
+
+/* موبايل: النافبار سطرين مرتبين + الكروت بعرض الشاشة */
+@media (max-width:640px){
+  .hero > .sitenav,.hero:has(> .sitenav) > .sitenav{
+    display:flex !important;flex-wrap:wrap !important;justify-content:center !important;align-items:center !important;
+    gap:6px !important;min-width:0 !important;max-width:100% !important;margin:8px 0 0 !important;padding:0 !important}
+  .hero > .sitenav > *,.hero:has(> .sitenav) > .sitenav > *{min-width:0 !important;max-width:100% !important;flex:0 1 auto !important}
+  .hero > .sitenav a,.hero:has(> .sitenav) > .sitenav a{font-size:12.5px !important;padding:5px 10px !important}
+  .grid .card,.grid > .card{max-width:100% !important;min-width:0 !important}
+  .grid,.results,.group,.toolbar{margin-inline:0 !important;padding-inline:0 !important;max-width:100% !important}
+}
