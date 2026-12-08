@@ -1085,3 +1085,9 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
 
 /* ٤) من غير قصّ بنقط في نص الكارت */
 .card .desc,.card .limits{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important;max-height:none !important;text-overflow:clip !important;white-space:normal !important}
+
+/* آخر كلمة: مفيش قصّ بنقط في نص الكارت (بيتغلّب على .grid .card .limits القديم) */
+.grid .card .limits,.grid .card .desc,.card .limits,.card .desc{
+  display:block !important; -webkit-line-clamp:none !important; -webkit-box-orient:initial !important;
+  overflow:visible !important; max-height:none !important; text-overflow:clip !important; white-space:normal !important;
+}
