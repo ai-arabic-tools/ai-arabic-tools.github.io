@@ -39,16 +39,15 @@ for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span cla
 
 # صفحات «بديل X»
 for f in sorted(glob.glob('alternatives/*.html')):
-    if f.endswith('index.html'):
-        continue
+    is_hub = f.endswith('index.html')
     h = io.open(f, encoding='utf-8').read()
     t = re.search(r'<title>([^<|]+)', h)
     d = re.search(r'<meta name="description" content="([^"]*)"', h)
     if not t:
         continue
     name = t.group(1).strip()
-    items.append({'t': name, 'u': f, 'k': 'بديل', 'c': 'extra', 'id': f,
-                  's': name + ' ' + (d.group(1).strip() if d else '') + ' بديل alternatives'})
+    items.append({'t': name, 'u': f, 'k': 'صفحة بدائل' if is_hub else 'بديل', 'c': 'extra', 'id': f,
+                  's': name + ' ' + (d.group(1).strip() if d else '') + ' بديل بدائل alternatives'})
 
 try:
     extra = json.load(io.open('data/search-extra.json', encoding='utf-8'))
