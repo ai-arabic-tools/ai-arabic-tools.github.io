@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """مصدر واحد للأرقام: بيقرأ الكروت والـtiles ويصلّح كل رقم مكتوب في الصفحات.
 
-الاستخدام: python3 scripts/sync-counts.py
+الاستخدام: python3 .scripts/sync-counts.py
 """
 import io, json, os, re, glob
 

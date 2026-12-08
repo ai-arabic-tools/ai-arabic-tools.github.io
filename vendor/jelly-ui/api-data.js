@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE — do not edit by hand.
  *
- * Built by scripts/build-docs-data.mjs from docs/content/content.js, reconciled
+ * Built by .scripts/build-docs-data.mjs from docs/content/content.js, reconciled
  * against custom-elements.json. Edit docs/content/content.js and run `npm run docs`.
  */
 

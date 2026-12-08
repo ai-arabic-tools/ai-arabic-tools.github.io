@@ -11,7 +11,7 @@
 - النص العربي: رسم عثماني (Tanzil).
 - الترجمة: Saheeh International.
 - المصدر: واجهة AlQuran Cloud (`api.alquran.cloud/v1/quran/...`)، اتسحبت مرة واحدة وقت
-  البناء بـ `scripts/fetch-quran-text.py`. وقت الفتح الصفحة بتقرأ الملفات دي بس،
+  البناء بـ `.scripts/fetch-quran-text.py`. وقت الفتح الصفحة بتقرأ الملفات دي بس،
   فمفيش أي استدعاء لسيرفر خارجي.
 - شروط استخدام AlQuran Cloud: https://alquran.cloud/terms-and-conditions
 
