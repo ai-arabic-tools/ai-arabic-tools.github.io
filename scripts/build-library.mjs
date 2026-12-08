@@ -28,6 +28,14 @@ const tools = global.LIB_REG;
 const fileOf = {};
 for (const [file, list] of Object.entries(global.LIB_FILES)) for (const t of list) fileOf[t.slug] = file;
 
+
+/* الأدوات اللي محتاجة مكتبة PDF أو محرّك مشترك لازم الصفحة تحمّله قبلها */
+function needsPdf(t) {
+  if (t.engine.indexOf('/pdf.js') >= 0) return true;
+  return (t.tests || []).some(x => /pdf/.test(x.kind || ''));
+}
+const SHARED_DEPS = { 'engines/batch5.js': ['engines/image.js'] };
+function engineDeps(t) { return SHARED_DEPS[t.engine] || []; }
 const hashOf = f => require_hash(f);
 function require_hash(rel) {
   const p = path.join(ROOT, rel);
@@ -212,7 +220,7 @@ function page(t) {
 </main>
 <script src="${rel}theme.js?v=52" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
-${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
+${needsPdf(t) ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
 </body>
 </html>
