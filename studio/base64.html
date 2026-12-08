@@ -32,7 +32,10 @@
       <button class="btn btn-ghost" id="swap">ابدل</button>
     </div>
     <div class="controls">
-      <div class="ctl"><label for="file">أو حوّل ملف لـBase64 (بيتحول جوه المتصفح)</label><input type="file" id="file"></div>
+      <div class="ctl"><label>أو حوّل ملف لـBase64</label>
+        <div class="drop" id="zone"><p class="big">اختار ملف</p><p class="hint2">أي نوع ملف — بيتحوّل لنص Base64</p></div>
+        <input class="srfile" type="file" id="file">
+      </div>
     </div>
     <p class="note" id="msg"></p>
     <p class="note">الترميز بيستخدم UTF-8، فالعربي بيرجع سليم بعد الفك.</p>
@@ -82,17 +85,19 @@
     try { await navigator.clipboard.writeText(out.value); S.say(msg, 'اتنسخ.', true); }
     catch (e) { out.select(); S.say(msg, 'اختار النص وانسخه بـCtrl+C.'); }
   });
-  document.getElementById('file').addEventListener('change', function (e) {
-    var f = e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () {
-      var b64 = String(r.result).split(',')[1] || '';
-      out.value = b64;
-      S.say(msg, f.name + ' → ' + b64.length + ' حرف Base64 (' + S.fmt(f.size) + ').', true);
-    };
-    r.readAsDataURL(f);
-    e.target.value = '';
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: function (files) {
+      var f = files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var b64 = String(r.result).split(',')[1] || '';
+        out.value = b64;
+        S.say(msg, f.name + ' → ' + b64.length + ' حرف Base64 (' + S.fmt(f.size) + ').', true);
+      };
+      r.readAsDataURL(f);
+    }
   });
 })();
 </script>
