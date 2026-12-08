@@ -4213,7 +4213,7 @@
   },
   {
    "slug": "remove-extra-spaces",
-   "name_ar": "قص المسافات من الأطراف",
+   "name_ar": "شيل المسافات الزيادة",
    "cat": "text",
    "cat_label": "نصوص وكتابة",
    "desc": "يجمع أي مسافات متكررة في مسافة واحدة.",
@@ -4221,7 +4221,7 @@
    "page": "tools/library/remove-extra-spaces.html",
    "engine": "engines/text-lines.js",
    "tests": 1,
-   "name": "قص المسافات من الأطراف",
+   "name": "شيل المسافات الزيادة",
    "url": "tools/library/remove-extra-spaces.html",
    "cats": "text"
   },

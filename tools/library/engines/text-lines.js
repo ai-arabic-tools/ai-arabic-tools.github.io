@@ -72,7 +72,7 @@
   });
 
   t({
-    slug: 'remove-extra-spaces', cat: 'text', name: 'قص المسافات من الأطراف', action: 'نظّف',
+    slug: 'remove-extra-spaces', cat: 'text', name: 'شيل المسافات الزيادة', action: 'نظّف',
     desc: 'يجمع أي مسافات متكررة في مسافة واحدة.',
     kw: 'مسافات زيادة collapse',
     fields: [TA('input', 'النص', 'a    b\t\tc')],
