@@ -1981,3 +1981,19 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
 .card.caps .caps-grid b{display:block;font-size:11px;letter-spacing:.06em;color:#c6f24e;margin-bottom:4px}
 .card.caps .caps-grid span{font-size:13.5px;color:#e9e3ff;line-height:1.6}
 @media (max-width:600px){.card.caps .caps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ============ الموبايل: الدوك بيزحف باللمس بدل الماركي ============ */
+@media (max-width:899px){
+  .jdockwrap{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;
+    border-radius:0!important;background:none!important;border:0!important;padding:0!important}
+  .jdock{animation:none!important;transform:none!important;flex-wrap:nowrap!important;
+    width:auto!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+    justify-content:flex-start!important;direction:rtl!important;
+    -webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;
+    scroll-padding-inline:16px!important;scrollbar-width:none!important;-ms-overflow-style:none!important;
+    padding:10px 16px!important;gap:9px!important}
+  .jdock::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+  .jdock .jpill{scroll-snap-align:center!important}
+  .jdock .jpill:nth-of-type(n+9){display:inline-flex!important}
+}

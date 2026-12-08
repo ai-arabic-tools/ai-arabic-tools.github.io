@@ -243,6 +243,16 @@ document.documentElement.classList.add('js');
 (function () {
   var d = document.querySelector('.jdock');
   if (!d || d.getAttribute('data-dup')) return;
+  if (window.innerWidth <= 899) {   // الموبايل: الدوك بيزحف باللمس، مفيش تكرار ولا ماركي
+    var act = d.querySelector('.jpill.on');
+    var center = function () {
+      if (!act || d.scrollWidth <= d.clientWidth + 2) return;
+      try { act.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', center); else center();
+    window.addEventListener('load', center);
+    return;
+  }
   var n = d.children.length;
   var clone = d.cloneNode(true);
   for (var i = 0; i < clone.children.length; i++) {
