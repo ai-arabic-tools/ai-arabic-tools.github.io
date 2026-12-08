@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محلل محادثة واتساب — إحصائيات من ملف التصدير جوّه المتصفح</title>
+<meta name="description" content="حلّل محادثة واتساب من ملف التصدير: عدد الرسائل لكل شخص، أكتر ساعات الكلام، أيام الأسبوع، وأكتر الكلمات. الملف بيتقرا على جهازك بس.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/whatsapp-chat-analyzer.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>محلل محادثة واتساب</h1>
+  <p class="studio-sub">صدّر المحادثة من واتساب كملف نصي، وارفعها هنا. هتشوف مين بيتكلم أكتر، وأمتى، وأكتر الكلمات اللي بتتكرر. كل حاجة جوّه متصفحك.</p>
+
+  <section class="pane">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختار ملف المحادثة">
+      <b>اختار ملف المحادثة (.txt) من واتساب</b>
+      <span>في واتساب: افتح المحادثة ← ⋮ ← «تصدير المحادثة» ← «بدون وسائط»</span>
+      <input id="file" type="file" accept=".txt,text/plain" hidden>
+    </div>
+    <p class="tp-note">الملف بيتقرا جوّه متصفحك وبس. مفيش أي حاجة بتترفع لأي سيرفر.</p>
+    <p class="tp-say" id="say" role="status" aria-live="polite"></p>
+    <div class="tp-big" id="kpis"></div>
+    <div id="res"></div>
+  </section>
+  <section class="pane">
+    <h2>إيه اللي بيتحسب؟</h2>
+    <ul class="tips">
+      <li>عدد الرسائل الكلي ولكل شخص، ومتوسط طول الرسالة.</li>
+      <li>أكتر الأوقات اللي بتتكلموا فيها، وأكتر أيام الأسبوع.</li>
+      <li>أكتر الكلمات تكرارًا (بعد شيل كلمات الربط زي «إن» و«على»).</li>
+      <li>عدد الصور والملفات والرسائل الصوتية اللي في التصدير.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var drop=document.getElementById('drop'), file=document.getElementById('file');
+  var say=document.getElementById('say'), kpis=document.getElementById('kpis'), res=document.getElementById('res');
+  var STOP='في من على عن الى إلى ان أن إن كان كانت هذا هذه مع بين حتى الان الآن ما لا لم لن هو هي انا أنا انت أنت احنا إحنا كل بعد قبل يا اي أي او أو ثم قد لقد كده كدا بس مش ازاي إزاي فيه فيها اللي الذي التي'.split(' ');
+
+  function parse(text){
+    var lines=text.split(/\r?\n/), msgs=[], cur=null;
+    var re=/^\[?(\d{1,2})\/(\d{1,2})\/(\d{2,4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([APap][Mm])?\]?\s*[-–]\s*([^:]{1,60}):\s?([\s\S]*)$/;
+    for (var i=0;i<lines.length;i++){
+      var m=lines[i].match(re);
+      if (m){
+        if (cur) msgs.push(cur);
+        cur={d:new Date(2000+ (m[3].length===2? +m[3] : +m[3]-2000), +m[2]-1, +m[1], (+m[4])%12 + (/p/i.test(m[7]||'')?12:0), +m[5], +(m[6]||0)), who:m[8].trim(), text:m[9]||''};
+      } else if (cur){ cur.text += '\n' + lines[i]; }
+    }
+    if (cur) msgs.push(cur);
+    return msgs;
+  }
+
+  function analyze(msgs){
+    var byWho={}, hours=new Array(24).fill(0), days=new Array(7).fill(0), words={}, media=0, total=0, chars=0;
+    msgs.forEach(function(m){
+      total++; chars+=m.text.length;
+      byWho[m.who]=(byWho[m.who]||0)+1;
+      var d=m.d;
+      if (!isNaN(d)){ hours[d.getHours()]++; days[d.getDay()]++; }
+      if (/<Media omitted>|صورة|فيديو|ملف|رسالة صوتية|sticker|ملصق/i.test(m.text)) media++;
+      m.text.split(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9]+/).forEach(function(w){
+        w=w.trim(); if (w.length<3) return; if (STOP.indexOf(w)!==-1) return; words[w]=(words[w]||0)+1;
+      });
+    });
+    var people=Object.keys(byWho).sort(function(a,b){return byWho[b]-byWho[a];}).slice(0,8);
+    var topW=Object.keys(words).sort(function(a,b){return words[b]-words[a];}).slice(0,15);
+    return {total:total, byWho:byWho, people:people, hours:hours, days:days, topW:topW, words:words, media:media, chars:chars, msgs:msgs};
+  }
+
+  function render(A){
+    var avg=Math.round(A.chars/Math.max(1,A.total));
+    kpis.innerHTML=[['إجمالي الرسائل',A.total],['أطول رسالة',Math.max.apply(null,A.msgs.map(function(m){return m.text.length}))+' حرف'],['متوسط الرسالة',avg+' حرف'],['وسائط',A.media]]
+      .map(function(x){return '<div class="tp-card"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+    var maxH=Math.max.apply(null,A.hours), maxD=Math.max.apply(null,A.days);
+    var dayNames=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+    var html='';
+    html+='<h2>مين بيتكلم أكتر</h2><div class="tp-big">'+A.people.map(function(p){
+      return '<div class="tp-card"><b>'+p+'</b><span>'+A.byWho[p]+'</span></div>';}).join('')+'</div>';
+    html+='<h2>أكتر ساعات الكلام</h2><div style="display:flex;gap:3px;align-items:flex-end;height:110px;margin:12px 0">'+
+      A.hours.map(function(v,i){ return '<div title="'+i+':00 — '+v+'" style="flex:1;background:var(--accent);opacity:'+(0.25+0.75*v/(maxH||1))+';height:'+Math.max(4,90*v/(maxH||1))+'%;border-radius:4px"></div>'; }).join('')+'</div>';
+    html+='<h2>أيام الأسبوع</h2><div class="tp-big">'+dayNames.map(function(n,i){
+      return '<div class="tp-card"><b>'+n+'</b><span>'+A.days[i]+'</span></div>';}).join('')+'</div>';
+    html+='<h2>أكتر الكلمات</h2><p style="line-height:2.2">'+A.topW.map(function(w){
+      return '<span style="display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px">'+w+' <b style="color:var(--accent)">'+A.words[w]+'</b></span>';}).join('')+'</p>';
+    res.innerHTML=html;
+  }
+
+  function read(f){
+    if(!f) return;
+    say.textContent='بنقرا الملف…';
+    var r=new FileReader();
+    r.onload=function(){
+      var msgs=parse(String(r.result));
+      if(!msgs.length){ say.textContent='مقدرتش أقرا المحادثة. اتأكد إنك صدّرتها كملف نصي من واتساب.'; return; }
+      render(analyze(msgs));
+      say.textContent='تم: '+msgs.length+' رسالة.';
+    };
+    r.readAsText(f,'utf-8');
+  }
+  drop.addEventListener('click',function(){ file.click(); });
+  drop.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();} });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('hot');}); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('hot');}); });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) read(e.dataTransfer.files[0]); });
+  file.addEventListener('change',function(){ read(file.files[0]); });
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
