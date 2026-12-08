@@ -218,12 +218,19 @@
     desc: 'يكتب نص على الصورة بحجم ولون وشفافية ومكان تختارهم.',
     kw: 'علامة مائية واترمارك نص',
     fields: [FILE('file', 'الصورة'), { k: 'text', type: 'text', label: 'النص', value: 'ai-arabic-tools' }, RANGE('size', 'حجم الخط (بكسل)', 32, 8, 200), RANGE('opacity', 'الشفافية %', 60, 5, 100),
-      SEL('pos', 'المكان', [['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tr', 'فوق يمين'], ['tl', 'فوق شمال'], ['c', 'النص']], 'br'), { k: 'color', type: 'text', label: 'اللون', value: '#ffffff', dir: 'ltr' }],
+      SEL('pos', 'المكان', [['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tr', 'فوق يمين'], ['tl', 'فوق شمال'], ['c', 'النص']], 'br'), { k: 'color', type: 'text', label: 'اللون (فاضي = تلقائي)', value: '', dir: 'ltr' }],
     run: function (v) {
       return loadArabicFont().then(function () { return loadImage(v.file); }).then(function (img) {
         var c = draw(img, img.naturalWidth, img.naturalHeight), ctx = c.getContext('2d');
         ctx.globalAlpha = v.opacity / 100;
-        ctx.fillStyle = v.color || '#ffffff';
+        /* لو المستخدم مختارش لون: نختار لون يبان على الصورة (أسود على الفاتح، أبيض على الغامق) */
+        var col = v.color;
+        if (!col || !String(col).trim()) {
+          var sample = ctx.getImageData(0, 0, c.width, c.height).data, sum = 0, cnt = 0;
+          for (var i2 = 0; i2 < sample.length; i2 += 4 * 97) { sum += 0.299 * sample[i2] + 0.587 * sample[i2 + 1] + 0.114 * sample[i2 + 2]; cnt++; }
+          col = (cnt ? sum / cnt : 255) > 140 ? '#111111' : '#ffffff';
+        }
+        ctx.fillStyle = col;
         ctx.font = '400 ' + v.size + 'px ' + AR_STACK;
         var rtl = arDir(v.text) === 'rtl';
         ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = rtl ? 'right' : 'left';
