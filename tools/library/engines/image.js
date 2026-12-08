@@ -220,11 +220,12 @@
     fields: [FILE('file', 'الصورة'), { k: 'text', type: 'text', label: 'النص', value: 'ai-arabic-tools' }, RANGE('size', 'حجم الخط (بكسل)', 32, 8, 200), RANGE('opacity', 'الشفافية %', 60, 5, 100),
       SEL('pos', 'المكان', [['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tr', 'فوق يمين'], ['tl', 'فوق شمال'], ['c', 'النص']], 'br'), { k: 'color', type: 'text', label: 'اللون', value: '#ffffff', dir: 'ltr' }],
     run: function (v) {
-      return loadImage(v.file).then(function (img) {
+      return loadArabicFont().then(function () { return loadImage(v.file); }).then(function (img) {
         var c = draw(img, img.naturalWidth, img.naturalHeight), ctx = c.getContext('2d');
         ctx.globalAlpha = v.opacity / 100;
         ctx.fillStyle = v.color || '#ffffff';
-        ctx.font = 'bold ' + v.size + 'px Cairo, sans-serif';
+        ctx.font = '400 ' + v.size + 'px ' + AR_STACK;
+        ctx.direction = arDir(v.text); ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         var pad = Math.round(v.size * 0.4), tw = ctx.measureText(v.text).width;
         var x = v.pos === 'bl' || v.pos === 'tl' ? pad : v.pos === 'c' ? (c.width - tw) / 2 : c.width - tw - pad;
@@ -330,14 +331,16 @@
     fields: [NUM('w', 'العرض', 1200, 1, 4000), NUM('h', 'الارتفاع', 630, 1, 4000), { k: 'color', type: 'text', label: 'اللون', value: '#1f5fd6', dir: 'ltr' }, { k: 'text', type: 'text', label: 'النص', value: '' }],
     run: function (v) {
       var w = Math.max(1, Math.min(4000, Number(v.w) || 1200)), h = Math.max(1, Math.min(4000, Number(v.h) || 630));
+      return loadArabicFont().then(function () {
       var c = makeCanvas(w, h), ctx = c.getContext('2d');
       ctx.fillStyle = v.color || '#1f5fd6';
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = 'rgba(255,255,255,.92)';
-      ctx.font = 'bold ' + Math.max(12, Math.round(Math.min(w, h) / 8)) + 'px Cairo, sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '400 ' + Math.max(12, Math.round(Math.min(w, h) / 8)) + 'px ' + AR_STACK;
+      ctx.direction = arDir(v.text); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(v.text || (w + ' × ' + h), w / 2, h / 2);
       return { canvas: c, msg: w + '×' + h };
+      });
     },
     tests: [{ kind: 'image', expect: { w: 1200, h: 630 } }]
   });
@@ -379,3 +382,19 @@
   (g.LIB_REG = g.LIB_REG || []).push.apply(g.LIB_REG, T);
   (g.LIB_FILES = g.LIB_FILES || {})['engines/image.js'] = T;
 })(typeof self !== 'undefined' ? self : globalThis);
+
+/* خط عربي مضمّن مع الموقع — نفس خط PDF، عشان العربي يظهر صح على أي جهاز */
+var AR_FONT_URL = '../../vendor/fonts/noto-naskh-arabic-arabic-400-normal.woff2';
+var AR_STACK = 'LibArabic, "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+var arFontPromise = null;
+function loadArabicFont() {
+  if (arFontPromise) return arFontPromise;
+  if (typeof document === 'undefined' || !document.fonts || typeof FontFace === 'undefined') return Promise.resolve(false);
+  try {
+    var ff = new FontFace('LibArabic', 'url(' + AR_FONT_URL + ')', { weight: '400' });
+    arFontPromise = ff.load().then(function (f) { document.fonts.add(f); return document.fonts.ready.then(function () { return true; }); }).catch(function () { return false; });
+  } catch (e) { arFontPromise = Promise.resolve(false); }
+  return arFontPromise;
+}
+var AR_RE2 = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function arDir(t) { return AR_RE2.test(String(t || '')) ? 'rtl' : 'ltr'; }

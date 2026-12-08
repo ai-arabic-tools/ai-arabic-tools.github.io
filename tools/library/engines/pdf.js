@@ -44,22 +44,57 @@
   function arabicSafe(txt) { return String(txt == null ? '' : txt).replace(/[\u0600-\u06FF]/g, function (ch) { return ch; }); }
   function hasArabic(t) { return /[\u0600-\u06FF]/.test(String(t || '')); }
   /* النص العربي بيتكتب على canvas (بيعمل تشكيل الحروف واتجاه RTL صح) وبعدين يتحول صورة PNG تتحط في الـPDF */
+  /* خط عربي مضمّن مع الموقع — مش بنعتمد على خطوط جهاز المستخدم */
+  var AR_FONT_URL = '../../vendor/fonts/noto-naskh-arabic-arabic-400-normal.woff2';
+  var arFontPromise = null;
+  function loadArabicFont() {
+    if (arFontPromise) return arFontPromise;
+    if (typeof document === 'undefined' || !document.fonts || typeof FontFace === 'undefined') return Promise.resolve(false);
+    try {
+      var ff = new FontFace('LibArabic', 'url(' + AR_FONT_URL + ')', { weight: '400', style: 'normal' });
+      arFontPromise = ff.load().then(function (f) {
+        document.fonts.add(f);
+        return document.fonts.ready.then(function () { return true; });
+      }).catch(function () { return false; });
+    } catch (e) { arFontPromise = Promise.resolve(false); }
+    return arFontPromise;
+  }
+  var AR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  function hasArabic(t) { return AR_RE.test(String(t || '')); }
+  /* دالة مشتركة لرسم نص عربي على كانفس: اتجاه تلقائي + خط مضمّن + رسم مرة واحدة */
+  function drawArabicText(ctx, text, opts) {
+    opts = opts || {};
+    var size = opts.size || 24;
+    var weight = opts.bold ? '700' : '400';
+    ctx.save();
+    ctx.font = weight + ' ' + size + 'px LibArabic, "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+    ctx.direction = hasArabic(text) ? 'rtl' : 'ltr';
+    ctx.textAlign = opts.align || (hasArabic(text) ? 'right' : 'left');
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = opts.color || '#000000';
+    if (opts.opacity != null) ctx.globalAlpha = opts.opacity;
+    var x = opts.x == null ? (ctx.direction === 'rtl' ? ctx.canvas.width - 5 : 5) : opts.x;
+    ctx.fillText(String(text || ''), x, opts.y == null ? ctx.canvas.height / 2 : opts.y);
+    ctx.restore();
+    return true;
+  }
   function textPng(text, size, color) {
     if (typeof document === 'undefined') return Promise.reject(new Error('رسم النص العربي محتاج متصفح.'));
     var txt = String(text || '');
-    var c = document.createElement('canvas'), ctx = c.getContext('2d');
-    var font = 'bold ' + size + 'px "Noto Naskh Arabic", "Segoe UI", Tahoma, "Traditional Arabic", "Geeza Pro", Arial, sans-serif';
-    ctx.font = font;
-    var w = Math.ceil(ctx.measureText(txt).width) + 10, h = Math.ceil(size * 1.8);
-    c.width = Math.max(2, w); c.height = Math.max(2, h);
-    ctx = c.getContext('2d');
-    ctx.font = font; ctx.fillStyle = color || '#000000'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.direction = 'rtl';
-    ctx.fillText(txt, c.width - 5, h / 2);
-    return new Promise(function (res, rej) {
-      c.toBlob(function (b) {
-        if (!b) { rej(new Error('مش قادر أرسم النص.')); return; }
-        b.arrayBuffer().then(function (buf) { res({ bytes: new Uint8Array(buf), w: c.width, h: c.height }); }, rej);
-      }, 'image/png');
+    return loadArabicFont().then(function () {
+      var c = document.createElement('canvas'), ctx = c.getContext('2d');
+      var font = '400 ' + size + 'px LibArabic, "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+      ctx.font = font;
+      var w = Math.ceil(ctx.measureText(txt).width) + 14, h = Math.ceil(size * 1.9);
+      c.width = Math.max(4, w); c.height = Math.max(4, h);
+      ctx = c.getContext('2d');
+      drawArabicText(ctx, txt, { size: size, color: color || '#000000' });
+      return new Promise(function (res, rej) {
+        c.toBlob(function (b) {
+          if (!b) { rej(new Error('مش قادر أرسم النص.')); return; }
+          b.arrayBuffer().then(function (buf) { res({ bytes: new Uint8Array(buf), w: c.width, h: c.height }); }, rej);
+        }, 'image/png');
+      });
     });
   }
   /* يرسم نص على صفحة: لو فيه عربي يستخدم صورة، وإلا خط قياسي */
