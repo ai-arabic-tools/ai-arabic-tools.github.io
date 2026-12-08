@@ -122,6 +122,13 @@ a{color:inherit}
   font-size:11px;color:var(--muted);background:var(--surface-2);padding:3px 9px;border-radius:999px;
 }
 .empty{text-align:center;color:var(--ink-2);padding:40px 0}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:18px 0 6px}
+.xtitle{grid-column:1/-1;margin:0 0 2px;font-size:15px;color:var(--ink-2)}
+.xcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;color:inherit}
+.xcard:hover{border-color:var(--accent)}
+.xkind{align-self:flex-start;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.xcard b{font-size:15px;line-height:1.5}
+.xdesc{font-size:13px;color:var(--ink-2);line-height:1.7}
 
 /* grouped */
 .group{margin:26px 0 6px}
@@ -457,9 +464,86 @@ footer p{margin:0 0 6px;font-size:13px}
     c.__i = i;
   });
 
+  /* ---- فهرس البحث: الاسم الأول، وبعده الوصف ---- */
+  const N = s => (s || '').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\w\u0621-\u064A0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  cards.forEach(c => {
+    const en = c.querySelector('.en'), desc = c.querySelector('.desc');
+    c.__s = {
+      name: N(c.dataset.name),
+      en: N(en ? en.textContent : ''),
+      desc: N(desc ? desc.textContent : ''),
+      all: N(c.dataset.search)
+    };
+  });
+  function wordHit(hay, tok){
+    if (!hay) return 0;
+    if (hay === tok) return 14;
+    if (hay.indexOf(tok) === 0) return 12;
+    if ((' ' + hay).indexOf(' ' + tok) !== -1) return 10;
+    return 0;
+  }
+  function scoreCard(c, toks){
+    let total = 0;
+    const body = c.__s.desc + ' ' + c.__s.all;
+    for (let k = 0; k < toks.length; k++){
+      const t = toks[k];
+      let best = wordHit(c.__s.name, t) || wordHit(c.__s.en, t);
+      if (!best){
+        const words = body.split(' ');
+        for (let w = 0; w < words.length; w++){ if (words[w].indexOf(t) === 0){ best = 4; break; } }
+      }
+      if (!best && body.indexOf(t) !== -1) best = 1;
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+  function qTokens(){ return N(state.q).split(' ').filter(Boolean); }
+
   const flat = document.createElement('div');
   flat.className = 'grid'; flat.id = 'flat'; flat.hidden = true;
   grid.parentNode.insertBefore(flat, grid.nextSibling);
+
+  /* ---- نتائج إضافية في البحث: مهام ومقارنات ووصفات ---- */
+  const extras = document.createElement('div');
+  extras.className = 'xgrid'; extras.id = 'extras'; extras.hidden = true;
+  flat.parentNode.insertBefore(extras, flat.nextSibling);
+  let EXTRA = [];
+  fetch('data/search-extra.json', {cache: 'force-cache'}).then(r => r.ok ? r.json() : {items: []}).then(j => {
+    EXTRA = (j.items || []).map(x => ({url: x.url, title: x.title, desc: x.desc, kind: x.kind,
+      t: N(x.title), d: N(x.desc + ' ' + (x.kw || ''))}));
+    if (state.q) render();
+  }).catch(() => {});
+  function scoreExtra(x, toks){
+    let total = 0;
+    for (let k = 0; k < toks.length; k++){
+      const t = toks[k];
+      let best = wordHit(x.t, t);
+      if (!best){
+        const words = x.d.split(' ');
+        for (let w = 0; w < words.length; w++){ if (words[w].indexOf(t) === 0){ best = 3; break; } }
+      }
+      if (!best && x.d.indexOf(t) !== -1) best = 1;
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+  function renderExtras(){
+    const toks = qTokens();
+    if (!state.q || !toks.length || !EXTRA.length){ extras.hidden = true; extras.innerHTML = ''; return; }
+    const hits = EXTRA.map(x => ({x: x, s: scoreExtra(x, toks)})).filter(o => o.s)
+      .sort((a, b) => b.s - a.s).slice(0, 6);
+    if (!hits.length){ extras.hidden = true; extras.innerHTML = ''; return; }
+    extras.hidden = false;
+    extras.innerHTML = '<h3 class="xtitle">كمان في الموقع</h3>' + hits.map(o =>
+      '<a class="xcard" href="' + o.x.url + '"><span class="xkind">' + o.x.kind + '</span><b>' + o.x.title +
+      '</b><span class="xdesc">' + o.x.desc + '</span></a>').join('');
+  }
 
   const state = { q: '', cat: 'all', free: 'all', sort: 'cat', eg: false, ar: 'all', fav: false };
   const collator = new Intl.Collator('ar');
@@ -489,7 +573,7 @@ footer p{margin:0 0 6px;font-size:13px}
     if (state.eg && d.eg !== '1') return false;
     if (state.ar === 'full' && d.ar !== 'full') return false;
     if (state.ar === 'en' && d.ar === 'full') return false;
-    if (state.q && d.search.indexOf(state.q.toLowerCase()) === -1) return false;
+    if (state.q){ const toks = qTokens(); if (!toks.length || !scoreCard(c, toks)) return false; }
     if (state.fav && !isFav(d.id)) return false;
     return true;
   }
@@ -516,7 +600,9 @@ footer p{margin:0 0 6px;font-size:13px}
       : list.length + ' أداة مطابقة من ' + total;
 
     if (!list.length){
-      emptyEl.hidden = false; grid.hidden = true; flat.hidden = true;
+      grid.hidden = true; flat.hidden = true;
+      renderExtras();
+      emptyEl.hidden = !extras.hidden;
       writeURL();
       return;
     }
@@ -536,8 +622,13 @@ footer p{margin:0 0 6px;font-size:13px}
     } else {
       grid.hidden = true; flat.hidden = false;
       cards.forEach(c => { c.hidden = true; });
-      list.slice().sort(cmp).forEach(c => { c.hidden = false; flat.appendChild(c); });
+      const toks = qTokens();
+      const order = state.q
+        ? list.slice().sort((a, b) => (scoreCard(b, toks) - scoreCard(a, toks)) || collator.compare(a.dataset.name, b.dataset.name))
+        : list.slice().sort(cmp);
+      order.forEach(c => { c.hidden = false; flat.appendChild(c); });
     }
+    renderExtras();
     writeURL();
   }
 

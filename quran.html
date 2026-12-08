@@ -35,6 +35,7 @@
   .qwrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
   .qcontrols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
   .qcontrols select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;color:inherit}
+  .qretry{display:block;width:100%;margin:-4px 0 14px;padding:12px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
   .qrow2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
   .qrow2 label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
   .qmeta{text-align:center;margin:10px 0 18px;color:var(--muted);font-size:14px}
@@ -121,6 +122,7 @@
       </div>
     </div>
   </div>
+  <button type="button" id="qretry" class="qretry" hidden>حاول تاني</button>
 
   <div class="qrow2">
     <label><input type="checkbox" id="tr"> الترجمة الإنجليزية</label>
@@ -150,6 +152,7 @@
   var API="https://api.alquran.cloud/v1";
   var CDN="https://cdn.islamic.network/quran/audio-surah/128/";
   var surahSel=document.getElementById("surah"),
+      retryBtn=document.getElementById("qretry"),
       recBtn=document.getElementById("recbtn"),
       recPanel=document.getElementById("recpanel"),
       recQ=document.getElementById("recq"),
@@ -327,23 +330,54 @@
   else { setTimeout(loadReciters, 2500); }
   paintHeader();
 
-  var sal=document.getElementById("salawat");
-  document.getElementById("salawat-close").onclick=function(){sal.classList.add("hide")};
-  setTimeout(function(){sal.classList.add("hide")},12000);
+  var sal=document.getElementById("salawat"), salClose=document.getElementById("salawat-close");
+  if(sal){
+    if(salClose) salClose.onclick=function(){sal.classList.add("hide")};
+    setTimeout(function(){sal.classList.add("hide")},12000);
+  }
 
   function setStatus(t){statusEl.textContent=t;statusEl.style.display=t?"block":"none";}
 
-  function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});}
-  function getJSONRetry(u){return getJSON(u).catch(function(){return new Promise(function(res){setTimeout(res,1200)}).then(function(){return getJSON(u)})});}
+  function getJSON(u,ms){return new Promise(function(res,rej){
+    var c=(typeof AbortController!=="undefined")?new AbortController():null;
+    var t=setTimeout(function(){if(c){try{c.abort()}catch(e){}} rej(new Error("timeout"))},ms||9000);
+    fetch(u,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){
+      clearTimeout(t); if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+    }).then(function(j){clearTimeout(t);res(j)},function(e){clearTimeout(t);rej(e)});
+  });}
+  function getJSONRetry(u){return getJSON(u,9000).catch(function(){return new Promise(function(res){setTimeout(res,1200)}).then(function(){return getJSON(u,9000)})});}
 
-  getJSONRetry(API+"/surah").then(function(j){
-    list=j.data;
-    surahSel.innerHTML=list.map(function(s){
+  /* قائمة السور محلية جوّه الموقع (data/surahs.json) — مفيش اعتماد على الشبكة */
+  function fillSurahs(arr){
+    if(!arr||arr.length!==114) throw new Error("bad surah list");
+    list=arr;
+    surahSel.innerHTML=arr.map(function(s){
       return '<option value="'+s.number+'">'+s.number+'. '+s.name.replace(/^سُورَةُ\s*/,"")+' — '+s.englishName+'</option>';
     }).join("");
+    surahSel.disabled=false;
     surahSel.value="1";
+    retryBtn.hidden=true;
     load(1);
-  }).catch(function(){setStatus("تعذر تحميل قائمة السور. تأكد من اتصال الإنترنت وأعد المحاولة.")});
+  }
+  function surahError(){
+    surahSel.disabled=true;
+    surahSel.innerHTML='<option value="">قائمة السور مش متاحة</option>';
+    retryBtn.hidden=false;
+    setStatus("تعذر تحميل قائمة السور. اضغط «حاول تاني».");
+  }
+  function bootSurahs(){
+    retryBtn.hidden=true;
+    setStatus("جارٍ تحميل السور…");
+    fetch("data/surahs.json",{cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+    }).then(function(j){
+      fillSurahs(j.surahs||j);
+    }).catch(function(){
+      getJSON(API+"/surah",9000).then(function(j){fillSurahs(j.data)}).catch(surahError);
+    });
+  }
+  retryBtn.onclick=bootSurahs;
+  bootSurahs();
 
   function load(n){
     cur=n;
