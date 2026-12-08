@@ -81,3 +81,10 @@ input.srfile{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overfl
 .row .chips2{gap:4px}
 .row .iconbtn{min-width:34px;height:34px;font-size:15px;padding:0;background:var(--surface);border-color:var(--line);font-weight:700}
 .row .iconbtn:hover{border-color:var(--accent)}
+
+/* لوحة الأداة داخل نفس صفحة الاستوديو */
+.toolpanel{padding:0;overflow:hidden;margin:0 0 var(--s4)}
+.toolpanel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s3);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.toolpanel-bar b{font-size:var(--f-md);color:var(--ink)}
+.toolpanel iframe{display:block;width:100%;height:calc(100vh - 230px);min-height:520px;border:0;background:var(--surface)}
+@media (max-width:640px){.toolpanel iframe{height:calc(100vh - 215px);min-height:480px}}
