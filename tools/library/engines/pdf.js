@@ -48,13 +48,13 @@
     if (typeof document === 'undefined') return Promise.reject(new Error('رسم النص العربي محتاج متصفح.'));
     var txt = String(text || '');
     var c = document.createElement('canvas'), ctx = c.getContext('2d');
-    var font = 'bold ' + size + 'px Cairo, Tahoma, sans-serif';
+    var font = 'bold ' + size + 'px "Noto Naskh Arabic", "Segoe UI", Tahoma, "Traditional Arabic", "Geeza Pro", Arial, sans-serif';
     ctx.font = font;
-    var w = Math.ceil(ctx.measureText(txt).width) + 8, h = Math.ceil(size * 1.6);
+    var w = Math.ceil(ctx.measureText(txt).width) + 10, h = Math.ceil(size * 1.8);
     c.width = Math.max(2, w); c.height = Math.max(2, h);
     ctx = c.getContext('2d');
-    ctx.font = font; ctx.fillStyle = color || '#000000'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-    ctx.fillText(txt, 4, h / 2);
+    ctx.font = font; ctx.fillStyle = color || '#000000'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+    ctx.fillText(txt, c.width - 5, h / 2);
     return new Promise(function (res, rej) {
       c.toBlob(function (b) {
         if (!b) { rej(new Error('مش قادر أرسم النص.')); return; }
@@ -207,10 +207,9 @@
     desc: 'يحط أرقام صفحات في مكان تختاره بصيغة زي "صفحة 3 من 12".',
     kw: 'ارقام صفحات pdf ترقيم',
     fields: [PDF('file', 'ملف PDF'), TXT('template', 'الصيغة ({n} رقم الصفحة، {total} الإجمالي)', 'صفحة {n} من {total}'),
-      SEL('pos', 'المكان', [['bc', 'تحت في النص'], ['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tc', 'فوق في النص']], 'bc'), NUM('size', 'حجم الخط', 10, 4, 40)],
+      SEL('pos', 'المكان', [['bc', 'تحت في النص'], ['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tc', 'فوق في النص']], 'bc'), NUM('size', 'حجم الخط', 14, 4, 40)],
     run: function (v) {
       var L = lib();
-      if (!String(v.header || '').trim() && !String(v.footer || '').trim()) return { error: 'اكتب نص الهيدر أو الفوتر الأول.' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
@@ -238,7 +237,7 @@
     slug: 'pdf-watermark', cat: 'pdf', name: 'علامة مائية على PDF', action: 'حط',
     desc: 'يكتب نص مائل على كل صفحة بشفافية تختارها.',
     kw: 'علامة مائية pdf واترمارك',
-    fields: [PDF('file', 'ملف PDF'), TXT('text', 'النص', 'سري'), NUM('size', 'حجم الخط', 48, 8, 160), NUM('opacity', 'الشفافية %', 15, 2, 100), SEL('angle', 'الميل', [['45', '٤٥°'], ['0', 'بدون ميل'], ['-45', '‎-٤٥°']], '45')],
+    fields: [PDF('file', 'ملف PDF'), TXT('text', 'النص', 'سري'), NUM('size', 'حجم الخط', 48, 8, 160), NUM('opacity', 'الشفافية %', 40, 2, 100), SEL('angle', 'الميل', [['45', '٤٥°'], ['0', 'بدون ميل'], ['-45', '‎-٤٥°']], '45')],
     run: function (v) {
       var L = lib();
       return bytesOf(v.file).then(function (bytes) {
