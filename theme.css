@@ -1460,3 +1460,11 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
 
 /* ٤) من غير قصّ بنقط في نص الكارت */
 .card .desc,.card .limits{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important;max-height:none !important;text-overflow:clip !important;white-space:normal !important}
+
+/* الموبايل: مفيش عنصر يخرج بره الشاشة */
+@media (max-width:640px){
+  .themetoggle{max-width:calc(100vw - 20px) !important; box-sizing:border-box !important}
+  .themebtn,.themetoggle button{font-size:12px !important; padding:6px 10px !important; max-width:100% !important}
+  .side{box-sizing:border-box !important; max-width:100vw !important; margin-inline:0 !important}
+  .side .searchrow,.side .input-wrap,.side .seg,.side .filterbtn,.side .filters2{max-width:100% !important; box-sizing:border-box !important}
+}
