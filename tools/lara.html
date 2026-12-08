@@ -35,6 +35,9 @@ h1{font-size:clamp(22px,4vw,30px);margin:6px 0 4px;line-height:1.35}
 .totop{position:fixed;inset-inline-start:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(16,24,40,.12);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:50}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 
+.alt{grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) !important;align-items:start !important}
+.alt a{display:flex !important;flex-direction:column !important;justify-content:flex-start !important;min-height:0 !important;padding:12px 14px !important}
+.alt a b{margin:0 0 2px}
 .card .limits{display:block !important;-webkit-line-clamp:unset !important;max-height:none !important;font-size:16px !important;line-height:1.75 !important;background:none !important;padding:0 !important;color:var(--ink) !important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lara Translate", "alternateName": "لارا ترانسليت", "applicationCategory": "WebApplication", "operatingSystem": "Web", "url": "https://app.laratranslate.com/pricing", "description": "محرك ترجمة بيدعم النصوص والمستندات والصور والصوت، وبيحافظ على التنسيق والجداول.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -74,7 +77,7 @@ h1{font-size:clamp(22px,4vw,30px);margin:6px 0 4px;line-height:1.35}
 <!--/ENC-->
 <a class="btn" href="https://app.laratranslate.com/pricing" target="_blank" rel="noopener nofollow">افتح لارا ترانسليت ↗</a>
   <p class="report-line"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfvL_XuZtvnjyM_S3mf0h6b6ciB8rOfvrjmBDP9HycFe6HLCQ/viewform" target="_blank" rel="noopener">بلّغ عن مشكلة في هذه الأداة</a></p>
-  <div class="card" style="margin-top:16px"><h2>بدائل مجانية في نفس المجال</h2><div class="alt"><a href="deepl.html"><b>ديب إل</b><span>DeepL · ترجمة دقيقة للغات الأوروبية، مع DeepL Write.</span></a><a href="gtranslate.html"><b>ترجمة جوجل</b><span>Google Translate · ترجمة فورية لأكثر من 100 لغة: نص وصور وصوت.</span></a><a href="mstranslator.html"><b>مايكروسوفت ترانسليتور</b><span>Microsoft Translator · ترجمة نص ومحادثة وصوت من مايكروسوفت.</span></a></div></div>
+  <div class="card" style="margin-top:16px"><h2>بدائل مجانية في نفس المجال</h2><div class="alt"><a href="deepl.html"><b>ديب إل</b><span>DeepL · ترجمة دقيقة للغات الأوروبية</span></a><a href="gtranslate.html"><b>ترجمة جوجل</b><span>Google Translate · ترجمة فورية لأكثر من 100 لغة: نص وصور وصوت.</span></a><a href="mstranslator.html"><b>مايكروسوفت ترانسليتور</b><span>Microsoft Translator · ترجمة نص ومحادثة وصوت من مايكروسوفت.</span></a></div></div>
 </main>
 <script>(function(){var s=document.getElementById('salawat');if(!s)return;document.getElementById('salawat-close').onclick=function(){s.classList.add('hide')};setTimeout(function(){s.classList.add('hide')},12000);})();</script>
 <button type="button" class="totop" id="totop" aria-label="رجوع لأعلى">↑</button>
