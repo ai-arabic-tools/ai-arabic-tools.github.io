@@ -195,25 +195,17 @@ document.documentElement.classList.add('js');
   var box = null, last = 0, i = Math.floor(Math.random() * ADH.length);
   function busy() {
     if (document.querySelector('.studio, .grid-cards, #gridpane')) return true;
-    // ميقفش فوق عناصر بيتفاعل معاها المستخدم: عمود البحث والفلاتر
-    var side = document.getElementById('searchbar') || document.querySelector('.side');
-    if (side) {
-      var sr = side.getBoundingClientRect();
-      if (sr.bottom > 0 && sr.top < (window.innerHeight || 800)) return true;
-    }
-    var fn = document.querySelector('.fnav');
-    if (fn) {
-      var fr = fn.getBoundingClientRect();
-      if (fr.bottom > 0 && fr.top < (window.innerHeight || 800)) return true;
-    }
+    // الكارت بقى داخل تدفّق الصفحة (مش عائم)، فمش محتاج يختبي عند عمود البحث أو الفوتر
     var f = document.querySelectorAll('input[type=file]');
     for (var k = 0; k < f.length; k++) { if (f[k].files && f[k].files.length) return true; }
     if (document.querySelector('[data-tool-busy="1"]')) return true;
     return false;
   }
+
   function hide() {
     if (!box) return;
     var b = box; box = null; b.classList.remove('in');
+    b.style.maxHeight = '0px'; b.style.marginBottom = '0px'; b.style.paddingTop = '0px'; b.style.paddingBottom = '0px';
     setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 220);
   }
   function close() {
@@ -234,7 +226,12 @@ document.documentElement.classList.add('js');
     box.querySelector('.adhkar-t').textContent = d[0];
     box.querySelector('.adhkar-s').textContent = d[1];
     box.querySelector('.adhkar-x').addEventListener('click', close);
-    document.body.appendChild(box);
+    var host = document.querySelector('main') || document.querySelector('.wrap');
+    box.className = 'adhkar adhkar-inline';
+    if (host) {
+      var anchor = host.querySelector('.results, #grid, .card, article, .caps, .recs');
+      if (anchor) host.insertBefore(box, anchor); else host.insertBefore(box, host.firstChild);
+    } else { document.body.appendChild(box); }
     var shown = box;
     requestAnimationFrame(function () { if (shown) shown.classList.add('in'); });
     setTimeout(function () { if (box === shown) hide(); }, 7200);

@@ -2032,3 +2032,11 @@ footer.sitefoot p{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 .jbrand .brandmark{width:34px;height:34px}
 html[data-theme="light"] .brandmark,html[data-theme="paper"] .brandmark,html[data-theme="mint"] .brandmark{box-shadow:0 0 0 1px rgba(0,0,0,.10)}
 @media (max-width:600px){.brandmark{width:30px;height:30px}}
+
+/* ===== كارت الأذكار: داخل تدفّق الصفحة، مش عائم فوق أي عنصر ===== */
+.adhkar.adhkar-inline{position:static;inset:auto;max-width:none;width:auto;margin:0 0 16px;
+  overflow:hidden;transition:opacity .22s ease,max-height .3s ease,margin .3s ease,padding .3s ease;
+  max-height:220px;transform:none;opacity:1}
+.adhkar.adhkar-inline .adhkar-x{top:6px;inset-inline-end:8px}
+@media (max-width:600px){.adhkar.adhkar-inline{margin:0 0 12px;max-width:100%;pointer-events:auto;padding:11px 15px 11px 54px}
+  .adhkar.adhkar-inline .adhkar-x{pointer-events:auto}}
