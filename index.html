@@ -658,8 +658,12 @@ Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json
   function renderExtras(){
     const toks = QT;
     if (!state.q || !EXTRA.length || (!RANK && !toks.length)){ extras.hidden = true; extras.innerHTML = ''; return; }
+    const cardUrls = new Set(cards.map(c => 'tools/' + c.dataset.id + '.html'));
+    const byUrl = new Map(EXTRA.map(x => [x.url, x]));
     const hits = (RANK
-        ? EXTRA.filter(x => RANK.urls.has(x.url)).map(x => ({x: x, s: -RANK.urls.get(x.url)})).sort((a, b) => a.s - b.s)
+        ? RANK.res.filter(r => !cardUrls.has(r.url))
+            .map(r => ({x: byUrl.get(r.url) || {url: r.url, title: r.title, desc: r.desc || '', kind: r.kind || ''}, s: RANK.urls.get(r.url)}))
+            .sort((a, b) => a.s - b.s)
         : EXTRA.map(x => ({x: x, s: scoreExtra(x, toks, QB)})).filter(o => o.s).sort((a, b) => b.s - a.s))
       .slice(0, 6);
     if (!hits.length){ extras.hidden = true; extras.innerHTML = ''; return; }
@@ -696,7 +700,7 @@ Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json
     const S = window.__SEARCH;
     if (!S || !state.q) return null;
     const res = S.search(state.q, 300);
-    const m = { ids: new Map(), urls: new Map() };
+    const m = { ids: new Map(), urls: new Map(), res: res };
     res.forEach((r, i) => { if (r.id) m.ids.set(r.id, i); m.urls.set(r.url, i); });
     return m;
   }
@@ -735,7 +739,8 @@ Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json
     RANK = rankMap();
     paintFilterBtns();
     const list = cards.filter(matches);
-    countEl.textContent = list.length === total
+    if (state.q && !RANK && !window.__SEARCH){ countEl.textContent = 'بندوّر…'; }
+    else countEl.textContent = list.length === total
       ? total + ' أداة في ' + catTotal + ' مجال'
       : list.length + ' أداة مطابقة من ' + total;
 

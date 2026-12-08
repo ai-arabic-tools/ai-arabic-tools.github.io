@@ -379,7 +379,7 @@ document.documentElement.classList.add('js');
       else if (e.key === 'Escape'){ e.preventDefault(); close(); }
     });
   }
-  var ENGINE = null, ENGP = null, BYU = {};
+  var ENGINE = null, ENGP = null, BYU = {}, EFAILED = false;
   function engine(){
     if (ENGINE) return Promise.resolve(ENGINE);
     if (ENGP) return ENGP;
@@ -391,7 +391,7 @@ document.documentElement.classList.add('js');
       ENGINE = a[2].createSearch({items: IDX}, a[0], a[1], {inPageBonus: 0.25});
       (IDX || []).forEach(function(x){ BYU[x.u] = x; });
       return ENGINE;
-    }).catch(function(){ ENGP = null; return null; });
+    }).catch(function(){ EFAILED = true; ENGP = null; return null; });
     return ENGP;
   }
   function load(cb){
@@ -473,9 +473,24 @@ document.documentElement.classList.add('js');
         '</div>';
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;
-    } else if (!ENGINE){
+    } else if (!ENGINE && !EFAILED){
       engine().then(render);
       list.innerHTML = '<p class="cmdk-empty">بيجهّز البحث…</p>';
+      return;
+    } else if (!ENGINE){
+      var ts0 = terms(q);
+      var out0 = (IDX || []).map(function(x){ return {x: x, sc: score(x, ts0)}; })
+        .filter(function(o){ return o.sc > 0; })
+        .sort(function(a, b){ return b.sc - a.sc; })
+        .slice(0, 14)
+        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g, ic: o.x.ic}; });
+      rows = out0; cur = out0.length ? 0 : -1;
+      if (!out0.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
+      list.innerHTML = out0.map(rowHTML).join('');
+      Array.prototype.forEach.call(list.querySelectorAll('.cmdk-row'), function(a){
+        a.addEventListener('click', function(){ remember(rows[+a.dataset.i]); });
+      });
+      var f0 = list.querySelector('.cmdk-row'); if (f0) f0.classList.add('on');
       return;
     } else {
       var out = ENGINE.search(q, 14).map(function(r){
