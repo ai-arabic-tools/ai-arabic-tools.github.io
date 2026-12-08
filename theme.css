@@ -1296,3 +1296,167 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
     overflow:hidden !important;text-overflow:ellipsis !important;max-width:100% !important}
 }
 @media (max-width:400px){ .hero:has(> .sitenav) > .qlink{font-size:11px !important;padding:4px 8px !important} }
+
+
+:root{
+  /* aliases: الأسماء القديمة اللي كانت في الستايل المضمّن */
+  --card:var(--surface);
+  --ink-2:var(--muted);
+  --brand:var(--accent);
+  --brand-soft:var(--accent-soft);
+  --green:var(--ok);
+  --green-soft:var(--ok-soft);
+  --amber:var(--warn);
+  --amber-soft:var(--warn-soft);
+  --radius:16px;
+}
+/* ===== إضافات: توكنات ناقصة لكل ثيم ===== */
+:root{
+  --ok-soft:rgba(95,217,139,.16);
+  --on-accent:#100e08;
+  --shadow-color:rgba(0,0,0,.5);
+  --overlay-btn:rgba(255,255,255,.16);
+  --card-pad:14px;
+  --card-gap:10px;
+}
+html[data-theme="gold"]{--ok-soft:rgba(95,217,139,.16);--on-accent:#100e08;--shadow-color:rgba(0,0,0,.5);--overlay-btn:rgba(255,255,255,.16)}
+html[data-theme="light"]{--ok-soft:#e7f7f1;--on-accent:#ffffff;--shadow-color:rgba(20,24,32,.12);--overlay-btn:rgba(0,0,0,.08);color-scheme:light}
+
+html[data-theme="dark"]{--ok-soft:rgba(95,217,139,.16);--on-accent:#0b0b0c;--shadow-color:rgba(0,0,0,.55);--overlay-btn:rgba(255,255,255,.16);color-scheme:dark}
+html[data-theme="midnight"]{--ok-soft:rgba(95,217,139,.16);--on-accent:#08131f;--shadow-color:rgba(0,0,0,.55);--overlay-btn:rgba(255,255,255,.16);color-scheme:dark}
+html[data-theme="forest"]{--ok-soft:rgba(95,217,139,.18);--on-accent:#07130d;--shadow-color:rgba(0,0,0,.5);--overlay-btn:rgba(255,255,255,.16);color-scheme:dark}
+html[data-theme="violet"]{--ok-soft:rgba(95,217,139,.16);--on-accent:#120a22;--shadow-color:rgba(0,0,0,.55);--overlay-btn:rgba(255,255,255,.16);color-scheme:dark}
+
+/* ===== تلميع البوكسات والكروت: شكل واحد لكل الموقع ===== */
+.card,.oss-card,.panel,.rec,.step,.idx a,.cc,.pick,.altc,.kstep,.ayah,.qplayer,.card-2,.stat,.side,.chip,.seg,.input-wrap{
+  border-radius:16px !important;
+  border:1px solid var(--line) !important;
+  background:var(--surface) !important;
+  box-shadow:var(--sh-1) !important;
+}
+.card,.panel,.cc,.pick,.altc,.kstep{padding:var(--card-pad) !important}
+.card{margin-bottom:14px !important}
+
+/* الكروت في الشبكة: ارتفاع متساوٍ في نفس الصف من غير قصّ محتوى */
+.grid{align-items:stretch !important; gap:16px !important}
+.grid > .card,.grid .card{
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  display:flex !important; flex-direction:column !important; gap:8px !important;
+  overflow:visible !important;
+}
+.card .desc,.card .limits{
+  display:block !important; -webkit-line-clamp:unset !important; max-height:none !important;
+  overflow:visible !important; text-overflow:clip !important;
+}
+.card .limits{
+  background:var(--surface-2) !important; border:1px solid var(--line) !important;
+  border-radius:12px !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.65 !important;
+}
+.card .meta-row,.card .card-foot{margin-top:auto !important}
+.card .card-foot{border-top:1px solid var(--line) !important; padding-top:8px !important}
+.card:hover,.card:focus-within{transform:translateY(-2px) !important; border-color:var(--line-strong) !important; box-shadow:var(--sh-2) !important}
+
+/* النصوص */
+body{color:var(--ink) !important; background:var(--bg) !important}
+h1,h2,h3,h4{color:var(--ink)}
+.muted,.hint,.verified,.names .en,.card .en,.crumb,.en{color:var(--muted) !important}
+a{color:var(--accent)}
+
+/* الأزرار والعناصر القابلة للمس */
+.go,.seg-btn,.chip,.pill,.btn,.pbtn,.fav,.totop,.themebtn{
+  min-height:44px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  border-radius:12px !important;
+}
+.go,.btn,.pbtn{background:var(--accent) !important; color:var(--on-accent) !important; border:1px solid var(--accent) !important; font-weight:700}
+.go:hover,.btn:hover,.pbtn:hover{filter:brightness(1.06)}
+.chip,.pill,.seg-btn{background:var(--surface-2) !important; color:var(--ink) !important; border:1px solid var(--line) !important}
+.chip.active,.pill.active,.seg-btn.active{background:var(--accent) !important; color:var(--on-accent) !important; border-color:var(--accent) !important}
+.fav{background:transparent !important; border:1px solid var(--line) !important; color:var(--muted) !important; width:44px !important; min-width:44px}
+.fav.on{color:var(--star) !important; border-color:var(--star) !important}
+
+/* الشرائح (badges) */
+.badge,.tag,.kind,.b{font-weight:700; border-radius:999px}
+.badge.free,.tag.free,.b.free{background:var(--ok-soft) !important; color:var(--ok-text) !important}
+.badge.limited,.tag.limited,.b.limited{background:var(--warn-soft) !important; color:var(--warn-text) !important}
+.badge.trial,.tag.trial,.b.trial{background:var(--accent-soft) !important; color:var(--accent-text) !important}
+.kind,.b.soft{background:var(--surface-2) !important; color:var(--muted) !important; border:1px solid var(--line)}
+.kind.eg{background:var(--ok-soft) !important; color:var(--ok-text) !important; border-color:transparent}
+.kind.ar{background:var(--accent-soft) !important; color:var(--accent-text) !important; border-color:transparent}
+
+/* الجداول */
+table{border-collapse:separate !important; border-spacing:0 !important; border:1px solid var(--line) !important; border-radius:14px !important; overflow:hidden}
+th{background:var(--surface-2) !important; color:var(--muted) !important}
+th,td{border-bottom:1px solid var(--line) !important; color:var(--ink)}
+tr:last-child th,tr:last-child td{border-bottom:0 !important}
+
+/* الهيدر والفوتر والشريط العلوي */
+.hero{background:var(--surface) !important; border-bottom:1px solid var(--line) !important; box-shadow:none !important}
+.salawat{background:linear-gradient(90deg,var(--ok),var(--accent)) !important; color:#fff !important}
+footer{background:var(--surface) !important; border-top:1px solid var(--line) !important; color:var(--muted) !important}
+.searchbar{background:var(--bg-2) !important; border-bottom:1px solid var(--line) !important}
+
+/* حقول الإدخال */
+input,select,textarea{background:var(--surface) !important; color:var(--ink) !important; border:1px solid var(--line) !important; border-radius:12px !important}
+input::placeholder,textarea::placeholder{color:var(--muted) !important}
+input:focus,select:focus,textarea:focus{border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--ring) !important; outline:none !important}
+
+/* تباين أدنى للنص الصغير */
+.limits,.meta,.verified,.added{color:var(--muted)}
+@media (max-width:640px){
+  .card,.panel,.cc,.pick,.altc,.kstep{padding:12px !important}
+  .grid{gap:12px !important}
+}
+
+/* أي شارة لونها جاي من ستايل مضمّن: اضبط لون النص حسب الثيم */
+[style*="--ok-soft"]{color:var(--ok-text) !important}
+[style*="--warn-soft"]{color:var(--warn-text) !important}
+[style*="--accent-soft"]{color:var(--accent-text) !important}
+.rbadge,.rbadge.part,.rbadge.full{color:var(--ok-text) !important; background:var(--ok-soft) !important; border:1px solid transparent !important; border-radius:999px !important}
+
+/* ===== ضبط نهائي لتباين الشارات والأزرار في الثيمات الفاتحة ===== */
+:root{--ok-text:var(--ok);--warn-text:var(--warn);--accent-text:var(--accent-ink)}
+html[data-theme="light"]{--ok-text:#0b7a55;--warn-text:#8a4b06;--accent-text:#12408f;--on-accent:#ffffff;--ok-soft:#e7f7f1}
+html[data-theme="forest"]{--ok-text:#1c5a39;--warn-text:#8a4b06;--accent-text:#1c5a39;--on-accent:#ffffff;--ok-soft:#e4f2e8}
+html[data-theme="violet"]{--ok-text:#0b7a55;--warn-text:#8a4b06;--accent-text:#4c1d95;--on-accent:#ffffff;--ok-soft:#e8f7f0}
+html[data-theme="gold"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent-text:var(--accent-ink);--on-accent:#100e08}
+html[data-theme="dark"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent-text:var(--accent-ink);--on-accent:#0b0b0c}
+html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent-text:var(--accent-ink);--on-accent:#08131f}
+
+/* شريط «صلّي على النبي ﷺ»: يتبع الثيم بدل الجرادينت الأخضر/الأزرق المكتوب بيد */
+#salawat,.salawat{
+  background:linear-gradient(90deg,var(--accent),var(--accent-ink)) !important;
+  color:var(--on-accent) !important;
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+#salawat .close,#salawat button,.salawat .close{
+  background:var(--overlay-btn) !important; color:var(--on-accent) !important; border:0 !important;
+}
+
+/* بدائل مجانية في نفس المجال: النص في نص البوكس مش ملزوق تحت */
+.alt a{display:flex !important;flex-direction:column !important;justify-content:center !important;gap:2px !important;padding:12px 14px !important;min-height:0 !important;height:auto !important;text-align:start}
+.alt a > *{margin-top:0 !important;margin-bottom:0 !important}
+.alt a br{display:none}
+
+/* ===== إصلاحات شكل الكارت والنافبار (مراجعة المستخدم) ===== */
+/* ١) صف الهيدر يتحمّل أطول اسم عربي: اللوجو والاسم والبادج على سطر مرن */
+.card-top{flex-wrap:wrap !important;gap:8px !important;align-items:flex-start !important}
+.card-top .logo{flex:0 0 auto !important}
+.card-top .names{flex:1 1 110px !important;min-width:110px !important}
+.card-top .names h3{line-height:1.3 !important;font-size:15px !important;word-break:keep-all !important;overflow-wrap:break-word !important;hyphens:none !important}
+.card-top .names h3 a{display:block}
+.card-top .fav{flex:0 0 auto !important}
+.card-top .badge{flex:0 0 auto !important;align-self:center !important;white-space:nowrap !important}
+
+/* ٢) مساحة الشيبس تختفي لو مفيش شيبس */
+.card .chips:empty{display:none !important;padding:0 !important;margin:0 !important}
+.card > :empty{display:none !important}
+.card .chips:not(:empty){padding:6px 0 2px !important}
+
+/* ٣) النافبار: «المصحف الشريف» في نفس سطر اللينكات */
+.hero > .sitenav{display:inline-flex !important;flex-wrap:wrap !important;justify-content:center !important;vertical-align:middle !important;margin:12px 6px 0 !important}
+.hero > .qlink{display:inline-flex !important;vertical-align:middle !important;margin:12px 6px 0 !important}
+
+/* ٤) من غير قصّ بنقط في نص الكارت */
+.card .desc,.card .limits{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important;max-height:none !important;text-overflow:clip !important;white-space:normal !important}
