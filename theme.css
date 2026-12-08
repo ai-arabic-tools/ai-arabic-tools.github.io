@@ -2009,3 +2009,12 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
   .jdock .jpill{scroll-snap-align:center!important}
   .jdock .jpill:nth-of-type(n+9){display:inline-flex!important}
 }
+
+
+/* ============ فوتر الموقع (روابط الثقة) ============ */
+footer.sitefoot{border-top:1px solid var(--line);margin-top:40px;padding:22px 0}
+footer.sitefoot .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+footer.sitefoot p{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.fnav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.fnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;opacity:.9}
+.fnav a:hover{color:var(--accent);opacity:1}

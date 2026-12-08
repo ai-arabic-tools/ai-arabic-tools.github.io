@@ -201,6 +201,11 @@ document.documentElement.classList.add('js');
       var sr = side.getBoundingClientRect();
       if (sr.bottom > 0 && sr.top < (window.innerHeight || 800)) return true;
     }
+    var fn = document.querySelector('.fnav');
+    if (fn) {
+      var fr = fn.getBoundingClientRect();
+      if (fr.bottom > 0 && fr.top < (window.innerHeight || 800)) return true;
+    }
     var f = document.querySelectorAll('input[type=file]');
     for (var k = 0; k < f.length; k++) { if (f[k].files && f[k].files.length) return true; }
     if (document.querySelector('[data-tool-busy="1"]')) return true;
