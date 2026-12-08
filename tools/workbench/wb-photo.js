@@ -919,7 +919,7 @@
       var l = selLayer(); if (!l || l.type !== 'text') return;
       pushHistory();
       l.text.font = this.value;
-      document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
+      fontReady(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
         measureText(l); render(); renderLayers();
       });
     });
@@ -947,7 +947,7 @@
       pushHistory();
       l.text.weight = b.getAttribute('data-w');
       segOn('wbTextWeight', 'data-w', l.text.weight);
-      document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
+      fontReady(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
         measureText(l); render(); renderLayers();
       });
     });
@@ -1018,11 +1018,16 @@
   window.addEventListener('resize', function () { if (S.w) fit(); });
 
   /* ---------------- التشغيل ---------------- */
-  document.fonts.ready.then(function () {
-    if (S.layers.length) { render(); }
-  });
+  function fontReady(spec) {
+    var t = new Promise(function (res) { setTimeout(res, 800); });
+    var f = (document.fonts && document.fonts.load) ? document.fonts.load(spec) : Promise.resolve();
+    return Promise.race([f, t]);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (S.layers.length) render(); });
+  }
   renderLayers();
   syncControls();
   S.ready = true;
-  try { window.__wb = S; } catch (e) {}
+  try { window.__wb = S; window.__wbReady = true; } catch (e) {}
 })();

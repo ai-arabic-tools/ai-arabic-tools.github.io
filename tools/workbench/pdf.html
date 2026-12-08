@@ -9,11 +9,9 @@
 <meta property="og:title" content="محرر PDF — دمج وترتيب وتوقيع وحجب">
 <meta property="og:description" content="دمج، فصل، ترتيب بالسحب، توقيع بالإيد، حجب محتوى، وأرقام صفحات — كله في المتصفح.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="../../theme.css?v=57">
-<link rel="stylesheet" href="workbench.css?v=1">
+<link rel="stylesheet" href="workbench.css?v=2">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 </head>
@@ -27,6 +25,10 @@
     <a href="pdf.html" aria-current="page">محرر PDF</a>
     <a href="../">فهرس الأدوات</a>
   </nav>
+  <div class="wb-loaderr" id="wbBootErr" hidden>
+    <b>الصفحة واقفة في التحميل.</b>
+    <span>ملفات المكتبات اللي جوه الموقع (<code dir="ltr">tools/workbench/vendor/</code>) مش بتحمّل. حدّث الصفحة، ولو المشكلة كمّلت قولنا.</span>
+  </div>
 
   <header class="wb-head">
     <span class="wb-kicker"><span class="wb-kick-dot"></span>ورشة المتصفح</span>
@@ -44,6 +46,7 @@
     <button type="button" class="wb-btn wb-btn-icon" id="wbUndo" title="تراجع" aria-label="تراجع" disabled>↶</button>
     <button type="button" class="wb-btn wb-btn-icon" id="wbRedo" title="إعادة" aria-label="إعادة" disabled>↷</button>
     <span class="wb-spacer"></span>
+    <span class="wb-status" id="wbStatus" hidden></span>
     <span class="wb-filetag" id="wbFileTag" hidden><b id="wbFileName"></b><span id="wbFilePages"></span></span>
     <button type="button" class="wb-btn" id="wbExportTop" disabled>تصدير</button>
   </div>
@@ -228,10 +231,11 @@
     </nav>
   </footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script>setTimeout(function(){if(!window.__wbReady){var e=document.getElementById("wbBootErr");if(e)e.hidden=false;}},9000);</script>
 <script src="../../theme.js?v=52" defer></script>
-<script src="wb-pdf.js?v=1"></script>
+<script src="wb-pdf.js?v=2"></script>
 </body>
 </html>
