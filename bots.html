@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوتات تيليجرام — ٢٤ بوت متحقق منهم</title>
+<meta name="description" content="بوتات تيليجرام مفيدة مقسومة بتسع أقسام: ذكاء اصطناعي، بحث وتلخيص، ترجمة، ملفات، صوت، إنتاجية، دين، تحميل وصور. كل بوت متحقق منه إنه شغال.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/bots.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=57">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+.bwrap{max-width:1160px;margin:0 auto;padding:0 18px 40px}
+.bhead{padding:26px 0 6px}
+.bhead h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,34px)}
+.bhead p{margin:0;color:var(--muted,#9c98ad);font-size:14px;line-height:1.8}
+.bfilters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.bchip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;
+  padding:8px 13px;border-radius:999px;font:600 13px Cairo,system-ui,sans-serif;display:inline-flex;gap:7px;align-items:center}
+.bchip i{font-style:normal;font-size:11px;opacity:.6}
+.bchip.on{background:#c6f24e;color:#141029;border-color:transparent}
+.bcount{font-size:12.5px;color:var(--muted,#9c98ad);margin:10px 0 14px}
+.bgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.bcard{background:var(--surface,#151517);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 16px 14px;
+  display:flex;flex-direction:column;gap:10px}
+.bcard h2{margin:0;font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bcard .en{font-size:11.5px;color:var(--muted,#9c98ad);font-weight:500}
+.bbot{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(198,242,78,.16);color:#d8f78c}
+.bcard p{margin:0;font-size:13.5px;line-height:1.85;color:rgba(242,238,255,.86)}
+.btasks{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:rgba(242,238,255,.72)}
+.blim{font-size:12px;line-height:1.8;color:rgba(242,238,255,.62);border-top:1px solid rgba(255,255,255,.07);padding-top:9px}
+.bopen{margin-top:auto;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;text-decoration:none;
+  background:#c6f24e;color:#141029;font-weight:700;font-size:13px;padding:9px 15px;border-radius:11px}
+.bopen:hover{filter:brightness(1.05)}
+.bfree{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.bcard .bfree{align-self:flex-start;justify-self:start}
+.bfree.lim{background:rgba(255,196,0,.12);color:#ffd77a;border-color:rgba(255,196,0,.28)}
+.bfree.ok{background:rgba(198,242,78,.12);color:#d8f78c;border-color:rgba(198,242,78,.3)}
+.blang{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  color:rgba(242,238,255,.75);background:rgba(255,255,255,.06)}
+.blang.ar{background:rgba(120,160,255,.15);color:#bccdff;border-color:rgba(120,160,255,.32)}
+.blang.en{background:rgba(255,255,255,.06);color:rgba(242,238,255,.7)}
+</style>
+</head>
+<body>
+<main class="bwrap">
+  <nav class="top">
+    <a class="brandlink" href="index.html" aria-label="الرئيسية"><img class="brandmark" src="logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="index.html">كل الأدوات</a>
+    <a href="studio/index.html">أدوات المتصفح</a>
+    <a href="compare.html">مقارنات</a>
+    <a href="recipes.html">وصفات</a>
+    <a href="tasks.html">مهام</a>
+    <a href="bots.html" class="on" aria-current="page">بوتات تيليجرام</a>
+    <a href="about.html">من نحن</a>
+  </nav>
+
+  <header class="bhead">
+    <h1>بوتات تيليجرام</h1>
+    <p>بوتات شغالة على تيليجرام، متحقق منها واحد واحد، ومقسومة بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.</p>
+  </header>
+
+  <div class="bfilters" id="filters" role="tablist" aria-label="أقسام البوتات"></div>
+  <p class="bcount" id="count"></p>
+  <div class="bgrid" id="grid"></div>
+
+  <footer class="sitefoot" style="margin-top:34px">
+    <div class="fnav">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+      <a href="contact.html">اتصل بنا</a>
+    </div>
+  </footer>
+</main>
+<script src="theme.js?v=53" defer></script>
+<script>
+(function(){
+  var ALL = null, state = 'all';
+  var grid = document.getElementById('grid'), filters = document.getElementById('filters'), count = document.getElementById('count');
+  function esc(s){ return String(s == null ? '' : s).replace(/</g, '&lt;'); }
+  function render(){
+    if (!ALL) return;
+    var list = state === 'all' ? ALL.bots : ALL.bots.filter(function(b){ return b.group === state; });
+    count.textContent = list.length + ' بوت' + (state === 'all' ? '' : ' في «' + state + '»');
+    grid.innerHTML = list.map(function(b){
+      var id = b.id;
+      return '<article class="bcard" id="' + esc(id) + '">' +
+        '<h2>' + esc(b.name) + '<span class="bbot">بوت</span>' + '<span class="blang ' + (b.lang === 'ar' ? 'ar' : 'en') + '">' + (b.lang === 'ar' ? 'عربي' : 'إنجليزي') + '</span>' + '<span class="en">' + esc(b.name_en) + '</span></h2>' +
+        '<span class="bfree ' + (b.free_label === 'مجاني' ? 'ok' : 'lim') + '">' + esc(b.free_label) + '</span>' +
+        '<p>' + esc(b.desc) + '</p>' +
+        (b.tasks && b.tasks.length ? '<ul class="btasks">' + b.tasks.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        '<p class="blim">' + esc(b.limits) + '</p>' +
+        '<a class="bopen" href="' + esc(b.tme) + '" target="_blank" rel="noopener nofollow">افتح في تيليجرام ↗</a>' +
+        '</article>';
+    }).join('');
+  }
+  function buildFilters(){
+    var counts = {};
+    ALL.bots.forEach(function(b){ counts[b.group] = (counts[b.group] || 0) + 1; });
+    var html = '<button class="bchip on" data-g="all">الكل <i>' + ALL.bots.length + '</i></button>';
+    ALL.groups.forEach(function(g){
+      html += '<button class="bchip" data-g="' + esc(g) + '">' + esc(g) + ' <i>' + counts[g] + '</i></button>';
+    });
+    filters.innerHTML = html;
+    filters.addEventListener('click', function(e){
+      var b = e.target.closest('.bchip'); if (!b) return;
+      state = b.dataset.g;
+      Array.prototype.forEach.call(filters.querySelectorAll('.bchip'), function(x){ x.classList.toggle('on', x === b); });
+      render();
+    });
+  }
+  fetch('data/telegram-bots.json').then(function(r){ return r.json(); }).then(function(j){
+    ALL = j; buildFilters(); render();
+    if (location.hash) {
+      var el = document.getElementById(location.hash.slice(1));
+      if (el) el.scrollIntoView({block: 'center'});
+    }
+  }).catch(function(){ count.textContent = 'مش قادر أحمّل قايمة البوتات دلوقتي.'; });
+})();
+</script>
+</body>
+</html>

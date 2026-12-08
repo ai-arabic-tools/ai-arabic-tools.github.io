@@ -137,6 +137,7 @@ function page(t) {
     <a href="${rel}index.html">كل الأدوات</a>
     <a href="index.html">مكتبة الأدوات</a>
     <a href="${rel}tools/">فهرس الأدوات</a>
+    <a href="${rel}bots.html">بوتات تيليجرام</a>
   </nav>
   <h1>${esc(t.name)}</h1>
   <p class="studio-sub">${esc(t.desc)}</p>
