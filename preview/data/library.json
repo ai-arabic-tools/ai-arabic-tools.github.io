@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-08",
- "total": 131,
+ "total": 185,
  "categories": [
   {
    "slug": "developer",
@@ -10,17 +10,17 @@
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 31
+   "n": 55
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 14
+   "n": 19
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 21
+   "n": 46
   }
  ],
  "tools": [
@@ -935,6 +935,34 @@
    "cats": "developer"
   },
   {
+   "slug": "bold-text-generator",
+   "name_ar": "نص عريض يونيكود",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الحروف لأشكال عريضة بتظهر عريضة في أي مكان.",
+   "kw": "عريض bold يونيكود",
+   "page": "tools/library/bold-text-generator.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص عريض يونيكود",
+   "url": "tools/library/bold-text-generator.html",
+   "cats": "text"
+  },
+  {
+   "slug": "bubble-text",
+   "name_ar": "نص دواير ومربعات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الحروف والأرقام لدواير أو مربعات مزخرفة.",
+   "kw": "دواير bubble مزخرف",
+   "page": "tools/library/bubble-text.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص دواير ومربعات",
+   "url": "tools/library/bubble-text.html",
+   "cats": "text"
+  },
+  {
    "slug": "camel-case",
    "name_ar": "camelCase",
    "cat": "text",
@@ -977,6 +1005,20 @@
    "cats": "text"
   },
   {
+   "slug": "cursive-text-generator",
+   "name_ar": "نص سكريبت",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الحروف لشكل سكريبت (خط متصل) للبوستات.",
+   "kw": "سكريبت cursive زخرفة",
+   "page": "tools/library/cursive-text-generator.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص سكريبت",
+   "url": "tools/library/cursive-text-generator.html",
+   "cats": "text"
+  },
+  {
    "slug": "dot-case",
    "name_ar": "dot.case",
    "cat": "text",
@@ -988,6 +1030,20 @@
    "tests": 1,
    "name": "dot.case",
    "url": "tools/library/dot-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "duplicate-word-finder",
+   "name_ar": "كلمات مكررة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يلاقي الكلمات المتكررة ورا بعض زي «the the» والكلمات المستخدمة كتير.",
+   "kw": "تكرار كلمات تدقيق",
+   "page": "tools/library/duplicate-word-finder.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "كلمات مكررة",
+   "url": "tools/library/duplicate-word-finder.html",
    "cats": "text"
   },
   {
@@ -1047,6 +1103,20 @@
    "cats": "text"
   },
   {
+   "slug": "extract-phone-numbers",
+   "name_ar": "استخراج أرقام التليفون",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يلاقي أرقام الموبايل المحلية والدولية في النص.",
+   "kw": "موبايل تليفون ارقام استخراج",
+   "page": "tools/library/extract-phone-numbers.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "استخراج أرقام التليفون",
+   "url": "tools/library/extract-phone-numbers.html",
+   "cats": "text"
+  },
+  {
    "slug": "extract-urls",
    "name_ar": "استخراج الروابط",
    "cat": "text",
@@ -1061,6 +1131,34 @@
    "cats": "text"
   },
   {
+   "slug": "fancy-text-generator",
+   "name_ar": "نص مزخرف",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل النص لأشكال يونيكود جاهزة للنسخ في البايو والبوستات.",
+   "kw": "زخرفة نص fancy بايو",
+   "page": "tools/library/fancy-text-generator.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص مزخرف",
+   "url": "tools/library/fancy-text-generator.html",
+   "cats": "text"
+  },
+  {
+   "slug": "fancy-to-plain-text",
+   "name_ar": "نص مزخرف ← عادي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يرجّع الحروف المزخرفة (يونيكود) لحروف عادية.",
+   "kw": "ازالة زخرفة نص عادي",
+   "page": "tools/library/fancy-to-plain-text.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص مزخرف ← عادي",
+   "url": "tools/library/fancy-to-plain-text.html",
+   "cats": "text"
+  },
+  {
    "slug": "find-replace",
    "name_ar": "بحث واستبدال",
    "cat": "text",
@@ -1072,6 +1170,34 @@
    "tests": 1,
    "name": "بحث واستبدال",
    "url": "tools/library/find-replace.html",
+   "cats": "text"
+  },
+  {
+   "slug": "html-to-markdown",
+   "name_ar": "HTML ← Markdown",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل HTML بسيط لـMarkdown (عناوين، روابط، قوايم، كود).",
+   "kw": "html markdown تحويل",
+   "page": "tools/library/html-to-markdown.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "HTML ← Markdown",
+   "url": "tools/library/html-to-markdown.html",
+   "cats": "text"
+  },
+  {
+   "slug": "italic-text-generator",
+   "name_ar": "نص مايل يونيكود",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الحروف لشكل مايل (italic) يونيكود.",
+   "kw": "مايل italic يونيكود",
+   "page": "tools/library/italic-text-generator.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص مايل يونيكود",
+   "url": "tools/library/italic-text-generator.html",
    "cats": "text"
   },
   {
@@ -1117,6 +1243,20 @@
    "cats": "text"
   },
   {
+   "slug": "lorem-ipsum",
+   "name_ar": "نص عشوائي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يولّد فقرات أو جمل أو كلمات نائبة (عربي أو لاتيني).",
+   "kw": "lorem نص نائب تجريبي",
+   "page": "tools/library/lorem-ipsum.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص عشوائي",
+   "url": "tools/library/lorem-ipsum.html",
+   "cats": "text"
+  },
+  {
    "slug": "lowercase",
    "name_ar": "حروف صغيرة",
    "cat": "text",
@@ -1128,6 +1268,76 @@
    "tests": 1,
    "name": "حروف صغيرة",
    "url": "tools/library/lowercase.html",
+   "cats": "text"
+  },
+  {
+   "slug": "markdown-link-extractor",
+   "name_ar": "روابط Markdown",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يسحب كل الروابط والصور من ملف Markdown.",
+   "kw": "markdown روابط صور استخراج",
+   "page": "tools/library/markdown-link-extractor.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "روابط Markdown",
+   "url": "tools/library/markdown-link-extractor.html",
+   "cats": "text"
+  },
+  {
+   "slug": "markdown-preview",
+   "name_ar": "معاينة Markdown",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يعرض Markdown بشكل منسّق زي ما هيظهر في الصفحة.",
+   "kw": "markdown معاينة عرض",
+   "page": "tools/library/markdown-preview.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "معاينة Markdown",
+   "url": "tools/library/markdown-preview.html",
+   "cats": "text"
+  },
+  {
+   "slug": "markdown-to-html",
+   "name_ar": "Markdown ← HTML",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل Markdown لعناصر HTML نضيفة (عناوين، قوايم، كود، اقتباس).",
+   "kw": "markdown html تحويل",
+   "page": "tools/library/markdown-to-html.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "Markdown ← HTML",
+   "url": "tools/library/markdown-to-html.html",
+   "cats": "text"
+  },
+  {
+   "slug": "markdown-toc",
+   "name_ar": "فهرس Markdown",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع فهرس روابط من عناوين Markdown بترقيم متداخل.",
+   "kw": "markdown فهرس toc عناوين",
+   "page": "tools/library/markdown-toc.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "فهرس Markdown",
+   "url": "tools/library/markdown-toc.html",
+   "cats": "text"
+  },
+  {
+   "slug": "paragraph-counter",
+   "name_ar": "عداد الفقرات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "عدد الفقرات ومتوسط الكلمات في كل فقرة.",
+   "kw": "فقرات عدد باراجراف",
+   "page": "tools/library/paragraph-counter.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "عداد الفقرات",
+   "url": "tools/library/paragraph-counter.html",
    "cats": "text"
   },
   {
@@ -1215,6 +1425,20 @@
    "cats": "text"
   },
   {
+   "slug": "repeated-phrase-finder",
+   "name_ar": "عبارات مكررة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يلاقي أي عبارة من كلمتين أو تلاتة اتكررت في النص.",
+   "kw": "عبارات مكررة تكرار جمل",
+   "page": "tools/library/repeated-phrase-finder.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "عبارات مكررة",
+   "url": "tools/library/repeated-phrase-finder.html",
+   "cats": "text"
+  },
+  {
    "slug": "reverse-lines",
    "name_ar": "عكس ترتيب الأسطر",
    "cat": "text",
@@ -1243,6 +1467,34 @@
    "cats": "text"
   },
   {
+   "slug": "sentence-counter",
+   "name_ar": "عداد الجمل",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "عدد الجمل ومتوسط طولها ومؤشر سهولة القراءة.",
+   "kw": "جمل عدد متوسط طول",
+   "page": "tools/library/sentence-counter.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "عداد الجمل",
+   "url": "tools/library/sentence-counter.html",
+   "cats": "text"
+  },
+  {
+   "slug": "shuffle-lines",
+   "name_ar": "خلط الأسطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يخلط ترتيب الأسطر عشوائيًا (فيشر-ييتس).",
+   "kw": "خلط عشوائي أسطر shuffle",
+   "page": "tools/library/shuffle-lines.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "خلط الأسطر",
+   "url": "tools/library/shuffle-lines.html",
+   "cats": "text"
+  },
+  {
    "slug": "slug-generator",
    "name_ar": "مولّد Slug",
    "cat": "text",
@@ -1254,6 +1506,34 @@
    "tests": 1,
    "name": "مولّد Slug",
    "url": "tools/library/slug-generator.html",
+   "cats": "text"
+  },
+  {
+   "slug": "small-caps-text",
+   "name_ar": "حروف كابيتال صغيرة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الحروف لأشكال كابيتال صغيرة (sᴍᴀʟʟ ᴄᴀᴘs).",
+   "kw": "كابيتال صغيرة small caps",
+   "page": "tools/library/small-caps-text.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "حروف كابيتال صغيرة",
+   "url": "tools/library/small-caps-text.html",
+   "cats": "text"
+  },
+  {
+   "slug": "smart-quotes",
+   "name_ar": "علامات تنصيص ذكية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل علامات التنصيص المنحنية والشرطات الطويلة لعلامات عادية.",
+   "kw": "علامات تنصيص تحويل quotes",
+   "page": "tools/library/smart-quotes.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "علامات تنصيص ذكية",
+   "url": "tools/library/smart-quotes.html",
    "cats": "text"
   },
   {
@@ -1285,6 +1565,20 @@
    "cats": "text"
   },
   {
+   "slug": "strikethrough-text",
+   "name_ar": "نص مشطوب",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يضيف شرطة فوق كل حرف بعلامات يونيكود.",
+   "kw": "مشطوب strikethrough شطب",
+   "page": "tools/library/strikethrough-text.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص مشطوب",
+   "url": "tools/library/strikethrough-text.html",
+   "cats": "text"
+  },
+  {
    "slug": "strip-html-tags",
    "name_ar": "شيل وسوم HTML",
    "cat": "text",
@@ -1310,6 +1604,20 @@
    "tests": 1,
    "name": "تنظيف نص عربي",
    "url": "tools/library/text-cleaner.html",
+   "cats": "text"
+  },
+  {
+   "slug": "text-diff",
+   "name_ar": "مقارنة نصين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقارن نصين ويوضّح السطور اللي اتغيرت.",
+   "kw": "مقارنة نص اختلاف diff",
+   "page": "tools/library/text-diff.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "مقارنة نصين",
+   "url": "tools/library/text-diff.html",
    "cats": "text"
   },
   {
@@ -1355,6 +1663,34 @@
    "cats": "text"
   },
   {
+   "slug": "upside-down-text",
+   "name_ar": "نص مقلوب",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقلب النص رأسًا على عقب بحروف يونيكود مقلوبة.",
+   "kw": "مقلوب upside down",
+   "page": "tools/library/upside-down-text.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "نص مقلوب",
+   "url": "tools/library/upside-down-text.html",
+   "cats": "text"
+  },
+  {
+   "slug": "whitespace-visualizer",
+   "name_ar": "كشف المسافات الخفية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يوضّح التابات والمسافات غير القابلة للكسر والحروف الخفية.",
+   "kw": "مسافات خفية تاب nbsp",
+   "page": "tools/library/whitespace-visualizer.html",
+   "engine": "engines/text2.js",
+   "tests": 1,
+   "name": "كشف المسافات الخفية",
+   "url": "tools/library/whitespace-visualizer.html",
+   "cats": "text"
+  },
+  {
    "slug": "word-counter",
    "name_ar": "عداد الكلمات",
    "cat": "text",
@@ -1367,6 +1703,20 @@
    "name": "عداد الكلمات",
    "url": "tools/library/word-counter.html",
    "cats": "text"
+  },
+  {
+   "slug": "csv-analyzer",
+   "name_ar": "تحليل CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "نوع كل عمود وإحصاءاته وأكتر القيم تكرارًا.",
+   "kw": "csv تحليل احصاء اعمدة",
+   "page": "tools/library/csv-analyzer.html",
+   "engine": "engines/data2.js",
+   "tests": 1,
+   "name": "تحليل CSV",
+   "url": "tools/library/csv-analyzer.html",
+   "cats": "data"
   },
   {
    "slug": "csv-delimiter-converter",
@@ -1481,6 +1831,34 @@
    "cats": "data"
   },
   {
+   "slug": "csv-validator",
+   "name_ar": "التحقق من CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يلاقي الصفوف اللي عدد أعمدتها مختلف والعناوين المكررة والاقتباسات الغلط.",
+   "kw": "csv تحقق صفوف اعمدة",
+   "page": "tools/library/csv-validator.html",
+   "engine": "engines/data2.js",
+   "tests": 1,
+   "name": "التحقق من CSV",
+   "url": "tools/library/csv-validator.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-diff",
+   "name_ar": "مقارنة JSON",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يقارن مستندين JSON ويوضّح المفاتيح اللي اتغيرت أو اتضافت أو اتشالت.",
+   "kw": "json مقارنة اختلاف diff",
+   "page": "tools/library/json-diff.html",
+   "engine": "engines/data2.js",
+   "tests": 1,
+   "name": "مقارنة JSON",
+   "url": "tools/library/json-diff.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-formatter",
    "name_ar": "تنسيق JSON",
    "cat": "data",
@@ -1492,6 +1870,20 @@
    "tests": 1,
    "name": "تنسيق JSON",
    "url": "tools/library/json-formatter.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-schema",
+   "name_ar": "مولّد JSON Schema",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يستنتج JSON Schema من عيّنة بيانات.",
+   "kw": "json schema مولّد تحقق",
+   "page": "tools/library/json-schema.html",
+   "engine": "engines/data2.js",
+   "tests": 1,
+   "name": "مولّد JSON Schema",
+   "url": "tools/library/json-schema.html",
    "cats": "data"
   },
   {
@@ -1520,6 +1912,20 @@
    "tests": 1,
    "name": "التحقق من JSON",
    "url": "tools/library/json-validator.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-viewer",
+   "name_ar": "عارض JSON شجري",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يعرض JSON كشجرة قابلة للفتح والقفل مع الأنواع والأحجام.",
+   "kw": "json شجرة عارض viewer",
+   "page": "tools/library/json-viewer.html",
+   "engine": "engines/data2.js",
+   "tests": 1,
+   "name": "عارض JSON شجري",
+   "url": "tools/library/json-viewer.html",
    "cats": "data"
   },
   {
@@ -1621,6 +2027,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "bmi-calculator",
+   "name_ar": "حاسبة كتلة الجسم",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "مؤشر كتلة الجسم والمدى الصحي لوزنك.",
+   "kw": "bmi وزن طول كتلة",
+   "page": "tools/library/bmi-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "حاسبة كتلة الجسم",
+   "url": "tools/library/bmi-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "cagr-calculator",
    "name_ar": "معدل النمو السنوي",
    "cat": "utilities",
@@ -1649,6 +2069,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "dice-roller",
+   "name_ar": "رمي النرد والعملة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "ارمِ أي نرد من d4 لـd100 أو اقلب عملة.",
+   "kw": "نرد زهر عملة عشوائي",
+   "page": "tools/library/dice-roller.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "رمي النرد والعملة",
+   "url": "tools/library/dice-roller.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "discount-calculator",
    "name_ar": "حاسبة الخصم",
    "cat": "utilities",
@@ -1660,6 +2094,48 @@
    "tests": 1,
    "name": "حاسبة الخصم",
    "url": "tools/library/discount-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "dpi-calculator",
+   "name_ar": "DPI ومقاس الطباعة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل البكسل لبوصات وسنتيمترات حسب الـDPI.",
+   "kw": "dpi طباعة بكسل بوصة",
+   "page": "tools/library/dpi-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "DPI ومقاس الطباعة",
+   "url": "tools/library/dpi-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "duration-calculator",
+   "name_ar": "جمع المدد",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يجمع مدد زي 1h 30m + 2:20:00 ويحوّلها لثواني وISO 8601.",
+   "kw": "مدة جمع ساعات",
+   "page": "tools/library/duration-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "جمع المدد",
+   "url": "tools/library/duration-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "exponent-calculator",
+   "name_ar": "الأسس والجذور",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "الأس والقيمة المطلقة والجذر النوني لأي رقم.",
+   "kw": "اس جذر قوة exponent",
+   "page": "tools/library/exponent-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "الأسس والجذور",
+   "url": "tools/library/exponent-calculator.html",
    "cats": "utilities"
   },
   {
@@ -1691,6 +2167,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "fuel-cost-calculator",
+   "name_ar": "تكلفة البنزين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "تكلفة وقود الرحلة من المسافة والاستهلاك والسعر.",
+   "kw": "بنزين وقود رحلة تكلفة",
+   "page": "tools/library/fuel-cost-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "تكلفة البنزين",
+   "url": "tools/library/fuel-cost-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "gcd-lcm",
    "name_ar": "القاسم والمضاعف المشترك",
    "cat": "utilities",
@@ -1702,6 +2192,20 @@
    "tests": 1,
    "name": "القاسم والمضاعف المشترك",
    "url": "tools/library/gcd-lcm.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "iso-8601-formatter",
+   "name_ar": "تنسيق ISO 8601",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل تاريخ لأشهر الصيغ: ISO وRFC وUnix والمحلي.",
+   "kw": "iso 8601 تاريخ صيغة rfc",
+   "page": "tools/library/iso-8601-formatter.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "تنسيق ISO 8601",
+   "url": "tools/library/iso-8601-formatter.html",
    "cats": "utilities"
   },
   {
@@ -1719,6 +2223,34 @@
    "cats": "utilities"
   },
   {
+   "slug": "logarithm-calculator",
+   "name_ar": "اللوغاريتمات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "لوغاريتم بأي أساس وln وlog₂.",
+   "kw": "لوغاريتم log ln",
+   "page": "tools/library/logarithm-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "اللوغاريتمات",
+   "url": "tools/library/logarithm-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "modulo-calculator",
+   "name_ar": "حاسبة باقي القسمة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "باقي القسمة (mod) مقابل الباقي الحسابي وخارج القسمة.",
+   "kw": "باقي قسمة modulo mod",
+   "page": "tools/library/modulo-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "حاسبة باقي القسمة",
+   "url": "tools/library/modulo-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "number-base-converter",
    "name_ar": "محوّل أنظمة الأرقام",
    "cat": "utilities",
@@ -1730,6 +2262,34 @@
    "tests": 1,
    "name": "محوّل أنظمة الأرقام",
    "url": "tools/library/number-base-converter.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "number-to-words",
+   "name_ar": "الأرقام بالحروف",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يكتب أي رقم بالعربي حروف (وحتى الملايين).",
+   "kw": "ارقام حروف تفقيط كتابة",
+   "page": "tools/library/number-to-words.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "الأرقام بالحروف",
+   "url": "tools/library/number-to-words.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "pace-calculator",
+   "name_ar": "سرعة الجري",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "السرعة والإيقاع المتوقع لمسافة ووقت.",
+   "kw": "جري سرعة ايقاع ماراثون",
+   "page": "tools/library/pace-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "سرعة الجري",
+   "url": "tools/library/pace-calculator.html",
    "cats": "utilities"
   },
   {
@@ -1775,6 +2335,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "proportion-calculator",
+   "name_ar": "حاسبة التناسب",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحل a : b = c : x ويبسّط النسبة.",
+   "kw": "تناسب نسبة حل",
+   "page": "tools/library/proportion-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "حاسبة التناسب",
+   "url": "tools/library/proportion-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "quadratic-solver",
    "name_ar": "حل المعادلة التربيعية",
    "cat": "utilities",
@@ -1786,6 +2360,48 @@
    "tests": 1,
    "name": "حل المعادلة التربيعية",
    "url": "tools/library/quadratic-solver.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "random-color",
+   "name_ar": "ألوان عشوائية",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "ألوان عشوائية بصيغ HEX وRGB وHSL.",
+   "kw": "لون عشوائي hex rgb",
+   "page": "tools/library/random-color.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "ألوان عشوائية",
+   "url": "tools/library/random-color.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "random-number",
+   "name_ar": "أرقام عشوائية",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "أرقام عشوائية آمنة في مدى تختاره، مع خيار عدم التكرار.",
+   "kw": "عشوائي ارقام random",
+   "page": "tools/library/random-number.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "أرقام عشوائية",
+   "url": "tools/library/random-number.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "random-picker",
+   "name_ar": "اختيار عشوائي",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يسحب اسم أو أكتر من قائمة، مع خيار الترتيب العشوائي الكامل.",
+   "kw": "سحب اختيار عشوائي قرعة",
+   "page": "tools/library/random-picker.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "اختيار عشوائي",
+   "url": "tools/library/random-picker.html",
    "cats": "utilities"
   },
   {
@@ -1803,6 +2419,34 @@
    "cats": "utilities"
   },
   {
+   "slug": "relative-time",
+   "name_ar": "الوقت النسبي",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يقول «من ٣ أيام» أو «بعد ساعتين» لأي تاريخ.",
+   "kw": "منذ وقت نسبي ago",
+   "page": "tools/library/relative-time.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "الوقت النسبي",
+   "url": "tools/library/relative-time.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "resolution-calculator",
+   "name_ar": "حاسبة الدقة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "ميغابكسل ونسبة الأبعاد وكثافة البكسل.",
+   "kw": "دقة ميغابكسل نسبة ابعاد",
+   "page": "tools/library/resolution-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "حاسبة الدقة",
+   "url": "tools/library/resolution-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "roman-numerals",
    "name_ar": "الأرقام الرومانية",
    "cat": "utilities",
@@ -1814,6 +2458,48 @@
    "tests": 2,
    "name": "الأرقام الرومانية",
    "url": "tools/library/roman-numerals.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "rule-of-72",
+   "name_ar": "قاعدة ٧٢",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "كام سنة عشان الاستثمار يتضاعف بمعدل نمو معيّن.",
+   "kw": "قاعدة 72 تضاعف استثمار",
+   "page": "tools/library/rule-of-72.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "قاعدة ٧٢",
+   "url": "tools/library/rule-of-72.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "simple-interest",
+   "name_ar": "الفايدة البسيطة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "الفايدة والمبلغ النهائي على مبلغ من غير تراكم.",
+   "kw": "فايدة بسيطة interest قرض",
+   "page": "tools/library/simple-interest.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "الفايدة البسيطة",
+   "url": "tools/library/simple-interest.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "split-bill",
+   "name_ar": "تقسيم الحساب",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يقسّم الفاتورة على عدد الأشخاص مع البقشيش.",
+   "kw": "تقسيم فاتورة حساب",
+   "page": "tools/library/split-bill.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "تقسيم الحساب",
+   "url": "tools/library/split-bill.html",
    "cats": "utilities"
   },
   {
@@ -1856,6 +2542,76 @@
    "tests": 2,
    "name": "محوّل وحدات",
    "url": "tools/library/unit-converter.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "unit-price",
+   "name_ar": "مقارنة سعر الوحدة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "أنهي عرض أوفر: سعر الجرام أو المليلتر أو القطعة.",
+   "kw": "سعر وحدة مقارنة اوفر",
+   "page": "tools/library/unit-price.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "مقارنة سعر الوحدة",
+   "url": "tools/library/unit-price.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "vat-calculator",
+   "name_ar": "حاسبة الضريبة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "تضيف أو تشيل ضريبة القيمة المضافة من مبلغ.",
+   "kw": "ضريبة vat قيمة مضافة",
+   "page": "tools/library/vat-calculator.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "حاسبة الضريبة",
+   "url": "tools/library/vat-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "week-number",
+   "name_ar": "رقم الأسبوع",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "رقم الأسبوع ISO ويوم السنة ونطاق أيام الأسبوع.",
+   "kw": "اسبوع iso رقم يوم السنة",
+   "page": "tools/library/week-number.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "رقم الأسبوع",
+   "url": "tools/library/week-number.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "weighted-average",
+   "name_ar": "المتوسط المرجّح",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "متوسط فيه لكل قيمة وزنها.",
+   "kw": "متوسط مرجح اوزان",
+   "page": "tools/library/weighted-average.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "المتوسط المرجّح",
+   "url": "tools/library/weighted-average.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "working-days",
+   "name_ar": "أيام العمل",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "عدد أيام العمل بين تاريخين من غير الجمعة والسبت.",
+   "kw": "ايام عمل business days",
+   "page": "tools/library/working-days.html",
+   "engine": "engines/util2.js",
+   "tests": 1,
+   "name": "أيام العمل",
+   "url": "tools/library/working-days.html",
    "cats": "utilities"
   }
  ]

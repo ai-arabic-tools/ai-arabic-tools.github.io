@@ -54,7 +54,7 @@ for (const t of tools) {
     let r;
     try { r = await t.run(tc.in || {}); } catch (e) { errs.push('رمى خطأ: ' + e.message); continue; }
     if (!r || r.error) { errs.push('رجّع خطأ: ' + (r && r.error)); continue; }
-    const got = r.out === undefined ? '' : r.out;
+    const got = r.out === undefined ? (r.html === undefined ? '' : r.html) : r.out;
     if (tc.out !== undefined && norm(got) !== norm(tc.out)) errs.push('متوقع ' + JSON.stringify(tc.out) + ' وطلع ' + JSON.stringify(norm(got)).slice(0, 120));
     else if (tc.has !== undefined && String(got).indexOf(tc.has) < 0) errs.push('المخرَج مش فيه ' + JSON.stringify(tc.has));
     else ok++;
