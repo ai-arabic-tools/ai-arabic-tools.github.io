@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواقيت الصلاة — حساب دقيق في المتصفح مع عدّاد للصلاة الجاية</title>
+<meta name="description" content="احسب مواقيت الصلاة لأي مدينة أو إحداثيات، بطريقة الحساب اللي تختارها، مع عدّاد تنازلي للصلاة الجاية. الحساب جوّه المتصفح بدون أي طلب خارجي.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/prayer-times.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مواقيت الصلاة</h1>
+  <p class="studio-sub">اختار مدينتك أو اكتب إحداثياتك، واختار طريقة الحساب، وهيظهرلك مواقيت اليوم وعدّاد للصلاة الجاية. الحساب فلكي جوّه المتصفح — مفيش أي طلب لسيرفر.</p>
+
+  <section class="pane">
+    <div class="tp-grid">
+      <label>المدينة
+        <select id="city">
+          <option value="30.0444,31.2357">القاهرة</option>
+          <option value="31.2001,29.9187">الإسكندرية</option>
+          <option value="30.0131,31.2089">الجيزة</option>
+          <option value="24.7136,46.6753">الرياض</option>
+          <option value="21.4858,39.1925">جدة</option>
+          <option value="21.4225,39.8262">مكة المكرمة</option>
+          <option value="24.5247,39.5692">المدينة المنورة</option>
+          <option value="25.2048,55.2708">دبي</option>
+          <option value="31.9539,35.9106">عمّان</option>
+          <option value="33.8938,35.5018">بيروت</option>
+          <option value="33.3152,44.3661">بغداد</option>
+          <option value="15.5007,32.5599">الخرطوم</option>
+          <option value="33.5731,-7.5898">الدار البيضاء</option>
+          <option value="36.8065,10.1815">تونس</option>
+          <option value="36.7538,3.0588">الجزائر</option>
+          <option value="25.2854,51.5310">الدوحة</option>
+          <option value="29.3759,47.9774">الكويت</option>
+          <option value="23.5880,58.3829">مسقط</option>
+          <option value="15.3694,44.1910">صنعاء</option>
+          <option value="41.0082,28.9784">إسطنبول</option>
+          <option value="manual">إحداثيات يدوية…</option>
+        </select>
+      </label>
+      <label>خط العرض<input id="lat" type="number" step="0.0001" value="30.0444"></label>
+      <label>خط الطول<input id="lon" type="number" step="0.0001" value="31.2357"></label>
+      <label>طريقة الحساب
+        <select id="method">
+          <option value="egypt">الهيئة المصرية العامة للمساحة (١٩.٥ / ١٧.٥)</option>
+          <option value="mwl">رابطة العالم الإسلامي (١٨ / ١٧)</option>
+          <option value="isna">أمريكا الشمالية (١٥ / ١٥)</option>
+          <option value="karachi">كراتشي (١٨ / ١٨)</option>
+          <option value="makkah">أم القرى (١٨.٥ / ٩٠ دقيقة)</option>
+        </select>
+      </label>
+      <label>التاريخ<input id="date" type="date"></label>
+    </div>
+    <div class="tp-acts">
+      <button id="go" type="button">احسب المواقيت</button>
+      <button id="loc" class="ghost" type="button">استخدم موقعي</button>
+    </div>
+    <p class="tp-say" id="say" role="status" aria-live="polite"></p>
+    <div class="tp-big" id="cards"></div>
+    <p class="tp-note" id="note"></p>
+  </section>
+  <section class="pane">
+    <h2>عن الحساب</h2>
+    <ul class="tips">
+      <li>الحساب فلكي: موضع الشمس (الميل ومعادلة الزمن) هو اللي بيحدد الفجر والعصر والمغرب.</li>
+      <li>الفروق بين الطرق في زوايا الفجر والعشاء، وبينها فروق دقايق مش ساعات.</li>
+      <li>المواقيت تقريبية، والأفضل تتأكد من مسجدك أو التقويم الرسمي في بلدك، خصوصًا في الأيام اللي فيها تغيّر مفاجئ.</li>
+      <li>الموقع الجغرافي بياخد إذن من المتصفح مرة واحدة، وبيتحسب محليًا — الإحداثيات مش بتتبعت لأي مكان.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var P2=function(x){return x*x}, D2R=Math.PI/180, R2D=180/Math.PI;
+  var sin=function(d){return Math.sin(d*D2R)}, cos=function(d){return Math.cos(d*D2R)}, tan=function(d){return Math.tan(d*D2R)};
+  var arcsin=function(x){return R2D*Math.asin(x)}, arccos=function(x){return R2D*Math.acos(x)}, arctan2=function(y,x){return R2D*Math.atan2(y,x)};
+  var fixA=function(a){a=a-360*Math.floor(a/360);return a<0?a+360:a};
+  var fixH=function(a){a=a-24*Math.floor(a/24);return a<0?a+24:a};
+
+  function julian(y,m,d){ if(m<=2){y-=1;m+=12;} var A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5; }
+
+  function sunPos(jd){
+    var D=jd-2451545.0;
+    var g=fixA(357.529+0.98560028*D);
+    var q=fixA(280.459+0.98564736*D);
+    var L=fixA(q+1.915*sin(g)+0.020*sin(2*g));
+    var e=23.439-0.00000036*D;
+    var RA=fixH(arctan2(cos(e)*sin(L),cos(L))/15);
+    var eqt=q/15-RA;
+    if(eqt>12)eqt-=24; if(eqt<-12)eqt+=24;
+    return {decl:arcsin(sin(e)*sin(L)), eqt:eqt};
+  }
+
+  function times(lat,lng,tz,date,fajrAng,ishaAng,ishaMin){
+    var jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
+    var sp=sunPos(jd), decl=sp.decl, eqt=sp.eqt;
+    var noon=fixH(12-eqt-lng/15+tz);
+    function angleTime(angle,dir){
+      var c=(-sin(angle)-sin(decl)*sin(lat))/(cos(decl)*cos(lat));
+      if(c>1||c<-1) return NaN;
+      var t=arccos(c)/15;
+      return noon+(dir==='ccw'?-t:t);
+    }
+    var rise=angleTime(0.833,'ccw'), set=angleTime(0.833,'cw');
+    var asrAng=-arctan2(1,1+tan(Math.abs(lat-decl)));
+    var asr=angleTime(asrAng,'cw');
+    var fajr=angleTime(fajrAng,'ccw');
+    var isha=ishaMin? set+ishaMin/60 : angleTime(ishaAng,'cw');
+    return {fajr:fajr, sunrise:rise, dhuhr:noon+ (0), asr:asr, maghrib:set, isha:isha};
+  }
+
+  var METHODS={egypt:[19.5,17.5,0], mwl:[18,17,0], isna:[15,15,0], karachi:[18,18,0], makkah:[18.5,0,90]};
+  var NAMES=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+
+  function fmt(h){
+    if(!isFinite(h)) return '—';
+    var t=h*60, hh=Math.floor(t/60)%24, mm=Math.round(t%60);
+    if(mm===60){mm=0;hh=(hh+1)%24;}
+    var ap=hh<12?'ص':'م', h12=hh%12; if(h12===0)h12=12;
+    return h12+':'+(mm<10?'0':'')+mm+' '+ap;
+  }
+
+  var cards=document.getElementById('cards'), note=document.getElementById('note'), say=document.getElementById('say');
+  var latEl=document.getElementById('lat'), lonEl=document.getElementById('lon'), cityEl=document.getElementById('city'), methodEl=document.getElementById('method'), dateEl=document.getElementById('date');
+  var T=null;
+
+  function calc(){
+    var lat=parseFloat(latEl.value), lon=parseFloat(lonEl.value);
+    if(!isFinite(lat)||!isFinite(lon)){ say.textContent='اكتب إحداثيات صحيحة.'; return; }
+    var m=METHODS[methodEl.value]||METHODS.egypt;
+    var d=dateEl.value? new Date(dateEl.value+'T12:00:00') : new Date();
+    var tz=-d.getTimezoneOffset()/60;
+    var r=times(lat,lon,tz,d,m[0],m[1],m[2]);
+    T={r:r, date:d};
+    cards.innerHTML=NAMES.map(function(n){
+      return '<div class="tp-card"><b>'+n[1]+'</b><span>'+fmt(r[n[0]])+'</span></div>';
+    }).join('');
+    note.textContent='اليوم: '+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — المنطقة الزمنية بتاعة جهازك (UTC'+(tz>=0?'+':'')+tz+').';
+    say.textContent='';
+    tick();
+  }
+
+  function tick(){
+    if(!T) return;
+    var now=new Date(), r=T.r, today = now.toDateString()===T.date.toDateString();
+    var mins=NAMES.map(function(n){ return {k:n[1], h:r[n[0]]}; }).filter(function(x){ return isFinite(x.h); });
+    var next=null;
+    var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+    if(today){ for(var i=0;i<mins.length;i++){ if(mins[i].h>nowH){ next=mins[i]; break; } } }
+    if(!next){ say.textContent='خلصت مواقيت اليوم — اضغط «احسب المواقيت» لبكرة.'; return; }
+    var diff=(next.h-nowH)*3600;
+    var hh=Math.floor(diff/3600), mm=Math.floor((diff%3600)/60), ss=Math.floor(diff%60);
+    say.textContent='باقي على '+next.k+': '+hh+' ساعة و'+mm+' دقيقة'+(ss?' و'+ss+' ثانية':'')+' — ('+fmt(next.h)+')';
+  }
+  setInterval(tick,1000);
+
+  cityEl.addEventListener('change',function(){
+    if(cityEl.value==='manual') return;
+    var p=cityEl.value.split(',');
+    latEl.value=(+p[0]).toFixed(4); lonEl.value=(+p[1]).toFixed(4);
+    calc();
+  });
+  document.getElementById('go').addEventListener('click',calc);
+  methodEl.addEventListener('change',calc);
+  dateEl.addEventListener('change',calc);
+  document.getElementById('loc').addEventListener('click',function(){
+    if(!navigator.geolocation){ say.textContent='جهازك مش بيدعم تحديد الموقع.'; return; }
+    say.textContent='بنجيب موقعك…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      latEl.value=pos.coords.latitude.toFixed(4); lonEl.value=pos.coords.longitude.toFixed(4);
+      cityEl.value='manual'; calc();
+    },function(){ say.textContent='مقدرتش أجيب الموقع — اكتب الإحداثيات بإيدك.'; },{timeout:8000});
+  });
+
+  var t=new Date(); dateEl.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  calc();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
