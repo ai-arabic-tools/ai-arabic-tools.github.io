@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مولّد روابط UTM | وسوم تتبع للحملات</title>
-<meta name="description" content="ضيف وسوم UTM على أي رابط حملة بالطريقة القياسية، مع الحفاظ على البارامترات الموجودة.">
+<title>مولّد روابط UTM — وسوم تتبع الحملات</title>
+<meta name="description" content="ابنِ رابط تتبع لحملتك بوسوم UTM: المصدر والوسيط والحملة، مع الكلمات والمحتوى الاختياريين. الرابط جاهز للنسخ، والوسوم بتتحفظ مع أي وسوم موجودة في الرابط.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/utm-builder.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ضيف وسوم UTM على أي رابط حملة بالطريقة القياسية، مع الحفاظ على البارامترات الموجودة.">
+<meta property="og:image:alt" content="ابنِ رابط تتبع لحملتك بوسوم UTM: المصدر والوسيط والحملة، مع الكلمات والمحتوى الاختياريين. الرابط جاهز للنسخ، والوسوم بتتحفظ مع أي وسوم موجودة في الرابط.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مولّد روابط UTM | وسوم تتبع للحملات">
-<meta name="twitter:description" content="ضيف وسوم UTM على أي رابط حملة بالطريقة القياسية، مع الحفاظ على البارامترات الموجودة.">
+<meta name="twitter:title" content="مولّد روابط UTM — وسوم تتبع الحملات">
+<meta name="twitter:description" content="ابنِ رابط تتبع لحملتك بوسوم UTM: المصدر والوسيط والحملة، مع الكلمات والمحتوى الاختياريين. الرابط جاهز للنسخ، والوسوم بتتحفظ مع أي وسوم موجودة في الرابط.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,13 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بمولّد UTM */
+.ut-out{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;word-break:break-all;min-height:88px}
+.ut-req{font-size:var(--f-xs);color:var(--warn);font-weight:700}
+.ut-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px var(--s3)}
+.ut-k{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);font-weight:700}
+.ut-v{direction:ltr;unicode-bidi:isolate;font-size:13px;overflow-wrap:anywhere;font-weight:600}
+.ut-v.empty{color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
@@ -54,95 +61,147 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>مولّد روابط UTM</h1>
-  <p class="studio-sub">الوسوم الخمسة القياسية من جوجل أناليتكس: المصدر والوسيط والحملة والمصطلح والمحتوى، وutm_id اختياري.</p>
+  <p class="studio-sub">حط رابط الصفحة، واكتب المصدر والوسيط واسم الحملة، والأداة تركّب لك رابط فيه وسوم UTM جاهزة للتتبع. الوسوم بتتضاف من غير ما تبوّظ أي بارامتر موجود في الرابط الأصلي.</p>
 
   <section class="pane">
-    <div class="ctl"><label for="ut-url">الرابط الأساسي</label><input type="text" id="ut-url" dir="ltr" value="https://example.com/page?x=1#sec"></div>
-    <div class="two">
-      <div class="ctl"><label for="ut-source">المصدر utm_source</label><input type="text" id="ut-source" dir="ltr" value="facebook"></div>
-      <div class="ctl"><label for="ut-medium">الوسيط utm_medium</label><input type="text" id="ut-medium" dir="ltr" value="social"></div>
+    <label class="tp-lbl" for="url">الرابط الأصلي <span class="ut-req">(مطلوب)</span></label>
+    <input type="text" id="url" placeholder="https://example.com/landing" dir="ltr" autocomplete="off" spellcheck="false" style="text-align:left">
+
+    <div class="tp-grid">
+      <label>المصدر utm_source <span class="ut-req">(مطلوب)</span>
+        <input type="text" id="source" placeholder="facebook" dir="ltr" autocomplete="off">
+      </label>
+      <label>الوسيط utm_medium <span class="ut-req">(مطلوب)</span>
+        <input type="text" id="medium" placeholder="cpc" dir="ltr" autocomplete="off">
+      </label>
+      <label>الحملة utm_campaign <span class="ut-req">(مطلوب)</span>
+        <input type="text" id="campaign" placeholder="ramadan-sale" dir="ltr" autocomplete="off">
+      </label>
+      <label>الكلمة utm_term (اختياري)
+        <input type="text" id="term" placeholder="prayer times" dir="ltr" autocomplete="off">
+      </label>
+      <label>المحتوى utm_content (اختياري)
+        <input type="text" id="content" placeholder="banner-top" dir="ltr" autocomplete="off">
+      </label>
     </div>
-    <div class="two">
-      <div class="ctl"><label for="ut-campaign">الحملة utm_campaign</label><input type="text" id="ut-campaign" dir="ltr" value="summer-sale"></div>
-      <div class="ctl"><label for="ut-term">المصطلح utm_term (اختياري)</label><input type="text" id="ut-term" dir="ltr" placeholder="running+shoes"></div>
-    </div>
-    <div class="two">
-      <div class="ctl"><label for="ut-content">المحتوى utm_content (اختياري)</label><input type="text" id="ut-content" dir="ltr" placeholder="logolink"></div>
-      <div class="ctl"><label for="ut-id">معرّف الحملة utm_id (اختياري)</label><input type="text" id="ut-id" dir="ltr" placeholder="12345"></div>
-    </div>
+
     <div class="actions">
-      <button class="btn btn-primary" id="ut-go" type="button">ابنِ الرابط</button>
-      <button class="btn btn-ghost" id="ut-copy" type="button">نسخ</button>
+      <button class="btn btn-primary" id="go" type="button">ابنِ الرابط</button>
+      <button class="btn btn-ghost" id="copy" type="button">نسخ</button>
+      <button class="btn btn-ghost" id="clear" type="button">تفريغ</button>
     </div>
-    <p class="err" id="ut-err" role="alert"></p>
-    <p class="tp-say" id="ut-say" role="status"></p>
-    <textarea id="ut-out" class="tp-out" dir="ltr" rows="4" readonly spellcheck="false" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px"></textarea>
-    <p class="note">جوجل أناليتكس بتستخدم utm_source وutm_medium وutm_campaign وutm_term وutm_content وutm_id. القيم بتترمّز UTF-8 في الرابط، والبارامترات الموجودة في الرابط الأصلي بتفضل زي ما هي، ولو فيه وسم UTM قديم بيتبدّل بالجديد.</p>
+    <p class="note" id="msg"></p>
+
+    <label class="tp-lbl" for="out">الرابط النهائي</label>
+    <textarea class="tp-in ut-out" id="out" rows="3" readonly spellcheck="false"></textarea>
+
+    <div class="rows" id="rows" aria-live="polite"></div>
+    <p class="tp-note">الأداة بتضيف الوسوم على الرابط زي ما هي، ومش بتقصّر الروابط ولا بتعدّلها. لو الرابط فيه وسم قديم بنفس الاسم، الوسم الجديد بياخد مكانه.</p>
+  </section>
+
+  <section class="pane">
+    <h2>وسوم UTM إيه أصلها؟</h2>
+    <p>UTM هي وسوم بتتضاف في آخر الرابط عشان أداة التحليلات تعرف مصدر الزيارة. جوجل بتوثّق خمس وسوم: <span dir="ltr">utm_source</span> للمصدر (فيسبوك، نشرة بريدية، موقع)، و<span dir="ltr">utm_medium</span> للوسيط (إعلان مدفوع، بريد، سوشيال)، و<span dir="ltr">utm_campaign</span> لاسم الحملة، و<span dir="ltr">utm_term</span> للكلمة المدفوعة، و<span dir="ltr">utm_content</span> للتفريق بين نسختين من نفس الإعلان.</p>
+    <p>جوجل بتنصح إن التلاتة الأولى تتكتب دايمًا: المصدر والوسيط والحملة. الاتنين الأخيرين اختياريين وبيستخدموا لما تحتاج تفصيل أكتر.</p>
+
+    <h2>طريقة كتابة الوسوم</h2>
+    <p>خلّي القيم صغيرة بحروف لاتينية صغيرة، واستخدم الشرطة <span dir="ltr">-</span> بدل المسافة. القيمة <span dir="ltr">Ramadan Sale</span> بتتحول لـ<span dir="ltr">ramadan-sale</span>، وده بيخلي التقارير مرتبة ومش بتطلع لك نسختين لنفس الحملة.</p>
+    <p>متستخدمش وسوم UTM في روابط داخلية بين صفحات موقعك، لأنها بتقطع جلسة الزائر في التحليلات وبتخلي كل زيارة داخلية تبان زيارة جديدة.</p>
+
+    <h2>الخصوصية</h2>
+    <p>كل التركيب بيحصل في المتصفح، والروابط اللي بتكتبها مش بتتبعت لأي سيرفر ومش بتتخزن بعد ما تقفل الصفحة.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>الرابط بتاعي فيه بارامترات بالفعل، هتضيع؟</strong> لأ، الأداة بتحافظ على كل البارامترات الموجودة وبتضيف الوسوم جنبها.</p>
+    <p><strong>ليه بتضيف https في الأول؟</strong> لو كتبت الدومين لوحده من غير <span dir="ltr">https://</span>، الأداة بتضيفه عشان الرابط يبقى كامل وصالح للنسخ.</p>
   </section>
 </main>
 <script>
 /* utm-builder — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var f = {
-    url: document.getElementById('ut-url'),
-    source: document.getElementById('ut-source'),
-    medium: document.getElementById('ut-medium'),
-    campaign: document.getElementById('ut-campaign'),
-    term: document.getElementById('ut-term'),
-    content: document.getElementById('ut-content'),
-    id: document.getElementById('ut-id')
-  };
-  var out = document.getElementById('ut-out'),
-      errEl = document.getElementById('ut-err'),
-      say = document.getElementById('ut-say');
-  var last = '';
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+  var rows = document.getElementById('rows');
+  var FIELDS = [
+    ['utm_source', 'source'], ['utm_medium', 'medium'], ['utm_campaign', 'campaign'],
+    ['utm_term', 'term'], ['utm_content', 'content']
+  ];
+
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
 
   function build() {
-    errEl.textContent = '';
-    var raw = f.url.value.trim();
-    if (!/^https?:\/\/\S+$/i.test(raw)) { errEl.textContent = 'الرابط لازم يبدأ بـ http:// أو https://'; out.value = ''; return; }
+    var raw = val('url');
+    if (!raw) { say('اكتب الرابط الأصلي الأول.', false); out.value = ''; rows.textContent = ''; return; }
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) raw = 'https://' + raw;
+
     var u;
-    try { u = new URL(raw); } catch (e) { errEl.textContent = 'الرابط مش صالح.'; out.value = ''; return; }
-    var params = u.searchParams;
-    var vals = [
-      ['utm_source', f.source.value.trim()],
-      ['utm_medium', f.medium.value.trim()],
-      ['utm_campaign', f.campaign.value.trim()],
-      ['utm_term', f.term.value.trim()],
-      ['utm_content', f.content.value.trim()],
-      ['utm_id', f.id.value.trim()]
-    ];
-    var replaced = [];
-    for (var i = 0; i < vals.length; i++) {
-      var k = vals[i][0], v = vals[i][1];
-      if (!v) { continue; }
-      if (params.has(k)) replaced.push(k);
-      params.set(k, v);
-    }
-    if (!f.source.value.trim() || !f.medium.value.trim() || !f.campaign.value.trim()) {
-      errEl.textContent = 'المصدر والوسيط والحملة هي المطلوبة في جوجل أناليتكس، والباقي اختياري.';
-    }
-    var qs = params.toString();
-    var finalUrl = u.origin + u.pathname + (qs ? '?' + qs : '') + u.hash;
-    out.value = finalUrl;
-    last = finalUrl;
-    say.textContent = replaced.length
-      ? 'اتبدّل وسم قديم: ' + replaced.join('، ')
-      : 'الرابط جاهز.';
+    try { u = new URL(raw); }
+    catch (e) { say('الرابط مش صالح. اكتبه بالشكل ده: https://example.com/page', false); out.value = ''; rows.textContent = ''; return; }
+    if (!/^https?:$/.test(u.protocol)) { say('لازم الرابط يبدأ بـ http أو https.', false); return; }
+
+    var missing = [];
+    FIELDS.slice(0, 3).forEach(function (f) { if (!val(f[1])) missing.push(f[0]); });
+    if (missing.length) { say('ناقص: ' + missing.join(' و ') + '. التلاتة دول مطلوبين عند جوجل.', false); }
+
+    var used = {};
+    FIELDS.forEach(function (f) {
+      var v = val(f[1]);
+      if (v) { u.searchParams.set(f[0], v); used[f[0]] = v; }
+      else u.searchParams.delete(f[0]);
+    });
+
+    out.value = u.toString();
+
+    rows.textContent = '';
+    FIELDS.forEach(function (f) {
+      var r = document.createElement('div');
+      r.className = 'ut-row';
+      var k = document.createElement('span');
+      k.className = 'ut-k';
+      k.textContent = f[0];
+      var v = document.createElement('span');
+      v.className = 'ut-v' + (used[f[0]] ? '' : ' empty');
+      v.textContent = used[f[0]] || '— مش مستخدم';
+      r.appendChild(k); r.appendChild(v);
+      rows.appendChild(r);
+    });
+    var full = document.createElement('div');
+    full.className = 'ut-row';
+    var k2 = document.createElement('span');
+    k2.className = 'ut-k';
+    k2.textContent = 'عدد الوسوم';
+    var v2 = document.createElement('span');
+    v2.className = 'ut-v';
+    v2.textContent = String(Object.keys(used).length);
+    full.appendChild(k2); full.appendChild(v2);
+    rows.appendChild(full);
+
+    if (!missing.length) say('الرابط جاهز. انسخه وحطه في الإعلان أو البوست.', true);
   }
 
-  function copyOut() {
-    if (!out.value) { say.textContent = 'ابنِ الرابط الأول.'; return; }
-    out.select();
-    var done = function () { say.textContent = 'اتنسخ.'; };
+  ['url', 'source', 'medium', 'campaign', 'term', 'content'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', build);
+  });
+  document.getElementById('go').addEventListener('click', build);
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!out.value) { say('مفيش رابط تنسخه.', false); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(out.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } });
-    } else { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; } }
-  }
+      navigator.clipboard.writeText(out.value).then(function () { say('اتنسخ.', true); },
+        function () { out.select(); say('اختار الرابط وانسخه بـCtrl+C.', false); });
+    } else { out.select(); say('اختار الرابط وانسخه بـCtrl+C.', false); }
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    ['url', 'source', 'medium', 'campaign', 'term', 'content'].forEach(function (id) { document.getElementById(id).value = ''; });
+    out.value = ''; rows.textContent = '';
+    say(''); document.getElementById('url').focus();
+  });
 
-  document.getElementById('ut-go').addEventListener('click', build);
-  document.getElementById('ut-copy').addEventListener('click', copyOut);
+  document.getElementById('url').value = 'https://ai-arabic-tools.pages.dev/studio/';
+  document.getElementById('source').value = 'facebook';
+  document.getElementById('medium').value = 'cpc';
+  document.getElementById('campaign').value = 'ramadan-tools';
   build();
 })();
 </script>

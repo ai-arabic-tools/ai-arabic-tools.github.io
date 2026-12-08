@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختبار رد الفعل | سرعة استجابتك بالملي ثانية</title>
-<meta name="description" content="اضغط أول ما الشاشة تتغيّر، والأداة تقيس زمن رد فعلك بالملي ثانية وتجمع خمس جولات وتحسب المتوسط.">
+<title>اختبار رد الفعل — سرعة استجابتك بالملي ثانية</title>
+<meta name="description" content="اختبار رد فعل بسيط: استنى الشاشة تتلون ودوس بأسرع ما يمكن، والأداة تقيس زمن استجابتك بالملي ثانية وتطلع المتوسط وأسرع محاولة من ٥ محاولات.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/reaction-test.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="اضغط أول ما الشاشة تتغيّر، والأداة تقيس زمن رد فعلك بالملي ثانية وتجمع خمس جولات وتحسب المتوسط.">
+<meta property="og:image:alt" content="اختبار رد فعل بسيط: استنى الشاشة تتلون ودوس بأسرع ما يمكن، والأداة تقيس زمن استجابتك بالملي ثانية وتطلع المتوسط وأسرع محاولة من ٥ محاولات.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="اختبار رد الفعل | سرعة استجابتك بالملي ثانية">
-<meta name="twitter:description" content="اضغط أول ما الشاشة تتغيّر، والأداة تقيس زمن رد فعلك بالملي ثانية وتجمع خمس جولات وتحسب المتوسط.">
+<meta name="twitter:title" content="اختبار رد الفعل — سرعة استجابتك بالملي ثانية">
+<meta name="twitter:description" content="اختبار رد فعل بسيط: استنى الشاشة تتلون ودوس بأسرع ما يمكن، والأداة تقيس زمن استجابتك بالملي ثانية وتطلع المتوسط وأسرع محاولة من ٥ محاولات.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,17 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص باختبار رد الفعل */
+.rt-pad{display:grid;place-items:center;min-height:250px;border-radius:var(--r-md);border:2px dashed var(--line-strong);background:var(--surface-2);text-align:center;padding:var(--s4);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s}
+.rt-pad:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rt-pad.wait{border-style:solid;border-color:var(--line-strong)}
+.rt-pad.go{background:var(--accent);border-style:solid;border-color:var(--accent);color:#14101f;cursor:pointer}
+.rt-pad.early{background:var(--warn);border-style:solid;border-color:var(--warn);color:#14101f}
+.rt-pad span{font-size:var(--f-lg);font-weight:800;line-height:1.7}
+.rt-pad small{display:block;font-size:var(--f-sm);font-weight:700;opacity:.85;margin-top:8px}
+.rt-hist{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
+.rt-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-full);padding:6px 12px;font-size:var(--f-sm);font-weight:700;font-variant-numeric:tabular-nums}
+.rt-chip.best{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -54,95 +65,153 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>اختبار رد الفعل</h1>
-  <p class="studio-sub">اضغط على المستطيل عشان تبدأ الجولة، واستنى لما لونه يتغيّر، وبعدين اضغط بأسرع ما يمكن. خمس جولات والمتوسط هو نتيجتك.</p>
+  <p class="studio-sub">اضغط «ابدأ»، استنى المربع يتلون، وبعدها دوس بأسرع ما تقدر. الأداة بتقيس الزمن بالملي ثانية من لحظة ظهور اللون لحد ضغطتك، وبتعمل ٥ محاولات وتطلع لك المتوسط وأسرع محاولة.</p>
 
   <section class="pane">
-    <button class="btn btn-primary" id="rt-pad" type="button" style="width:100%;min-height:190px;font-size:22px;line-height:1.6;padding:24px">اضغط للبدء</button>
-    <p class="tp-say" id="rt-say" role="status"></p>
-    <div class="stats3">
-      <div class="st"><b class="num" id="rt-last">—</b><span>آخر جولة (مللي ثانية)</span></div>
-      <div class="st"><b class="num" id="rt-avg">—</b><span>المتوسط</span></div>
-      <div class="st"><b class="num" id="rt-best">—</b><span>أسرع جولة</span></div>
-      <div class="st"><b class="num" id="rt-round">0/5</b><span>الجولات</span></div>
+    <div class="tp-big">
+      <div class="tp-card"><b>آخر محاولة</b><span id="s-last">—</span></div>
+      <div class="tp-card"><b>المتوسط</b><span id="s-avg">—</span></div>
+      <div class="tp-card"><b>أسرع محاولة</b><span id="s-best">—</span></div>
+      <div class="tp-card"><b>المحاولات</b><span id="s-count">٠ من ٥</span></div>
     </div>
-    <div class="actions"><button class="btn btn-ghost" id="rt-reset" type="button">ابدأ من جديد</button></div>
-    <p class="note">القياس بـ performance.now من لحظة تغيّر اللون لحد ضغطتك. الضغط قبل الإشارة بيتحسب بدري ومش بيتسجل، ومتوسط الشخص البالغ عادة بين 200 و300 مللي ثانية. الأرقام هنا بتقيس جهازك وشاشتك، مش رقم قياسي عالمي.</p>
+
+    <div id="pad" class="rt-pad" role="button" tabindex="0" aria-live="polite" aria-label="منطقة الاختبار">
+      <span id="padtext">دوس «ابدأ» عشان نبدأ</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="go" type="button">ابدأ</button>
+      <button class="btn btn-ghost" id="reset" type="button">تصفير</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <div class="rt-hist" id="hist" aria-live="polite"></div>
+    <p class="tp-note">لو دست قبل ما اللون يظهر، المحاولة بتتحسب «بدري» وبتتلغي، عشان الرقم يبقى صادق. المتوسط بيتحسب من المحاولات الصحيحة بس.</p>
+  </section>
+
+  <section class="pane">
+    <h2>الرقم اللي بيظهر معناه إيه؟</h2>
+    <p>الرقم هو الوقت بين لحظة ما الشاشة اتلونت ولحظة ما الضغطة وصلت. الرقم ده جواه وقتين: الوقت اللي العين والمخ بياخدوه عشان يلاحظوا التغيير، والوقت اللي إيدك بتاخده عشان تدوس. الأداة بتقيس الاتنين مع بعض، وده اللي بيخلي الرقم مختلف من شخص للتاني ومن محاولة للتانية.</p>
+    <p>المتوسط أصدق من محاولة واحدة، عشان أول محاولة بتبقى عادة أبطأ (لسه مش متعوّد على الإيقاع)، والمحاولة اللي بعدها ممكن تبقى أسرع لأنك بتتوقع التوقيت.</p>
+
+    <h2>إزاي تطلع رقم ثابت؟</h2>
+    <ul class="tips">
+      <li>اقعد في نفس الوضع وخلّي إيدك على الماوس أو على الشاشة من الأول.</li>
+      <li>بُص على نص المربع، مش على حرف الشاشة.</li>
+      <li>اعمل الاختبار ٣ مرات وخد أحسن متوسط، مش أحسن محاولة.</li>
+      <li>لو إنت على موبايل، سيب الجهاز ثابت ومتسيبهوش في إيد متحركة.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>القياس كله جوه المتصفح، مفيش نتايج بتترفع ومفيش حساب. أول ما تعمل تحديث للصفحة، النتايج بتبدأ من الأول.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>ليه الرقم بيختلف كل مرة؟</strong> لأن الانتباه مش ثابت، وسخونة الجهاز وحمل المتصفح بيأثروا على التوقيت كمان. الفرق بين ٢٠٠ و٢٥٠ ملي ثانية طبيعي جدًا.</p>
+    <p><strong>ينفع أستخدمه على الموبايل؟</strong> أيوة، بس سيب الجهاز على ترابيزة، لأن حركة الإيد بتزود الوقت.</p>
   </section>
 </main>
 <script>
 /* reaction-test — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var pad = document.getElementById('rt-pad'),
-      say = document.getElementById('rt-say'),
-      lastEl = document.getElementById('rt-last'),
-      avgEl = document.getElementById('rt-avg'),
-      bestEl = document.getElementById('rt-best'),
-      roundEl = document.getElementById('rt-round');
-  var ROUNDS = 5, state = 'idle', t0 = 0, timer = null, times = [];
+  var ROUNDS = 5;
+  var pad = document.getElementById('pad');
+  var text = document.getElementById('padtext');
+  var msg = document.getElementById('msg');
+  var hist = document.getElementById('hist');
+  var phase = 'idle';        /* idle | wait | go | early | done */
+  var t0 = 0, timer = null, results = [];
 
-  function setPad(text, bg, fg) {
-    pad.textContent = text;
-    pad.style.background = bg;
-    pad.style.color = fg || '';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+  function ms(n) { return n + ' م.ث'; }
+
+  function setPad(cls, main, sub) {
+    pad.className = 'rt-pad' + (cls ? ' ' + cls : '');
+    text.innerHTML = main + (sub ? '<small>' + sub + '</small>' : '');
   }
 
-  function reset() {
-    if (timer) { clearTimeout(timer); timer = null; }
-    state = 'idle'; times = [];
-    setPad('اضغط للبدء', 'var(--accent)', 'var(--bg)');
-    lastEl.textContent = '—'; avgEl.textContent = '—'; bestEl.textContent = '—';
-    roundEl.textContent = '0/' + ROUNDS;
-    say.textContent = '';
-  }
-
-  function arm() {
-    state = 'waiting';
-    setPad('استنى الإشارة...', 'var(--surface-2)', 'var(--ink)');
-    say.textContent = 'الجولة ' + (times.length + 1) + ' من ' + ROUNDS + '. ما تضغطش قبل ما اللون يتغيّر.';
-    var wait = 1500 + Math.random() * 2500;
-    timer = setTimeout(function () {
-      state = 'ready';
-      t0 = performance.now();
-      setPad('اضغط الآن', 'var(--ok)', 'var(--bg)');
-    }, wait);
-  }
-
-  function record() {
-    var ms = performance.now() - t0;
-    times.push(ms);
-    state = 'idle';
-    lastEl.textContent = ms.toFixed(0);
-    roundEl.textContent = times.length + '/' + ROUNDS;
+  function stats() {
+    var last = results.length ? results[results.length - 1] : null;
     var sum = 0, best = Infinity;
-    for (var i = 0; i < times.length; i++) { sum += times[i]; if (times[i] < best) best = times[i]; }
-    avgEl.textContent = (sum / times.length).toFixed(0);
-    bestEl.textContent = best.toFixed(0);
-    if (times.length >= ROUNDS) {
-      setPad('خلصت. المتوسط ' + (sum / times.length).toFixed(0) + ' مللي ثانية', 'var(--accent-soft)', 'var(--accent-ink)');
-      say.textContent = 'خمس جولات خلصت. أسرع جولة ' + best.toFixed(0) + ' مللي ثانية. اضغط ابدأ من جديد لو عايز تحاول تاني.';
-    } else {
-      setPad('الجولة اللي جاية: اضغط', 'var(--accent)', 'var(--bg)');
-      say.textContent = 'الجولة ' + times.length + ' سُجلت: ' + ms.toFixed(0) + ' مللي ثانية.';
+    results.forEach(function (r) { sum += r; if (r < best) best = r; });
+    document.getElementById('s-last').textContent = last === null ? '—' : ms(last);
+    document.getElementById('s-avg').textContent = results.length ? ms(Math.round(sum / results.length)) : '—';
+    document.getElementById('s-best').textContent = results.length ? ms(best) : '—';
+    document.getElementById('s-count').textContent = ar(results.length) + ' من ٥';
+
+    hist.textContent = '';
+    results.forEach(function (r, i) {
+      var c = document.createElement('span');
+      c.className = 'rt-chip' + (r === best ? ' best' : '');
+      c.textContent = 'محاولة ' + ar(i + 1) + ': ' + ms(r);
+      hist.appendChild(c);
+    });
+  }
+
+  function nextRound() {
+    phase = 'wait';
+    setPad('wait', 'استنى اللون…', 'متضغطش دلوقتي');
+    var delay = 1200 + Math.floor(Math.random() * 2800);
+    timer = setTimeout(function () {
+      phase = 'go';
+      setPad('go', 'دوس!');
+      t0 = performance.now();
+    }, delay);
+  }
+
+  function start() {
+    clearTimeout(timer);
+    results = [];
+    stats();
+    say('');
+    nextRound();
+  }
+
+  function press() {
+    if (phase === 'idle' || phase === 'done') { start(); return; }
+    if (phase === 'wait') {
+      clearTimeout(timer);
+      phase = 'early';
+      setPad('early', 'بدري!', 'استنى لحد ما المربع يتلون');
+      say('دست قبل اللون، المحاولة اتلغت.', false);
+      setTimeout(function () {
+        if (phase === 'early') { phase = 'idle'; setPad('', 'دوس «ابدأ» عشان نبدأ'); }
+      }, 1100);
+      return;
+    }
+    if (phase === 'go') {
+      var dt = Math.round(performance.now() - t0);
+      results.push(dt);
+      stats();
+      if (results.length >= ROUNDS) {
+        phase = 'done';
+        var sum = 0;
+        results.forEach(function (r) { sum += r; });
+        setPad('', 'خلصت!', 'متوسطك ' + ms(Math.round(sum / results.length)));
+        say('٥ محاولات خلصوا. دوس «ابدأ» لو عايز تجرب تاني.', true);
+      } else {
+        phase = 'idle';
+        setPad('wait', ms(dt), 'استعد للمحاولة اللي جاية');
+        setTimeout(function () { if (phase === 'idle') nextRound(); }, 700);
+      }
     }
   }
 
-  pad.addEventListener('click', function () {
-    if (state === 'idle') {
-      if (times.length >= ROUNDS) return;
-      arm();
-    } else if (state === 'waiting') {
-      if (timer) { clearTimeout(timer); timer = null; }
-      state = 'idle';
-      setPad('بدري. اضغط للبدء من تاني', 'var(--warn-soft)', 'var(--warn)');
-      say.textContent = 'ضغطت قبل الإشارة، الجولة ما اتحسبتش.';
-    } else if (state === 'ready') {
-      record();
-    }
+  pad.addEventListener('click', press);
+  pad.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); }
+  });
+  document.getElementById('go').addEventListener('click', start);
+  document.getElementById('reset').addEventListener('click', function () {
+    clearTimeout(timer);
+    phase = 'idle';
+    results = [];
+    stats();
+    setPad('', 'دوس «ابدأ» عشان نبدأ');
+    say('اتصفّر.', true);
   });
 
-  document.getElementById('rt-reset').addEventListener('click', reset);
-  reset();
+  stats();
 })();
 </script>
 <script src="../i18n.js?v=1" defer></script>

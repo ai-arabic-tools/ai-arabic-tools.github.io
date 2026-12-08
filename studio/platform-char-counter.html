@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عدّاد حروف المنصات | حدود تويتر وإنستغرام وتيك توك</title>
-<meta name="description" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<title>عدّاد حروف المنصات — حدود X وإنستغرام وتيك توك</title>
+<meta name="description" content="اكتب البوست مرة واحدة وشوف الفاضي لك على X (٢٨٠ بوزن الحروف) وإنستغرام (٢٢٠٠ حرف) وتيك توك (٢٢٠٠ وحدة)، مع عدّ الهاشتاجات والإشارات. الحساب كله في المتصفح.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/platform-char-counter.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<meta property="og:image:alt" content="اكتب البوست مرة واحدة وشوف الفاضي لك على X (٢٨٠ بوزن الحروف) وإنستغرام (٢٢٠٠ حرف) وتيك توك (٢٢٠٠ وحدة)، مع عدّ الهاشتاجات والإشارات. الحساب كله في المتصفح.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="عدّاد حروف المنصات | حدود تويتر وإنستغرام وتيك توك">
-<meta name="twitter:description" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<meta name="twitter:title" content="عدّاد حروف المنصات — حدود X وإنستغرام وتيك توك">
+<meta name="twitter:description" content="اكتب البوست مرة واحدة وشوف الفاضي لك على X (٢٨٠ بوزن الحروف) وإنستغرام (٢٢٠٠ حرف) وتيك توك (٢٢٠٠ وحدة)، مع عدّ الهاشتاجات والإشارات. الحساب كله في المتصفح.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,19 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بعدّاد الحروف */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.pc-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3)}
+.pc-card b{display:block;font-size:var(--f-sm);color:var(--muted);font-weight:700;margin-bottom:6px}
+.pc-num{font-size:var(--f-lg);font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pc-of{font-size:var(--f-sm);color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.pc-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.pc-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .12s}
+.pc-card.over .pc-num{color:var(--warn)}
+.pc-card.over .pc-bar i{background:var(--warn)}
+.pc-note{font-size:var(--f-xs);color:var(--muted);margin-top:8px;line-height:1.6}
+.pc-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
+.pc-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-full);padding:6px 12px;font-size:var(--f-sm);font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -54,116 +67,182 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>عدّاد حروف المنصات</h1>
-  <p class="studio-sub">اكتب النص مرة واحدة وشوف المتبقي في كل منصة. الأرقام من صفحات المساعدة الرسمية، وX بيحسب بطريقته: كل رابط 23 حرف وكل إيموجي 2.</p>
+  <p class="studio-sub">اكتب البوست مرة واحدة، وشوف المتبقي لك على X وإنستغرام وتيك توك في نفس اللحظة. X بيعدّ بوزن مختلف (الرابط ٢٣ حرف والإيموجي ٢)، عشان كده العدّاد بتاعه مش زي عدّاد الحروف العادي.</p>
 
   <section class="pane">
-    <div class="ctl">
-      <label for="cc-text">النص</label>
-      <textarea id="cc-text" rows="6" placeholder="اكتب أو الصق النص هنا...">تجربة عدّاد الحروف: شوف المتبقي في كل منصة قبل ما تنشر.</textarea>
+    <label class="tp-lbl" for="txt">النص</label>
+    <textarea class="tp-in" id="txt" rows="7" placeholder="اكتب أو الصق البوست هنا…">رمضان كريم من القاهرة
+جدول مواقيت الصلاة النهاردة على الموقع: https://example.com/prayer #رمضان #القاهرة</textarea>
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" id="clear" type="button">تفريغ</button>
+      <button class="btn btn-ghost btn-sm" id="copy" type="button">نسخ النص</button>
     </div>
-    <div class="stats3">
-      <div class="st"><b class="num" id="cc-chars">0</b><span>حرف (بعدد الحروف اللي بتشوفها)</span></div>
-      <div class="st"><b class="num" id="cc-xw">0</b><span>وزن X</span></div>
-      <div class="st"><b class="num" id="cc-lines">0</b><span>سطر</span></div>
+    <p class="note" id="msg"></p>
+
+    <div class="pc-grid">
+      <div class="pc-card" id="c-x">
+        <b>X (تويتر) — بعدّ الوزن</b>
+        <span class="pc-num" id="n-x">0</span><span class="pc-of">من 280</span>
+        <div class="pc-bar"><i id="b-x"></i></div>
+        <div class="pc-note" id="h-x"></div>
+      </div>
+      <div class="pc-card" id="c-ig">
+        <b>إنستغرام — الكابشن</b>
+        <span class="pc-num" id="n-ig">0</span><span class="pc-of">من 2200</span>
+        <div class="pc-bar"><i id="b-ig"></i></div>
+        <div class="pc-note" id="h-ig"></div>
+      </div>
+      <div class="pc-card" id="c-tt">
+        <b>تيك توك — الكابشن</b>
+        <span class="pc-num" id="n-tt">0</span><span class="pc-of">من 2200</span>
+        <div class="pc-bar"><i id="b-tt"></i></div>
+        <div class="pc-note" id="h-tt"></div>
+      </div>
     </div>
-    <div class="rows" id="cc-rows" style="margin-top:14px"></div>
-    <p class="note">المصادر: X بتوثّق 280 حرف للحساب المجاني و25000 لـX Premium، وبتقيس بطريقتها (الرابط 23 حرف والإيموجي 2). إنستغرام 2200 للكابشن و150 للبايو. تيك توك 4000 في التطبيق، و2200 لو بتنشر من أداة بتستخدم Content Posting API. يوتيوب 100 للعنوان و5000 للوصف. لينكدإن 3000، ثريدز 500، فيسبوك 5000.</p>
+
+    <div class="pc-mini">
+      <span class="pc-chip">حروف: <span id="n-chars">0</span></span>
+      <span class="pc-chip">كلمات: <span id="n-words">0</span></span>
+      <span class="pc-chip">أسطر: <span id="n-lines">0</span></span>
+      <span class="pc-chip">هاشتاجات: <span id="n-tags">0</span></span>
+      <span class="pc-chip">إشارات @: <span id="n-mentions">0</span></span>
+    </div>
+    <p class="tp-note">حدود X وإنستغرام وتيك توك اللي فوق متأخدة من مستندات المنصات نفسها، والتفاصيل في آخر الصفحة. العدّاد بيحسب تقدير مطابق للقواعد المعلنة، وممكن التطبيق نفسه يوقفك قبل الرقم لو حدّث قواعده.</p>
+  </section>
+
+  <section class="pane">
+    <h2>ليه X مش بيعدّ الحروف زي أي مكان تاني؟</h2>
+    <p>X بيستخدم عدّ بالوزن، مش عدّ حروف عادي: الحروف اللاتينية والعلامات بتتحسب ١، والحروف الصينية واليابانية والكورية بتتحسب ٢، والإيموجي ٢ برضه، وأي رابط بيتحوّل لرابط قصير وبيتحسب ٢٣ حرف مهما كان طوله الأصلي. الحروف العربية بتقع في المدى اللي بيتحسب ١، فالنص العربي عندك بيتحسب حرف بحرف.</p>
+    <p>يعني لو البوست فيه رابط طويل، العدّاد العادي هيقول لك إنك عدّيت الحد وهو لسه معاك مساحة. العدّاد هنا بيحسب الرابط ٢٣ عشان الرقم يطابق اللي هيحصل على المنصة.</p>
+
+    <h2>إنستغرام وتيك توك</h2>
+    <p>إنستغرام: الكابشن بياخد لحد ٢٢٠٠ حرف، وده الرقم اللي في مرجع النشر الرسمي لـMeta، واللي بيحدد كمان ٣٠ هاشتاج و٢٠ إشارة @ كحد أقصى.</p>
+    <p>تيك توك: كابشن الفيديو لحد ٢٢٠٠ وحدة UTF-16 حسب مستندات المطورين، والوحدة دي بتساوي حرف عادي في الإنجليزي، لكن الإيموجي بياخد وحدتين. عشان كده العدّاد هنا بيحسب بوحدات UTF-16 مش بعدد الحروف المرئية.</p>
+
+    <h2>الخصوصية</h2>
+    <p>النص بيفضل في المتصفح، مفيش حاجة بتتبعت لأي سيرفر ولا بتتخزن بعد ما تقفل الصفحة.</p>
+
+    <h2>المصادر</h2>
+    <ul class="tips">
+      <li><a href="https://docs.x.com/fundamentals/counting-characters" target="_blank" rel="noopener">X — Counting Characters</a>: ٢٨٠ حرف، الروابط ٢٣، الإيموجي ٢، CJK ٢.</li>
+      <li><a href="https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media" target="_blank" rel="noopener">Meta — IG User Media</a>: الكابشن ٢٢٠٠ حرف، ٣٠ هاشتاج، ٢٠ إشارة @.</li>
+      <li><a href="https://developers.tiktok.com/doc/content-posting-api-reference-direct-post" target="_blank" rel="noopener">TikTok — Direct Post</a>: كابشن الفيديو ٢٢٠٠ وحدة UTF-16.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>ليه رقم X مختلف عن عدد الحروف؟</strong> لأن الروابط والإيموجي والحروف الصينية بتتحسب بأكتر من ١. الأرقام بتتقارب لما النص يبقى عربي أو إنجليزي عادي من غير روابط.</p>
+    <p><strong>الهاشتاجات بتتحسب جوّه الحد؟</strong> أيوة، الهاشتاج جزء من نص الكابشن، وبيتحسب معاه. العدّاد بيعرض عددهم لوحده عشان تعرف لو عدّيت حد الهاشتاجات.</p>
+    <p><strong>الحدود دي ثابتة؟</strong> المنصات بتغيّرها من وقت للتاني. الأرقام هنا متأخدة من مستنداتهم وقت بناء الصفحة، ولو التطبيق رفض نص أقصر، التطبيق هو اللي بيتّبع.</p>
   </section>
 </main>
 <script>
 /* platform-char-counter — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var text = document.getElementById('cc-text'),
-      rowsEl = document.getElementById('cc-rows'),
-      charsEl = document.getElementById('cc-chars'),
-      xwEl = document.getElementById('cc-xw'),
-      linesEl = document.getElementById('cc-lines');
+  var txt = document.getElementById('txt');
+  var msg = document.getElementById('msg');
+  var X_MAX = 280, IG_MAX = 2200, TT_MAX = 2200, IG_TAGS = 30, IG_MENTIONS = 20;
+  var URL_LEN = 23;
 
-  var PLATFORMS = [
-    { name: 'X (تويتر) حساب مجاني', limit: 280, mode: 'x' },
-    { name: 'X Premium', limit: 25000, mode: 'x' },
-    { name: 'إنستغرام كابشن', limit: 2200, mode: 'plain' },
-    { name: 'إنستغرام بايو', limit: 150, mode: 'plain' },
-    { name: 'تيك توك كابشن (التطبيق)', limit: 4000, mode: 'plain' },
-    { name: 'تيك توك (Content Posting API)', limit: 2200, mode: 'utf16' },
-    { name: 'يوتيوب عنوان الفيديو', limit: 100, mode: 'plain' },
-    { name: 'يوتيوب وصف الفيديو', limit: 5000, mode: 'plain' },
-    { name: 'لينكدإن منشور', limit: 3000, mode: 'plain' },
-    { name: 'ثريدز منشور', limit: 500, mode: 'plain' },
-    { name: 'فيسبوك منشور', limit: 5000, mode: 'plain' }
-  ];
+  /* أوزان twitter-text v3: 0–4351 = 1، 4352–8191 = 2، 8192–8205 = 1، 8206–8207 = 2، 8208–8223 = 1، 8242–8247 = 1، الباقي = 2 */
+  function cpWeight(cp) {
+    if (cp <= 4351) return 1;
+    if (cp >= 8192 && cp <= 8205) return 1;
+    if (cp >= 8208 && cp <= 8223) return 1;
+    if (cp >= 8242 && cp <= 8247) return 1;
+    return 2;
+  }
 
+  var seg = null;
+  try {
+    if (window.Intl && Intl.Segmenter) seg = new Intl.Segmenter('ar', { granularity: 'grapheme' });
+  } catch (e) { seg = null; }
+
+  function graphemes(s) {
+    if (seg) {
+      var out = [];
+      var it = seg.segment(s);
+      for (var it2 = it[Symbol.iterator](), r = it2.next(); !r.done; r = it2.next()) out.push(r.value.segment);
+      return out;
+    }
+    return Array.from(s);
+  }
+
+  var EMOJI = /\p{Extended_Pictographic}/u;
+  function hasEmoji(g) { try { return EMOJI.test(g); } catch (e) { return false; } }
+
+  function weighted(s) {
+    /* الروابط بتتحسب ٢٣ لكل رابط، والباقي بالوزن */
+    var total = 0;
+    var re = /(https?:\/\/[^\s]+|www\.[^\s]+)/gi;
+    var last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      total += countPlain(s.slice(last, m.index));
+      total += URL_LEN;
+      last = m.index + m[0].length;
+    }
+    total += countPlain(s.slice(last));
+    return total;
+  }
+  function countPlain(s) {
+    var n = 0;
+    graphemes(s).forEach(function (g) {
+      if (hasEmoji(g)) { n += 2; return; }
+      var cps = Array.from(g);
+      for (var i = 0; i < cps.length; i++) n += cpWeight(cps[i].codePointAt(0));
+    });
+    return n;
+  }
+  function utf16(s) { return s.length; }
   function codePoints(s) { return Array.from(s).length; }
 
-  function xWeight(s) {
-    var urlRe = /https?:\/\/[^\s]+/g;
-    var weight = 0;
-    var rest = s.replace(urlRe, function () { weight += 23; return ' '; });
-    var chars = Array.from(rest);
-    for (var i = 0; i < chars.length; i++) {
-      weight += chars[i].codePointAt(0) > 0xFFFF ? 2 : 1;
-    }
-    return weight;
+  function setBar(id, val, max) {
+    var card = document.getElementById(id);
+    var n = document.getElementById('n-' + id.split('-')[1]);
+    var b = document.getElementById('b-' + id.split('-')[1]);
+    n.textContent = val;
+    var pct = Math.min(100, max ? (val / max * 100) : 0);
+    b.style.width = pct + '%';
+    card.classList.toggle('over', val > max);
   }
 
-  function measure(s) {
-    return { plain: codePoints(s), utf16: s.length, x: xWeight(s) };
+  function update() {
+    var s = txt.value;
+    var wx = weighted(s), ig = codePoints(s), tt = utf16(s);
+    setBar('c-x', wx, X_MAX);
+    setBar('c-ig', ig, IG_MAX);
+    setBar('c-tt', tt, TT_MAX);
+
+    var tags = (s.match(/(^|\s)#[^\s#]+/g) || []).length;
+    var ments = (s.match(/(^|\s)@[A-Za-z0-9_.]+/g) || []).length;
+
+    document.getElementById('h-x').textContent = (wx > X_MAX ? 'عدّيت الحد بـ ' + (wx - X_MAX) : 'فاضل ' + (X_MAX - wx)) + ' · الهاشتاجات والإشارات محسوبة جوّه النص';
+    document.getElementById('h-ig').textContent = 'هاشتاجات ' + tags + ' / ' + IG_TAGS + ' · إشارات ' + ments + ' / ' + IG_MENTIONS + (ig > IG_MAX ? ' · عدّيت الحد بـ ' + (ig - IG_MAX) : '');
+    document.getElementById('h-tt').textContent = (tt > TT_MAX ? 'عدّيت الحد بـ ' + (tt - TT_MAX) : 'فاضل ' + (TT_MAX - tt)) + ' · بوحدات UTF-16';
+
+    document.getElementById('n-chars').textContent = ig;
+    document.getElementById('n-words').textContent = (s.trim() ? s.trim().split(/\s+/).length : 0);
+    document.getElementById('n-lines').textContent = s ? s.split('\n').length : 0;
+    document.getElementById('n-tags').textContent = tags;
+    document.getElementById('n-mentions').textContent = ments;
   }
 
-  function build() {
-    var s = text.value;
-    var m = measure(s);
-    charsEl.textContent = String(m.plain);
-    xwEl.textContent = String(m.x);
-    linesEl.textContent = String(s ? s.split('\n').length : 0);
-    rowsEl.innerHTML = '';
-    for (var i = 0; i < PLATFORMS.length; i++) {
-      var p = PLATFORMS[i];
-      var used = p.mode === 'x' ? m.x : p.mode === 'utf16' ? m.utf16 : m.plain;
-      var left = p.limit - used;
-      var pct = Math.min(100, Math.round(used / p.limit * 1000) / 10);
-      var row = document.createElement('div');
-      row.className = 'row';
-      row.style.gridTemplateColumns = '1fr auto';
-      row.style.alignItems = 'center';
-      var leftCol = document.createElement('div');
-      var nm = document.createElement('div');
-      nm.className = 'name';
-      nm.textContent = p.name;
-      var bar = document.createElement('div');
-      bar.style.height = '8px';
-      bar.style.marginTop = '6px';
-      bar.style.borderRadius = '999px';
-      bar.style.background = 'var(--surface)';
-      bar.style.border = '1px solid var(--line)';
-      bar.style.overflow = 'hidden';
-      var fill = document.createElement('i');
-      fill.style.display = 'block';
-      fill.style.height = '100%';
-      fill.style.width = pct + '%';
-      fill.style.background = left < 0 ? 'var(--warn)' : left <= p.limit * 0.1 ? 'var(--warn)' : 'var(--accent)';
-      bar.appendChild(fill);
-      leftCol.appendChild(nm); leftCol.appendChild(bar);
-      var numsCol = document.createElement('div');
-      numsCol.style.textAlign = 'center';
-      var nums = document.createElement('div');
-      nums.className = 'num';
-      nums.style.fontWeight = '800';
-      nums.style.fontSize = 'var(--f-base)';
-      nums.textContent = used + ' / ' + p.limit;
-      var rem = document.createElement('div');
-      rem.className = 'meta';
-      rem.textContent = left >= 0 ? 'فاضل ' + left : 'زيادة ' + (-left);
-      if (left < 0) rem.style.color = 'var(--warn)';
-      numsCol.appendChild(nums); numsCol.appendChild(rem);
-      row.appendChild(leftCol); row.appendChild(numsCol);
-      rowsEl.appendChild(row);
-    }
-  }
+  txt.addEventListener('input', update);
+  document.getElementById('clear').addEventListener('click', function () {
+    txt.value = ''; update(); txt.focus();
+    msg.textContent = 'اتفرّغ.'; msg.className = 'okmsg';
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt.value).then(function () {
+        msg.textContent = 'اتنسخ.'; msg.className = 'okmsg';
+      }, function () {
+        txt.select(); msg.textContent = 'اختار النص وانسخه بـCtrl+C.'; msg.className = 'err';
+      });
+    } else { txt.select(); msg.textContent = 'اختار النص وانسخه بـCtrl+C.'; msg.className = 'err'; }
+  });
 
-  text.addEventListener('input', build);
-  build();
+  update();
 })();
 </script>
 <script src="../i18n.js?v=1" defer></script>

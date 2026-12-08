@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محوّل إحداثيات | بين العشري ودرجات دقائق ثواني</title>
-<meta name="description" content="حوّل أي إحداثي بين الصيغة العشرية وصيغة درجات دقائق ثواني وصيغة درجات ودقائق عشرية، مع فحص المدى.">
+<title>محوّل إحداثيات — درجات ودقائق وثواني وعشري</title>
+<meta name="description" content="حوّل الإحداثيات بين الدرجات العشرية ودرجات/دقائق/ثواني ودرجات/دقائق عشرية، مع تحقق من المدى ورابط خريطة جاهز. الحساب كله جوه المتصفح.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/coordinates-converter.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="حوّل أي إحداثي بين الصيغة العشرية وصيغة درجات دقائق ثواني وصيغة درجات ودقائق عشرية، مع فحص المدى.">
+<meta property="og:image:alt" content="حوّل الإحداثيات بين الدرجات العشرية ودرجات/دقائق/ثواني ودرجات/دقائق عشرية، مع تحقق من المدى ورابط خريطة جاهز. الحساب كله جوه المتصفح.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="محوّل إحداثيات | بين العشري ودرجات دقائق ثواني">
-<meta name="twitter:description" content="حوّل أي إحداثي بين الصيغة العشرية وصيغة درجات دقائق ثواني وصيغة درجات ودقائق عشرية، مع فحص المدى.">
+<meta name="twitter:title" content="محوّل إحداثيات — درجات ودقائق وثواني وعشري">
+<meta name="twitter:description" content="حوّل الإحداثيات بين الدرجات العشرية ودرجات/دقائق/ثواني ودرجات/دقائق عشرية، مع تحقق من المدى ورابط خريطة جاهز. الحساب كله جوه المتصفح.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,18 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بمحوّل الإحداثيات */
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 var(--s3)}
+@media (max-width:640px){.cc-grid{grid-template-columns:1fr}}
+.cc-out{display:grid;gap:10px;margin-top:var(--s3)}
+.cc-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3)}
+@media (max-width:640px){.cc-row{grid-template-columns:1fr auto}.cc-row .cc-name{grid-column:1 / -1}}
+.cc-name{font-size:var(--f-xs);color:var(--muted);font-weight:700;min-width:120px}
+.cc-val{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:800;font-size:var(--f-md);overflow-wrap:anywhere;text-align:left}
+.cc-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;height:36px;padding:0 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1;white-space:nowrap}
+.cc-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.cc-map{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s3);font-weight:700;font-size:var(--f-sm)}
+.cc-bad{border-color:var(--warn)!important}
 </style>
 </head>
 <body>
@@ -54,152 +66,199 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>محوّل إحداثيات</h1>
-  <p class="studio-sub">الصيغة العشرية زي 30.0444، وصيغة الدرجات زي 30° 2′ 39.84″ شمالًا. التحويل: الدرجة + الدقائق÷60 + الثواني÷3600.</p>
+  <p class="studio-sub">اكتب خط العرض وخط الطول بأي صيغة تعرفها — درجات عشرية، أو درجات ودقائق وثواني، أو درجات ودقائق عشرية — والأداة تطلع لك التلاتة مع بعض، ومعاهم رابط خريطة جاهز.</p>
 
   <section class="pane">
-    <div class="chips2" style="margin-bottom:12px">
-      <button class="chip2 on" type="button" data-m="dd">إدخال عشري</button>
-      <button class="chip2" type="button" data-m="dms">إدخال درجات دقائق ثواني</button>
-    </div>
-    <div id="cv-dd">
-      <div class="two">
-        <div class="ctl"><label for="cv-lat">خط العرض (من -90 لـ90)</label><input type="text" id="cv-lat" dir="ltr" inputmode="decimal" value="30.0444"></div>
-        <div class="ctl"><label for="cv-lon">خط الطول (من -180 لـ180)</label><input type="text" id="cv-lon" dir="ltr" inputmode="decimal" value="31.2357"></div>
+    <div class="cc-grid">
+      <div class="ctl">
+        <label for="lat">خط العرض (Latitude)</label>
+        <input type="text" id="lat" dir="ltr" placeholder="30.0472 أو 30° 2' 50&quot; N" autocomplete="off" spellcheck="false" style="text-align:left">
+      </div>
+      <div class="ctl">
+        <label for="lon">خط الطول (Longitude)</label>
+        <input type="text" id="lon" dir="ltr" placeholder="31.2336 أو 31° 14' 1&quot; E" autocomplete="off" spellcheck="false" style="text-align:left">
       </div>
     </div>
-    <div id="cv-dms" hidden>
-      <div class="two">
-        <div>
-          <label class="tp-lbl">خط العرض</label>
-          <div class="tp-grid" style="grid-template-columns:repeat(4,minmax(60px,1fr))">
-            <label>درجة<input type="text" id="cv-latd" dir="ltr" inputmode="numeric" value="30"></label>
-            <label>دقيقة<input type="text" id="cv-latm" dir="ltr" inputmode="numeric" value="2"></label>
-            <label>ثانية<input type="text" id="cv-lats" dir="ltr" inputmode="decimal" value="39.84"></label>
-            <label>اتجاه<select id="cv-latdir"><option value="N" selected>شمال N</option><option value="S">جنوب S</option></select></label>
-          </div>
-        </div>
-        <div>
-          <label class="tp-lbl">خط الطول</label>
-          <div class="tp-grid" style="grid-template-columns:repeat(4,minmax(60px,1fr))">
-            <label>درجة<input type="text" id="cv-lond" dir="ltr" inputmode="numeric" value="31"></label>
-            <label>دقيقة<input type="text" id="cv-lonm" dir="ltr" inputmode="numeric" value="14"></label>
-            <label>ثانية<input type="text" id="cv-lons" dir="ltr" inputmode="decimal" value="8.52"></label>
-            <label>اتجاه<select id="cv-londir"><option value="E" selected>شرق E</option><option value="W">غرب W</option></select></label>
-          </div>
-        </div>
-      </div>
-      <div class="actions"><button class="btn btn-primary" id="cv-go" type="button">حوّل</button></div>
+
+    <div class="tp-opts">
+      <label><input type="checkbox" id="hemi" checked> اطبع الحرف (N/S/E/W) بدل الإشارة</label>
     </div>
-    <p class="err" id="cv-err" role="alert"></p>
-    <div class="tp-big">
-      <div class="tp-card"><b>عشري</b><span class="num" id="cv-o-dd">—</span></div>
-      <div class="tp-card"><b>درجات دقائق ثواني</b><span class="num" id="cv-o-dms">—</span></div>
-      <div class="tp-card"><b>درجات ودقائق عشرية</b><span class="num" id="cv-o-ddm">—</span></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="go" type="button">حوّل</button>
+      <button class="btn btn-ghost" id="clear" type="button">تفريغ</button>
     </div>
-    <div class="actions"><button class="btn btn-ghost" id="cv-copy" type="button">نسخ الإحداثي</button></div>
-    <p class="tp-say" id="cv-say" role="status"></p>
-    <p class="note">الدرجة الواحدة = 60 دقيقة، والدقيقة = 60 ثانية، يعني الدرجة = 3600 ثانية. الإشارة السالبة في الصيغة العشرية معناها جنوب أو غرب. المدى: خط العرض من -90 لـ90 وخط الطول من -180 لـ180.</p>
+    <p class="note" id="msg"></p>
+
+    <div class="cc-out" id="out" hidden>
+      <div class="cc-row"><div class="cc-name">درجات عشرية</div><div class="cc-val" id="v-dd">—</div><button class="cc-btn" type="button" data-copy="v-dd">نسخ</button></div>
+      <div class="cc-row"><div class="cc-name">درجات ودقائق وثواني</div><div class="cc-val" id="v-dms">—</div><button class="cc-btn" type="button" data-copy="v-dms">نسخ</button></div>
+      <div class="cc-row"><div class="cc-name">درجات ودقائق عشرية</div><div class="cc-val" id="v-dmm">—</div><button class="cc-btn" type="button" data-copy="v-dmm">نسخ</button></div>
+      <div class="cc-row"><div class="cc-name">للصق في خرائط جوجل</div><div class="cc-val" id="v-plain">—</div><button class="cc-btn" type="button" data-copy="v-plain">نسخ</button></div>
+    </div>
+    <a class="cc-map" id="map" href="#" target="_blank" rel="noopener" hidden>افتح المكان على خريطة جوجل ↗</a>
+
+    <p class="tp-note">الخطوط اللي بتقبلها الأداة: <span dir="ltr">30.0472</span> · <span dir="ltr">30° 2′ 50″ N</span> · <span dir="ltr">30 2 50 N</span> · <span dir="ltr">30° 2.833′ N</span> · <span dir="ltr">N30.0472</span>. الأرقام العربية (٠١٢٣) مقبولة كمان.</p>
+  </section>
+
+  <section class="pane">
+    <h2>الفرق بين الصيغ التلاتة</h2>
+    <p>الدرجات العشرية بتكتب الدرجة كرقم واحد فيه كسر، زي <span dir="ltr">30.0472</span>. دي الصيغة اللي بتستخدمها الخراير وتطبيقات الخرايط وأغلب واجهات البرمجة، لأنها أسهل في الحساب.</p>
+    <p>الدرجات والدقائق والثواني بتقسّم الدرجة الواحدة لـ٦٠ دقيقة، وكل دقيقة لـ٦٠ ثانية، زي الساعة بالظبط. دي الصيغة اللي بتلاقيها في الخرايط الورقية وبعض أجهزة الملاحة، ومريحة للعين لأنها بتفصل الجزء الصحيح عن الكسر.</p>
+    <p>الدرجات والدقائق العشرية وسط بينهم: الدرجة صحيحة، والدقائق فيها كسر عشري بدل الثواني، زي <span dir="ltr">30° 2.833′</span>.</p>
+
+    <h2>الحساب اللي بتعمله الأداة</h2>
+    <p>التحويل من درجات ودقائق وثواني للعشري: الدرجة + الدقائق÷٦٠ + الثواني÷٣٦٠٠. والتحويل العكسي بياخد الجزء الصحيح كدرجة، وباقي الكسر ×٦٠ يدّي الدقائق، وباقي كسر الدقائق ×٦٠ يدّي الثواني. لو الثواني طلعت ٦٠ بالتقريب بتتحول لدقيقة، ولو الدقائق ٦٠ بتتحول لدرجة، عشان ميبقاش فيه رقم خارج المدى.</p>
+    <p>الإشارة السالبة أو حرف <span dir="ltr">S</span> في خط العرض معناه جنوب، وحرف <span dir="ltr">W</span> في خط الطول معناه غرب. المدى المسموح: خط العرض من <span dir="ltr">−90</span> لـ<span dir="ltr">90</span>، وخط الطول من <span dir="ltr">−180</span> لـ<span dir="ltr">180</span>.</p>
+
+    <h2>الخصوصية</h2>
+    <p>التحويل بيحصل جوه المتصفح، ومفيش إحداثيات بتتبعت لأي سيرفر. رابط الخريطة بيفتح بس لما تدوس عليه.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>ليه النتيجة بتطلع بست خانات عشرية؟</strong> عشان تغطي دقة في حدود سنتيمترات على سطح الأرض، وده أكتر من كفاية لأي استخدام عادي.</p>
+    <p><strong>ينفع أكتب إحداثيات فيها كسور عشرية في الثواني؟</strong> أيوة، الثواني بتقبل كسر، زي <span dir="ltr">30° 2′ 50.5″ N</span>.</p>
+    <p><strong>لو كتبت حاجة غلط؟</strong> الأداة بتقول لك إن الصيغة مش مفهومة أو إن الرقم خارج المدى، وبتسيب باقي الحقول زي ما هي.</p>
   </section>
 </main>
 <script>
 /* coordinates-converter — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var lat = document.getElementById('cv-lat'), lon = document.getElementById('cv-lon'),
-      latd = document.getElementById('cv-latd'), latm = document.getElementById('cv-latm'), lats = document.getElementById('cv-lats'),
-      latdir = document.getElementById('cv-latdir'),
-      lond = document.getElementById('cv-lond'), lonm = document.getElementById('cv-lonm'), lons = document.getElementById('cv-lons'),
-      londir = document.getElementById('cv-londir'),
-      outDD = document.getElementById('cv-o-dd'), outDMS = document.getElementById('cv-o-dms'), outDDM = document.getElementById('cv-o-ddm'),
-      errEl = document.getElementById('cv-err'), say = document.getElementById('cv-say');
-  var mode = 'dd', last = '';
+  var msg = document.getElementById('msg');
+  var latEl = document.getElementById('lat');
+  var lonEl = document.getElementById('lon');
 
-  function num(v) { var n = Number(String(v).trim().replace(',', '.')); return isFinite(n) ? n : NaN; }
+  function latin(s) {
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u2212\u2013\u2014]/g, '-')
+      .replace(/[′’`]/g, "'")
+      .replace(/[″”]/g, '"');
+  }
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
 
-  function toDMS(v) {
-    var sign = v < 0 ? -1 : 1, abs = Math.abs(v);
-    var d = Math.floor(abs);
-    var mFull = (abs - d) * 60;
-    var m = Math.floor(mFull);
-    var s = (mFull - m) * 60;
-    s = Math.round(s * 100) / 100;
+  function parse(raw, isLat) {
+    var s = latin(raw).trim();
+    if (!s) return { empty: true };
+    var sign = 1, hemi = null;
+
+    if (/[Nn]/.test(s) || /ش/.test(s)) hemi = 1;
+    if (/[Ss]/.test(s) || /ج/.test(s)) hemi = -1;
+    if (/[Ee]/.test(s) || /ق/.test(s)) hemi = 1;
+    if (/[Ww]/.test(s) || /غ/.test(s)) hemi = -1;
+    if (hemi !== null) sign = hemi;
+    else if (/^\s*-/.test(s)) sign = -1;
+
+    var nums = s.replace(/[^0-9.]/g, ' ').trim().split(/\s+/).filter(function (x) { return x !== ''; });
+    if (!nums.length) return { error: 'مفيش أرقام في «' + raw + '»' };
+    var parts = nums.map(Number);
+    for (var i = 0; i < parts.length; i++) {
+      if (!isFinite(parts[i])) return { error: 'في رقم مش مفهوم في «' + raw + '»' };
+    }
+    var dd;
+    if (parts.length === 1) dd = parts[0];
+    else if (parts.length === 2) dd = parts[0] + parts[1] / 60;
+    else dd = parts[0] + parts[1] / 60 + parts[2] / 3600;
+
+    dd *= sign;
+    var lim = isLat ? 90 : 180;
+    if (Math.abs(dd) > lim) return { error: (isLat ? 'خط العرض' : 'خط الطول') + ' لازم يبقى بين ' + (-lim) + ' و ' + lim };
+    return { value: dd };
+  }
+
+  function fmtDD(v) { return v.toFixed(6); }
+
+  function fmtDMS(v, isLat) {
+    var a = Math.abs(v);
+    var d = Math.floor(a);
+    var m = Math.floor((a - d) * 60);
+    var s = Math.round(((a - d) * 60 - m) * 60 * 100) / 100;
     if (s >= 60) { s -= 60; m += 1; }
     if (m >= 60) { m -= 60; d += 1; }
-    return { sign: sign, d: d, m: m, s: s };
+    var h = document.getElementById('hemi').checked
+      ? ' ' + (v < 0 ? (isLat ? 'S' : 'W') : (isLat ? 'N' : 'E'))
+      : (v < 0 ? '-' : '');
+    var lead = document.getElementById('hemi').checked ? '' : '';
+    return lead + d + '° ' + m + "' " + (s < 10 ? '0' : '') + s + '"' + h;
   }
 
-  function fmtDMS(v, pos, neg) {
-    var t = toDMS(v);
-    var h = t.sign < 0 ? neg : pos;
-    return t.d + '° ' + t.m + '′ ' + t.s.toFixed(2) + '″ ' + h;
-  }
-  function fmtDDM(v, pos, neg) {
-    var t = toDMS(v);
-    var dec = t.m + t.s / 60;
-    var mm = Math.floor(dec), ss = (dec - mm) * 60;
-    if (ss >= 59.995) { ss = 0; mm += 1; }
-    if (mm >= 60) { mm -= 60; t.d += 1; }
-    return t.d + '° ' + (mm + ss / 60).toFixed(4) + '′ ' + (t.sign < 0 ? neg : pos);
+  function fmtDMM(v, isLat) {
+    var a = Math.abs(v);
+    var d = Math.floor(a);
+    var m = Math.round(((a - d) * 60) * 1000) / 1000;
+    if (m >= 60) { m -= 60; d += 1; }
+    var h = document.getElementById('hemi').checked
+      ? ' ' + (v < 0 ? (isLat ? 'S' : 'W') : (isLat ? 'N' : 'E'))
+      : (v < 0 ? '-' : '');
+    return d + '° ' + m.toFixed(3) + "'" + h;
   }
 
-  function show(la, lo) {
-    outDD.textContent = la.toFixed(6) + ' , ' + lo.toFixed(6);
-    outDMS.textContent = fmtDMS(la, 'N', 'S') + ' , ' + fmtDMS(lo, 'E', 'W');
-    outDDM.textContent = fmtDDM(la, 'N', 'S') + ' , ' + fmtDDM(lo, 'E', 'W');
-    last = la.toFixed(6) + ',' + lo.toFixed(6);
-  }
+  function run() {
+    var out = document.getElementById('out');
+    var map = document.getElementById('map');
+    var la = parse(latEl.value, true);
+    var lo = parse(lonEl.value, false);
 
-  function fromDecimal() {
-    errEl.textContent = '';
-    var la = num(lat.value), lo = num(lon.value);
-    if (isNaN(la) || isNaN(lo)) { errEl.textContent = 'اكتب رقمين للعرض والطول.'; return; }
-    if (la < -90 || la > 90) { errEl.textContent = 'خط العرض لازم يكون بين -90 و90.'; return; }
-    if (lo < -180 || lo > 180) { errEl.textContent = 'خط الطول لازم يكون بين -180 و180.'; return; }
-    show(la, lo);
-  }
+    latEl.classList.remove('cc-bad');
+    lonEl.classList.remove('cc-bad');
 
-  function fromDMS() {
-    errEl.textContent = '';
-    var d1 = num(latd.value), m1 = num(latm.value), s1 = num(lats.value);
-    var d2 = num(lond.value), m2 = num(lonm.value), s2 = num(lons.value);
-    if ([d1, m1, s1, d2, m2, s2].some(function (x) { return isNaN(x); })) {
-      errEl.textContent = 'كل خانات الدرجات والدقائق والثواني لازم تكون أرقام.'; return;
+    if (la.empty && lo.empty) {
+      out.hidden = true; map.hidden = true; say('');
+      return;
     }
-    if (m1 < 0 || m1 >= 60 || s1 < 0 || s1 >= 60 || m2 < 0 || m2 >= 60 || s2 < 0 || s2 >= 60) {
-      errEl.textContent = 'الدقائق والثواني لازم تكون من 0 لأقل من 60.'; return;
+    if (la.error) { latEl.classList.add('cc-bad'); out.hidden = true; map.hidden = true; say(la.error, false); return; }
+    if (lo.error) { lonEl.classList.add('cc-bad'); out.hidden = true; map.hidden = true; say(lo.error, false); return; }
+    if (la.empty || lo.empty) {
+      out.hidden = true; map.hidden = true;
+      say('اكتب الاتنين: خط العرض وخط الطول.', false);
+      return;
     }
-    if (d1 < 0 || d1 > 90 || d2 < 0 || d2 > 180) {
-      errEl.textContent = 'الدرجات خارج المدى: العرض 0 لـ90 والطول 0 لـ180.'; return;
-    }
-    var la = (d1 + m1 / 60 + s1 / 3600) * (latdir.value === 'S' ? -1 : 1);
-    var lo = (d2 + m2 / 60 + s2 / 3600) * (londir.value === 'W' ? -1 : 1);
-    if (la > 90 || lo > 180) { errEl.textContent = 'الإحداثي الناتج خارج المدى.'; return; }
-    show(la, lo);
-    lat.value = la.toFixed(6); lon.value = lo.toFixed(6);
+
+    var A = la.value, B = lo.value;
+    document.getElementById('v-dd').textContent = fmtDD(A) + ', ' + fmtDD(B);
+    document.getElementById('v-dms').textContent = fmtDMS(A, true) + ', ' + fmtDMS(B, false);
+    document.getElementById('v-dmm').textContent = fmtDMM(A, true) + ', ' + fmtDMM(B, false);
+    document.getElementById('v-plain').textContent = fmtDD(A) + ',' + fmtDD(B);
+    out.hidden = false;
+
+    map.href = 'https://www.google.com/maps?q=' + encodeURIComponent(fmtDD(A) + ',' + fmtDD(B));
+    map.hidden = false;
+    say('تم التحويل.', true);
   }
 
-  document.getElementById('cv-go').addEventListener('click', fromDMS);
-  document.getElementById('cv-copy').addEventListener('click', function () {
-    if (!last) { say.textContent = 'مفيش ناتج للنسخ.'; return; }
+  function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(last).then(function () { say.textContent = 'اتنسخ: ' + last; },
-        function () { say.textContent = 'النسخ مش متاح، حدّد الناتج وانسخه يدويًا.'; });
-    } else { say.textContent = 'النسخ مش متاح، حدّد الناتج وانسخه يدويًا.'; }
+      navigator.clipboard.writeText(t).then(function () { say('اتنسخ.', true); },
+        function () { say('مش قادر أنسخ تلقائيًا. اختار النص وانسخه بإيدك.', false); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); say('اتنسخ.', true); }
+    catch (e) { say('مش قادر أنسخ. اختار النص بإيدك.', false); }
+    ta.remove();
+  }
+
+  document.getElementById('go').addEventListener('click', run);
+  latEl.addEventListener('input', run);
+  lonEl.addEventListener('input', run);
+  document.getElementById('hemi').addEventListener('change', run);
+  document.getElementById('clear').addEventListener('click', function () {
+    latEl.value = ''; lonEl.value = '';
+    run(); latEl.focus();
+  });
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      if (el && el.textContent && el.textContent !== '—') copyText(el.textContent);
+    });
   });
 
-  document.querySelector('.chips2').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-m]');
-    if (!b) return;
-    mode = b.getAttribute('data-m');
-    Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('on', c === b); });
-    document.getElementById('cv-dd').hidden = mode !== 'dd';
-    document.getElementById('cv-dms').hidden = mode !== 'dms';
-    if (mode === 'dms') fromDecimal(); else fromDMS();
-  });
-
-  lat.addEventListener('input', fromDecimal);
-  lon.addEventListener('input', fromDecimal);
-  fromDecimal();
+  /* مثال جاهز عشان الصفحة تبدأ بشيء مفهوم */
+  latEl.value = '30° 2\' 50" N';
+  lonEl.value = '31° 14\' 9" E';
+  run();
 })();
 </script>
 <script src="../i18n.js?v=1" defer></script>

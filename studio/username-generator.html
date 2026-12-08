@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مولّد أسماء مستخدمين | اقتراحات من اسمك وكلماتك</title>
-<meta name="description" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك، وكل اقتراح بيتفحص على قواعد X وإنستغرام وتيك توك.">
+<title>مولّد أسماء مستخدمين — اقتراحات من اسمك وكلماتك</title>
+<meta name="description" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك: بترجمة صوتية للحروف العربية، مع أرقام أو شرطة سفلية أو نقطة، وبطول تحدده إنت. كله جوه المتصفح.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/username-generator.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك، وكل اقتراح بيتفحص على قواعد X وإنستغرام وتيك توك.">
+<meta property="og:image:alt" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك: بترجمة صوتية للحروف العربية، مع أرقام أو شرطة سفلية أو نقطة، وبطول تحدده إنت. كله جوه المتصفح.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مولّد أسماء مستخدمين | اقتراحات من اسمك وكلماتك">
-<meta name="twitter:description" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك، وكل اقتراح بيتفحص على قواعد X وإنستغرام وتيك توك.">
+<meta name="twitter:title" content="مولّد أسماء مستخدمين — اقتراحات من اسمك وكلماتك">
+<meta name="twitter:description" content="اقتراحات أسماء مستخدمين من اسمك وكلماتك: بترجمة صوتية للحروف العربية، مع أرقام أو شرطة سفلية أو نقطة، وبطول تحدده إنت. كله جوه المتصفح.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,13 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بمولّد الأسماء */
+.un-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:var(--s3)}
+.un-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px}
+.un-name{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:var(--f-md);overflow-wrap:anywhere;letter-spacing:.3px}
+.un-len{font-size:var(--f-xs);color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.un-cp{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;min-width:32px;height:32px;font-family:inherit;font-size:13px;cursor:pointer;line-height:1;flex:0 0 auto}
+.un-cp:hover{border-color:var(--accent);color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -54,128 +61,211 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>مولّد أسماء مستخدمين</h1>
-  <p class="studio-sub">اكتب اسمك بالحروف اللاتينية وكلمات بتحبها، والأداة تركّب اقتراحات وتفحص طولها وحروفها على قواعد كل منصة.</p>
+  <p class="studio-sub">اكتب اسمك وكلمة أو اتنين بتحبهم، والأداة تعمل لك اقتراحات أسماء مستخدمين جاهزة، بترجمة صوتية للحروف العربية، وبالطول اللي تحدده. دوس على أي اسم عشان ينتسخ.</p>
 
   <section class="pane">
-    <div class="two">
-      <div class="ctl"><label for="un-name">اسمك بالحروف اللاتينية</label><input type="text" id="un-name" dir="ltr" value="osama" placeholder="osama"></div>
-      <div class="ctl"><label for="un-kw">كلمات بتحبها (فاصلة بين كل واحدة)</label><input type="text" id="un-kw" dir="ltr" value="cairo, photo, design"></div>
-    </div>
     <div class="tp-grid">
-      <label>الفاصل
-        <select id="un-sep">
-          <option value="" selected>بدون</option>
-          <option value="_">_</option>
-          <option value=".">.</option>
-          <option value="-">-</option>
-        </select>
+      <label>الاسم (عربي أو إنجليزي)
+        <input type="text" id="name" placeholder="مثال: أسامة" autocomplete="off">
       </label>
-      <label>أرقام في آخر الاسم
-        <select id="un-num"><option value="0">بدون</option><option value="1" selected>رقم واحد</option><option value="2">رقمين</option></select>
+      <label>كلمات مفتاحية (بفاصلة)
+        <input type="text" id="words" placeholder="مثال: design, cairo, 3d" autocomplete="off">
+      </label>
+      <label>أقصى طول
+        <input type="number" id="max" value="20" min="6" max="30">
       </label>
       <label>عدد الاقتراحات
-        <select id="un-count"><option>8</option><option selected>12</option><option>20</option></select>
+        <input type="number" id="count" value="12" min="4" max="40">
       </label>
     </div>
-    <div class="actions"><button class="btn btn-primary" id="un-go" type="button">اقترح أسماء</button></div>
-    <p class="err" id="un-err" role="alert"></p>
-    <div class="rows" id="un-list"></div>
-    <p class="note">القواعد: X من 5 لـ15 حرف (حروف وأرقام وشرطة سفلية بس). إنستغرام لحد 30 حرف (حروف وأرقام ونقطة وشرطة سفلية، بدون نقطتين ورا بعض وفي الآخر). تيك توك من 2 لـ24 حرف (حروف وأرقام ونقطة وشرطة سفلية). الأداة بتقولك الاسم يعدّي على أي منصة، والتوفر نفسه بيتأكد من المنصة نفسها.</p>
+    <div class="tp-opts">
+      <label><input type="checkbox" id="opt-num" checked> أرقام في الآخر</label>
+      <label><input type="checkbox" id="opt-us" checked> شرطة سفلية _</label>
+      <label><input type="checkbox" id="opt-dot"> نقطة .</label>
+      <label><input type="checkbox" id="opt-cap"> حرف كبير في أول كل كلمة</label>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="go" type="button">اقترح أسماء</button>
+      <button class="btn btn-ghost" id="more" type="button">اقتراحات تانية</button>
+      <button class="btn btn-ghost" id="copyall" type="button">نسخ الكل</button>
+    </div>
+    <p class="note" id="msg"></p>
+
+    <div class="un-list" id="out" aria-live="polite"></div>
+    <p class="tp-note">الترجمة الصوتية تقريبية: الحروف العربية بتتحول لأقرب حرف لاتيني، ومش كل اسم بيطلع زي ما تتوقعه. عدّل الاسم بالإنجليزي في الخانة الأولى لو عايز نتيجة أدق.</p>
+  </section>
+
+  <section class="pane">
+    <h2>الأداة بتبني الاقتراحات إزاي؟</h2>
+    <p>بتاخد اسمك، بتحوّله حروف لاتينية، بتنضّفه من المسافات والعلامات، وبعدها بتجمّعه مع الكلمات اللي كتبتها بترتيبات مختلفة: الاسم لوحده، الاسم + كلمة، كلمة + الاسم، وبينهم شرطة سفلية أو نقطة. لو فعّلت الأرقام، بيضيف رقم قصير في الآخر عشان الاسم يبقى متاح أكتر.</p>
+    <p>كل اقتراح بيتقصّر على أقصى طول حددته، والاقتراحات المتكررة بتتشال، فمش هتلاقي نفس الاسم مرتين.</p>
+
+    <h2>ليه الأرقام في الآخر؟</h2>
+    <p>عشان الأسماء القصيرة والمباشرة بتكون محجوزة على معظم المنصات. رقم قصير أو شرطة سفلية بيخلّي الاسم مقبول من غير ما يبقى صعب في القراءة.</p>
+
+    <h2>الخصوصية</h2>
+    <p>كل التوليد بيحصل في المتصفح، والاسم والكلمات مش بيتبعتوا لأي سيرفر. الأداة كمان مش بتسأل أي منصة إذا كان الاسم متاح، فالتوفر لازم تتأكد منه بنفسك على المنصة اللي هتسجّل فيها.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>ليه الأسماء بتطلع مكررة أو قريبة؟</strong> لأن المولّد بيشتغل على نفس الحروف؛ اضغط «اقتراحات تانية» أو زوّد كلمة مفتاحية عشان تفتح تركيبات جديدة.</p>
+    <p><strong>ينفع أستخدم الاسم على طول؟</strong> استخدمه كاقتراح، بس اتأكد إنه متاح ومش بيقلّد علامة مسجّلة قبل ما تعتمده.</p>
   </section>
 </main>
 <script>
 /* username-generator — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var nameIn = document.getElementById('un-name'),
-      kwIn = document.getElementById('un-kw'),
-      sepSel = document.getElementById('un-sep'),
-      numSel = document.getElementById('un-num'),
-      countSel = document.getElementById('un-count'),
-      listEl = document.getElementById('un-list'),
-      errEl = document.getElementById('un-err');
+  var MAP = {
+    'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh',
+    'د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z',
+    'ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w',
+    'ي':'y','ى':'a','ة':'a','ء':'','ؤ':'o','ئ':'e','لا':'la','پ':'p','چ':'ch','ڤ':'v','ژ':'zh','گ':'g'
+  };
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+  var last = [];
 
-  function check(u) {
-    var r = {};
-    r.x = /^[A-Za-z0-9_]{5,15}$/.test(u);
-    r.ig = /^[A-Za-z0-9._]{1,30}$/.test(u) && !/\.\./.test(u) && u.charAt(u.length - 1) !== '.';
-    r.tt = /^[A-Za-z0-9._]{2,24}$/.test(u) && u.charAt(u.length - 1) !== '.';
-    return r;
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+
+  function translit(s) {
+    s = String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآا]/g, 'a');
+    var res = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (MAP[ch] !== undefined) { res += MAP[ch]; continue; }
+      if (/[a-zA-Z0-9]/.test(ch)) { res += ch.toLowerCase(); continue; }
+      if (/\s|_|\.|-/.test(ch)) { res += ' '; continue; }
+    }
+    return res.replace(/\s+/g, ' ').trim();
+  }
+  function clean(s) { return translit(s).replace(/[^a-z0-9]+/g, ''); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function rnd(n) {
+    var a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return String(a[0] % Math.pow(10, n)).padStart(n, '0');
+  }
+  function pick(arr) {
+    var a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return arr[a[0] % arr.length];
   }
 
   function build() {
-    errEl.textContent = '';
-    var name = nameIn.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-    var kws = kwIn.value.split(/[,،]/).map(function (s) {
-      return s.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-    }).filter(Boolean);
-    if (!name) { errEl.textContent = 'اكتب اسمك بالحروف اللاتينية (حروف وأرقام بس).'; listEl.innerHTML = ''; return; }
-    var sep = sepSel.value, digits = Number(numSel.value), want = Number(countSel.value);
-    var bases = [];
-    bases.push(name);
-    for (var i = 0; i < kws.length; i++) {
-      bases.push(name + sep + kws[i]);
-      bases.push(kws[i] + sep + name);
-      bases.push(name + kws[i]);
+    var rawName = document.getElementById('name').value;
+    var base = clean(rawName);
+    var words = document.getElementById('words').value.split(/[,،\n]+/).map(clean).filter(Boolean);
+    var max = Math.max(6, Math.min(30, +document.getElementById('max').value || 20));
+    var count = Math.max(4, Math.min(40, +document.getElementById('count').value || 12));
+    var useNum = document.getElementById('opt-num').checked;
+    var useUs = document.getElementById('opt-us').checked;
+    var useDot = document.getElementById('opt-dot').checked;
+    var useCap = document.getElementById('opt-cap').checked;
+
+    if (!base && !words.length) { say('اكتب اسم أو كلمة مفتاحية الأول.', false); return; }
+
+    var seps = [''];
+    if (useUs) seps.push('_');
+    if (useDot) seps.push('.');
+    var pool = [], seen = {};
+
+    function add(v) {
+      v = v.replace(/^[._]+|[._]+$/g, '');
+      if (!v || v.length > max || v.length < 3) return;
+      if (seen[v]) return;
+      seen[v] = 1;
+      pool.push(useCap ? v.split(/[._]/).map(cap).join(v.indexOf('_') > -1 ? '_' : v.indexOf('.') > -1 ? '.' : '') : v);
     }
-    if (kws.length > 1) {
-      bases.push(name + sep + kws[0] + sep + kws[1]);
-      bases.push(kws[0] + sep + name + sep + kws[1]);
-    }
-    bases.push('the' + name);
-    bases.push(name + 'hq');
-    bases.push(name + 'official');
-    var out = [];
-    var seen = Object.create(null);
-    var n = 0;
-    for (var b = 0; b < bases.length && out.length < want; b++) {
-      var base = bases[b];
-      var variants = [base];
-      if (digits >= 1) {
-        for (var d = 1; d <= 3; d++) { variants.push(base + (n + d)); }
-        n += 3;
-      }
-      for (var v = 0; v < variants.length && out.length < want; v++) {
-        var u = variants[v];
-        if (seen[u]) continue;
-        seen[u] = 1;
-        out.push(u);
-      }
-    }
-    listEl.innerHTML = '';
-    for (var k = 0; k < out.length; k++) {
-      var u2 = out[k];
-      var c = check(u2);
-      var row = document.createElement('div');
-      row.className = 'row';
-      row.style.gridTemplateColumns = '1fr auto';
-      var body = document.createElement('div');
-      var nm = document.createElement('div');
-      nm.className = 'name';
-      nm.dir = 'ltr';
-      nm.textContent = u2;
-      var meta = document.createElement('div');
-      meta.className = 'meta';
-      meta.textContent = u2.length + ' حرف • X ' + (c.x ? '✓' : '✗') + ' • إنستغرام ' + (c.ig ? '✓' : '✗') + ' • تيك توك ' + (c.tt ? '✓' : '✗');
-      body.appendChild(nm); body.appendChild(meta);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-ghost btn-sm';
-      btn.textContent = 'نسخ';
-      (function (t) {
-        btn.addEventListener('click', function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(t).then(function () { errEl.textContent = ''; },
-              function () { errEl.textContent = 'النسخ مش متاح.'; });
-          }
+
+    var parts = [base].concat(words).filter(Boolean);
+    parts.forEach(function (p) { add(p); });
+    parts.forEach(function (p) { if (useNum) add(p + rnd(2)); });
+    parts.forEach(function (p) { if (useNum) add(p + rnd(3)); });
+
+    if (base) {
+      words.forEach(function (w) {
+        seps.forEach(function (s) {
+          add(base + s + w);
+          add(w + s + base);
+          if (useNum) add(base + s + w + rnd(2));
+          if (useNum) add(w + s + base + rnd(2));
         });
-      })(u2);
-      row.appendChild(body); row.appendChild(btn);
-      listEl.appendChild(row);
+      });
+      if (words.length > 1) {
+        words.forEach(function (w) { add(base + w.charAt(0)); });
+      }
+      if (base.length > 6) add(base.slice(0, Math.min(8, max)));
     }
+    words.forEach(function (w, i) {
+      var other = words[(i + 1) % words.length];
+      if (words.length > 1 && other !== w) { add(w + other); if (useNum) add(w + other + rnd(2)); }
+    });
+
+    /* خلط ثم اختيار */
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = 0;
+      var arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      j = arr[0] % (i + 1);
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    last = pool.slice(0, count);
+    render();
   }
 
-  document.getElementById('un-go').addEventListener('click', build);
+  function render() {
+    out.textContent = '';
+    if (!last.length) {
+      var e = document.createElement('div');
+      e.className = 'tp-note';
+      e.textContent = 'مفيش اقتراحات بالطول ده. زوّد «أقصى طول» أو شيل كلمة طويلة.';
+      out.appendChild(e);
+      return;
+    }
+    last.forEach(function (v) {
+      var row = document.createElement('div');
+      row.className = 'un-item';
+      var n = document.createElement('span');
+      n.className = 'un-name';
+      n.textContent = v;
+      var len = document.createElement('span');
+      len.className = 'un-len';
+      len.textContent = v.length;
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'un-cp';
+      cp.textContent = 'نسخ';
+      cp.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(v).then(function () { say('اتنسخ: ' + v, true); },
+            function () { say('مش قادر أنسخ تلقائيًا.', false); });
+        } else { say('انسخه بإيدك: ' + v, true); }
+      });
+      row.appendChild(n);
+      row.appendChild(len);
+      row.appendChild(cp);
+      out.appendChild(row);
+    });
+    say(last.length + ' اقتراح جاهز. دوس على «نسخ» جنب اللي يعجبك.', true);
+  }
+
+  document.getElementById('go').addEventListener('click', build);
+  document.getElementById('more').addEventListener('click', build);
+  document.getElementById('copyall').addEventListener('click', function () {
+    if (!last.length) { say('مفيش اقتراحات تنسخها.', false); return; }
+    var t = last.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { say('كل الاقتراحات اتنسخت.', true); },
+        function () { say('مش قادر أنسخ تلقائيًا.', false); });
+    } else { say('مش قادر أنسخ تلقائيًا.', false); }
+  });
+  document.getElementById('name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); build(); }
+  });
+
+  document.getElementById('name').value = 'أسامة';
+  document.getElementById('words').value = 'cairo, design';
   build();
 })();
 </script>

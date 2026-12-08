@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحويل صورة لASCII | رسمة بحروف نصية</title>
-<meta name="description" content="حوّل أي صورة لرسمة حروف نصية في المتصفح، من غير ما تطلع من جهازك، وبنسبة أبعاد مضبوطة.">
+<title>تحويل صورة لـASCII — رسمة بحروف نصية</title>
+<meta name="description" content="حوّل أي صورة لرسمة حروف نصية: اختار عرض الحروف، ودرجة الوضوح، وانقل الصورة لنص جاهز للنسخ أو التحميل. الصورة بتتحوّل جوه المتصفح من غير رفع.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/image-to-ascii.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="حوّل أي صورة لرسمة حروف نصية في المتصفح، من غير ما تطلع من جهازك، وبنسبة أبعاد مضبوطة.">
+<meta property="og:image:alt" content="حوّل أي صورة لرسمة حروف نصية: اختار عرض الحروف، ودرجة الوضوح، وانقل الصورة لنص جاهز للنسخ أو التحميل. الصورة بتتحوّل جوه المتصفح من غير رفع.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="تحويل صورة لASCII | رسمة بحروف نصية">
-<meta name="twitter:description" content="حوّل أي صورة لرسمة حروف نصية في المتصفح، من غير ما تطلع من جهازك، وبنسبة أبعاد مضبوطة.">
+<meta name="twitter:title" content="تحويل صورة لـASCII — رسمة بحروف نصية">
+<meta name="twitter:description" content="حوّل أي صورة لرسمة حروف نصية: اختار عرض الحروف، ودرجة الوضوح، وانقل الصورة لنص جاهز للنسخ أو التحميل. الصورة بتتحوّل جوه المتصفح من غير رفع.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,12 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بتحويل الصورة */
+.as-art{direction:ltr;unicode-bidi:isolate;text-align:left;white-space:pre;overflow:auto;max-height:60vh;padding:var(--s3);border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;line-height:1.05;letter-spacing:0;margin-top:var(--s3);color:var(--ink)}
+.as-range{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.as-range input[type=range]{flex:1}
+.as-range b{font-variant-numeric:tabular-nums;min-width:44px;text-align:center;color:var(--accent-ink)}
+.as-thumb{max-width:100%;max-height:180px;border-radius:var(--r-sm);border:1px solid var(--line);display:block;margin-top:var(--s2)}
 </style>
 </head>
 <body>
@@ -54,141 +60,213 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>تحويل صورة لـASCII</h1>
-  <p class="studio-sub">اختار صورة وحدّد عرض الرسمة بالحروف. كل حرف بيقابل منطقة من الصورة، والحرف بيتختار من سطوع المنطقة.</p>
+  <p class="studio-sub">اختار صورة، والأداة تحوّلها لرسمة من حروف نصية: كل منطقة صغيرة في الصورة بتتحول لحرف على حسب سطوعها. تقدر تتحكم في عرض الرسمة وفي شكل الحروف، وبعدها تنسخ النص أو تنزّله ملف.</p>
 
   <section class="pane">
-    <div class="drop" id="aa-drop" tabindex="0" role="button">
-      <p class="big">اسحب صورة هنا أو اضغط للاختيار</p>
-      <p class="hint2">PNG أو JPG أو WebP أو GIF، والملف بيتقرأ في المتصفح بس.</p>
-      <input type="file" id="aa-file" class="srfile" accept="image/*">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختار صورة من جهازك">
+      <p class="big">اسحب صورة هنا أو اضغط تختار</p>
+      <p class="hint2">PNG أو JPG أو WebP أو GIF — الصورة بتتقرأ في المتصفح بس ومش بتترفع لأي مكان</p>
     </div>
+    <input class="srfile" type="file" id="file" accept="image/*">
+
     <div class="tp-grid">
-      <label>عرض الرسمة (حروف)
-        <input type="range" id="aa-width" min="20" max="200" step="1" value="100">
-      </label>
-      <label>مجموعة الحروف
-        <select id="aa-ramp">
-          <option value=" .:-=+*#%@"> .:-=+*#%@ (الغامق كثيف، الافتراضي)</option>
-          <option value="@%#*+=-:. ">@%#*+=-:. (الفاتح كثيف)</option>
-          <option value="█▓▒░ ">█▓▒░ (بلوكات)</option>
-          <option value="MW#*+=~-:. ">MW#*+=~-:. (تباين عالي)</option>
+      <label>شكل الحروف
+        <select id="ramp">
+          <option value="@%#*+=-:. " selected>تقليدي @ % # * + = - : .</option>
+          <option value="@B%8&amp;WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~&lt;&gt;i!lI;:,\"^`'. ">تفصيلي (٧٠ مستوى)</option>
+          <option value="█▓▒░ ">بلوكات █ ▓ ▒ ░</option>
+          <option value=" .:-=+*#%@">معكوس . : - = + * # % @</option>
         </select>
       </label>
-      <label>اعكس السطوع
-        <select id="aa-inv"><option value="0" selected>لا</option><option value="1">نعم</option></select>
+      <label>درجة الوضوح
+        <select id="q">
+          <option value="1">عادية</option>
+          <option value="2" selected>أوضح شوية</option>
+          <option value="3">أوضح بكتير</option>
+        </select>
       </label>
     </div>
-    <p class="err" id="aa-err" role="alert"></p>
-    <div class="stats3">
-      <div class="st"><b class="num" id="aa-w">0</b><span>حرف في السطر</span></div>
-      <div class="st"><b class="num" id="aa-h">0</b><span>سطر</span></div>
-      <div class="st"><b class="num" id="aa-dim">—</b><span>أبعاد الصورة</span></div>
+
+    <label class="tp-lbl" for="w">عرض الرسمة بالحروف</label>
+    <div class="as-range">
+      <input type="range" id="w" min="40" max="220" step="4" value="120">
+      <b id="wv">120</b>
     </div>
+
+    <div class="tp-opts">
+      <label><input type="checkbox" id="inv"> اقلب السطوع (للصور الفاتحة)</label>
+      <label><input type="checkbox" id="frame"> سيب إطار فاضي حوالين الرسمة</label>
+    </div>
+
     <div class="actions">
-      <button class="btn btn-ghost" id="aa-copy" type="button">نسخ الرسمة</button>
-      <button class="btn btn-ghost" id="aa-dl" type="button">تنزيل txt</button>
+      <button class="btn btn-primary" id="copy" type="button">نسخ النص</button>
+      <button class="btn btn-ghost" id="dl" type="button">تحميل TXT</button>
+      <button class="btn btn-ghost" id="again" type="button">صورة تانية</button>
     </div>
-    <p class="tp-say" id="aa-say" role="status"></p>
-    <pre id="aa-out" dir="ltr" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink);overflow:auto;max-height:70vh;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;line-height:1;white-space:pre;text-align:left"></pre>
-    <p class="note">حرف المونوسبيس أطول من ما هو عريض بحوالي الضعف، فسطر الحروف بيتحسب بنسبة 0.5 من العرض عشان الصورة ما تطلعش مضغوطة. السطوع = 0.2126×أحمر + 0.7152×أخضر + 0.0722×أزرق (معايير Rec.709).</p>
+    <p class="note" id="msg"></p>
+
+    <img class="as-thumb" id="thumb" alt="" hidden>
+    <pre class="as-art" id="art" hidden></pre>
+    <p class="tp-note">الرسمة بتطلع بأحرف لاتينية، فبتتقرا من الشمال لليمين زي ما هي. لو بتلصقها في مكان بيلف النص العربي، حطها بين علامتي تنسيق ثابت أو الصقها في محرر نصوص عادي الأول.</p>
+  </section>
+
+  <section class="pane">
+    <h2>الحروف بتتحول لصورة إزاي؟</h2>
+    <p>الأداة بتصغّر الصورة لعرض بعدد معين من الحروف، وبعدها بتقيس سطوع كل مربع صغير فيها. كل مربع بيتحوّل لحرف من سلسلة مرتبة من الأغمق للأفتح، فالمساحة الغامقة بتاخد حرف مليان زي <span dir="ltr">@</span> والمساحة الفاتحة بتاخد نقطة أو مسافة. النتيجة إن عينك بتقرا الرسمة كصورة رغم إنها نص.</p>
+    <p>الطول بيتحسب بنسبة الصورة، ومضروب في معامل تصحيح لأن الحرف في الخط الثابت أعرض من ما هو طويل، فالصورة كانت هتطلع مضغوطة طوليًا من غير التصحيح ده.</p>
+
+    <h2>إزاي تطلع أحسن نتيجة؟</h2>
+    <ul class="tips">
+      <li>صورة فيها تباين واضح أحسن من صورة فاتحة أو مغبّشة.</li>
+      <li>ابدأ بعرض ١٠٠ لـ١٢٠ حرف، وقلّل لو الرسمة كبيرة على المكان اللي هتلصقها فيه.</li>
+      <li>لو الصورة فاتحة والرسمة طلعت مقلوبة، فعّل «اقلب السطوع».</li>
+      <li>الخلفية السادة بتطلع أحسن من خلفية مليانة تفاصيل.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>الصورة بتتقرأ وتتحوّل جوه المتصفح على جهازك، ومفيش أي جزء منها بيتبعت لأي سيرفر. أول ما تعمل تحديث للصفحة، الصورة والرسمة بيختفوا.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>ينفع أستخدم الرسمة في بوست؟</strong> أيوة، انسخها والصقها في مكان بيحافظ على المسافات. لو المسافات بتضيع، نزّل ملف TXT واستخدمه.</p>
+    <p><strong>ليه الرسمة مش واضحة أوي؟</strong> جرّب عرض أكبر، أو شكل الحروف «تفصيلي» اللي بيدي ٧٠ مستوى بدل ١٠.</p>
   </section>
 </main>
 <script>
 /* image-to-ascii — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var drop = document.getElementById('aa-drop'),
-      fileIn = document.getElementById('aa-file'),
-      widthIn = document.getElementById('aa-width'),
-      rampSel = document.getElementById('aa-ramp'),
-      invSel = document.getElementById('aa-inv'),
-      outPre = document.getElementById('aa-out'),
-      errEl = document.getElementById('aa-err'),
-      say = document.getElementById('aa-say'),
-      wEl = document.getElementById('aa-w'),
-      hEl = document.getElementById('aa-h'),
-      dimEl = document.getElementById('aa-dim');
-  var img = null, imgW = 0, imgH = 0;
+  var drop = document.getElementById('drop');
+  var fileEl = document.getElementById('file');
+  var msg = document.getElementById('msg');
+  var art = document.getElementById('art');
+  var thumb = document.getElementById('thumb');
+  var img = null;
+  var text = '';
 
-  function loadFile(file) {
-    errEl.textContent = '';
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+
+  function load(file) {
     if (!file) return;
-    if (!/^image\//.test(file.type)) { errEl.textContent = 'الملف مش صورة.'; return; }
+    if (!/^image\//.test(file.type)) { say('الملف ده مش صورة.', false); return; }
     var url = URL.createObjectURL(file);
     var im = new Image();
     im.onload = function () {
-      img = im; imgW = im.naturalWidth; imgH = im.naturalHeight;
-      dimEl.textContent = imgW + '×' + imgH;
-      URL.revokeObjectURL(url);
-      render();
+      img = im;
+      thumb.src = url;
+      thumb.hidden = false;
+      draw();
+      say('الصورة اتقرأت: ' + im.naturalWidth + '×' + im.naturalHeight + ' بكسل.', true);
+      try { art.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { art.scrollIntoView(); }
     };
-    im.onerror = function () { errEl.textContent = 'الصورة مش مقروءة، جرّب صيغة تانية.'; URL.revokeObjectURL(url); };
+    im.onerror = function () { say('مش قادر أقرا الصورة دي. جرّب صورة تانية.', false); URL.revokeObjectURL(url); };
     im.src = url;
   }
 
-  function render() {
+  function draw() {
     if (!img) return;
-    var w = parseInt(widthIn.value, 10);
-    var h = Math.max(1, Math.round(imgH / imgW * w * 0.5));
-    var cv = document.createElement('canvas');
-    cv.width = w; cv.height = h;
-    var ctx = cv.getContext('2d');
-    ctx.drawImage(img, 0, 0, w, h);
-    var data = ctx.getImageData(0, 0, w, h).data;
-    var ramp = rampSel.value;
-    var invert = invSel.value === '1';
+    var W = Math.max(20, Math.min(220, +document.getElementById('w').value || 120));
+    var ramp = document.getElementById('ramp').value;
+    var q = Math.max(1, Math.min(3, +document.getElementById('q').value || 2));
+    var invert = document.getElementById('inv').checked;
+    var frame = document.getElementById('frame').checked;
+
+    /* الحرف أعرض من ما هو طويل، فبنضرب الطول في معامل تصحيح ~0.5 */
+    var ratio = img.naturalHeight / img.naturalWidth;
+    var H = Math.max(1, Math.round(W * ratio * 0.5));
+    var work = W * q;
+    var cw = Math.max(1, Math.round(work * 0.5));
+
+    var c = document.createElement('canvas');
+    c.width = work; c.height = Math.max(1, Math.round(H * q * 0.5));
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    var data;
+    try { data = ctx.getImageData(0, 0, c.width, c.height).data; }
+    catch (e) { say('المتصفح منع قراءة بكسلات الصورة دي. جرّب صورة تانية.', false); return; }
+
+    var chars = Array.from(ramp);
     var lines = [];
-    for (var y = 0; y < h; y++) {
+    for (var y = 0; y < H; y++) {
       var line = '';
-      for (var x = 0; x < w; x++) {
-        var i = (y * w + x) * 4;
-        var lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
-        if (invert) lum = 255 - lum;
-        var t = 1 - lum / 255;
-        var idx = Math.min(ramp.length - 1, Math.max(0, Math.round(t * (ramp.length - 1))));
-        line += ramp.charAt(idx);
+      for (var x = 0; x < W; x++) {
+        /* متوسط سطوع المربع الصغير اللي بيمثّل الحرف */
+        var x0 = Math.floor(x * c.width / W), x1 = Math.max(x0 + 1, Math.floor((x + 1) * c.width / W));
+        var y0 = Math.floor(y * c.height / H), y1 = Math.max(y0 + 1, Math.floor((y + 1) * c.height / H));
+        var sum = 0, n = 0;
+        for (var py = y0; py < y1; py++) {
+          for (var px = x0; px < x1; px++) {
+            var i = (py * c.width + px) * 4;
+            var a = data[i + 3] / 255;
+            var lum = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+            /* الشفاف بيتعامل كأبيض */
+            lum = lum * a + (1 - a);
+            sum += lum; n++;
+          }
+        }
+        var v = n ? sum / n : 1;
+        if (invert) v = 1 - v;
+        var idx = Math.min(chars.length - 1, Math.floor((1 - v) * (chars.length - 1) + 0.5));
+        line += chars[idx];
       }
       lines.push(line);
     }
-    outPre.textContent = lines.join('\n');
-    var avail = (outPre.clientWidth || 600) - 28;
-    var fs = Math.floor(avail / (w * 0.6));
-    outPre.style.fontSize = Math.max(4, Math.min(24, fs)) + 'px';
-    wEl.textContent = String(w);
-    hEl.textContent = String(h);
-    say.textContent = 'الرسمة جاهزة: ' + w + ' حرف في السطر و' + h + ' سطر.';
+
+    if (frame) {
+      var blank = new Array(W + 1).join(' ');
+      lines.unshift(blank);
+      lines.push(blank);
+      lines = lines.map(function (l) { return ' ' + l + ' '; });
+    }
+
+    text = lines.join('\n');
+    art.textContent = text;
+    art.hidden = false;
+    say('الرسمة جاهزة: ' + W + ' حرف عرض × ' + H + ' سطر.', true);
   }
 
-  drop.addEventListener('click', function () { fileIn.click(); });
-  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } });
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('hot'); });
+  ['w', 'ramp', 'q', 'inv', 'frame'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () {
+      if (id === 'w') document.getElementById('wv').textContent = el.value;
+      draw();
+    });
+    el.addEventListener('change', draw);
   });
-  ['dragleave', 'drop'].forEach(function (ev) {
-    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hot'); });
-  });
-  drop.addEventListener('drop', function (e) {
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
-  });
-  fileIn.addEventListener('change', function () { loadFile(fileIn.files[0]); });
-  widthIn.addEventListener('input', render);
-  rampSel.addEventListener('change', render);
-  invSel.addEventListener('change', render);
 
-  document.getElementById('aa-copy').addEventListener('click', function () {
-    if (!outPre.textContent) { say.textContent = 'مفيش رسمة لسه.'; return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(outPre.textContent).then(function () { say.textContent = 'اتنسخت.'; },
-        function () { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; });
-    } else { say.textContent = 'النسخ مش متاح، حدّد النص وانسخه يدويًا.'; }
+  drop.addEventListener('click', function () { fileEl.click(); });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileEl.click(); }
   });
-  document.getElementById('aa-dl').addEventListener('click', function () {
-    if (!outPre.textContent) { say.textContent = 'مفيش رسمة لسه.'; return; }
-    var blob = new Blob([outPre.textContent], { type: 'text/plain' });
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('hot'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('hot'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('hot');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+  });
+  fileEl.addEventListener('change', function () { load(fileEl.files[0]); });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!text) { say('اختار صورة الأول.', false); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('الرسمة اتنسخت.', true); },
+        function () { say('مش قادر أنسخ تلقائيًا. نزّل ملف TXT بدل كده.', false); });
+    } else { say('مش قادر أنسخ تلقائيًا. نزّل ملف TXT بدل كده.', false); }
+  });
+
+  document.getElementById('dl').addEventListener('click', function () {
+    if (!text) { say('اختار صورة الأول.', false); return; }
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'ascii-art.txt';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    a.href = url; a.download = 'ascii-art.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    say('ملف TXT نزل.', true);
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    img = null; text = ''; art.hidden = true; thumb.hidden = true; fileEl.value = '';
+    say('اختار صورة جديدة.', true); fileEl.click();
   });
 })();
 </script>

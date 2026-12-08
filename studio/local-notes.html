@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دفتر ملاحظات محلي | ملاحظات تتحفظ في المتصفح</title>
-<meta name="description" content="دفتر ملاحظات سريع بيحفظ لوحده في متصفحك، مع بحث وحذف، ومفيش أي حاجة بتطلع من الجهاز.">
+<title>دفتر ملاحظات محلي — ملاحظاتك تتحفظ في المتصفح</title>
+<meta name="description" content="دفتر ملاحظات بسيط بيشتغل في المتصفح: اكتب ملاحظتك، وابحث فيها، وارجعلها في أي وقت. الحفظ على جهازك بس، مع نسخة احتياطية تنزّلها بضغطة.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/local-notes.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="دفتر ملاحظات سريع بيحفظ لوحده في متصفحك، مع بحث وحذف، ومفيش أي حاجة بتطلع من الجهاز.">
+<meta property="og:image:alt" content="دفتر ملاحظات بسيط بيشتغل في المتصفح: اكتب ملاحظتك، وابحث فيها، وارجعلها في أي وقت. الحفظ على جهازك بس، مع نسخة احتياطية تنزّلها بضغطة.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="دفتر ملاحظات محلي | ملاحظات تتحفظ في المتصفح">
-<meta name="twitter:description" content="دفتر ملاحظات سريع بيحفظ لوحده في متصفحك، مع بحث وحذف، ومفيش أي حاجة بتطلع من الجهاز.">
+<meta name="twitter:title" content="دفتر ملاحظات محلي — ملاحظاتك تتحفظ في المتصفح">
+<meta name="twitter:description" content="دفتر ملاحظات بسيط بيشتغل في المتصفح: اكتب ملاحظتك، وابحث فيها، وارجعلها في أي وقت. الحفظ على جهازك بس، مع نسخة احتياطية تنزّلها بضغطة.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,19 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بدفتر الملاحظات */
+.nt-editor textarea{min-height:130px}
+.nt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:var(--s3) 0 var(--s2)}
+.nt-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3)}
+@media (max-width:640px){.nt-row{grid-template-columns:1fr}}
+.nt-t{font-weight:800;font-size:var(--f-md);overflow-wrap:anywhere;line-height:1.6}
+.nt-p{color:var(--muted);font-size:var(--f-sm);margin-top:4px;line-height:1.7;overflow-wrap:anywhere}
+.nt-d{color:var(--muted);font-size:var(--f-xs);margin-top:6px;font-variant-numeric:tabular-nums}
+.nt-act{display:flex;gap:6px;flex-wrap:wrap}
+.nt-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;min-width:36px;height:36px;padding:0 10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1}
+.nt-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.nt-empty{color:var(--muted);font-size:var(--f-sm);padding:var(--s4);text-align:center;border:1px dashed var(--line);border-radius:var(--r-sm)}
+.nt-edit{background:var(--accent-soft);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -54,127 +67,213 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>دفتر ملاحظات محلي</h1>
-  <p class="studio-sub">اكتب ملاحظتك واتركها، الحفظ تلقائي في متصفحك. تقدر تبحث في العناوين والنصوص وتفتح أي ملاحظة تاني.</p>
+  <p class="studio-sub">اكتب ملاحظاتك، وابحث فيها، وعدّلها في أي وقت. كل حاجة بتتحفظ في المتصفح بتاعك على الجهاز، ومفيش حساب ولا سيرفر، ومعاك زرار ينزّل نسخة احتياطية من كل الملاحظات.</p>
+
+  <section class="pane nt-editor">
+    <label class="tp-lbl" for="body">الملاحظة</label>
+    <textarea class="tp-in" id="body" placeholder="اكتب هنا… أول سطر بيبقى عنوان الملاحظة." rows="6"></textarea>
+    <div class="actions">
+      <button class="btn btn-primary" id="save" type="button">حفظ الملاحظة</button>
+      <button class="btn btn-ghost" id="cancel" type="button" hidden>إلغاء التعديل</button>
+    </div>
+    <p class="note" id="msg"></p>
+
+    <div class="nt-bar">
+      <input type="text" id="q" placeholder="ابحث في الملاحظات" aria-label="بحث في الملاحظات" style="max-width:320px">
+      <div class="chips2"><button class="chip2" id="backup" type="button">نسخة احتياطية JSON</button></div>
+    </div>
+
+    <div class="rows" id="list" aria-live="polite"></div>
+    <p class="tp-note">الملاحظات بتتخزن في التخزين المحلي للمتصفح. لو مسحت بيانات المتصفح، بتروح معاها، فخد نسخة احتياطية لو الملاحظات مهمة.</p>
+  </section>
 
   <section class="pane">
-    <div class="actions" style="margin-top:0">
-      <button class="btn btn-primary" id="nt-new" type="button">ملاحظة جديدة</button>
-      <button class="btn btn-ghost" id="nt-del" type="button">احذف الملاحظة الحالية</button>
-    </div>
-    <div class="two" style="margin-top:12px">
-      <div>
-        <div class="ctl"><label for="nt-search">بحث</label><input type="text" id="nt-search" placeholder="كلمة في العنوان أو النص"></div>
-        <div class="rows" id="nt-list"></div>
-      </div>
-      <div class="ctl">
-        <label for="nt-body">الملاحظة</label>
-        <textarea id="nt-body" rows="12" placeholder="اكتب هنا... أول سطر بيبقى عنوان الملاحظة."></textarea>
-        <p class="tp-say" id="nt-say" role="status"></p>
-      </div>
-    </div>
-    <p class="note">الحفظ بيحصل تلقائي بعد ما تسيب الكتابة بلحظة. الملاحظات متخزنة في متصفحك بس، ولو مسحت بيانات الموقع هتتمسح معاها.</p>
+    <h2>الدفتر ده لمين؟</h2>
+    <p>للملاحظات السريعة اللي مش عايز تحملها في تطبيق: فكرة قبل ما تنساها، قايمة مشتريات، رقم رحلة، أو نص عايز ترجع له. مفيش مزامنة ولا حساب، فالدفتر ده خاص بالجهاز اللي إنت عليه.</p>
+
+    <h2>البحث بيشتغل إزاي؟</h2>
+    <p>البحث بيدوّر في نص الملاحظة كله، مش في العنوان بس، وبيتجاهل فروق حالة الحروف في الإنجليزي. اكتب أي كلمة فاكره من الملاحظة وهتلاقيها.</p>
+
+    <h2>النسخة الاحتياطية</h2>
+    <p>زرار «نسخة احتياطية JSON» بينزّل ملف فيه كل ملاحظاتك بالتاريخ بتاعها. سيب الملف في مكان آمن؛ تقدر تفتحه بأي محرر نصوص، ومحتواه عربي عادي مش مشفّر، فخد بالك لو الملاحظات فيها حاجة خاصة.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>فين بتتحفظ الملاحظات بالظبط؟</strong> في التخزين المحلي للمتصفح على جهازك. مفيش نسخة على أي سيرفر.</p>
+    <p><strong>لو فتحت الصفحة من متصفح تاني هتلاقي الملاحظات؟</strong> لأ، كل متصفح عنده تخزينه المستقل.</p>
+    <p><strong>أقدر أعدّل ملاحظة قديمة؟</strong> أيوة، اضغط «تعديل» جنب الملاحظة، عدّلها، وبعدين «حفظ الملاحظة».</p>
   </section>
 </main>
 <script>
 /* local-notes — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var KEY = 'arabic-tools:notes:v1';
-  var listEl = document.getElementById('nt-list'),
-      body = document.getElementById('nt-body'),
-      search = document.getElementById('nt-search'),
-      say = document.getElementById('nt-say');
-  var notes = [], current = null, saveTimer = null;
+  var KEY = 'studio-notes-v1';
+  var notes = [];
+  var editing = null;
+  var msg = document.getElementById('msg');
+  var body = document.getElementById('body');
+  var q = document.getElementById('q');
 
-  function load() {
-    try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { notes = []; }
-    if (!Array.isArray(notes)) notes = [];
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) notes = p; }
+  } catch (e) {}
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(notes)); }
+    catch (e) { say('مش قادر أحفظ في المتصفح. يمكن التخزين مقفول أو المساحة مليانة.', false); }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { say.textContent = 'المتصفح رافض التخزين المحلي.'; } }
-
-  function titleOf(t) {
-    var line = (t || '').split('\n')[0].trim();
-    return line ? line.slice(0, 40) : 'ملاحظة بدون عنوان';
+  function title(text) {
+    var first = String(text).trim().split('\n')[0] || '(بدون عنوان)';
+    return first.length > 60 ? first.slice(0, 60) + '…' : first;
+  }
+  function preview(text) {
+    var lines = String(text).trim().split('\n');
+    var rest = lines.slice(1).join(' ').replace(/\s+/g, ' ').trim();
+    return rest.length > 130 ? rest.slice(0, 130) + '…' : rest;
+  }
+  function fmt(ts) {
+    var d = new Date(ts);
+    return ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + '/' + ar(d.getFullYear()) + ' — ' + ar(('0' + d.getHours()).slice(-2)) + ':' + ar(('0' + d.getMinutes()).slice(-2));
   }
 
   function render() {
-    listEl.innerHTML = '';
-    var q = search.value.trim();
+    var list = document.getElementById('list');
+    list.textContent = '';
+    var term = (q.value || '').trim().toLowerCase();
     var shown = notes.filter(function (n) {
-      return !q || n.text.indexOf(q) !== -1;
-    });
+      return !term || String(n.text).toLowerCase().indexOf(term) !== -1;
+    }).sort(function (a, b) { return b.upd - a.upd; });
+
     if (!shown.length) {
-      var p = document.createElement('p');
-      p.className = 'note';
-      p.textContent = notes.length ? 'مفيش نتائج للبحث.' : 'مفيش ملاحظات. اضغط ملاحظة جديدة.';
-      listEl.appendChild(p);
-      return;
+      var e = document.createElement('div');
+      e.className = 'nt-empty';
+      e.textContent = notes.length ? 'مفيش ملاحظة فيها الكلمة دي.' : 'الدفتر فاضي. اكتب أول ملاحظة فوق واضغط «حفظ الملاحظة».';
+      list.appendChild(e);
     }
-    for (var i = 0; i < shown.length; i++) {
-      (function (n) {
-        var row = document.createElement('div');
-        row.className = 'row';
-        row.style.gridTemplateColumns = '1fr auto';
-        row.style.cursor = 'pointer';
-        var body2 = document.createElement('div');
-        var nm = document.createElement('div');
-        nm.className = 'name';
-        nm.textContent = titleOf(n.text);
-        var meta = document.createElement('div');
-        meta.className = 'meta';
-        meta.textContent = (n.text.length) + ' حرف • ' + new Date(n.ts).toLocaleString('ar-EG');
-        body2.appendChild(nm); body2.appendChild(meta);
-        var open = document.createElement('button');
-        open.type = 'button';
-        open.className = 'btn btn-ghost btn-sm';
-        open.textContent = 'افتح';
-        open.addEventListener('click', function () { current = n.id; body.value = n.text; say.textContent = ''; });
-        row.appendChild(body2); row.appendChild(open);
-        row.addEventListener('click', function (e) { if (e.target !== open) { current = n.id; body.value = n.text; } });
-        listEl.appendChild(row);
-      })(shown[i]);
+
+    shown.forEach(function (n) {
+      var row = document.createElement('div');
+      row.className = 'nt-row';
+
+      var box = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 'nt-t';
+      t.textContent = title(n.text);
+      var p = document.createElement('div');
+      p.className = 'nt-p';
+      p.textContent = preview(n.text);
+      var d = document.createElement('div');
+      d.className = 'nt-d';
+      d.textContent = 'آخر تعديل: ' + fmt(n.upd);
+      box.appendChild(t);
+      if (p.textContent) box.appendChild(p);
+      box.appendChild(d);
+
+      var act = document.createElement('div');
+      act.className = 'nt-act';
+
+      var ed = document.createElement('button');
+      ed.type = 'button';
+      ed.className = 'nt-btn';
+      ed.textContent = 'تعديل';
+      ed.addEventListener('click', function () {
+        editing = n.id;
+        body.value = n.text;
+        body.focus();
+        document.getElementById('cancel').hidden = false;
+        say('بتعدّل ملاحظة. اضغط «حفظ الملاحظة» لما تخلص.', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'nt-btn';
+      cp.textContent = 'نسخ';
+      cp.addEventListener('click', function () {
+        copy(n.text);
+      });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'nt-btn';
+      del.textContent = '✕';
+      del.title = 'حذف الملاحظة';
+      del.setAttribute('aria-label', 'حذف الملاحظة');
+      del.addEventListener('click', function () {
+        if (!confirm('تحذف الملاحظة دي؟')) return;
+        notes = notes.filter(function (o) { return o.id !== n.id; });
+        if (editing === n.id) cancel();
+        save(); render();
+        say('اتحذفت.', true);
+      });
+
+      act.appendChild(ed);
+      act.appendChild(cp);
+      act.appendChild(del);
+
+      row.appendChild(box);
+      row.appendChild(act);
+      list.appendChild(row);
+    });
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('اتنسخت.', true); },
+        function () { say('مش قادر أنسخ تلقائيًا. افتح الملاحظة وانسخها بإيدك.', false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); say('اتنسخت.', true); }
+      catch (e) { say('مش قادر أنسخ. انسخها بإيدك.', false); }
+      ta.remove();
     }
   }
 
-  function newNote() {
-    var n = { id: 'n' + Date.now(), text: '', ts: Date.now() };
-    notes.unshift(n); current = n.id;
-    body.value = ''; body.focus();
-    save(); render();
-    say.textContent = 'ملاحظة جديدة. اكتب وهي هتتحفظ لوحدها.';
+  function cancel() {
+    editing = null;
+    body.value = '';
+    document.getElementById('cancel').hidden = true;
+    say('');
   }
 
-  function commit() {
-    if (!current) { if (!body.value.trim()) return; newNote(); }
-    var n = null;
-    for (var i = 0; i < notes.length; i++) if (notes[i].id === current) n = notes[i];
-    if (!n) return;
-    n.text = body.value; n.ts = Date.now();
-    if (!n.text.trim()) {
-      notes = notes.filter(function (x) { return x.id !== current; });
-      current = null;
+  document.getElementById('save').addEventListener('click', function () {
+    var text = body.value.replace(/\s+$/, '');
+    if (!text.trim()) { say('اكتب حاجة الأول.', false); body.focus(); return; }
+    var now = Date.now();
+    var wasEdit = !!editing;
+    if (editing) {
+      notes.forEach(function (n) { if (n.id === editing) { n.text = text; n.upd = now; } });
+    } else {
+      notes.push({ id: 'n' + now.toString(36) + Math.random().toString(36).slice(2, 5), text: text, ts: now, upd: now });
     }
-    save(); render();
-    say.textContent = 'اتحفظت.';
-  }
-
-  body.addEventListener('input', function () {
-    if (!current) { newNote(); }
-    if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(commit, 500);
+    save();
+    cancel();
+    render();
+    say(wasEdit ? 'اتعدّلت.' : 'اتحفظت.', true);
   });
-  search.addEventListener('input', render);
-  document.getElementById('nt-new').addEventListener('click', newNote);
-  document.getElementById('nt-del').addEventListener('click', function () {
-    if (!current) { say.textContent = 'مفيش ملاحظة مفتوحة.'; return; }
-    notes = notes.filter(function (x) { return x.id !== current; });
-    current = null; body.value = '';
-    save(); render();
-    say.textContent = 'اتمسحت.';
+
+  document.getElementById('cancel').addEventListener('click', cancel);
+  q.addEventListener('input', render);
+
+  document.getElementById('backup').addEventListener('click', function () {
+    if (!notes.length) { say('مفيش ملاحظات تنزّل.', false); return; }
+    var blob = new Blob([JSON.stringify({ savedAt: new Date().toISOString(), notes: notes }, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'notes-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    say('النسخة الاحتياطية نزلت.', true);
   });
 
-  load();
-  if (notes.length) { current = notes[0].id; body.value = notes[0].text; }
   render();
 })();
 </script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مولّد أكواد خصم | أكواد عشوائية ببادئة تختارها</title>
-<meta name="description" content="ولّد أكواد خصم عشوائية فريدة ببادئة وطول تختارهم، بجودة عشوائية آمنة من crypto.">
+<title>مولّد أكواد خصم — أكواد عشوائية ببادئة تختارها</title>
+<meta name="description" content="ولّد قايمة أكواد خصم عشوائية ببادئة وطول تحددهما، من غير حروف متلخبطة زي O و0، وانسخهم أو نزّلهم ملف CSV. التوليد كله جوه المتصفح.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/coupon-codes.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ولّد أكواد خصم عشوائية فريدة ببادئة وطول تختارهم، بجودة عشوائية آمنة من crypto.">
+<meta property="og:image:alt" content="ولّد قايمة أكواد خصم عشوائية ببادئة وطول تحددهما، من غير حروف متلخبطة زي O و0، وانسخهم أو نزّلهم ملف CSV. التوليد كله جوه المتصفح.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مولّد أكواد خصم | أكواد عشوائية ببادئة تختارها">
-<meta name="twitter:description" content="ولّد أكواد خصم عشوائية فريدة ببادئة وطول تختارهم، بجودة عشوائية آمنة من crypto.">
+<meta name="twitter:title" content="مولّد أكواد خصم — أكواد عشوائية ببادئة تختارها">
+<meta name="twitter:description" content="ولّد قايمة أكواد خصم عشوائية ببادئة وطول تحددهما، من غير حروف متلخبطة زي O و0، وانسخهم أو نزّلهم ملف CSV. التوليد كله جوه المتصفح.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
@@ -43,6 +43,9 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بمولّد الأكواد */
+.cc-out{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;letter-spacing:.5px;min-height:150px}
+.cc-sep{width:90px}
 </style>
 </head>
 <body>
@@ -54,124 +57,150 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>مولّد أكواد خصم</h1>
-  <p class="studio-sub">حدّد البادئة وعدد الأكواد وطول الجزء العشوائي. التوليد بيستخدم crypto.getRandomValues، وكل كود فريد جوه الدفعة.</p>
+  <p class="studio-sub">ولّد قايمة أكواد عشوائية لحملة أو مسابقة: حدد البادئة وطول الجزء العشوائي وعدد الأكواد، والأداة تطلعهم من غير تكرار ومن غير حروف بتتلخبط في القراءة.</p>
 
   <section class="pane">
     <div class="tp-grid">
-      <label>البادئة
-        <input type="text" id="cp-prefix" dir="ltr" value="SAVE-" placeholder="SAVE-">
+      <label>البادئة (اختياري)
+        <input type="text" id="prefix" placeholder="EID" dir="ltr" maxlength="12" autocomplete="off">
       </label>
-      <label>عدد الأكواد (1 لـ1000)
-        <input type="number" id="cp-count" dir="ltr" value="20" min="1" max="1000">
+      <label>الفاصل بعد البادئة
+        <select id="sep" class="cc-sep">
+          <option value="">بدون</option>
+          <option value="-" selected>-</option>
+          <option value="_">_</option>
+        </select>
       </label>
-      <label>طول الجزء العشوائي (4 لـ24)
-        <input type="number" id="cp-len" dir="ltr" value="8" min="4" max="24">
+      <label>طول الجزء العشوائي
+        <input type="number" id="len" value="8" min="4" max="24">
+      </label>
+      <label>عدد الأكواد
+        <input type="number" id="count" value="20" min="1" max="500">
       </label>
     </div>
     <div class="tp-opts">
-      <label><input type="checkbox" id="cp-upper" checked> حروف كبيرة A-Z</label>
-      <label><input type="checkbox" id="cp-digits" checked> أرقام 0-9</label>
-      <label><input type="checkbox" id="cp-nolook"> استبعد المتشابه 0 O 1 I L</label>
+      <label><input type="checkbox" id="o-upper" checked> أحرف كبيرة A-Z</label>
+      <label><input type="checkbox" id="o-digit" checked> أرقام 2-9</label>
+      <label><input type="checkbox" id="o-lower"> أحرف صغيرة a-z</label>
+      <label><input type="checkbox" id="o-clear" checked> شيل الحروف المتلخبطة (O، I، L، 0، 1)</label>
     </div>
+
     <div class="actions">
-      <button class="btn btn-primary" id="cp-go" type="button">ولّد الأكواد</button>
-      <button class="btn btn-ghost" id="cp-copy" type="button">نسخ الكل</button>
-      <button class="btn btn-ghost" id="cp-dl" type="button">تنزيل txt</button>
+      <button class="btn btn-primary" id="go" type="button">ولّد أكواد</button>
+      <button class="btn btn-ghost" id="copy" type="button">نسخ الكل</button>
+      <button class="btn btn-ghost" id="csv" type="button">تحميل CSV</button>
     </div>
-    <p class="err" id="cp-err" role="alert"></p>
-    <p class="tp-say" id="cp-say" role="status"></p>
-    <div class="stats3">
-      <div class="st"><b class="num" id="cp-n">0</b><span>كود</span></div>
-      <div class="st"><b class="num" id="cp-lenout">0</b><span>طول الكود</span></div>
-      <div class="st"><b class="num" id="cp-space">0</b><span>احتمالات الجزء العشوائي</span></div>
-    </div>
-    <textarea id="cp-out" class="tp-out" dir="ltr" rows="10" readonly spellcheck="false" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px"></textarea>
-    <p class="note">العشوائية من crypto.getRandomValues، وبنرفض أي رقم يقع بره أكبر مضاعف للحجم عشان التوزيع يبقى متساوي من غير تحيّز. الاحتمالات = حجم مجموعة الحروف أس طول الجزء العشوائي.</p>
+    <p class="note" id="msg"></p>
+
+    <label class="tp-lbl" for="out">الأكواد</label>
+    <textarea class="tp-in cc-out" id="out" rows="9" readonly spellcheck="false"></textarea>
+    <p class="tp-note">الأكواد بتتولّد من مولّد أرقام عشوائية آمن جوه المتصفح، ومفيش أي كود بيتبعت لأي سيرفر. الأداة بتولّد الأكواد بس؛ إنها تبقى شغالة على متجرك أو نظامك ده اختبار عندك إنت.</p>
+  </section>
+
+  <section class="pane">
+    <h2>ليه الحروف المتلخبطة بتتشال؟</h2>
+    <p>الحرف O والرقم 0 بيتبصّوا زي بعض في معظم الخطوط، ونفس الحكاية مع I وL والرقم 1. لما عميل يقرأ كود من ورقة أو من صورة ويحاول يكتبه، الحروف دي هي أكتر حاجة بتغلّط. الخيار الافتراضي بيشيلهم، فالأكواد تبقى أسهل في الكتابة بالراحة.</p>
+
+    <h2>الأكواد بتتولّد إزاي؟</h2>
+    <p>كل حرف في الجزء العشوائي بيتاخد من مولّد الأرقام العشوائية الآمن في المتصفح، من غير انحياز لناحية معينة من الحروف. الأداة بتمنع تكرار نفس الكود في نفس القايمة، عشان ميبقاش عندك كودين متطابقين.</p>
+    <p>عدد الاحتمالات = عدد الحروف المسموحة أُس طول الجزء العشوائي. بطول ٨ حروف من ٣٢ حرف مسموح، الاحتمالات بالمليارات، وده اللي بيخلي التخمين صعب على حد عنده القايمة.</p>
+
+    <h2>نصايح قبل ما تنشر الأكواد</h2>
+    <ul class="tips">
+      <li>خلّي الجزء العشوائي ٨ حروف على الأقل لو الكود بيتنشر على السوشيال.</li>
+      <li>خلّي لكل كود استخدام واحد وحدد مدة صلاحية في نظامك.</li>
+      <li>احفظ القايمة في مكان آمن، لأن اللي معاه الكود بيقدر يستخدمه.</li>
+    </ul>
+
+    <h2>الخصوصية</h2>
+    <p>التوليد بيحصل جوه المتصفح، والأكواد مش بتتبعت لأي سيرفر ومش بتتخزن. لو محتاجهم بعدين، نزّلهم CSV أو انسخهم قبل ما تقفل الصفحة.</p>
   </section>
 </main>
 <script>
 /* coupon-codes — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var prefixIn = document.getElementById('cp-prefix'),
-      countIn = document.getElementById('cp-count'),
-      lenIn = document.getElementById('cp-len'),
-      upper = document.getElementById('cp-upper'),
-      digits = document.getElementById('cp-digits'),
-      nolook = document.getElementById('cp-nolook'),
-      out = document.getElementById('cp-out'),
-      errEl = document.getElementById('cp-err'),
-      say = document.getElementById('cp-say'),
-      nEl = document.getElementById('cp-n'),
-      lenOutEl = document.getElementById('cp-lenout'),
-      spaceEl = document.getElementById('cp-space');
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+  var codes = [];
+
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
 
   function alphabet() {
-    var a = '';
-    if (upper.checked) a += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    if (digits.checked) a += '0123456789';
-    if (nolook.checked) a = a.replace(/[0O1IL]/g, '');
-    return a;
+    var A = '';
+    if (document.getElementById('o-upper').checked) A += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (document.getElementById('o-lower').checked) A += 'abcdefghijklmnopqrstuvwxyz';
+    if (document.getElementById('o-digit').checked) A += '23456789';
+    if (document.getElementById('o-clear').checked) A = A.replace(/[OIL01]/g, '');
+    return A;
   }
 
-  function randInt(max) {
+  function randIdx(n) {
+    /* عشوائي آمن من غير انحياز: بنرمي القيم اللي فوق آخر مضاعف كامل لـn */
+    var limit = Math.floor(4294967296 / n) * n;
     var buf = new Uint32Array(1);
-    var limit = Math.floor(4294967296 / max) * max;
     var v;
     do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
-    return v % max;
+    return v % n;
   }
 
   function generate() {
-    errEl.textContent = '';
-    var a = alphabet();
-    if (!a.length) { errEl.textContent = 'اختار حروف أو أرقام على الأقل.'; return; }
-    var n = parseInt(countIn.value, 10), len = parseInt(lenIn.value, 10);
-    if (!(n >= 1 && n <= 1000)) { errEl.textContent = 'عدد الأكواد لازم يكون من 1 لـ1000.'; return; }
-    if (!(len >= 4 && len <= 24)) { errEl.textContent = 'طول الجزء العشوائي لازم يكون من 4 لـ24.'; return; }
-    var space = Math.pow(a.length, len);
-    if (space < n * 100) {
-      say.textContent = 'تنبيه: عدد الاحتمالات قريب من عدد الأكواد، ممكن يتكرر. زوّد الطول أو الحروف.';
-    }
-    var prefix = prefixIn.value.trim();
-    var seen = Object.create(null), codes = [], guard = 0;
-    while (codes.length < n && guard < n * 50) {
+    var A = alphabet();
+    if (!A.length) { say('اختار نوع حروف واحد على الأقل.', false); out.value = ''; return; }
+
+    var len = Math.max(4, Math.min(24, +document.getElementById('len').value || 8));
+    var count = Math.max(1, Math.min(500, +document.getElementById('count').value || 20));
+    var prefix = document.getElementById('prefix').value.replace(/[^A-Za-z0-9]/g, '');
+    var sep = document.getElementById('sep').value;
+
+    var seen = {}, list = [], guard = 0;
+    while (list.length < count && guard < count * 40) {
       guard++;
-      var s = '';
-      for (var i = 0; i < len; i++) s += a.charAt(randInt(a.length));
-      var code = prefix + s;
+      var body = '';
+      for (var i = 0; i < len; i++) body += A.charAt(randIdx(A.length));
+      var code = prefix ? prefix + sep + body : body;
       if (seen[code]) continue;
-      seen[code] = 1; codes.push(code);
+      seen[code] = 1;
+      list.push(code);
     }
-    out.value = codes.join('\n') + '\n';
-    nEl.textContent = String(codes.length);
-    lenOutEl.textContent = String((prefix + '').length + len);
-    spaceEl.textContent = space.toLocaleString('en-US');
-    say.textContent = 'اتولّد ' + codes.length + ' كود فريد.';
+    codes = list;
+    out.value = codes.join('\n');
+    if (list.length < count) {
+      say('قدرت أولّد ' + list.length + ' كود بس من ' + count + '. زوّد الطول أو قلّل العدد.', false);
+    } else {
+      say(list.length + ' كود جاهز. انسخهم أو نزّلهم CSV.', true);
+    }
   }
 
-  function copyOut() {
-    if (!out.value) { say.textContent = 'ولّد الأكواد الأول.'; return; }
-    out.select();
-    var done = function () { say.textContent = 'اتنسخوا.'; };
+  document.getElementById('go').addEventListener('click', generate);
+  ['len', 'count', 'prefix', 'sep'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', generate);
+  });
+  ['o-upper', 'o-digit', 'o-lower', 'o-clear'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', generate);
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!codes.length) { say('مفيش أكواد تنسخها.', false); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(out.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح.'; } });
-    } else { try { document.execCommand('copy'); done(); } catch (e) { say.textContent = 'النسخ مش متاح.'; } }
-  }
+      navigator.clipboard.writeText(codes.join('\n')).then(function () { say('كل الأكواد اتنسخت.', true); },
+        function () { out.select(); say('اختار النص وانسخه بـCtrl+C.', false); });
+    } else { out.select(); say('اختار النص وانسخه بـCtrl+C.', false); }
+  });
 
-  function download() {
-    if (!out.value) { say.textContent = 'ولّد الأكواد الأول.'; return; }
-    var blob = new Blob([out.value], { type: 'text/plain' });
-    var a2 = document.createElement('a');
-    a2.href = URL.createObjectURL(blob);
-    a2.download = 'coupon-codes.txt';
-    document.body.appendChild(a2); a2.click(); a2.remove();
-    setTimeout(function () { URL.revokeObjectURL(a2.href); }, 1000);
-  }
+  document.getElementById('csv').addEventListener('click', function () {
+    if (!codes.length) { say('مفيش أكواد تنزّلها.', false); return; }
+    var csv = 'code\n' + codes.join('\n') + '\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'coupon-codes.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    say('ملف CSV نزل.', true);
+  });
 
-  document.getElementById('cp-go').addEventListener('click', generate);
-  document.getElementById('cp-copy').addEventListener('click', copyOut);
-  document.getElementById('cp-dl').addEventListener('click', download);
+  document.getElementById('prefix').value = 'EID';
   generate();
 })();
 </script>

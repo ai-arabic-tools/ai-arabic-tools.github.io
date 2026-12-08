@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قائمة مهام يومية | محفوظة على جهازك</title>
-<meta name="description" content="أضف مهامك وعلّم على اللي خلص، والقائمة بتتحفظ في متصفحك وترجع زي ما هي لما تفتح الصفحة تاني.">
+<title>قائمة مهام يومية — تتحفظ على جهازك</title>
+<meta name="description" content="اكتب مهام اليوم، علّم اللي خلص، وشوف الباقي. القائمة بتتحفظ في متصفحك وبتفضل موجودة لما ترجع تاني، من غير حساب ولا تسجيل.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/todo-list.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
 <meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/todo-list.html">
-<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-3.png">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="أضف مهامك وعلّم على اللي خلص، والقائمة بتتحفظ في متصفحك وترجع زي ما هي لما تفتح الصفحة تاني.">
+<meta property="og:image:alt" content="اكتب مهام اليوم، علّم اللي خلص، وشوف الباقي. القائمة بتتحفظ في متصفحك وبتفضل موجودة لما ترجع تاني، من غير حساب ولا تسجيل.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="قائمة مهام يومية | محفوظة على جهازك">
-<meta name="twitter:description" content="أضف مهامك وعلّم على اللي خلص، والقائمة بتتحفظ في متصفحك وترجع زي ما هي لما تفتح الصفحة تاني.">
-<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-3.png">
+<meta name="twitter:title" content="قائمة مهام يومية — تتحفظ على جهازك">
+<meta name="twitter:description" content="اكتب مهام اليوم، علّم اللي خلص، وشوف الباقي. القائمة بتتحفظ في متصفحك وبتفضل موجودة لما ترجع تاني، من غير حساب ولا تسجيل.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="../theme.css?v=68">
@@ -43,6 +43,21 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بقائمة المهام */
+.td-add{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 var(--s3)}
+@media (max-width:640px){.td-add{grid-template-columns:1fr}}
+.td-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px var(--s3)}
+@media (max-width:640px){.td-row{grid-template-columns:auto 1fr;row-gap:8px}.td-row .td-x{grid-column:2;justify-self:end}}
+.td-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);cursor:pointer;margin:0}
+.td-txt{font-size:var(--f-md);overflow-wrap:anywhere;line-height:1.6}
+.td-row.done .td-txt{text-decoration:line-through;color:var(--muted)}
+.td-when{font-size:var(--f-xs);color:var(--muted);margin-top:2px}
+.td-x{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;min-width:36px;height:36px;font-family:inherit;font-size:15px;cursor:pointer;line-height:1}
+.td-x:hover{border-color:var(--accent);color:var(--accent-ink)}
+.td-empty{color:var(--muted);font-size:var(--f-sm);padding:var(--s4);text-align:center;border:1px dashed var(--line);border-radius:var(--r-sm)}
+.td-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 var(--s2)}
+.td-prog{font-size:var(--f-sm);color:var(--muted);font-weight:700}
+.td-prog b{color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -54,122 +69,182 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>قائمة مهام يومية</h1>
-  <p class="studio-sub">اكتب المهمة واضغط Enter. كل حاجة بتتحفظ في متصفحك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+  <p class="studio-sub">اكتب مهامك واحدة واحدة، وعلّم كل مهمة خلصت. القائمة بتتحفظ في المتصفح بتاعك وبتفضل زي ما هي لما ترجع تفتح الصفحة تاني، من غير حساب ولا تسجيل.</p>
 
   <section class="pane">
-    <div class="two">
-      <div class="ctl"><label for="td-text">مهمة جديدة</label><input type="text" id="td-text" placeholder="مثال: أرد على إيميلات الصبح"></div>
-      <div class="ctl"><label>&nbsp;</label><button class="btn btn-primary" id="td-add" type="button" style="justify-self:start">أضف</button></div>
+    <label class="tp-lbl" for="task">مهمة جديدة</label>
+    <div class="td-add">
+      <input type="text" id="task" placeholder="مثال: أرد على إيميلات العميل" maxlength="160" autocomplete="off">
+      <button class="btn btn-primary" id="add" type="button">ضيف</button>
     </div>
-    <div class="chips2" id="td-filter" style="margin:10px 0">
-      <button class="chip2 on" type="button" data-f="all">الكل</button>
-      <button class="chip2" type="button" data-f="open">غير منجزة</button>
-      <button class="chip2" type="button" data-f="done">منجزة</button>
+
+    <div class="td-bar">
+      <div class="chips2" id="filters">
+        <button class="chip2 on" type="button" data-f="all">الكل</button>
+        <button class="chip2" type="button" data-f="open">اللي فاضل</button>
+        <button class="chip2" type="button" data-f="done">اللي خلص</button>
+      </div>
+      <div class="td-prog" id="prog"></div>
     </div>
-    <div class="rows" id="td-list"></div>
+
+    <div class="rows" id="list" aria-live="polite"></div>
+    <p class="note" id="msg"></p>
+
     <div class="actions">
-      <button class="btn btn-ghost" id="td-clear" type="button">امسح المنجزة</button>
+      <button class="btn btn-ghost btn-sm" id="clear" type="button">امسح اللي خلص</button>
+      <button class="btn btn-ghost btn-sm" id="wipe" type="button">امسح القائمة كلها</button>
     </div>
-    <p class="tp-say" id="td-say" role="status"></p>
-    <div class="stats3">
-      <div class="st"><b class="num" id="td-total">0</b><span>مهمة</span></div>
-      <div class="st"><b class="num" id="td-open">0</b><span>غير منجزة</span></div>
-      <div class="st"><b class="num" id="td-done">0</b><span>منجزة</span></div>
-    </div>
-    <p class="note">الترتيب: المهام غير المنجزة فوق، وكل مجموعة بالترتيب اللي ضفتها بيه.</p>
+    <p class="tp-note">الترتيب بيفضل زي ما ضفتها، واللي خلص بينزل تحت تلقائيًا في تبويب «اللي خلص». مفيش أي حاجة بتتبعت لأي سيرفر.</p>
+  </section>
+
+  <section class="pane">
+    <h2>إزاي تستخدمها في يومك؟</h2>
+    <p>افتح الصفحة في أول اليوم واكتب ٣ لـ٥ مهام بس. القليل اللي بيخلص أنفع من لستة طويلة بتفضل مفتوحة. كل ما تخلص مهمة، علّمها، والعدّاد فوق بيعرض لك كام خلصت من كام.</p>
+    <p>لو المهمة اتأجلت لبكرة، سيبها من غير علامة. الأداة مش بتمسح حاجة لوحدها، فمفيش مهمة بتضيع منك.</p>
+
+    <h2>البيانات بتتحفظ فين؟</h2>
+    <p>في التخزين المحلي للمتصفح على الجهاز اللي إنت شغال عليه. مفيش حساب، ومفيش مزامنة بين الأجهزة. لو مسحت بيانات المتصفح أو استخدمت نافذة تصفح متخفي، القائمة بتتمسح معاهم.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>هل تفضل موجودة بعد ما أقفل الجهاز؟</strong> أيوة، طالما مسحتش بيانات المتصفح، القائمة بترجع زي ما هي.</p>
+    <p><strong>أقدر أرتّب المهام؟</strong> الترتيب هو ترتيب الإضافة. عايز مهمة فوق؟ ضيفها الأول في أول اليوم.</p>
+    <p><strong>فيه حد بيشوف المهام بتاعتي؟</strong> لأ. مفيش أي رفع للسيرفر، فمحدش يقدر يشوفها غيرك على جهازك.</p>
   </section>
 </main>
 <script>
 /* todo-list — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var KEY = 'arabic-tools:todos:v1';
-  var textIn = document.getElementById('td-text'),
-      listEl = document.getElementById('td-list'),
-      say = document.getElementById('td-say'),
-      filterEl = document.getElementById('td-filter'),
-      totalEl = document.getElementById('td-total'),
-      openEl = document.getElementById('td-open'),
-      doneEl = document.getElementById('td-done');
-  var items = [], filter = 'all';
+  var KEY = 'studio-todo-v1';
+  var items = [];
+  var filter = 'all';
+  var msg = document.getElementById('msg');
 
-  function load() {
-    try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
-    if (!Array.isArray(items)) items = [];
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) items = p; }
+  } catch (e) {}
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); }
+    catch (e) { say('مش قادر أحفظ في المتصفح. يمكن التخزين مقفول أو المساحة مليانة.', false); }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { say.textContent = 'المتصفح رافض التخزين المحلي.'; } }
+  function when(ts) {
+    var d = new Date(ts), now = new Date();
+    var hm = ar(d.getHours()) + ':' + ar(('0' + d.getMinutes()).slice(-2));
+    var same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    return same ? 'النهاردة ' + hm : ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + ' ' + hm;
+  }
 
   function render() {
-    listEl.innerHTML = '';
-    var open = items.filter(function (x) { return !x.done; });
-    var done = items.filter(function (x) { return x.done; });
-    totalEl.textContent = String(items.length);
-    openEl.textContent = String(open.length);
-    doneEl.textContent = String(done.length);
-    var show = filter === 'open' ? open : filter === 'done' ? done : open.concat(done);
-    if (!show.length) {
-      var p = document.createElement('p');
-      p.className = 'note';
-      p.textContent = items.length ? 'مفيش مهام في الفلتر ده.' : 'مفيش مهام. اكتب أول مهمة فوق.';
-      listEl.appendChild(p);
-      return;
+    var list = document.getElementById('list');
+    list.textContent = '';
+    var shown = items.filter(function (t) {
+      if (filter === 'open') return !t.done;
+      if (filter === 'done') return t.done;
+      return true;
+    });
+    shown.sort(function (a, b) {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.ts - b.ts;
+    });
+
+    if (!shown.length) {
+      var e = document.createElement('div');
+      e.className = 'td-empty';
+      e.textContent = filter === 'done' ? 'لسه مفيش مهام خلصت.'
+        : filter === 'open' ? 'مفيش حاجة فاضلة، خلصت كل حاجة.'
+        : 'القائمة فاضية. اكتب مهمة فوق واضغط «ضيف».';
+      list.appendChild(e);
     }
-    for (var i = 0; i < show.length; i++) {
-      (function (it) {
-        var row = document.createElement('div');
-        row.className = 'row';
-        var lbl = document.createElement('label');
-        lbl.className = 'check';
-        var cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.checked = !!it.done;
-        cb.addEventListener('change', function () {
-          it.done = cb.checked; save(); render();
-        });
-        lbl.appendChild(cb);
-        var name = document.createElement('div');
-        name.className = 'name';
-        name.textContent = it.text;
-        if (it.done) { name.style.textDecoration = 'line-through'; name.style.opacity = '.65'; }
-        var del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-ghost btn-sm rowbtn';
-        del.textContent = 'حذف';
-        del.addEventListener('click', function () {
-          items = items.filter(function (x) { return x.id !== it.id; });
-          save(); render();
-        });
-        row.appendChild(lbl); row.appendChild(name); row.appendChild(del);
-        listEl.appendChild(row);
-      })(show[i]);
-    }
+
+    shown.forEach(function (t) {
+      var row = document.createElement('div');
+      row.className = 'td-row' + (t.done ? ' done' : '');
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!t.done;
+      cb.setAttribute('aria-label', 'خلصت: ' + t.text);
+      cb.addEventListener('change', function () {
+        t.done = cb.checked;
+        t.doneTs = t.done ? Date.now() : null;
+        save(); render();
+      });
+
+      var box = document.createElement('div');
+      var txt = document.createElement('div');
+      txt.className = 'td-txt';
+      txt.textContent = t.text;
+      var w = document.createElement('div');
+      w.className = 'td-when';
+      w.textContent = (t.done && t.doneTs ? 'خلصت ' + when(t.doneTs) : 'اتضافت ' + when(t.ts));
+      box.appendChild(txt);
+      box.appendChild(w);
+
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'td-x';
+      x.title = 'حذف المهمة';
+      x.setAttribute('aria-label', 'حذف ' + t.text);
+      x.textContent = '✕';
+      x.addEventListener('click', function () {
+        items = items.filter(function (o) { return o.id !== t.id; });
+        save(); render();
+        say('اتحذفت.', true);
+      });
+
+      row.appendChild(cb);
+      row.appendChild(box);
+      row.appendChild(x);
+      list.appendChild(row);
+    });
+
+    var done = items.filter(function (t) { return t.done; }).length;
+    document.getElementById('prog').innerHTML = 'خلصت <b>' + ar(done) + '</b> من ' + ar(items.length);
   }
 
   function add() {
-    var t = textIn.value.trim();
-    if (!t) { say.textContent = 'اكتب المهمة الأول.'; return; }
-    items.push({ id: 't' + Date.now() + Math.floor(Math.random() * 1000), text: t, done: false, ts: Date.now() });
-    textIn.value = '';
+    var input = document.getElementById('task');
+    var text = (input.value || '').replace(/\s+/g, ' ').trim();
+    if (!text) { say('اكتب المهمة الأول.', false); input.focus(); return; }
+    items.push({ id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text: text, done: false, ts: Date.now(), doneTs: null });
+    input.value = '';
     save(); render();
-    say.textContent = 'اتضافت.';
+    say('اتضافت.', true);
+    input.focus();
   }
 
-  document.getElementById('td-add').addEventListener('click', add);
-  textIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
-  filterEl.addEventListener('click', function (e) {
+  document.getElementById('add').addEventListener('click', add);
+  document.getElementById('task').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); add(); }
+  });
+  document.getElementById('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]');
     if (!b) return;
     filter = b.getAttribute('data-f');
-    Array.prototype.forEach.call(filterEl.children, function (c) { c.classList.toggle('on', c === b); });
+    [].forEach.call(document.querySelectorAll('#filters .chip2'), function (c) { c.classList.toggle('on', c === b); });
     render();
   });
-  document.getElementById('td-clear').addEventListener('click', function () {
-    var n = items.filter(function (x) { return x.done; }).length;
-    items = items.filter(function (x) { return !x.done; });
+  document.getElementById('clear').addEventListener('click', function () {
+    var n = items.filter(function (t) { return t.done; }).length;
+    if (!n) { say('مفيش مهام خلصت تتمسح.', false); return; }
+    items = items.filter(function (t) { return !t.done; });
     save(); render();
-    say.textContent = n ? 'اتمسحت ' + n + ' مهمة منجزة.' : 'مفيش مهام منجزة تتمسح.';
+    say('اتمسحت ' + ar(n) + ' مهمة خلصت.', true);
+  });
+  document.getElementById('wipe').addEventListener('click', function () {
+    if (!items.length) { say('القائمة فاضية أصلاً.', false); return; }
+    if (!confirm('هتمسح القائمة كلها. متأكد؟')) return;
+    items = [];
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+    say('القائمة اتمسحت.', true);
   });
 
-  load(); render();
+  render();
 })();
 </script>
 <script src="../i18n.js?v=1" defer></script>

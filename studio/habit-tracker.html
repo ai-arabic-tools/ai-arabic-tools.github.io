@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تتبع عادات | سلسلة أيام متتالية لكل عادة</title>
-<meta name="description" content="سجّل عاداتك يوم بيوم وشوف السلسلة الحالية وأطول سلسلة، والبيانات بتتحفظ في متصفحك بس.">
+<title>تتبع عادات — سلسلة الأيام المتتالية لكل عادة</title>
+<meta name="description" content="سجّل عاداتك اليومية وشوف سلسلة الأيام المتتالية لكل عادة، وأطول سلسلة وصلت لها، ونسبة التزامك في آخر ٧ أيام. الحفظ على جهازك بس.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/habit-tracker.html"
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
 <meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/habit-tracker.html">
-<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-3.png">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="سجّل عاداتك يوم بيوم وشوف السلسلة الحالية وأطول سلسلة، والبيانات بتتحفظ في متصفحك بس.">
+<meta property="og:image:alt" content="سجّل عاداتك اليومية وشوف سلسلة الأيام المتتالية لكل عادة، وأطول سلسلة وصلت لها، ونسبة التزامك في آخر ٧ أيام. الحفظ على جهازك بس.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="تتبع عادات | سلسلة أيام متتالية لكل عادة">
-<meta name="twitter:description" content="سجّل عاداتك يوم بيوم وشوف السلسلة الحالية وأطول سلسلة، والبيانات بتتحفظ في متصفحك بس.">
-<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-3.png">
+<meta name="twitter:title" content="تتبع عادات — سلسلة الأيام المتتالية لكل عادة">
+<meta name="twitter:description" content="سجّل عاداتك اليومية وشوف سلسلة الأيام المتتالية لكل عادة، وأطول سلسلة وصلت لها، ونسبة التزامك في آخر ٧ أيام. الحفظ على جهازك بس.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
 >
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="../theme.css?v=68">
@@ -43,6 +43,23 @@
 .tp-card span{font-size:20px;font-weight:800}
 .tp-next{background:var(--accent-soft);border-color:var(--accent)}
 .tips{margin:0;padding-inline-start:18px;line-height:2}
+/* خاص بتتبع العادات */
+.hb-add{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 var(--s3)}
+@media (max-width:640px){.hb-add{grid-template-columns:1fr}}
+.hb-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3)}
+@media (max-width:640px){.hb-row{grid-template-columns:1fr}}
+.hb-nm{font-weight:700;font-size:var(--f-md);overflow-wrap:anywhere}
+.hb-meta{color:var(--muted);font-size:var(--f-xs);margin-top:3px;line-height:1.6}
+.hb-days{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media (max-width:640px){.hb-days{justify-content:flex-start}}
+.hb-day{min-width:46px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
+.hb-day i{display:block;font-style:normal;font-size:10px;color:var(--muted);font-weight:600}
+.hb-day.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.hb-day.on i{color:inherit}
+.hb-day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hb-x{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;min-width:36px;height:36px;font-family:inherit;font-size:15px;cursor:pointer;line-height:1}
+.hb-x:hover{border-color:var(--accent);color:var(--accent-ink)}
+.hb-empty{color:var(--muted);font-size:var(--f-sm);padding:var(--s4);text-align:center;border:1px dashed var(--line);border-radius:var(--r-sm)}
 </style>
 </head>
 <body>
@@ -54,139 +71,216 @@
     <a href="../tools/">فهرس الأدوات</a>
   </nav>
   <h1>تتبع عادات</h1>
-  <p class="studio-sub">اكتب العادة واضغط على اليوم اللي عملتها فيه. العدّاد بيحسب الأيام المتتالية، والبيانات بتتحفظ في متصفحك ومش بتخرج منه.</p>
+  <p class="studio-sub">اكتب عاداتك، وعلّم اليوم كل ما تعملها. الأداة بتحسب لك السلسلة الحالية لكل عادة، وأطول سلسلة وصلت لها، ونسبة التزامك في آخر ٧ أيام. كل حاجة بتتحفظ في المتصفح بتاعك.</p>
 
   <section class="pane">
-    <div class="two">
-      <div class="ctl"><label for="hb-name">عادة جديدة</label><input type="text" id="hb-name" placeholder="مثال: قراءة 10 صفحات"></div>
-      <div class="ctl"><label>&nbsp;</label><button class="btn btn-primary" id="hb-add" type="button" style="justify-self:start">أضف عادة</button></div>
+    <div class="tp-big">
+      <div class="tp-card"><b>عدد العادات</b><span id="s-habits">٠</span></div>
+      <div class="tp-card"><b>أطول سلسلة شغالة</b><span id="s-streak">٠</span></div>
+      <div class="tp-card"><b>التزام آخر ٧ أيام</b><span id="s-rate">٠٪</span></div>
     </div>
-    <p class="tp-say" id="hb-say" role="status"></p>
-    <div class="rows" id="hb-list"></div>
-    <p class="note">الخلية اليمين هي النهارده، واللي بعدها الأيام اللي فاتت. السلسلة الحالية بتعدّ الأيام المتتالية لحد النهارده، ولو النهارده لسه ما اتعلّمش بتبدأ من إمبارح. أطول سلسلة بتتحسب على كل الأيام المسجّلة.</p>
+
+    <label class="tp-lbl" for="name">عادة جديدة</label>
+    <div class="hb-add">
+      <input type="text" id="name" placeholder="مثال: قراءة ٢٠ صفحة، مشي ٣٠ دقيقة" maxlength="48" autocomplete="off">
+      <button class="btn btn-primary" id="add" type="button">ضيف عادة</button>
+    </div>
+
+    <div class="rows" id="list" aria-live="polite"></div>
+    <p class="note" id="msg"></p>
+
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" id="markall" type="button">علّم النهاردة للكل</button>
+      <button class="btn btn-ghost btn-sm" id="wipe" type="button">امسح كل البيانات</button>
+    </div>
+    <p class="tp-note">الدقايق بتتعلّم بإيدك: دوس على اليوم عشان تحوّله من فاضي لخلاص أو العكس. مفيش أي حاجة بتترفع لأي سيرفر.</p>
+  </section>
+
+  <section class="pane">
+    <h2>السلسلة بتتحسب إزاي؟</h2>
+    <p>السلسلة الحالية هي عدد الأيام المتتالية اللي علّمت فيها العادة. الأداة بتبدأ من النهاردة: لو النهاردة متعلّم، بتحسبه وترجع لورا يوم ورا يوم لحد أول يوم مش متعلّم. لو النهاردة لسه متعلّمش، بتبدأ من إمبارح، عشان اليوم اللي ما جاشش لسه ما يكسرش السلسلة.</p>
+    <p>أطول سلسلة بتتجمّع من كل الأيام المحفوظة، مش من آخر ٧ أيام بس، فتقدر تشوف أحسن فترة عدّيت بيها حتى لو كانت من شهرين.</p>
+
+    <h2>ليه ٧ أيام بس ظاهرة؟</h2>
+    <p>عشان تفضل شايف اللي محتاج تعمله دلوقتي من غير ما الصفحة تتقل. الأسبوع الأخير كفاية إنك تلحق أي يوم فايت، والسلسلة نفسها محفوظة كاملة في الخلفية، فمفيش يوم بيضيع لما الـ٧ أيام يتحركوا.</p>
+
+    <h2>البيانات بتتخزن فين؟</h2>
+    <p>في التخزين المحلي للمتصفح (localStorage) على الجهاز اللي إنت شغال عليه. مفيش حساب، مفيش سيرفر، ومفيش نسخة على النت. لو مسحت بيانات المتصفح أو استخدمت وضع التصفح المتخفي، البيانات بتتمسح معاهم، ولو فتحت الأداة من متصفح تاني مش هتلاقي نفس العادات.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>أقدر أعدّل يوم قديم؟</strong> أيوة، الأيام السبعة اللي ظاهرة كلها قابلة للضغط في أي وقت، عشان تسجّل يوم نسيت تسجّله.</p>
+    <p><strong>ليه السلسلة بتاعتي وقفت وأنا لسه بكمّل؟</strong> لو يوم كامل عدّى من غير ما تتعلّم، السلسلة بتبدأ من جديد من أول يوم جديد، وده نفس اللي بيحصل في أي متتبع عادات.</p>
   </section>
 </main>
 <script>
 /* habit-tracker — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
-  var KEY = 'arabic-tools:habits:v1';
-  var listEl = document.getElementById('hb-list'),
-      nameIn = document.getElementById('hb-name'),
-      say = document.getElementById('hb-say');
-  var habits = [];
+  var KEY = 'studio-habit-v1';
+  var DAYS = ['الأحد','الاتنين','الثلاثا','الأربع','الخميس','الجمعة','السبت'];
+  var state = { habits: [] };
+  var msg = document.getElementById('msg');
 
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function dkey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function noon(offset) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (offset || 0)); return d; }
-  function load() {
-    try { habits = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { habits = []; }
-    if (!Array.isArray(habits)) habits = [];
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && Array.isArray(p.habits)) state = p;
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { say('مش قادر أحفظ في المتصفح. يمكن التخزين مقفول أو المساحة مليانة.', false); }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(habits)); } catch (e) { say.textContent = 'المتصفح رافض التخزين المحلي.'; } }
+  function say(t, ok) { msg.textContent = t; msg.className = ok ? 'okmsg' : 'err'; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function shift(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function today() { return ymd(new Date()); }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
 
-  var WD = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
-
-  function currentStreak(days) {
-    var d = noon(0);
-    if (!days[dkey(d)]) d = noon(1);
-    var n = 0;
-    while (days[dkey(d)]) { n++; d = new Date(d.getTime()); d.setDate(d.getDate() - 1); }
+  function streak(h) {
+    var days = h.days || {}, d = new Date(), n = 0;
+    if (!days[ymd(d)]) d = shift(d, -1);
+    while (days[ymd(d)]) { n++; d = shift(d, -1); }
     return n;
   }
-  function longestStreak(days) {
-    var keys = Object.keys(days).filter(function (k) { return days[k]; }).sort();
+  function best(h) {
+    var keys = Object.keys(h.days || {}).filter(function (k) { return h.days[k]; }).sort();
     if (!keys.length) return 0;
-    var best = 1, run = 1;
+    var b = 1, cur = 1;
     for (var i = 1; i < keys.length; i++) {
-      var a = new Date(keys[i - 1] + 'T12:00:00'), b = new Date(keys[i] + 'T12:00:00');
-      var diff = Math.round((b - a) / 86400000);
-      if (diff === 1) { run++; } else { run = 1; }
-      if (run > best) best = run;
+      var a = new Date(keys[i - 1] + 'T00:00:00');
+      var c = new Date(keys[i] + 'T00:00:00');
+      var diff = Math.round((c - a) / 86400000);
+      if (diff === 1) { cur++; if (cur > b) b = cur; }
+      else if (diff > 1) { cur = 1; }
     }
-    return best;
+    return b;
+  }
+  function week() {
+    var out = [], d = new Date();
+    for (var i = 6; i >= 0; i--) out.push(shift(d, -i));
+    return out;
   }
 
   function render() {
-    listEl.innerHTML = '';
-    if (!habits.length) {
-      var empty = document.createElement('p');
-      empty.className = 'note';
-      empty.textContent = 'مفيش عادات لسه. اكتب عادة فوق واضغط أضف عادة.';
-      listEl.appendChild(empty);
-      return;
+    var list = document.getElementById('list');
+    list.textContent = '';
+    var w = week(), t = today();
+
+    if (!state.habits.length) {
+      var e = document.createElement('div');
+      e.className = 'hb-empty';
+      e.textContent = 'لسه مفيش عادات. اكتب اسم عادة فوق واضغط «ضيف عادة».';
+      list.appendChild(e);
     }
-    for (var i = 0; i < habits.length; i++) {
-      (function (h) {
-        var row = document.createElement('div');
-        row.className = 'row';
-        row.style.gridTemplateColumns = '1fr auto';
-        row.style.alignItems = 'start';
 
-        var body = document.createElement('div');
-        var nm = document.createElement('div');
-        nm.className = 'name';
-        nm.textContent = h.name;
-        body.appendChild(nm);
+    state.habits.forEach(function (h) {
+      var row = document.createElement('div');
+      row.className = 'hb-row';
 
-        var chips = document.createElement('div');
-        chips.className = 'chips2';
-        chips.style.marginTop = '8px';
-        for (var k = 0; k < 7; k++) {
-          var d = noon(k);
-          var key = dkey(d);
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'chip2' + (h.days[key] ? ' on' : '');
-          b.style.minWidth = '44px';
-          b.title = WD[d.getDay()] + ' ' + key;
-          b.textContent = (k === 0 ? 'النهارده ' : '') + d.getDate();
-          (function (key2, b2) {
-            b2.addEventListener('click', function () {
-              if (h.days[key2]) { delete h.days[key2]; } else { h.days[key2] = 1; }
-              save(); render();
-            });
-          })(key, b);
-          chips.appendChild(b);
-        }
-        body.appendChild(chips);
+      var info = document.createElement('div');
+      var nm = document.createElement('div');
+      nm.className = 'hb-nm';
+      nm.textContent = h.name;
+      var meta = document.createElement('div');
+      meta.className = 'hb-meta';
+      meta.textContent = 'سلسلة حالية ' + ar(streak(h)) + ' يوم · أطول سلسلة ' + ar(best(h)) + ' يوم';
+      info.appendChild(nm);
+      info.appendChild(meta);
 
-        var meta = document.createElement('div');
-        meta.className = 'meta';
-        var total = Object.keys(h.days).filter(function (x) { return h.days[x]; }).length;
-        meta.textContent = 'سلسلة حالية: ' + currentStreak(h.days) +
-                           ' • أطول سلسلة: ' + longestStreak(h.days) +
-                           ' • إجمالي الأيام: ' + total;
-        body.appendChild(meta);
-
-        var del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-ghost btn-sm';
-        del.textContent = 'حذف';
-        del.addEventListener('click', function () {
-          habits = habits.filter(function (x) { return x !== h; });
-          save(); render();
+      var days = document.createElement('div');
+      days.className = 'hb-days';
+      w.forEach(function (d) {
+        var k = ymd(d), on = !!(h.days && h.days[k]);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hb-day' + (on ? ' on' : '');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', DAYS[d.getDay()] + ' ' + d.getDate() + (on ? ' — متعلّم' : ' — فاضي'));
+        b.innerHTML = '<i>' + DAYS[d.getDay()] + '</i>' + ar(d.getDate());
+        b.addEventListener('click', function () {
+          h.days = h.days || {};
+          if (h.days[k]) delete h.days[k]; else h.days[k] = 1;
+          save();
+          render();
         });
+        days.appendChild(b);
+      });
 
-        row.appendChild(body);
-        row.appendChild(del);
-        listEl.appendChild(row);
-      })(habits[i]);
-    }
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'hb-x';
+      x.title = 'حذف العادة';
+      x.setAttribute('aria-label', 'حذف ' + h.name);
+      x.textContent = '✕';
+      x.addEventListener('click', function () {
+        if (!confirm('تحذف عادة «' + h.name + '» وكل أيامها؟')) return;
+        state.habits = state.habits.filter(function (o) { return o.id !== h.id; });
+        save(); render();
+        say('اتحذفت «' + h.name + '».', true);
+      });
+
+      var side = document.createElement('div');
+      side.style.cssText = 'display:flex;gap:8px;align-items:center';
+      side.appendChild(days);
+      side.appendChild(x);
+
+      row.appendChild(info);
+      row.appendChild(side);
+      list.appendChild(row);
+    });
+
+    var top = 0, marked = 0;
+    state.habits.forEach(function (h) {
+      var s = streak(h);
+      if (s > top) top = s;
+      w.forEach(function (d) { if (h.days && h.days[ymd(d)]) marked++; });
+    });
+    var cells = state.habits.length * 7;
+
+    document.getElementById('s-habits').textContent = ar(state.habits.length);
+    document.getElementById('s-streak').textContent = ar(top);
+    document.getElementById('s-rate').textContent = cells ? ar(Math.round(marked / cells * 100)) + '٪' : '٠٪';
   }
 
   function add() {
-    var name = nameIn.value.trim();
-    if (!name) { say.textContent = 'اكتب اسم العادة الأول.'; return; }
-    habits.push({ id: 'h' + Date.now(), name: name, days: {} });
-    nameIn.value = '';
+    var input = document.getElementById('name');
+    var name = (input.value || '').replace(/\s+/g, ' ').trim();
+    if (!name) { say('اكتب اسم العادة الأول.', false); input.focus(); return; }
+    if (state.habits.some(function (h) { return h.name === name; })) {
+      say('العادة دي موجودة بالفعل.', false); return;
+    }
+    state.habits.push({ id: 'h' + Date.now().toString(36), name: name, days: {} });
+    input.value = '';
     save(); render();
-    say.textContent = 'اتضافت "' + name + '". علّم على الأيام اللي عملتها.';
+    say('اتضافت «' + name + '». علّم النهاردة أول ما تعملها.', true);
+    input.focus();
   }
 
-  document.getElementById('hb-add').addEventListener('click', add);
-  nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
-  load(); render();
+  document.getElementById('add').addEventListener('click', add);
+  document.getElementById('name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); add(); }
+  });
+  document.getElementById('markall').addEventListener('click', function () {
+    if (!state.habits.length) { say('ضيف عادة الأول.', false); return; }
+    var t = today();
+    state.habits.forEach(function (h) { h.days = h.days || {}; h.days[t] = 1; });
+    save(); render();
+    say('النهاردة اتعلّم لكل العادات.', true);
+  });
+  document.getElementById('wipe').addEventListener('click', function () {
+    if (!state.habits.length) { say('مفيش بيانات تتمسح.', false); return; }
+    if (!confirm('هتمسح كل العادات وكل الأيام المحفوظة. متأكد؟')) return;
+    state = { habits: [] };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+    say('كل البيانات اتمسحت من المتصفح.', true);
+  });
+
+  render();
 })();
 </script>
 <script src="../i18n.js?v=1" defer></script>
