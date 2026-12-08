@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل وحدات — طول ووزن وحرارة وبيانات</title>
+<meta name="description" content="حوّل بين وحدات الطول والوزن والحرارة والمساحة والسرعة والوقت وحجم البيانات، جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/units.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>محوّل وحدات</h1>
+  <p class="studio-sub">اختار النوع، اكتب القيمة، وهتلاقي التحويل لكل الوحدات في نفس اللحظة.</p>
+  <div class="privacy"><b>🔒</b><span>الحساب بيحصل على جهازك. مفيش إرسال ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="cat">النوع</label>
+        <select id="cat">
+          <option value="length" selected>طول</option>
+          <option value="weight">وزن</option>
+          <option value="temp">حرارة</option>
+          <option value="data">حجم بيانات</option>
+          <option value="area">مساحة</option>
+          <option value="speed">سرعة</option>
+          <option value="time">وقت</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="val">القيمة</label><input type="number" id="val" value="1" step="any"></div>
+    </div>
+    <div class="two">
+      <div class="ctl"><label for="from">من وحدة</label><select id="from"></select></div>
+      <div class="ctl"><label for="to">لـ وحدة</label><select id="to"></select></div>
+    </div>
+    <div class="stats3" id="res"><div class="st"><b id="out">—</b><span id="outlbl">النتيجة</span></div></div>
+    <h3>كل الوحدات</h3>
+    <div class="rows" id="all"></div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var UNITS = {
+    length: { name: 'طول', base: 'متر', u: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mile: 1609.344, ft: 0.3048, inch: 0.0254, yard: 0.9144 } },
+    weight: { name: 'وزن', base: 'كجم', u: { kg: 1, g: 0.001, mg: 0.000001, ton: 1000, lb: 0.45359237, oz: 0.0283495231 } },
+    temp: { name: 'حرارة', base: '°C', u: { c: 1, f: 1, k: 1 } },
+    data: { name: 'حجم بيانات', base: 'بايت', u: { byte: 1, kb: 1024, mb: 1048576, gb: 1073741824, tb: 1099511627776 } },
+    area: { name: 'مساحة', base: 'متر مربع', u: { m2: 1, km2: 1000000, cm2: 0.0001, hectare: 10000, acre: 4046.8564224, ft2: 0.09290304 } },
+    speed: { name: 'سرعة', base: 'م/ث', u: { ms: 1, kmh: 0.277777778, mph: 0.44704, knot: 0.514444444 } },
+    time: { name: 'وقت', base: 'ثانية', u: { s: 1, min: 60, hour: 3600, day: 86400, week: 604800 } }
+  };
+  var LABEL = { m: 'متر', km: 'كيلومتر', cm: 'سنتيمتر', mm: 'مليمتر', mile: 'ميل', ft: 'قدم', inch: 'بوصة', yard: 'ياردة',
+    kg: 'كيلوجرام', g: 'جرام', mg: 'مليجرام', ton: 'طن', lb: 'باوند', oz: 'أونصة',
+    c: 'مئوية °C', f: 'فهرنهايت °F', k: 'كلفن K',
+    byte: 'بايت', kb: 'كيلوبايت', mb: 'ميجابايت', gb: 'جيجابايت', tb: 'تيرابايت',
+    m2: 'متر مربع', km2: 'كيلومتر مربع', cm2: 'سنتيمتر مربع', hectare: 'هكتار', acre: 'فدان إنجليزي', ft2: 'قدم مربع',
+    ms: 'متر/ثانية', kmh: 'كم/ساعة', mph: 'ميل/ساعة', knot: 'عقدة',
+    s: 'ثانية', min: 'دقيقة', hour: 'ساعة', day: 'يوم', week: 'أسبوع' };
+
+  function convert(cat, v, a, b) {
+    if (cat === 'temp') {
+      var c = a === 'c' ? v : (a === 'f' ? (v - 32) * 5 / 9 : v - 273.15);
+      return b === 'c' ? c : (b === 'f' ? c * 9 / 5 + 32 : c + 273.15);
+    }
+    var u = UNITS[cat].u;
+    return v * u[a] / u[b];
+  }
+
+  function fillSelects() {
+    var cat = document.getElementById('cat').value;
+    var keys = Object.keys(UNITS[cat].u);
+    ['from', 'to'].forEach(function (id, i) {
+      var s = document.getElementById(id);
+      s.innerHTML = '';
+      keys.forEach(function (k) {
+        var o = document.createElement('option');
+        o.value = k; o.textContent = LABEL[k] || k;
+        s.appendChild(o);
+      });
+      s.value = keys[i === 0 ? 0 : Math.min(1, keys.length - 1)];
+    });
+    run();
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    var a = Math.abs(n);
+    if (a !== 0 && (a < 0.0001 || a >= 1e12)) return n.toExponential(4);
+    return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
+  }
+
+  function run() {
+    var cat = document.getElementById('cat').value;
+    var v = +document.getElementById('val').value;
+    var from = document.getElementById('from').value, to = document.getElementById('to').value;
+    if (!isFinite(v)) { S.say(msg, 'اكتب رقم صحيح.', false); return; }
+    var r = convert(cat, v, from, to);
+    document.getElementById('out').textContent = fmt(r);
+    document.getElementById('outlbl').textContent = (LABEL[to] || to);
+    var box = document.getElementById('all');
+    box.innerHTML = '';
+    Object.keys(UNITS[cat].u).forEach(function (k) {
+      var el = S.el('div', 'row');
+      var info = S.el('div');
+      info.appendChild(S.el('div', 'name', LABEL[k] || k));
+      var b = S.el('b', 'num', fmt(convert(cat, v, from, k)));
+      el.appendChild(info); el.appendChild(b);
+      box.appendChild(el);
+    });
+    S.say(msg, fmt(v) + ' ' + (LABEL[from] || from) + ' = ' + fmt(r) + ' ' + (LABEL[to] || to), true);
+  }
+
+  document.getElementById('cat').addEventListener('change', fillSelects);
+  ['val', 'from', 'to'].forEach(function (id) { document.getElementById(id).addEventListener('input', run); document.getElementById(id).addEventListener('change', run); });
+  fillSelects();
+})();
+</script>
+</body>
+</html>

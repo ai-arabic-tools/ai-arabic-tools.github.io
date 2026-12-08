@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل CSV لـJSON والعكس — بدون رفع</title>
+<meta name="description" content="حوّل ملف CSV لنص JSON منظم أو العكس، مع اختيار الفاصل، جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/csv-json.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>CSV ↔ JSON</h1>
+  <p class="studio-sub">الصق CSV يتحول لـJSON، أو الصق JSON يتحول لـCSV. كل حاجة جوه المتصفح.</p>
+  <div class="privacy"><b>🔒</b><span>البيانات بتفضل على جهازك. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="controls">
+      <div class="two">
+        <div class="ctl"><label for="mode">الاتجاه</label>
+          <select id="mode"><option value="c2j" selected>CSV ← JSON</option><option value="j2c">JSON ← CSV</option></select>
+        </div>
+        <div class="ctl"><label for="delim">الفاصل في CSV</label>
+          <select id="delim"><option value="," selected>فاصلة ,</option><option value=";">فاصلة منقوطة ;</option><option value="&#9;">تاب</option></select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="header" checked> أول سطر فيه أسماء الأعمدة</label>
+    </div>
+    <div class="two">
+      <div class="ctl"><label for="inp">المدخل</label><textarea id="inp" spellcheck="false" placeholder="name,age&#10;علي,30&#10;منى,27"></textarea></div>
+      <div class="ctl"><label for="out">الناتج</label><textarea id="out" readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="go">حوّل</button>
+      <button class="btn btn-ghost" id="copy">نسخ الناتج</button>
+      <button class="btn btn-ghost" id="dl">تحميل الناتج</button>
+    </div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var inp = document.getElementById('inp'), out = document.getElementById('out');
+
+  function parseCsv(text, d) {
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i++; }
+          else q = false;
+        } else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === d) { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (ch !== '\r') cur += ch;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return c.trim() !== ''; }); });
+  }
+
+  function toJson(rows, d, hasHeader) {
+    if (!rows.length) return '[]';
+    var head = hasHeader ? rows[0].map(function (h, i) { return h.trim() || ('عمود' + (i + 1)); }) : null;
+    var data = hasHeader ? rows.slice(1) : rows;
+    var arr = data.map(function (r) {
+      if (head) { var o = {}; head.forEach(function (h, i) { o[h] = r[i] === undefined ? '' : r[i]; }); return o; }
+      return r;
+    });
+    return JSON.stringify(arr, null, 2);
+  }
+
+  function csvCell(v, d) {
+    var s = v === null || v === undefined ? '' : String(v);
+    if (s.indexOf('"') > -1 || s.indexOf(d) > -1 || s.indexOf('\n') > -1) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function fromJson(text, d, hasHeader) {
+    var data = JSON.parse(text);
+    if (!Array.isArray(data)) data = [data];
+    if (!data.length) return '';
+    var keys = [];
+    if (typeof data[0] === 'object' && data[0] !== null) {
+      data.forEach(function (o) { Object.keys(o).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+    }
+    var lines = [];
+    if (hasHeader && keys.length) lines.push(keys.map(function (k) { return csvCell(k, d); }).join(d));
+    data.forEach(function (o) {
+      if (typeof o === 'object' && o !== null) lines.push(keys.map(function (k) { return csvCell(o[k], d); }).join(d));
+      else lines.push(csvCell(o, d));
+    });
+    return lines.join('\n');
+  }
+
+  function run() {
+    var mode = document.getElementById('mode').value;
+    var d = document.getElementById('delim').value;
+    var hasHeader = document.getElementById('header').checked;
+    if (!inp.value.trim()) { S.say(msg, 'الصق البيانات الأول.', false); return; }
+    try {
+      if (mode === 'c2j') {
+        var rows = parseCsv(inp.value, d);
+        out.value = toJson(rows, d, hasHeader);
+        S.say(msg, rows.length + ' سطر → JSON.', true);
+      } else {
+        out.value = fromJson(inp.value, d, hasHeader);
+        S.say(msg, 'JSON → CSV.', true);
+      }
+    } catch (e) { S.say(msg, 'مش قادر أحوّل: ' + e.message, false); }
+  }
+
+  document.getElementById('go').addEventListener('click', run);
+  document.getElementById('copy').addEventListener('click', async function () {
+    if (!out.value) return;
+    try { await navigator.clipboard.writeText(out.value); S.say(msg, 'اتنسخ.', true); }
+    catch (e) { out.select(); S.say(msg, 'اختار النص وانسخه بـCtrl+C.'); }
+  });
+  document.getElementById('dl').addEventListener('click', function () {
+    if (!out.value) return;
+    var isJson = document.getElementById('mode').value === 'c2j';
+    S.download(new Blob([out.value], { type: 'text/plain;charset=utf-8' }), isJson ? 'data.json' : 'data.csv');
+  });
+})();
+</script>
+</body>
+</html>

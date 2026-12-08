@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة نسبة مئوية وفرق تواريخ</title>
+<meta name="description" content="احسب نسبة من رقم، أو النسبة بين رقمين، أو فرق الأيام بين تاريخين، وضيف أيام على تاريخ.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/percent-date.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة نسبة وتواريخ</h1>
+  <p class="studio-sub">حاسبتين في صفحة: نسبة مئوية، وفرق بين تاريخين أو إضافة أيام لتاريخ.</p>
+  <div class="privacy"><b>🔒</b><span>كل الحساب جوه المتصفح. مفيش إرسال ولا تخزين.</span></div>
+  <section class="pane">
+    <h2>حاسبة نسبة مئوية</h2>
+    <div class="two">
+      <div class="ctl"><label for="pmode">المطلوب</label>
+        <select id="pmode">
+          <option value="of" selected>كام في المية من رقم</option>
+          <option value="is">رقم إيه نسبة من رقم</option>
+          <option value="chg">نسبة التغيير بين رقمين</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="pa" id="palbl">النسبة %</label><input type="number" id="pa" value="15" step="any"></div>
+    </div>
+    <div class="ctl"><label for="pb" id="pblbl">الرقم</label><input type="number" id="pb" value="200" step="any"></div>
+    <div class="stats3"><div class="st"><b id="pout">—</b><span>النتيجة</span></div></div>
+    <p class="note" id="pmsg"></p>
+  </section>
+
+  <section class="pane">
+    <h2>فرق بين تاريخين</h2>
+    <div class="two">
+      <div class="ctl"><label for="d1">التاريخ الأول</label><input type="date" id="d1"></div>
+      <div class="ctl"><label for="d2">التاريخ التاني</label><input type="date" id="d2"></div>
+    </div>
+    <div class="stats3" id="dstats">
+      <div class="st"><b id="ddays">—</b><span>يوم</span></div>
+      <div class="st"><b id="dweeks">—</b><span>أسبوع</span></div>
+      <div class="st"><b id="dmonths">—</b><span>شهر ويوم</span></div>
+      <div class="st"><b id="dwd">—</b><span>يوم في الأسبوع</span></div>
+    </div>
+    <h3>ضيف أو اطرح أيام</h3>
+    <div class="two">
+      <div class="ctl"><label for="dbase">التاريخ</label><input type="date" id="dbase"></div>
+      <div class="ctl"><label for="dadd">عدد الأيام (+ أو -)</label><input type="number" id="dadd" value="30" step="1"></div>
+    </div>
+    <div class="stats3"><div class="st"><b id="dres">—</b><span>التاريخ الناتج</span></div></div>
+    <p class="note" id="dmsg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  function fmt(n) { return n.toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+
+  function pcalc() {
+    var mode = document.getElementById('pmode').value;
+    var a = +document.getElementById('pa').value, b = +document.getElementById('pb').value;
+    var out = document.getElementById('pout'), msg = document.getElementById('pmsg');
+    if (!isFinite(a) || !isFinite(b)) { out.textContent = '—'; return; }
+    if (mode === 'of') { out.textContent = fmt(a / 100 * b); S.say(msg, fmt(a) + '% من ' + fmt(b) + ' = ' + fmt(a / 100 * b), true); }
+    else if (mode === 'is') {
+      if (b === 0) { out.textContent = '—'; S.say(msg, 'مينفعش القسمة على صفر.', false); return; }
+      out.textContent = fmt(a / b * 100) + '%';
+      S.say(msg, fmt(a) + ' هو ' + fmt(a / b * 100) + '% من ' + fmt(b), true);
+    } else {
+      if (a === 0) { out.textContent = '—'; S.say(msg, 'الرقم الأول صفر، مفيش نسبة تغيير.', false); return; }
+      var ch = (b - a) / a * 100;
+      out.textContent = (ch > 0 ? '+' : '') + fmt(ch) + '%';
+      S.say(msg, (ch >= 0 ? 'زيادة ' : 'نقص ') + fmt(Math.abs(ch)) + '%', true);
+    }
+  }
+
+  function labels() {
+    var mode = document.getElementById('pmode').value;
+    document.getElementById('palbl').textContent = mode === 'of' ? 'النسبة %' : 'الرقم الأول';
+    document.getElementById('pblbl').textContent = mode === 'is' ? 'الرقم التاني (الكل)' : (mode === 'chg' ? 'الرقم الجديد' : 'الرقم');
+    pcalc();
+  }
+
+  function today(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.toISOString().slice(0, 10); }
+
+  function dcalc() {
+    var v1 = document.getElementById('d1').value, v2 = document.getElementById('d2').value;
+    var msg = document.getElementById('dmsg');
+    if (v1 && v2) {
+      var a = new Date(v1 + 'T00:00:00'), b = new Date(v2 + 'T00:00:00');
+      var days = Math.round((b - a) / 86400000);
+      document.getElementById('ddays').textContent = fmt(Math.abs(days));
+      document.getElementById('dweeks').textContent = fmt(Math.abs(days) / 7);
+      var m = Math.abs((b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()));
+      var anchor = new Date(Math.min(a, b)); anchor.setMonth(anchor.getMonth() + m);
+      var extra = Math.round((Math.max(a, b) - anchor) / 86400000);
+      if (extra < 0) { m -= 1; anchor = new Date(Math.min(a, b)); anchor.setMonth(anchor.getMonth() + m); extra = Math.round((Math.max(a, b) - anchor) / 86400000); }
+      document.getElementById('dmonths').textContent = m + ' شهر و' + extra + ' يوم';
+      document.getElementById('dwd').textContent = DAYS[Math.max(a, b).getDay()];
+      S.say(msg, days === 0 ? 'نفس اليوم.' : (days > 0 ? 'التاني بعد الأول بـ' : 'التاني قبل الأول بـ') + fmt(Math.abs(days)) + ' يوم.', true);
+    }
+    var base = document.getElementById('dbase').value, add = +document.getElementById('dadd').value;
+    if (base && isFinite(add)) {
+      var d = new Date(base + 'T00:00:00');
+      d.setDate(d.getDate() + Math.round(add));
+      document.getElementById('dres').textContent = d.toISOString().slice(0, 10) + ' · ' + DAYS[d.getDay()];
+    }
+  }
+
+  document.getElementById('pmode').addEventListener('change', labels);
+  ['pa', 'pb'].forEach(function (id) { document.getElementById(id).addEventListener('input', pcalc); });
+  ['d1', 'd2', 'dbase', 'dadd'].forEach(function (id) { document.getElementById(id).addEventListener('input', dcalc); document.getElementById(id).addEventListener('change', dcalc); });
+
+  document.getElementById('d1').value = today(0);
+  document.getElementById('d2').value = today(30);
+  document.getElementById('dbase').value = today(0);
+  labels(); dcalc();
+})();
+</script>
+</body>
+</html>

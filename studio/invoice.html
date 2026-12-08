@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد فاتورة PDF بالعربي — بدون رفع</title>
+<meta name="description" content="اعمل فاتورة عربية ببنود وضريبة وإجمالي، ونزّلها PDF جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/invoice.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد فاتورة عربي</h1>
+  <p class="studio-sub">املأ بيانات الفاتورة والبنود، وشوف المعاينة، ونزّل PDF جاهز للطباعة.</p>
+  <div class="privacy"><b>🔒</b><span>بيانات الفاتورة بتفضل جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="seller">اسم النشاط / البائع</label><input type="text" id="seller" value="مؤسسة النيل للتوريدات"></div>
+      <div class="ctl"><label for="client">اسم العميل</label><input type="text" id="client" value="شركة القاهرة للتصميم"></div>
+    </div>
+    <div class="two">
+      <div class="ctl"><label for="num">رقم الفاتورة</label><input type="text" id="num" value="INV-2026-001"></div>
+      <div class="ctl"><label for="date">التاريخ</label><input type="date" id="date"></div>
+    </div>
+    <h3>البنود</h3>
+    <div class="rows" id="items"></div>
+    <div class="actions"><button class="btn btn-ghost" id="add">+ ضيف بند</button></div>
+    <div class="two">
+      <div class="ctl"><label for="cur">العملة</label>
+        <select id="cur"><option value="ج.م" selected>جنيه مصري (ج.م)</option><option value="$">دولار ($)</option><option value="ر.س">ريال سعودي (ر.س)</option><option value="د.إ">درهم (د.إ)</option><option value="€">يورو (€)</option></select>
+      </div>
+      <div class="ctl"><label for="tax">الضريبة %</label><input type="number" id="tax" value="14" min="0" max="100" step="0.5"></div>
+    </div>
+    <div class="ctl"><label for="notes">ملاحظات (اختياري)</label><input type="text" id="notes" value="الدفع خلال ١٤ يوم من تاريخ الفاتورة."></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="dl">تحميل PDF</button>
+      <button class="btn btn-ghost" id="prev">تحديث المعاينة</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <div class="qrbox" id="box" hidden><canvas id="cv" style="max-width:100%;height:auto"></canvas></div>
+    <p class="note">الفاتورة بتترسم على canvas بخط Cairo فالعربي بيطلع موصول صح، وبعدين بتتحول PDF بمقاس A4. النص جوه الـPDF صورة مش نص قابل للتحديد.</p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var itemsBox = document.getElementById('items');
+  var rows = [{ d: 'تصميم هوية بصرية', q: 1, p: 4500 }, { d: 'إدارة سوشيال ميديا — شهر', q: 2, p: 1200 }];
+
+  function drawRows() {
+    itemsBox.innerHTML = '';
+    rows.forEach(function (r, i) {
+      var el = S.el('div', 'row');
+      var d = document.createElement('input');
+      d.type = 'text'; d.value = r.d; d.placeholder = 'وصف البند';
+      d.addEventListener('input', function () { r.d = d.value; });
+      var q = document.createElement('input');
+      q.type = 'number'; q.value = r.q; q.min = 0; q.step = 1; q.style.maxWidth = '90px';
+      q.addEventListener('input', function () { r.q = +q.value || 0; });
+      var p = document.createElement('input');
+      p.type = 'number'; p.value = r.p; p.min = 0; p.step = 0.5; p.style.maxWidth = '130px';
+      p.addEventListener('input', function () { r.p = +p.value || 0; });
+      var wrap = S.el('div');
+      wrap.appendChild(d);
+      var line = S.el('div', 'chips2');
+      line.style.marginTop = '6px';
+      var l1 = S.el('span', 'note', 'الكمية'); l1.style.margin = '0 0 0 6px';
+      var l2 = S.el('span', 'note', 'السعر'); l2.style.margin = '0 10px 0 6px';
+      line.appendChild(l1); line.appendChild(q); line.appendChild(l2); line.appendChild(p);
+      wrap.appendChild(line);
+      var del = S.el('button', 'btn btn-ghost btn-sm iconbtn', '✕');
+      del.title = 'شيل البند'; del.setAttribute('aria-label', 'شيل البند');
+      del.addEventListener('click', function () { rows.splice(i, 1); drawRows(); });
+      el.appendChild(wrap); el.appendChild(del);
+      itemsBox.appendChild(el);
+    });
+  }
+
+  function money(n, cur) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur; }
+
+  function render() {
+    var W = 1240, H = 1754, M = 90;
+    var cv = document.getElementById('cv');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    var bg = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#ffffff';
+    var ink = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#111111';
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#111111';
+    var cur = document.getElementById('cur').value;
+
+    ctx.textAlign = 'right';
+    ctx.font = '800 46px Cairo, sans-serif';
+    ctx.fillText(document.getElementById('seller').value || '—', W - M, M + 40);
+    ctx.font = '600 22px Cairo, sans-serif';
+    ctx.fillText('فاتورة', W - M, M + 84);
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 24px Cairo, sans-serif';
+    ctx.fillText('رقم: ' + (document.getElementById('num').value || '—'), M, M + 30);
+    ctx.font = '400 22px Cairo, sans-serif';
+    ctx.fillText('التاريخ: ' + (document.getElementById('date').value || '—'), M, M + 64);
+
+    ctx.strokeStyle = '#111111'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(M, M + 120); ctx.lineTo(W - M, M + 120); ctx.stroke();
+
+    ctx.textAlign = 'right';
+    ctx.font = '800 24px Cairo, sans-serif';
+    ctx.fillText('فاتورة إلى:', W - M, M + 170);
+    ctx.font = '600 26px Cairo, sans-serif';
+    ctx.fillText(document.getElementById('client').value || '—', W - M, M + 206);
+
+    var top = M + 260, rowH = 52;
+    ctx.fillStyle = '#f0f0f0'; ctx.fillRect(M, top, W - 2 * M, rowH);
+    ctx.fillStyle = '#111111';
+    ctx.font = '800 22px Cairo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('الوصف', W - M - 16, top + 34);
+    ctx.textAlign = 'center';
+    ctx.fillText('الكمية', W / 2 + 60, top + 34);
+    ctx.fillText('السعر', W / 2 - 160, top + 34);
+    ctx.textAlign = 'left';
+    ctx.fillText('الإجمالي', M + 16, top + 34);
+
+    var y = top + rowH, sub = 0;
+    ctx.font = '400 22px Cairo, sans-serif';
+    rows.forEach(function (r) {
+      var line = (r.q || 0) * (r.p || 0);
+      sub += line;
+      ctx.textAlign = 'right'; ctx.fillStyle = '#111111';
+      var desc = r.d || '—';
+      if (ctx.measureText(desc).width > W - 2 * M - 420) desc = desc.slice(0, 42) + '…';
+      ctx.fillText(desc, W - M - 16, y + 34);
+      ctx.textAlign = 'center';
+      ctx.fillText(String(r.q), W / 2 + 60, y + 34);
+      ctx.fillText(money(r.p, cur), W / 2 - 160, y + 34);
+      ctx.textAlign = 'left';
+      ctx.fillText(money(line, cur), M + 16, y + 34);
+      ctx.strokeStyle = '#dddddd'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(M, y + rowH); ctx.lineTo(W - M, y + rowH); ctx.stroke();
+      y += rowH;
+    });
+
+    var taxPct = +document.getElementById('tax').value || 0;
+    var tax = sub * taxPct / 100;
+    var total = sub + tax;
+    y += 30;
+    ctx.textAlign = 'left';
+    ctx.font = '400 22px Cairo, sans-serif';
+    ctx.fillText('المجموع الفرعي: ' + money(sub, cur), M + 16, y + 24);
+    ctx.fillText('الضريبة (' + taxPct + '%): ' + money(tax, cur), M + 16, y + 60);
+    ctx.font = '800 28px Cairo, sans-serif';
+    ctx.fillText('الإجمالي: ' + money(total, cur), M + 16, y + 108);
+
+    var notes = document.getElementById('notes').value;
+    if (notes) {
+      ctx.textAlign = 'right'; ctx.font = '400 20px Cairo, sans-serif';
+      ctx.fillText(notes, W - M, H - M - 10);
+    }
+    document.getElementById('box').hidden = false;
+    return { total: total, cur: cur, W: W, H: H };
+  }
+
+  document.getElementById('add').addEventListener('click', function () { rows.push({ d: '', q: 1, p: 0 }); drawRows(); });
+  document.getElementById('prev').addEventListener('click', function () { var r = render(); S.say(msg, 'الإجمالي: ' + money(r.total, r.cur), true); });
+
+  document.getElementById('dl').addEventListener('click', async function () {
+    var r = render();
+    S.say(msg, 'بجهّز الـPDF…', true);
+    try {
+      var png = await S.toBlob(document.getElementById('cv'), 'image/png');
+      var doc = await PDFLib.PDFDocument.create();
+      var img = await doc.embedPng(await png.arrayBuffer());
+      var page = doc.addPage([595.28, 841.89]);
+      page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+      var out = await doc.save();
+      S.download(new Blob([out], { type: 'application/pdf' }), (document.getElementById('num').value || 'invoice') + '.pdf');
+      S.say(msg, 'الـPDF اتنزّل (' + S.fmt(out.length) + ') — الإجمالي ' + money(r.total, r.cur), true);
+    } catch (e) { S.say(msg, 'حصلت مشكلة: ' + (e && e.message ? e.message : e), false); }
+  });
+
+  document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+  drawRows();
+  render();
+})();
+</script>
+</body>
+</html>

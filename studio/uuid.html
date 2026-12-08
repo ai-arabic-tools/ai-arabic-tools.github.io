@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد UUID أونلاين — v4 عشوائي</title>
+<meta name="description" content="ولّد عدد UUID من نوع v4 على جهازك، وانسخهم أو نزّلهم ملف نصي.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/uuid.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد UUID</h1>
+  <p class="studio-sub">ولّد UUID v4 بالعدد اللي تحبه، وانسخهم أو حمّلهم ملف.</p>
+  <div class="privacy"><b>🔒</b><span>التوليد بيستخدم crypto في المتصفح. مفيش إرسال ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="count">العدد</label><input type="number" id="count" min="1" max="1000" value="5"></div>
+      <div class="ctl"><label for="style">الشكل</label>
+        <select id="style">
+          <option value="plain" selected>حروف صغيرة 8-4-4-4-12</option>
+          <option value="upper">حروف كبيرة</option>
+          <option value="nohyphen">بدون شرطات</option>
+          <option value="braces">بين { }</option>
+        </select>
+      </div>
+    </div>
+    <div class="ctl"><label for="out">النتيجة</label><textarea id="out" readonly spellcheck="false"></textarea></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="go">ولّد</button>
+      <button class="btn btn-ghost" id="copy">نسخ الكل</button>
+      <button class="btn btn-ghost" id="dl">تحميل TXT</button>
+    </div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (var i = 0; i < 16; i++) h.push(b[i].toString(16).padStart(2, '0'));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10, 16).join('');
+  }
+
+  function run() {
+    var n = Math.max(1, Math.min(1000, +document.getElementById('count').value || 1));
+    var st = document.getElementById('style').value;
+    var list = [];
+    for (var i = 0; i < n; i++) {
+      var u = uuid();
+      if (st === 'upper') u = u.toUpperCase();
+      else if (st === 'nohyphen') u = u.replace(/-/g, '');
+      else if (st === 'braces') u = '{' + u + '}';
+      list.push(u);
+    }
+    out.value = list.join('\n');
+    S.say(msg, n + ' UUID جاهز.', true);
+  }
+
+  document.getElementById('go').addEventListener('click', run);
+  document.getElementById('style').addEventListener('change', run);
+  document.getElementById('count').addEventListener('input', run);
+  document.getElementById('copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(out.value); S.say(msg, 'اتنسخوا.', true); }
+    catch (e) { out.select(); S.say(msg, 'اختار النص وانسخه بـCtrl+C.'); }
+  });
+  document.getElementById('dl').addEventListener('click', function () {
+    S.download(new Blob([out.value], { type: 'text/plain;charset=utf-8' }), 'uuids.txt');
+  });
+  run();
+})();
+</script>
+</body>
+</html>

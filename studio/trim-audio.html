@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قص مقطع صوتي أونلاين — بدون رفع</title>
+<meta name="description" content="قص أي مقطع من ملف صوتي وحدد البداية والنهاية، ونزّل الناتج WAV، جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/trim-audio.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>قص مقطع صوتي</h1>
+  <p class="studio-sub">اختار ملف صوتي، حدد بداية ونهاية المقطع، ونزّل الجزء اللي عايزه.</p>
+  <div class="privacy"><b>🔒</b><span>الملف الصوتي بيتفك ويقص جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="drop" id="zone"><p class="big">اختار ملف صوتي</p><p class="hint2">MP3 · WAV · M4A · OGG</p></div>
+    <input class="srfile" type="file" id="file" accept="audio/*">
+    <div class="controls" id="ctlbox" hidden>
+      <div class="two">
+        <div class="ctl"><label for="from">من (ثانية)</label><input type="number" id="from" min="0" step="0.1" value="0"></div>
+        <div class="ctl"><label for="to">لـ (ثانية)</label><input type="number" id="to" min="0" step="0.1" value="0"></div>
+      </div>
+      <p class="note" id="dur">—</p>
+    </div>
+    <div class="actions" id="actdl" hidden>
+      <button class="btn btn-primary" id="dl">قص وتحميل WAV</button>
+      <button class="btn btn-ghost" id="play">تشغيل المقطع المحدد</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">الناتج WAV غير مضغوط (بيشتغل في أي حاجة). الملفات الكبيرة ممكن تاخد ثانية أو اتنين.</p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var st = { chans: null, sr: 0, dur: 0, name: 'audio', buf: null };
+
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: async function (files) {
+      var f = files[0];
+      if (!f) return;
+      S.say(msg, 'بفك الملف الصوتي…', true);
+      try {
+        var ab = await f.arrayBuffer();
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var buf = await ctx.decodeAudioData(ab);
+        st.buf = buf;
+        st.sr = buf.sampleRate;
+        st.dur = buf.duration;
+        st.name = S.baseName(f.name);
+        var chans = [];
+        for (var c = 0; c < buf.numberOfChannels; c++) chans.push(buf.getChannelData(c));
+        st.chans = chans;
+        var from = document.getElementById('from'), to = document.getElementById('to');
+        from.value = 0; to.value = st.dur.toFixed(2);
+        from.max = st.dur; to.max = st.dur;
+        document.getElementById('ctlbox').hidden = false;
+        document.getElementById('actdl').hidden = false;
+        document.getElementById('dur').textContent = 'المدة: ' + st.dur.toFixed(2) + ' ثانية · ' + buf.numberOfChannels + ' قناة · ' + st.sr + ' Hz';
+        S.say(msg, 'جاهز.', true);
+      } catch (e) {
+        S.say(msg, 'مش قادر أقرا الملف الصوتي ده.', false);
+      }
+    }
+  });
+
+  function slice(a, b) {
+    var sr = st.sr;
+    var s0 = Math.max(0, Math.round(a * sr));
+    var s1 = Math.min(st.chans[0].length, Math.round(b * sr));
+    if (s1 <= s0) return null;
+    var n = s1 - s0, nc = st.chans.length;
+    var ab = new ArrayBuffer(44 + n * nc * 2);
+    var v = new DataView(ab);
+    function ws(o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); }
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * nc * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, nc, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * nc * 2, true); v.setUint16(32, nc * 2, true); v.setUint16(34, 16, true);
+    ws(36, 'data'); v.setUint32(40, n * nc * 2, true);
+    var off = 44;
+    for (var i = 0; i < n; i++) {
+      for (var c = 0; c < nc; c++) {
+        var s = Math.max(-1, Math.min(1, st.chans[c][s0 + i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  document.getElementById('dl').addEventListener('click', function () {
+    if (!st.chans) return;
+    var a = +document.getElementById('from').value, b = +document.getElementById('to').value;
+    var blob = slice(a, b);
+    if (!blob) { S.say(msg, 'المقطع فاضي — اتأكد إن البداية قبل النهاية.', false); return; }
+    S.download(blob, st.name + '-trim.wav');
+    S.say(msg, 'اتنزّل (' + (b - a).toFixed(2) + ' ثانية · ' + S.fmt(blob.size) + ').', true);
+  });
+
+  document.getElementById('play').addEventListener('click', function () {
+    if (!st.buf) return;
+    var a = +document.getElementById('from').value, b = +document.getElementById('to').value;
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var src = ctx.createBufferSource();
+    src.buffer = st.buf;
+    src.connect(ctx.destination);
+    src.start(0, a, Math.max(0.05, b - a));
+    S.say(msg, 'بيشتغل…', true);
+  });
+})();
+</script>
+</body>
+</html>

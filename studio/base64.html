@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترميز وفك Base64 أونلاين — نص وملفات</title>
+<meta name="description" content="حوّل نص أو ملف لـBase64 والعكس، مع دعم العربي (UTF-8)، جوه المتصفح بدون رفع.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/base64.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>Base64 تشفير وفك</h1>
+  <p class="studio-sub">حوّل نص أو ملف لـBase64، أو فك Base64 لنص عادي. العربي مدعوم صح.</p>
+  <div class="privacy"><b>🔒</b><span>التحويل بيحصل جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="two">
+      <div class="ctl"><label for="inp">المدخل</label><textarea id="inp" placeholder="اكتب النص هنا…" spellcheck="false"></textarea></div>
+      <div class="ctl"><label for="out">الناتج</label><textarea id="out" placeholder="النتيجة…" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="enc">ترميز Base64</button>
+      <button class="btn btn-ghost" id="dec">فك Base64</button>
+      <button class="btn btn-ghost" id="copy">نسخ الناتج</button>
+      <button class="btn btn-ghost" id="swap">ابدل</button>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="file">أو حوّل ملف لـBase64 (بيتحول جوه المتصفح)</label><input type="file" id="file"></div>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">الترميز بيستخدم UTF-8، فالعربي بيرجع سليم بعد الفك.</p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var inp = document.getElementById('inp'), out = document.getElementById('out');
+
+  function toB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 4096) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096));
+    return btoa(bin);
+  }
+  function fromB64(b64) {
+    var clean = b64.replace(/\s+/g, '');
+    var bin = atob(clean);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  }
+
+  document.getElementById('enc').addEventListener('click', function () {
+    if (!inp.value) { S.say(msg, 'اكتب نص الأول.', false); return; }
+    try { out.value = toB64(inp.value); S.say(msg, 'تم الترميز (' + out.value.length + ' حرف).', true); }
+    catch (e) { S.say(msg, 'مش قادر أرمّز: ' + e.message, false); }
+  });
+  document.getElementById('dec').addEventListener('click', function () {
+    if (!inp.value) { S.say(msg, 'الصق Base64 الأول.', false); return; }
+    try { out.value = fromB64(inp.value); S.say(msg, 'تم الفك (' + out.value.length + ' حرف).', true); }
+    catch (e) { S.say(msg, 'ده مش Base64 صحيح.', false); }
+  });
+  document.getElementById('swap').addEventListener('click', function () {
+    var t = inp.value; inp.value = out.value; out.value = t; S.say(msg, '');
+  });
+  document.getElementById('copy').addEventListener('click', async function () {
+    if (!out.value) return;
+    try { await navigator.clipboard.writeText(out.value); S.say(msg, 'اتنسخ.', true); }
+    catch (e) { out.select(); S.say(msg, 'اختار النص وانسخه بـCtrl+C.'); }
+  });
+  document.getElementById('file').addEventListener('change', function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var b64 = String(r.result).split(',')[1] || '';
+      out.value = b64;
+      S.say(msg, f.name + ' → ' + b64.length + ' حرف Base64 (' + S.fmt(f.size) + ').', true);
+    };
+    r.readAsDataURL(f);
+    e.target.value = '';
+  });
+})();
+</script>
+</body>
+</html>
