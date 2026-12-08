@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط ملف PDF أونلاين مجانًا من غير رفع</title>
+<meta name="description" content="قلّل حجم ملف PDF في المتصفح: وضع خفيف بيحافظ على النص، ووضع قوي بيضغط أكتر. من غير رفع ولا تسجيل.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/compress-pdf.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=60">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:title" content="ضغط ملف PDF أونلاين مجانًا من غير رفع">
+<meta property="og:description" content="قلّل حجم ملف PDF في المتصفح: وضع خفيف بيحافظ على النص، ووضع قوي بيضغط أكتر. من غير رفع ولا تسجيل.">
+<meta property="og:url" content="https://ai-arabic-tools.github.io/studio/compress-pdf.html">
+<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ضغط ملف PDF أونلاين مجانًا من غير رفع">
+<meta name="twitter:description" content="قلّل حجم ملف PDF في المتصفح: وضع خفيف بيحافظ على النص، ووضع قوي بيضغط أكتر. من غير رفع ولا تسجيل.">
+<meta name="twitter:image" content="https://ai-arabic-tools.github.io/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات المتصفح", "item": "https://ai-arabic-tools.github.io/studio/"}, {"@type": "ListItem", "position": 3, "name": "ضغط PDF", "item": "https://ai-arabic-tools.github.io/studio/compress-pdf.html"}]}</script>
+<style>
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.result{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.result b{font-size:19px}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>ضغط ملف PDF</h1>
+  <p class="studio-sub">قلّل حجم ملف PDF من غير ما ترفعه على أي سيرفر. وضع خفيف بيحافظ على النص والجودة، ووضع قوي بيضغط أكتر على حساب وضوح النص.</p>
+
+  <section class="pane">
+    <div class="drop" id="drop">
+      <p class="big">اسحب ملف PDF هنا أو اضغط للاختيار</p>
+      <p class="hint2">PDF — ملف واحد في المرة</p>
+    </div>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="srfile" aria-label="اختيار ملف PDF">
+
+    <div class="controls">
+      <div class="ctl">
+        <label for="mode">وضع الضغط</label>
+        <select id="mode">
+          <option value="light">خفيف: بيحافظ على النص (موصى به)</option>
+          <option value="strong">قوي: بيحوّل الصفحات لصور</option>
+        </select>
+      </div>
+      <div id="strongOpts" hidden>
+        <div class="two">
+          <div class="ctl">
+            <label for="q">جودة الصور: <span class="num" id="qv">70</span></label>
+            <input type="range" id="q" min="35" max="90" step="5" value="70">
+          </div>
+          <div class="ctl">
+            <label for="dpi">دقة القراءة</label>
+            <select id="dpi">
+              <option value="110">110 (متوازن)</option>
+              <option value="72">72 (أصغر حجم)</option>
+              <option value="150">150 (أوضح)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="run" disabled>اضغط الملف</button>
+    </div>
+
+    <div class="bar" id="barwrap" hidden><i id="bar"></i></div>
+    <p class="note" id="msg"></p>
+
+    <div class="result" id="result" hidden>
+      <div>
+        <b id="after">—</b>
+        <p class="note" style="margin:0">بعد الضغط</p>
+      </div>
+      <div>
+        <b id="before">—</b>
+        <p class="note" style="margin:0">قبل الضغط</p>
+      </div>
+      <div>
+        <b id="pct">—</b>
+        <p class="note" style="margin:0">التوفير</p>
+      </div>
+      <button class="btn btn-primary" id="dl" disabled>تحميل PDF</button>
+    </div>
+  </section>
+
+  <section class="pane" id="about">
+    <h2>الوضع الخفيف والوضع القوي</h2>
+    <p>الوضع الخفيف بيعيد بناء ملف الـPDF من غير ما يلمس النص أو الصور: بيشيل بيانات البرنامج اللي عمل الملف، وبيضغط جداول الملف نفسها. النتيجة إن النص بيفضل قابل للتحديد والبحث، والتوفير بيختلف من ملف لملف (ممكن يبقى قليل لو الملف أصلًا مضغوط كويس).</p>
+    <p>الوضع القوي بيحوّل كل صفحة لصورة بجودة تختارها، وبعدها يبني PDF جديد من الصور دي. التوفير هنا كبير عادة، بس النص بيفقد إمكانية البحث والتحديد، ولو زوّدت الدقة أو الجودة الحجم بيكبر تاني. مناسب للفواتير المصوّرة، والملفات اللي هتتبعت على واتساب أو إيميل، والمستندات اللي مش محتاجة نسخ نص منها.</p>
+
+    <h2>إزاي تطلع بأقل حجم مقبول</h2>
+    <p>ابدأ بالوضع الخفيف، ولو التوفير مش كفاية جرّب القوي بجودة <span class="num">70</span> ودقة <span class="num">110</span>. لو النص بقى مش واضح، اطلع بالجودة لـ<span class="num">80</span> أو الدقة لـ<span class="num">150</span>. الملفات اللي فيها صور كثيرة هي اللي بتتوفّر فيها أكتر.</p>
+
+    <h2>الخصوصية</h2>
+    <p>الملف بيتقرأ ويتضغط جوه متصفحك. مفيش ملف بيترفع لأي سيرفر، ومفيش نسخة بتتخزن عندنا. تقدر تضغط مستندات فيها بيانات شخصية من غير قلق.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>الملف طلع أكبر من الأصل؟</strong> ده بيحصل لو الملف الأصلي مضغوط كويس أصلًا أو فيه نص بس. في الحالة دي استخدم الملف الأصلي، والأداة بتقولك على النتيجة قبل التحميل.</p>
+    <p><strong>الملف مقفول بكلمة سر؟</strong> الملفات المشفّرة محتاجة تتفتح الأول، وبعدها اضغطها.</p>
+    <p><strong>بياخد وقت ليه؟</strong> الوضع القوي بيرسم كل صفحة صورة، فملف 30 صفحة بياخد وقت أطول. سيب التاب مفتوح لحد ما يخلص.</p>
+  </section>
+
+<footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a>
+      <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../about.html">من نحن</a>
+      <a href="../privacy.html">الخصوصية</a>
+      <a href="../terms.html">الشروط</a>
+      <a href="../contact.html">اتصل بنا</a>
+    </nav>
+</footer>
+</main>
+<script src="../theme.js?v=54" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var modeEl = document.getElementById('mode');
+  var strongOpts = document.getElementById('strongOpts');
+  var qEl = document.getElementById('q');
+  var qv = document.getElementById('qv');
+  var dpiEl = document.getElementById('dpi');
+  var runBtn = document.getElementById('run');
+  var msg = document.getElementById('msg');
+  var barwrap = document.getElementById('barwrap');
+  var bar = document.getElementById('bar');
+  var result = document.getElementById('result');
+  var afterEl = document.getElementById('after');
+  var beforeEl = document.getElementById('before');
+  var pctEl = document.getElementById('pct');
+  var dlBtn = document.getElementById('dl');
+
+  var file = null;
+  var outBlob = null;
+  var outName = '';
+  var busy = false;
+
+  var LIB = '../vendor/';
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      if (document.querySelector('script[data-src="' + src + '"]')) return res();
+      var s = document.createElement('script');
+      s.src = src;
+      s.dataset.src = src;
+      s.onload = res;
+      s.onerror = function () { rej(new Error('مش قادر أحمّل مكتبة PDF')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function progress(p, text) {
+    barwrap.hidden = false;
+    bar.style.width = Math.max(2, Math.round(p * 100)) + '%';
+    if (text) { msg.className = 'note'; msg.textContent = text; }
+  }
+
+  S.drop(drop, {
+    input: input,
+    onFiles: function (files) {
+      var f = files[0];
+      if (!/pdf$/i.test(S.ext(f.name)) && f.type !== 'application/pdf') {
+        S.say(msg, 'اختار ملف PDF بس.');
+        return;
+      }
+      file = f;
+      outBlob = null;
+      result.hidden = true;
+      barwrap.hidden = true;
+      runBtn.disabled = false;
+      S.say(msg, 'الملف جاهز: ' + f.name + ' (' + S.fmt(f.size) + ').', true);
+    }
+  });
+
+  modeEl.addEventListener('change', function () {
+    strongOpts.hidden = modeEl.value !== 'strong';
+  });
+  qEl.addEventListener('input', function () { qv.textContent = qEl.value; });
+
+  async function compressLight(bytes) {
+    await loadScript(LIB + 'pdf-lib.min.js');
+    var doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+    try {
+      doc.setTitle('');
+      doc.setAuthor('');
+      doc.setSubject('');
+      doc.setKeywords([]);
+      doc.setProducer('');
+      doc.setCreator('');
+    } catch (e) {}
+    var out = await doc.save({ useObjectStreams: true, addDefaultPage: false });
+    return new Blob([out], { type: 'application/pdf' });
+  }
+
+  async function compressStrong(bytes) {
+    await loadScript(LIB + 'pdf-lib.min.js');
+    await loadScript(LIB + 'pdf.min.js');
+    if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB + 'pdf.worker.min.js';
+    }
+    var pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise;
+    var outDoc = await PDFLib.PDFDocument.create();
+    var q = parseInt(qEl.value, 10) / 100;
+    var dpi = parseInt(dpiEl.value, 10);
+    for (var i = 1; i <= pdf.numPages; i++) {
+      progress(0.1 + (i - 1) / pdf.numPages * 0.85, 'بضغط صفحة ' + i + ' من ' + pdf.numPages + '…');
+      var page = await pdf.getPage(i);
+      var vp = page.getViewport({ scale: dpi / 72 });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(vp.width));
+      canvas.height = Math.max(1, Math.round(vp.height));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      var jpg = await new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', q); });
+      if (!jpg) throw new Error('مش قادر أحوّل الصفحة ' + i);
+      var img = await outDoc.embedJpg(await jpg.arrayBuffer());
+      var base = page.view;
+      var pw = base[2] - base[0], ph = base[3] - base[1];
+      var p = outDoc.addPage([pw, ph]);
+      p.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
+      page.cleanup();
+    }
+    var out = await outDoc.save({ useObjectStreams: true });
+    return new Blob([out], { type: 'application/pdf' });
+  }
+
+  runBtn.addEventListener('click', async function () {
+    if (!file || busy) return;
+    busy = true;
+    runBtn.disabled = true;
+    result.hidden = true;
+    outBlob = null;
+    S.say(msg, '');
+    try {
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      progress(0.05, 'بنقرا الملف…');
+      var blob = modeEl.value === 'strong' ? await compressStrong(bytes) : await compressLight(bytes);
+      outBlob = blob;
+      outName = S.baseName(file.name) + '-compressed.pdf';
+      var saved = S.saved(file.size, blob.size);
+      afterEl.textContent = S.fmt(blob.size);
+      beforeEl.textContent = S.fmt(file.size);
+      pctEl.textContent = saved > 0 ? '−' + saved + '%' : 'مفيش توفير';
+      result.hidden = false;
+      barwrap.hidden = true;
+      dlBtn.disabled = blob.size >= file.size;
+      if (blob.size >= file.size) {
+        S.say(msg, 'الملف المضغوط مش أصغر من الأصلي. جرّب الوضع القوي أو استخدم الأصل.');
+      } else {
+        S.say(msg, 'تم الضغط: ' + S.fmt(file.size) + ' → ' + S.fmt(blob.size) + ' (توفير ' + saved + '%).', true);
+      }
+    } catch (err) {
+      S.say(msg, 'حصلت مشكلة: ' + (err && err.message ? err.message : 'خطأ غير معروف'));
+      barwrap.hidden = true;
+    } finally {
+      busy = false;
+      runBtn.disabled = false;
+    }
+  });
+
+  dlBtn.addEventListener('click', function () {
+    if (outBlob) S.download(outBlob, outName);
+  });
+})();
+</script>
+</body>
+</html>

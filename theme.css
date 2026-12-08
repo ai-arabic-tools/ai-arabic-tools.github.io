@@ -2102,3 +2102,8 @@ h1 .h1logo.mono{display:inline-grid;place-items:center;
 
 /* جيلي ١١ — منع أي تمرير أفقي على مستوى الصفحة */
 html,body{overflow-x:clip;max-width:100%}
+
+/* ليبل الدوك + عنوان دليل الأدوات الخارجية */
+.deck-label{margin:0 auto 10px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.62);letter-spacing:.2px}
+.dir-h{font-size:19px;margin:0 0 4px;color:#fff}
+@media (max-width:700px){.dir-h{font-size:16.5px}.deck-label{font-size:12.5px}}

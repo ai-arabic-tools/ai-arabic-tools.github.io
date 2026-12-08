@@ -48,7 +48,8 @@ patch('index.html', [
     (r'<span id="footer-cats">\d+</span>', '<span id="footer-cats">%d</span>' % cats),
     (r'لـ\d+ أداة ذكاء اصطناعي', 'لـ%d أداة ذكاء اصطناعي' % tools),
     (r'وفهرس [٠-٩\d]+ أداة', 'وفهرس %s أداة' % ar(tools)),
-    (r'[٠-٩]+ أداة في <span class="jlime">جيبك', '%s أداة في <span class="jlime">جيبك' % ar(studio)),
+    (r'(<p class="deck-label"><span class="num">)[٠-٩]+(</span> أداة داخل الصفحة)', '\\g<1>%s\\g<2>' % ar(studio)),
+    (r'(دليل أدوات AI خارجية — <span class="num">)[\d٠-٩]+(</span> أداة في <span class="num">)[\d٠-٩]+(</span> مجال)', '\\g<1>%d\\g<2>%d\\g<3>' % (tools, cats)),
     (r'كل الـ ?[٠-٩]+ أداة', 'كل الـ %s أداة' % ar(studio)),
 ])
 
@@ -67,7 +68,7 @@ if os.path.exists(lib_path):
     chips = ''.join('<a class="chip2" href="tools/library/#%s">%s (%d)</a>' % (c['slug'], c['label'], c['n'])
                     for c in reg.get('categories', []))
     patch('index.html', [
-        (r'(<h2>مكتبة الأدوات — )[\d٠-٩]+( أداة بتشتغل جوه المتصفح</h2>)', '\\g<1>%d\\g<2>' % lib_total),
+        (r'(<h1><span class="num">)[\d٠-٩]+(</span> أداة بتشتغل <span class="jlime">)', '\\g<1>%d\\g<2>' % lib_total),
         (r'(<div class="library-cats">).*?(</div>)', '\\g<1>' + chips + '\\g<2>'),
     ])
     print('library:', lib_total, 'tools /', len(reg.get('categories', [])), 'cats')

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد باركود أونلاين مجاني: Code128 وEAN-13 وCode39</title>
+<meta name="description" content="اعمل باركود Code128 أو EAN-13 أو Code39 في المتصفح ونزّله PNG أو SVG جاهز للطباعة، من غير رفع ولا تسجيل.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/barcode.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=60">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:title" content="مولّد باركود أونلاين مجاني: Code128 وEAN-13 وCode39">
+<meta property="og:description" content="اعمل باركود Code128 أو EAN-13 أو Code39 في المتصفح ونزّله PNG أو SVG جاهز للطباعة، من غير رفع ولا تسجيل.">
+<meta property="og:url" content="https://ai-arabic-tools.github.io/studio/barcode.html">
+<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد باركود أونلاين مجاني: Code128 وEAN-13 وCode39">
+<meta name="twitter:description" content="اعمل باركود Code128 أو EAN-13 أو Code39 في المتصفح ونزّله PNG أو SVG جاهز للطباعة، من غير رفع ولا تسجيل.">
+<meta name="twitter:image" content="https://ai-arabic-tools.github.io/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات المتصفح", "item": "https://ai-arabic-tools.github.io/studio/"}, {"@type": "ListItem", "position": 3, "name": "مولّد باركود", "item": "https://ai-arabic-tools.github.io/studio/barcode.html"}]}</script>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>مولّد باركود أونلاين</h1>
+  <p class="studio-sub">اكتب الرقم أو النص، اختار نوع الباركود، ونزّل الصورة PNG أو SVG جاهزة للطباعة. كل حاجة بتتحسب في متصفحك.</p>
+
+  <section class="pane">
+    <div class="controls">
+      <div class="ctl">
+        <label for="val">الرقم أو النص</label>
+        <input type="text" id="val" placeholder="مثال: 123456789012" autocomplete="off" spellcheck="false">
+        <p class="note" id="hint">Code128 بيقبل حروف وأرقام ورموز. EAN-13 أرقام بس (12 أو 13 رقم).</p>
+      </div>
+      <div class="two">
+        <div class="ctl">
+          <label for="fmt">نوع الباركود</label>
+          <select id="fmt">
+            <option value="CODE128">Code128 (الأكثر استخدامًا)</option>
+            <option value="EAN13">EAN-13 (منتجات)</option>
+            <option value="EAN8">EAN-8 (منتجات صغيرة)</option>
+            <option value="CODE39">Code39 (مخازن وأرشيف)</option>
+            <option value="ITF14">ITF-14 (كراتين وشحن)</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label for="w">عرض الشريط (بكسل)</label>
+          <input type="range" id="w" min="1" max="4" step="1" value="2">
+        </div>
+      </div>
+      <div class="two">
+        <div class="ctl">
+          <label for="h">الارتفاع (بكسل)</label>
+          <input type="range" id="h" min="30" max="160" step="10" value="90">
+        </div>
+        <div class="ctl">
+          <label class="check"><input type="checkbox" id="txt" checked> إظهار الرقم تحت الباركود</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="qrbox" style="background:#fff;padding:14px;border-radius:14px;display:flex;justify-content:center">
+      <canvas id="cv" width="320" height="120" aria-label="الباركود الناتج"></canvas>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="png" disabled>تحميل PNG</button>
+      <button class="btn btn-ghost" id="svg" disabled>تحميل SVG</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">الباركود بيترسم على خلفية بيضا عشان الماسحات تقراه، ومفيش بيانات بتتسجل أو بتتبعت لأي مكان.</p>
+  </section>
+
+  <section class="pane" id="about">
+    <h2>إيه هو الباركود</h2>
+    <p>الباركود مجموعة خطوط سودا بعرض متغير، القارئ الإلكتروني بيترجمها لرقم أو نص. الخطوط نفسها مش شفرة سرية، أي حد عنده الماسح بيقراها. الفايدة إن الرقم بيدخل النظام من غير كتابة يدوية، فمفيش غلط في الإدخال وسرعة أعلى في الكاشير والمخزن والشحن.</p>
+
+    <h2>تختار نوع إيه</h2>
+    <ul>
+      <li><strong>Code128:</strong> الأفضل في أغلب الحالات. بيشيل حروف وأرقام ورموز، وطوله بيقلّل المساحة. مناسب لأكواد داخلية، أرشيف، مكتبات، وأرقام فواتير.</li>
+      <li><strong>EAN-13:</strong> اللي على المنتجات في السوبر ماركت. 13 رقم، آخر رقم بيتحسب تلقائيًا من الـ12 اللي قبله. لو كتبت 12 رقم الأداة بتحسب الثالث عشر، ولو كتبت 13 بتتحقق إنه صح.</li>
+      <li><strong>EAN-8:</strong> نفس فكرة EAN-13 بس 8 أرقام، للمنتجات الصغيرة اللي المساحة فيها ضيقة.</li>
+      <li><strong>Code39:</strong> قديم وبسيط، بيشيل أرقام وحروف إنجليزي كبيرة ورموز قليلة. لسه مستخدم في المخازن والأرشيف والبطاقات.</li>
+      <li><strong>ITF-14:</strong> 14 رقم على كراتين الشحن، بيتقرا بمسافة أوسع.</li>
+    </ul>
+
+    <h2>الطباعة: أهم حاجة إن الخطوط تطلع حادة</h2>
+    <p>الباركود بيتقرا لما تكون الخطوط مستقيمة وواضحة، فاطبعه بحجم كافٍ، وابعد عن الطباعة على ورق لامع أو تحت إضاءة قوية منعكسة. عرض الشريط 2 بكسل مناسب للشاشة والطباعة العادية، ولو هتصغّر الصورة بعدين استخدم 3 أو 4 عشان الخطوط ما تدوبش. الـSVG أفضل لو هتطبع بمقاسات كبيرة، لأنه بيتكبّر من غير ما يفقد الحدّة.</p>
+
+    <h2>الخصوصية</h2>
+    <p>الباركود بيترسم في المتصفح على canvas، مفيش رقم أو نص بيترفع لأي سيرفر، ومفيش نسخة بتتخزن عندنا. تقدر تشتغل على أرقام منتجات أو أكواد داخلية من غير ما تفكر في ده.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>الباركود مش بيتقرا، أعمل إيه؟</strong> كبّر الارتفاع، زوّد عرض الشريط، واتأكد إن الصورة مطبوعة على خلفية فاتحة من غير ظل. لو النوع EAN-13 اتأكد إن الـ13 رقم صح.</p>
+    <p><strong>أقدر أستخدمه على منتج هبيعه؟</strong> لو هتبيع في متجر كبير أو سوبر ماركت، الكود لازم يكون مسجل عند الجهة اللي بتصدر أرقام EAN. الأداة بترسم الكود بس، مش بتسجّل رقم عالمي.</p>
+    <p><strong>ليه EAN-13 بيرفض رقمي؟</strong> لأنه أرقام بس، ومحتاج 12 أو 13 رقم بالظبط. لو عندك حروف استخدم Code128.</p>
+  </section>
+
+<footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a>
+      <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../about.html">من نحن</a>
+      <a href="../privacy.html">الخصوصية</a>
+      <a href="../terms.html">الشروط</a>
+      <a href="../contact.html">اتصل بنا</a>
+    </nav>
+</footer>
+</main>
+<script src="../vendor/jsbarcode.min.js" defer></script>
+<script src="../theme.js?v=54" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var valEl = document.getElementById('val');
+  var fmtEl = document.getElementById('fmt');
+  var wEl = document.getElementById('w');
+  var hEl = document.getElementById('h');
+  var txtEl = document.getElementById('txt');
+  var cv = document.getElementById('cv');
+  var msg = document.getElementById('msg');
+  var hint = document.getElementById('hint');
+  var pngBtn = document.getElementById('png');
+  var svgBtn = document.getElementById('svg');
+  var lastOk = false;
+
+  var HINTS = {
+    CODE128: 'Code128 بيقبل حروف وأرقام ورموز إنجليزي. الطول من 1 لـ80 حرف.',
+    EAN13: 'EAN-13 أرقام بس: 12 رقم والأداة بتحسب الثالث عشر، أو 13 رقم كامل للتحقق.',
+    EAN8: 'EAN-8 أرقام بس: 7 أرقام والأداة بتحسب الثامن، أو 8 أرقام كامل للتحقق.',
+    CODE39: 'Code39 بيقبل أرقام وحروف إنجليزي كبيرة ورموز: - . مسافة $ / + %',
+    ITF14: 'ITF-14 أرقام بس: 13 رقم والأداة بتحسب الرابع عشر، أو 14 رقم كامل.'
+  };
+
+  function checkDigit(digits) {
+    var sum = 0, dbl = true;
+    for (var i = digits.length - 1; i >= 0; i--) {
+      var d = digits.charCodeAt(i) - 48;
+      sum += dbl ? d * 3 : d;
+      dbl = !dbl;
+    }
+    return String((10 - (sum % 10)) % 10);
+  }
+
+  function normalize(fmt, raw) {
+    var v = String(raw || '').trim();
+    if (fmt === 'EAN13') {
+      if (!/^\d+$/.test(v)) throw new Error('EAN-13 أرقام بس، من غير حروف أو مسافات.');
+      if (v.length === 12) { v = v + checkDigit(v); return { value: v, note: 'الرقم اللي بيتحسب تلقائيًا: ' + v.charAt(12) }; }
+      if (v.length === 13) {
+        var cd = checkDigit(v.slice(0, 12));
+        if (cd !== v.charAt(12)) throw new Error('رقم التحقق مش مظبوط. المتوقع ' + cd + ' بدل ' + v.charAt(12) + '.');
+        return { value: v, note: '' };
+      }
+      throw new Error('EAN-13 محتاج 12 أو 13 رقم، انت كتبت ' + v.length + '.');
+    }
+    if (fmt === 'EAN8') {
+      if (!/^\d+$/.test(v)) throw new Error('EAN-8 أرقام بس.');
+      if (v.length === 7) { v = v + checkDigit(v); return { value: v, note: 'رقم التحقق: ' + v.charAt(7) }; }
+      if (v.length === 8) {
+        var c8 = checkDigit(v.slice(0, 7));
+        if (c8 !== v.charAt(7)) throw new Error('رقم التحقق مش مظبوط. المتوقع ' + c8 + '.');
+        return { value: v, note: '' };
+      }
+      throw new Error('EAN-8 محتاج 7 أو 8 أرقام.');
+    }
+    if (fmt === 'ITF14') {
+      if (!/^\d+$/.test(v)) throw new Error('ITF-14 أرقام بس.');
+      if (v.length === 13) { v = v + checkDigit(v); return { value: v, note: 'رقم التحقق: ' + v.charAt(13) }; }
+      if (v.length === 14) return { value: v, note: '' };
+      throw new Error('ITF-14 محتاج 13 أو 14 رقم.');
+    }
+    if (fmt === 'CODE39') {
+      if (!/^[0-9A-Z\-. $/+%]+$/.test(v)) throw new Error('Code39 بيقبل حروف إنجليزي كبيرة وأرقام والرموز: - . مسافة $ / + %');
+      return { value: v, note: '' };
+    }
+    if (!v) throw new Error('اكتب رقم أو نص الأول.');
+    if (v.length > 80) throw new Error('Code128 أطول من 80 حرف هيبقى عريض جدًا للطباعة.');
+    if (/[^\x20-\x7E]/.test(v)) throw new Error('Code128 بيقبل حروف إنجليزي وأرقام ورموز. النص العربي محتاج نوع باركود تاني.');
+    return { value: v, note: '' };
+  }
+
+  function opts() {
+    return {
+      format: fmtEl.value,
+      width: parseInt(wEl.value, 10),
+      height: parseInt(hEl.value, 10),
+      displayValue: txtEl.checked,
+      fontSize: 16,
+      textMargin: 4,
+      margin: 12,
+      lineColor: '#000000',
+      background: '#ffffff'
+    };
+  }
+
+  function render() {
+    if (!window.JsBarcode) { S.say(msg, 'مكتبة الباركود لسه بتتحمّل، جرّب تاني بعد لحظة.'); return; }
+    lastOk = false;
+    pngBtn.disabled = true;
+    svgBtn.disabled = true;
+    var raw = valEl.value;
+    if (!String(raw).trim()) { S.say(msg, ''); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
+    try {
+      var n = normalize(fmtEl.value, raw);
+      JsBarcode(cv, n.value, opts());
+      S.say(msg, n.note, true);
+      lastOk = true;
+      pngBtn.disabled = false;
+      svgBtn.disabled = false;
+    } catch (err) {
+      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+      S.say(msg, err.message || String(err));
+    }
+  }
+
+  function setHint() { hint.textContent = HINTS[fmtEl.value] || ''; }
+
+  fmtEl.addEventListener('change', function () { setHint(); render(); });
+  [valEl].forEach(function (el) { el.addEventListener('input', render); });
+  [wEl, hEl].forEach(function (el) { el.addEventListener('input', render); });
+  txtEl.addEventListener('change', render);
+
+  pngBtn.addEventListener('click', function () {
+    if (!lastOk) return;
+    var name = 'barcode-' + fmtEl.value.toLowerCase() + '-' + valEl.value.trim().slice(0, 20) + '.png';
+    cv.toBlob(function (b) { if (b) S.download(b, name); }, 'image/png');
+  });
+
+  svgBtn.addEventListener('click', function () {
+    if (!lastOk) return;
+    try {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      JsBarcode(svg, normalize(fmtEl.value, valEl.value).value, opts());
+      var src = new XMLSerializer().serializeToString(svg);
+      if (src.indexOf('xmlns') === -1) src = src.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      var blob = new Blob([src], { type: 'image/svg+xml' });
+      S.download(blob, 'barcode-' + fmtEl.value.toLowerCase() + '-' + valEl.value.trim().slice(0, 20) + '.svg');
+    } catch (err) {
+      S.say(msg, err.message || String(err));
+    }
+  });
+
+  setHint();
+  if (!valEl.value) valEl.value = '123456789012';
+  if (window.JsBarcode) render();
+  else window.addEventListener('load', render);
+})();
+</script>
+</body>
+</html>

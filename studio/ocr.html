@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج النص من صورة (OCR عربي) أونلاين مجانًا</title>
+<meta name="description" content="استخرج النص من أي صورة بالعربي (OCR) في المتصفح، وحمّل النتيجة TXT. الصورة مش بتترفع لأي سيرفر والقراءة على جهازك.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/ocr.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=60">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:title" content="استخراج النص من صورة (OCR عربي) أونلاين مجانًا">
+<meta property="og:description" content="استخرج النص من أي صورة بالعربي (OCR) في المتصفح، وحمّل النتيجة TXT. الصورة مش بتترفع لأي سيرفر والقراءة على جهازك.">
+<meta property="og:url" content="https://ai-arabic-tools.github.io/studio/ocr.html">
+<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="استخراج النص من صورة (OCR عربي) أونلاين مجانًا">
+<meta name="twitter:description" content="استخرج النص من أي صورة بالعربي (OCR) في المتصفح، وحمّل النتيجة TXT. الصورة مش بتترفع لأي سيرفر والقراءة على جهازك.">
+<meta name="twitter:image" content="https://ai-arabic-tools.github.io/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات المتصفح", "item": "https://ai-arabic-tools.github.io/studio/"}, {"@type": "ListItem", "position": 3, "name": "استخراج النص من صورة", "item": "https://ai-arabic-tools.github.io/studio/ocr.html"}]}</script>
+<style>
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#txtOut{width:100%;min-height:220px;font-size:15px;line-height:1.9;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>استخراج النص من صورة</h1>
+  <p class="studio-sub">ارفع صورة فيها كلام مطبوع بالعربي، والأداة تقراها وتطلعلك النص. القراءة بتحصل جوه متصفحك، والصورة مش بتترفع لأي سيرفر.</p>
+
+  <section class="pane">
+    <div class="drop" id="drop">
+      <p class="big">اسحب صورة فيها نص أو اضغط للاختيار</p>
+      <p class="hint2">JPG · PNG · WebP — صورة واحدة في المرة</p>
+    </div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" class="srfile" aria-label="اختيار صورة">
+
+    <div class="controls">
+      <div class="two">
+        <div class="ctl">
+          <label for="lang">لغة النص في الصورة</label>
+          <select id="lang" disabled>
+            <option value="ara">عربي</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" id="run" disabled>استخرج النص</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar" id="barwrap" hidden><i id="bar"></i></div>
+    <p class="note" id="msg"></p>
+    <p class="note">أول مرة تستخدم الأداة، المتصفح بينزّل موديل القراءة من الموقع نفسه (حوالي ٢ ميجا)، وبعدها بيبقى محفوظ عنده ومش بيتحمّل تاني.</p>
+
+    <div id="reswrap" hidden>
+      <div class="ctl">
+        <label for="txtOut">النص المستخرج</label>
+        <textarea id="txtOut" spellcheck="false"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="copy">انسخ النص</button>
+        <button class="btn btn-ghost" id="dl">تحميل TXT</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="about">
+    <h2>إمتى تحتاج تقرا نص من صورة</h2>
+    <p>صورة من مستند أو فاتورة أو صفحة كتاب، سكرين شوت لرسالة، أو صورة ورقة مكتوبة بالمطبع. بدل ما تكتب النص بإيدك، الأداة بتقراه وتحوّله لنص تقدر تعدّل فيه أو تنسخه أو تدوّر فيه.</p>
+
+    <h2>إزاي تطلع أفضل دقة</h2>
+    <p>خلّي الصورة مضوّية كفاية وواضحة، وخدها من فوق مباشرة مش بزاوية، وقلّل الظل. لو الورقة فيها عمودين أو جداول، قص الجزء اللي عايزه الأول وحده. النص الصغير جدًا أو المطبوع بخط مزخرف بيقلل الدقة، والصور المايلة أو المقطوعة بتطلع نتيجة أضعف.</p>
+
+    <h2>الموديل العربي</h2>
+    <p>الأداة بتحمّل موديل قراءة عربي واحد، وهو اللي بيتعامل مع الحروف المتصلة والتشكيل. الأرقام العربية (٠١٢٣) واللاتينية (0123) الاتنين بيتقروا، وكذلك الكلمات اللاتينية اللي جوه نص عربي. لو الصورة كلها إنجليزي فالنتيجة هتكون أضعف، والأفضل تستخدم أداة مخصصة للإنجليزي.</p>
+
+    <h2>الخصوصية</h2>
+    <p>الصورة بتتقرا جوه متصفحك بموديل شغال على جهازك، مفيش صورة بتترفع لأي سيرفر ولا بتتخزن عندنا. الموديل نفسه بيتحمّل من الموقع مرة واحدة، وده اللي بياخد الوقت أول مرة.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>النص طلع مشوّش، ليه؟</strong> جرّب صورة أوضح أو أكبر، أو اقرب من الورقة، وشوف الصورة معمولة إزاي. العربي المطبوع بخط واضح بيطلع دقيق أكتر من الخطوط المزخرفة.</p>
+    <p><strong>ينفع أقرا خط اليد؟</strong> لأ، موديلات القراءة دي معمولة للمطبوع. خط اليد محتاج نموذج مختلف ونتايجه محدودة.</p>
+    <p><strong>بطيء ليه؟</strong> أول تشغيل بينزّل الموديل وبيشتغل عليه، بعدها بيبقى أسرع. الصور الكبيرة بتتصغّر تلقائيًا قبل القراءة.</p>
+  </section>
+
+<footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a>
+      <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../about.html">من نحن</a>
+      <a href="../privacy.html">الخصوصية</a>
+      <a href="../terms.html">الشروط</a>
+      <a href="../contact.html">اتصل بنا</a>
+    </nav>
+</footer>
+</main>
+<script src="../theme.js?v=54" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var langEl = document.getElementById('lang');
+  var runBtn = document.getElementById('run');
+  var msg = document.getElementById('msg');
+  var barwrap = document.getElementById('barwrap');
+  var bar = document.getElementById('bar');
+  var reswrap = document.getElementById('reswrap');
+  var txtOut = document.getElementById('txtOut');
+  var copyBtn = document.getElementById('copy');
+  var dlBtn = document.getElementById('dl');
+
+  var file = null;
+  var worker = null;
+  var workerLang = null;
+  var libLoaded = false;
+  var busy = false;
+
+  var OCR_DIR = '../vendor/ocr/';
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = res;
+      s.onerror = function () { rej(new Error('مش قادر أحمّل مكتبة القراءة')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function progress(p, text) {
+    barwrap.hidden = false;
+    bar.style.width = Math.max(2, Math.round(p * 100)) + '%';
+    if (text) msg.className = 'note', msg.textContent = text;
+  }
+
+  function reset() {
+    txtOut.value = '';
+    reswrap.hidden = true;
+    barwrap.hidden = true;
+    bar.style.width = '0%';
+  }
+
+  S.drop(drop, {
+    input: input,
+    onFiles: function (files) {
+      var f = files[0];
+      if (!S.isImage(f)) { S.say(msg, 'اختار صورة بس (JPG أو PNG أو WebP).'); return; }
+      file = f;
+      reset();
+      runBtn.disabled = false;
+      S.say(msg, 'الصورة جاهزة: ' + f.name + ' (' + S.fmt(f.size) + '). اضغط «استخرج النص».', true);
+    }
+  });
+
+  async function getWorker(lang) {
+    if (worker && workerLang === lang) return worker;
+    if (worker) { try { await worker.terminate(); } catch (e) {} worker = null; }
+    progress(0.05, 'بنجهّز موديل القراءة…');
+    worker = await Tesseract.createWorker(lang, 1, {
+      workerPath: OCR_DIR + 'worker.min.js',
+      corePath: OCR_DIR,
+      langPath: OCR_DIR + 'lang',
+      workerBlobURL: false,
+      logger: function (m) {
+        if (m.status === 'loading tesseract core') progress(0.15, 'بنحمّل محرك القراءة…');
+        else if (m.status === 'initializing tesseract') progress(0.25, 'بنشغّل المحرك…');
+        else if (m.status === 'loading language traineddata') progress(0.25 + (m.progress || 0) * 0.3, 'بنحمّل بيانات اللغة…');
+        else if (m.status === 'recognizing text') progress(0.6 + (m.progress || 0) * 0.4, 'بنقرا الصورة… ' + Math.round((m.progress || 0) * 100) + '%');
+      }
+    });
+    workerLang = lang;
+    return worker;
+  }
+
+  runBtn.addEventListener('click', async function () {
+    if (!file || busy) return;
+    busy = true;
+    runBtn.disabled = true;
+    reswrap.hidden = true;
+    S.say(msg, '');
+    try {
+      if (!libLoaded) {
+        progress(0.02, 'بنحمّل مكتبة القراءة…');
+        await loadScript(OCR_DIR + 'tesseract.min.js');
+        libLoaded = true;
+      }
+      var img = await S.loadImage(file);
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var scale = Math.min(1, 2600 / Math.max(w, h));
+      var canvas = S.draw(img, w * scale, h * scale, '#ffffff');
+      var blob = await S.toBlob(canvas, 'image/png');
+      var lang = langEl.value;
+      var wk = await getWorker(lang);
+      progress(0.6, 'بنقرا الصورة…');
+      var out = await wk.recognize(blob);
+      var text = (out && out.data && out.data.text) ? out.data.text : '';
+      text = text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      txtOut.value = text;
+      reswrap.hidden = false;
+      barwrap.hidden = true;
+      if (!text) {
+        S.say(msg, 'مفيش نص واضح في الصورة. جرّب صورة أوضح أو غيّر اللغة.');
+      } else {
+        var words = (text.match(/\S+/g) || []).length;
+        S.say(msg, 'تم: ' + words + ' كلمة. راجع النص قبل ما تستخدمه.', true);
+      }
+    } catch (err) {
+      S.say(msg, 'حصلت مشكلة: ' + (err && err.message ? err.message : 'خطأ غير معروف'));
+      barwrap.hidden = true;
+    } finally {
+      busy = false;
+      runBtn.disabled = false;
+    }
+  });
+
+  copyBtn.addEventListener('click', async function () {
+    if (!txtOut.value) return;
+    try {
+      await navigator.clipboard.writeText(txtOut.value);
+      S.say(msg, 'اتنسخ.', true);
+    } catch (e) {
+      txtOut.select();
+      document.execCommand('copy');
+      S.say(msg, 'اتنسخ.', true);
+    }
+  });
+
+  dlBtn.addEventListener('click', function () {
+    if (!txtOut.value) return;
+    var blob = new Blob([txtOut.value], { type: 'text/plain;charset=utf-8' });
+    S.download(blob, S.baseName(file ? file.name : 'ocr') + '-text.txt');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني data/search-index.json من كروت الصفحة الرئيسية + أدوات الاستوديو + المهام والمقارنات والوصفات."""
-import io, json, os, re
+import glob, io, json, os, re
 from collections import Counter, OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +36,19 @@ studio = io.open('studio/index.html', encoding='utf-8').read()
 for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
     items.append({'t': m.group(2).strip(), 'u': 'studio/' + m.group(1), 'k': 'أداة استوديو',
                   'c': 'studio', 'id': m.group(1), 's': m.group(2).strip() + ' ' + m.group(3).strip() + ' أداة داخل الصفحة'})
+
+# صفحات «بديل X»
+for f in sorted(glob.glob('alternatives/*.html')):
+    if f.endswith('index.html'):
+        continue
+    h = io.open(f, encoding='utf-8').read()
+    t = re.search(r'<title>([^<|]+)', h)
+    d = re.search(r'<meta name="description" content="([^"]*)"', h)
+    if not t:
+        continue
+    name = t.group(1).strip()
+    items.append({'t': name, 'u': f, 'k': 'بديل', 'c': 'extra', 'id': f,
+                  's': name + ' ' + (d.group(1).strip() if d else '') + ' بديل alternatives'})
 
 try:
     extra = json.load(io.open('data/search-extra.json', encoding='utf-8'))

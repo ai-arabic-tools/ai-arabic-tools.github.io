@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل النص إلى كلام بالعربي أونلاين مجانًا</title>
+<meta name="description" content="حوّل أي نص مكتوب لكلام مسموع بالعربي أو الإنجليزي، بسرعة ونبرة تتحكم فيهم، في المتصفح من غير رفع ولا تسجيل.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/text-to-speech.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=60">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:title" content="تحويل النص إلى كلام بالعربي أونلاين مجانًا">
+<meta property="og:description" content="حوّل أي نص مكتوب لكلام مسموع بالعربي أو الإنجليزي، بسرعة ونبرة تتحكم فيهم، في المتصفح من غير رفع ولا تسجيل.">
+<meta property="og:url" content="https://ai-arabic-tools.github.io/studio/text-to-speech.html">
+<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحويل النص إلى كلام بالعربي أونلاين مجانًا">
+<meta name="twitter:description" content="حوّل أي نص مكتوب لكلام مسموع بالعربي أو الإنجليزي، بسرعة ونبرة تتحكم فيهم، في المتصفح من غير رفع ولا تسجيل.">
+<meta name="twitter:image" content="https://ai-arabic-tools.github.io/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أدوات المتصفح", "item": "https://ai-arabic-tools.github.io/studio/"}, {"@type": "ListItem", "position": 3, "name": "تحويل النص إلى كلام", "item": "https://ai-arabic-tools.github.io/studio/text-to-speech.html"}]}</script>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>تحويل النص إلى كلام</h1>
+  <p class="studio-sub">اكتب أو الصق نص، اختار الصوت والسرعة، واسمع النص بالعربي على طول. الصوت بيطلع من جهازك، مفيش نص بيترفع ولا بيتسجل.</p>
+
+  <section class="pane">
+    <div class="controls">
+      <div class="ctl">
+        <label for="txt">النص</label>
+        <textarea id="txt" style="min-height:170px" placeholder="الصق هنا النص اللي عايز تسمعه">الذكاء الاصطناعي بقى جزء من شغلنا اليومي، وأدوات كتير منه مجانية وتشتغل بالعربي من غير ما تدفع حاجة.</textarea>
+        <p class="note" id="count">0 كلمة</p>
+      </div>
+      <div class="ctl">
+        <label for="voice">الصوت</label>
+        <select id="voice"></select>
+        <p class="note" id="vnote"></p>
+      </div>
+      <div class="two">
+        <div class="ctl">
+          <label for="rate">السرعة: <span class="num" id="ratev">1</span></label>
+          <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+        </div>
+        <div class="ctl">
+          <label for="pitch">النبرة: <span class="num" id="pitchv">1</span></label>
+          <input type="range" id="pitch" min="0.5" max="1.8" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="play">اسمعه</button>
+      <button class="btn btn-ghost" id="pause" disabled>إيقاف مؤقت</button>
+      <button class="btn btn-ghost" id="stop" disabled>إيقاف</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">الصوت بيشتغل بمحرك الكلام اللي في المتصفح أو الجهاز، فالأصوات المتاحة بتختلف من جهاز لجهاز. الأداة مش بتنزّل ملف MP3، بتسمّعك النص بس.</p>
+  </section>
+
+  <section class="pane" id="about">
+    <h2>إمتى تحتاج تحوّل النص لكلام</h2>
+    <p>مراجعة مقال بالسمع أسرع من القراءة على الشاشة، وبتكشف الجمل الطويلة والركيكة اللي العين بتعديها. كمان مفيدة لحد عنده صعوبة في القراءة، أو لما تحب تسمع نص طويل وأنت مشغول بحاجة تانية، أو لو بتجهّز مسودة تعليق صوتي وعايز تسمع الإيقاع قبل التسجيل.</p>
+
+    <h2>إزاي تختار الصوت</h2>
+    <p>القائمة فيها الأصوات المثبتة على جهازك. لو فيه صوت عربي هتلاقيه في الأول ومكتوب جانبه اللغة والبلد، زي <span class="num">ar-EG</span> لمصري أو <span class="num">ar-SA</span> لسعودي. لو مفيش صوت عربي عندك، المتصفح هيقرا النص العربي بصوت تاني وهتلاقي نطق الحروف غريب، وده مش خطأ في الأداة: تقدر تنزّل صوت عربي من إعدادات النظام أو من متجر الأصوات في جهازك، وبعدها يعمل refresh للصفحة ويظهر في القائمة.</p>
+
+    <h2>السرعة والنبرة</h2>
+    <p>السرعة <span class="num">1</span> هي الطبيعية. للنصوص الطويلة أو للمراجعة السريعة جرّب <span class="num">1.2</span> لـ<span class="num">1.4</span>. لو النص فيه مصطلحات تقنية أو أرقام، انزل لـ<span class="num">0.9</span> عشان النطق يبقى أوضح. النبرة بتغيّر حِدّة الصوت: أقل من <span class="num">1</span> بيبقى أعمق، وأعلى بيبقى أحدّ.</p>
+
+    <h2>الخصوصية</h2>
+    <p>النص بيفضل في المتصفح، والأداة بتمرره لمحرك الكلام المحلي. مفيش نص بيتبعت لسيرفر بتاعنا ولا بيتخزن. لو المتصفح بيستخدم خدمة صوت أونلاين في بعض الأنظمة، ده سلوك المتصفح نفسه مش الأداة.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <p><strong>أقدر أنزّل الملف الصوتي؟</strong> لأ، المتصفح بيدّي تشغيل مباشر من غير ما يسلّم ملف. لو محتاج MP3 استخدم أداة تحويل نص لكلام بتصدّر ملف.</p>
+    <p><strong>النص الطويل بيتقطع؟</strong> الأداة بتقسّم النص لجمل وبتشغّلها ورا بعض، فالنصوص الطويلة بتشتغل عادي، بس خلي التاب مفتوح.</p>
+    <p><strong>مفيش صوت خالص، ليه؟</strong> لو المتصفح مش لاقي أي صوت مثبت، أو الصفحة اتفتحت في وضع مش مسموح فيه بالصوت. جرّب متصفح تاني أو اتأكد من إعدادات الصوت في الجهاز.</p>
+  </section>
+
+<footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a>
+      <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../about.html">من نحن</a>
+      <a href="../privacy.html">الخصوصية</a>
+      <a href="../terms.html">الشروط</a>
+      <a href="../contact.html">اتصل بنا</a>
+    </nav>
+</footer>
+</main>
+<script src="../theme.js?v=54" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var txt = document.getElementById('txt');
+  var voiceEl = document.getElementById('voice');
+  var vnote = document.getElementById('vnote');
+  var rate = document.getElementById('rate');
+  var pitch = document.getElementById('pitch');
+  var ratev = document.getElementById('ratev');
+  var pitchv = document.getElementById('pitchv');
+  var count = document.getElementById('count');
+  var msg = document.getElementById('msg');
+  var playBtn = document.getElementById('play');
+  var pauseBtn = document.getElementById('pause');
+  var stopBtn = document.getElementById('stop');
+
+  var synth = window.speechSynthesis;
+  var queue = [];
+  var qi = 0;
+  var speaking = false;
+
+  function isArabic(s) { return /[\u0600-\u06FF]/.test(s || ''); }
+
+  function fillVoices() {
+    if (!synth) return;
+    var list = synth.getVoices() || [];
+    var ar = [], other = [];
+    list.forEach(function (v) { (String(v.lang).toLowerCase().indexOf('ar') === 0 ? ar : other).push(v); });
+    ar.sort(function (a, b) { return a.lang.localeCompare(b.lang); });
+    other.sort(function (a, b) { return a.lang.localeCompare(b.lang); });
+    voiceEl.innerHTML = '';
+    if (!list.length) {
+      var o = document.createElement('option');
+      o.textContent = 'مفيش أصوات متاحة في المتصفح';
+      o.value = '';
+      voiceEl.appendChild(o);
+      vnote.textContent = 'المتصفح مش لاقي أي صوت مثبت على الجهاز.';
+      return;
+    }
+    function add(v, label) {
+      var o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = label;
+      voiceEl.appendChild(o);
+    }
+    ar.forEach(function (v) { add(v, v.name + ' · ' + v.lang + ' (عربي)'); });
+    other.forEach(function (v) { add(v, v.name + ' · ' + v.lang); });
+    if (ar.length) {
+      voiceEl.value = ar[0].name;
+      vnote.textContent = 'لقينا ' + ar.length + ' صوت عربي على جهازك.';
+    } else {
+      vnote.textContent = 'مفيش صوت عربي على الجهاز، النص العربي هيتقرا بصوت تاني. تقدر تنزّل صوت عربي من إعدادات النظام.';
+    }
+  }
+
+  function pickVoice() {
+    var list = synth.getVoices() || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name === voiceEl.value) return list[i];
+    return null;
+  }
+
+  function sentences(t) {
+    var out = [], buf = '', marks = '.!?؟،؛:';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      buf += ch;
+      var next = t.charAt(i + 1);
+      if (marks.indexOf(ch) > -1 && (i + 1 >= t.length || next === ' ')) {
+        out.push(buf.trim());
+        buf = '';
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function chunks(text) {
+    var t = String(text).replace(/\s+/g, ' ').trim();
+    if (!t) return [];
+    var parts = sentences(t);
+    var out = [], cur = '';
+    parts.forEach(function (p) {
+      if ((cur + ' ' + p).trim().length > 190 && cur) { out.push(cur.trim()); cur = p; }
+      else { cur = (cur ? cur + ' ' : '') + p; }
+    });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function words(t) { return (String(t).trim().match(/\S+/g) || []).length; }
+
+  function updateCount() {
+    var w = words(txt.value);
+    var mins = w / 150;
+    var t = w + ' كلمة';
+    if (w) t += ' · حوالي ' + (mins < 1 ? Math.max(1, Math.round(mins * 60)) + ' ثانية' : mins.toFixed(1) + ' دقيقة') + ' بالقراءة العادية';
+    count.textContent = t;
+  }
+
+  function reset() {
+    speaking = false;
+    queue = [];
+    qi = 0;
+    playBtn.disabled = false;
+    pauseBtn.disabled = true;
+    stopBtn.disabled = true;
+    pauseBtn.textContent = 'إيقاف مؤقت';
+  }
+
+  function speakNext() {
+    if (!speaking) return;
+    if (qi >= queue.length) { S.say(msg, 'خلص النص.', true); reset(); return; }
+    var u = new SpeechSynthesisUtterance(queue[qi]);
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = parseFloat(rate.value);
+    u.pitch = parseFloat(pitch.value);
+    u.onend = function () { if (!speaking) return; qi++; speakNext(); };
+    u.onerror = function (e) {
+      if (e && e.error === 'interrupted') return;
+      S.say(msg, 'حصلت مشكلة في التشغيل: ' + ((e && e.error) || 'خطأ غير معروف'));
+      reset();
+    };
+    S.say(msg, 'بيقرا الجزء ' + (qi + 1) + ' من ' + queue.length + '…', true);
+    synth.speak(u);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (!synth) { S.say(msg, 'المتصفح ده مش بيدعم تشغيل الكلام.'); return; }
+    var text = txt.value;
+    if (!String(text).trim()) { S.say(msg, 'اكتب نص الأول.'); return; }
+    if (isArabic(text) && !(pickVoice() && String(pickVoice().lang).toLowerCase().indexOf('ar') === 0)) {
+      S.say(msg, 'ملاحظة: الصوت المختار مش عربي، النطق هيبقى تقريبي.', true);
+    } else {
+      S.say(msg, '');
+    }
+    synth.cancel();
+    queue = chunks(text);
+    qi = 0;
+    speaking = true;
+    playBtn.disabled = true;
+    pauseBtn.disabled = false;
+    stopBtn.disabled = false;
+    speakNext();
+  });
+
+  pauseBtn.addEventListener('click', function () {
+    if (!synth) return;
+    if (synth.paused) { synth.resume(); pauseBtn.textContent = 'إيقاف مؤقت'; }
+    else { synth.pause(); pauseBtn.textContent = 'كمّل'; }
+  });
+
+  stopBtn.addEventListener('click', function () {
+    if (!synth) return;
+    speaking = false;
+    synth.cancel();
+    S.say(msg, '');
+    reset();
+  });
+
+  rate.addEventListener('input', function () { ratev.textContent = rate.value; });
+  pitch.addEventListener('input', function () { pitchv.textContent = pitch.value; });
+  txt.addEventListener('input', updateCount);
+
+  if (synth) {
+    fillVoices();
+    synth.addEventListener('voiceschanged', fillVoices);
+    setTimeout(fillVoices, 400);
+  } else {
+    S.say(msg, 'المتصفح ده مش بيدعم تحويل النص لكلام. جرّب كروم أو إيدج أو سفاري.');
+    playBtn.disabled = true;
+  }
+  updateCount();
+  ratev.textContent = rate.value;
+  pitchv.textContent = pitch.value;
+})();
+</script>
+</body>
+</html>
