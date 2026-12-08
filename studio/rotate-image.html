@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدوير وقلب الصور أونلاين — بدون رفع</title>
+<meta name="description" content="دوّر الصورة 90 أو 180 درجة أو اقلبها أفقي/رأسي، ونزّلها PNG أو JPG، جوه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/rotate-image.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>تدوير وقلب صورة</h1>
+  <p class="studio-sub">لف الصورة يمين أو شمال أو اقلبها، وشوف النتيجة قبل التنزيل.</p>
+  <div class="privacy"><b>🔒</b><span>الصورة بتفضل على جهازك. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="drop" id="zone"><p class="big">اختار صورة</p><p class="hint2">JPG · PNG · WebP</p></div>
+    <input class="srfile" type="file" id="file" accept="image/*">
+    <div class="qrbox" id="box" hidden><canvas id="cv"></canvas></div>
+    <div class="actions" id="acts" hidden>
+      <button class="btn btn-ghost" id="right" title="لف 90 درجة يمين">↻ يمين</button>
+      <button class="btn btn-ghost" id="left" title="لف 90 درجة شمال">↺ شمال</button>
+      <button class="btn btn-ghost" id="half" title="لف 180 درجة">180°</button>
+      <button class="btn btn-ghost" id="fsh" title="قلب أفقي">⇋ أفقي</button>
+      <button class="btn btn-ghost" id="fsv" title="قلب رأسي">⇵ رأسي</button>
+      <button class="btn btn-ghost" id="reset">إرجاع</button>
+    </div>
+    <div class="controls" id="ctlbox" hidden>
+      <div class="ctl"><label for="fmt">صيغة الناتج</label>
+        <select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+      </div>
+    </div>
+    <div class="actions" id="actdl" hidden><button class="btn btn-primary" id="dl">تحميل الصورة</button></div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var cv = document.getElementById('cv');
+  var st = { img: null, rot: 0, fh: false, fv: false, name: 'image' };
+
+  function render() {
+    if (!st.img) return;
+    var img = st.img;
+    var swap = st.rot % 180 !== 0;
+    var w = swap ? img.naturalHeight : img.naturalWidth;
+    var h = swap ? img.naturalWidth : img.naturalHeight;
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(st.rot * Math.PI / 180);
+    ctx.scale(st.fh ? -1 : 1, st.fv ? -1 : 1);
+    ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    ctx.restore();
+  }
+
+  function show() {
+    ['box', 'acts', 'ctlbox', 'actdl'].forEach(function (id) { document.getElementById(id).hidden = false; });
+  }
+
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: async function (files) {
+      var f = files[0];
+      if (!f || !S.isImage(f)) { S.say(msg, 'اختار صورة.', false); return; }
+      try {
+        st.img = await S.loadImage(f);
+        st.rot = 0; st.fh = false; st.fv = false; st.name = S.baseName(f.name);
+        render(); show();
+        S.say(msg, 'الصورة جاهزة: ' + st.img.naturalWidth + '×' + st.img.naturalHeight, true);
+      } catch (e) { S.say(msg, 'مش قادر أقرا الصورة.', false); }
+    }
+  });
+
+  document.getElementById('right').addEventListener('click', function () { st.rot = (st.rot + 90) % 360; render(); });
+  document.getElementById('left').addEventListener('click', function () { st.rot = (st.rot + 270) % 360; render(); });
+  document.getElementById('half').addEventListener('click', function () { st.rot = (st.rot + 180) % 360; render(); });
+  document.getElementById('fsh').addEventListener('click', function () { st.fh = !st.fh; render(); });
+  document.getElementById('fsv').addEventListener('click', function () { st.fv = !st.fv; render(); });
+  document.getElementById('reset').addEventListener('click', function () { st.rot = 0; st.fh = false; st.fv = false; render(); });
+
+  document.getElementById('dl').addEventListener('click', async function () {
+    if (!st.img) return;
+    var mime = document.getElementById('fmt').value;
+    var out = cv;
+    if (mime === 'image/jpeg') {
+      out = document.createElement('canvas');
+      out.width = cv.width; out.height = cv.height;
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(cv, 0, 0);
+    }
+    var blob = await S.toBlob(out, mime, 0.92);
+    var ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+    S.download(blob, st.name + '-rotated.' + ext);
+    S.say(msg, 'اتنزّلت (' + cv.width + '×' + cv.height + ' · ' + S.fmt(blob.size) + ').', true);
+  });
+})();
+</script>
+</body>
+</html>

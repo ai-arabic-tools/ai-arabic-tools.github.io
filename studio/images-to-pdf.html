@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل صور لملف PDF — ترتيب بالضغط</title>
+<meta name="description" content="اجمع صور JPG وPNG في ملف PDF واحد بترتيب تختاره، جوه المتصفح بدون رفع.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/images-to-pdf.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>صور ← PDF</h1>
+  <p class="studio-sub">ضيف الصور، رتّبهم بالأسهم، واطلع PDF واحد. الصور مش بتسيب جهازك.</p>
+  <div class="privacy"><b>🔒</b><span>الصور بتتحوّل لـPDF جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="drop" id="zone"><p class="big">ضيف الصور</p><p class="hint2">JPG · PNG · WebP — أكتر من صورة مرة واحدة</p></div>
+    <input class="srfile" type="file" id="file" accept="image/*" multiple>
+    <div class="rows" id="rows"></div>
+    <div class="controls">
+      <div class="ctl"><label for="size">مقاس الصفحة</label>
+        <select id="size">
+          <option value="a4" selected>A4 — الصورة تتحط في وسط الصفحة</option>
+          <option value="img">بمقاس الصورة نفسها</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="go" disabled>اعمل PDF</button>
+      <button class="btn btn-ghost" id="clear">مسح القائمة</button>
+    </div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var rows = document.getElementById('rows');
+  var go = document.getElementById('go');
+  var sizeSel = document.getElementById('size');
+  var items = [];
+
+  function draw() {
+    rows.innerHTML = '';
+    items.forEach(function (it, idx) {
+      var el = S.el('div', 'row');
+      var thumb = document.createElement('img');
+      thumb.className = 'thumb'; thumb.src = it.url; thumb.alt = it.name;
+      var info = S.el('div');
+      info.appendChild(S.el('div', 'name', (idx + 1) + '. ' + it.name));
+      var meta = S.el('div', 'meta');
+      meta.appendChild(S.el('span', 'num', it.w + '×' + it.h));
+      meta.appendChild(document.createTextNode(' · '));
+      meta.appendChild(S.el('span', 'num', S.fmt(it.file.size)));
+      info.appendChild(meta);
+      var tools = S.el('div', 'chips2');
+      function mk(label, title, fn, disabled) {
+        var b = S.el('button', 'btn btn-ghost btn-sm iconbtn', label);
+        b.title = title; b.setAttribute('aria-label', title);
+        if (disabled) b.disabled = true;
+        b.addEventListener('click', fn);
+        tools.appendChild(b);
+      }
+      mk('↑', 'طلّع لفوق', function () { swap(idx, idx - 1); }, idx === 0);
+      mk('↓', 'نزّل لتحت', function () { swap(idx, idx + 1); }, idx === items.length - 1);
+      mk('✕', 'شيل الصورة', function () { items.splice(idx, 1); draw(); }, false);
+      el.appendChild(thumb); el.appendChild(info); el.appendChild(tools);
+      rows.appendChild(el);
+    });
+    go.disabled = items.length === 0;
+  }
+
+  function swap(a, b) {
+    if (b < 0 || b >= items.length) return;
+    var t = items[a]; items[a] = items[b]; items[b] = t;
+    draw();
+  }
+
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: async function (files) {
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        if (!S.isImage(f)) continue;
+        try {
+          var img = await S.loadImage(f);
+          items.push({ file: f, name: f.name, w: img.naturalWidth, h: img.naturalHeight, url: URL.createObjectURL(f) });
+        } catch (e) { S.say(msg, 'صورة مش مقروءة: ' + f.name, false); }
+      }
+      draw();
+      S.say(msg, items.length + ' صورة جاهزة.', true);
+    }
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    items = []; draw(); S.say(msg, '');
+  });
+
+  go.addEventListener('click', async function () {
+    if (!items.length) return;
+    go.disabled = true;
+    S.say(msg, 'بجهّز الـPDF…', true);
+    try {
+      var doc = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var bytes = await it.file.arrayBuffer();
+        var ext = S.ext(it.name);
+        var img;
+        if (ext === 'png') img = await doc.embedPng(bytes);
+        else if (ext === 'jpg' || ext === 'jpeg') img = await doc.embedJpg(bytes);
+        else {
+          var im = await S.loadImage(it.file);
+          var c = S.draw(im, im.naturalWidth, im.naturalHeight);
+          var png = await S.toBlob(c, 'image/png');
+          img = await doc.embedPng(await png.arrayBuffer());
+        }
+        var pw, ph;
+        if (sizeSel.value === 'a4') { pw = 595.28; ph = 841.89; }
+        else { pw = img.width; ph = img.height; }
+        var page = doc.addPage([pw, ph]);
+        var k = Math.min(pw / img.width, ph / img.height);
+        var w = img.width * k, h = img.height * k;
+        page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+      }
+      var out = await doc.save();
+      S.download(new Blob([out], { type: 'application/pdf' }), 'images.pdf');
+      S.say(msg, 'الـPDF اتنزّل (' + items.length + ' صفحة · ' + S.fmt(out.length) + ').', true);
+    } catch (e) {
+      S.say(msg, 'حصلت مشكلة: ' + (e && e.message ? e.message : e), false);
+    }
+    go.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

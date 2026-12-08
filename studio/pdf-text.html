@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج النص من PDF — بدون رفع الملف</title>
+<meta name="description" content="اسحب النص من أي ملف PDF جوه المتصفح، وانسخه أو نزّله ملف نصي.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/pdf-text.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>نص من PDF</h1>
+  <p class="studio-sub">اختار ملف PDF وهتلاقي النص كله تحت، جاهز للنسخ أو التنزيل كملف نصي.</p>
+  <div class="privacy"><b>🔒</b><span>الملف بيتقرا جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="drop" id="zone"><p class="big">اختار ملف PDF</p><p class="hint2">بيرجّع النص لكل صفحة</p></div>
+    <input class="srfile" type="file" id="file" accept="application/pdf,.pdf">
+    <div class="stats3" id="stats">
+      <div class="st"><b id="pages">0</b><span>صفحة</span></div>
+      <div class="st"><b id="words">0</b><span>كلمة</span></div>
+      <div class="st"><b id="chars">0</b><span>حرف</span></div>
+    </div>
+    <div class="ctl"><label for="txt">النص المستخرج</label>
+      <textarea id="txt" placeholder="النص هيظهر هنا…" spellcheck="false"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="copy">نسخ النص</button>
+      <button class="btn btn-ghost" id="dl">تحميل TXT</button>
+      <button class="btn btn-ghost" id="clear">مسح</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">لو الملف صور ممسوحة (سكانر) مش نص، مفيش نص يتستخرج منه — ده محتاج OCR.</p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var txt = document.getElementById('txt');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  function stats(text, n) {
+    document.getElementById('pages').textContent = n;
+    document.getElementById('words').textContent = (text.trim().match(/\S+/g) || []).length;
+    document.getElementById('chars').textContent = text.length;
+  }
+
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: async function (files) {
+      var f = files[0];
+      if (!f) return;
+      if (S.ext(f.name) !== 'pdf') { S.say(msg, 'اختار ملف PDF.', false); return; }
+      S.say(msg, 'بستخرج النص…', true);
+      try {
+        var pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        var out = [];
+        for (var i = 1; i <= pdf.numPages; i++) {
+          var page = await pdf.getPage(i);
+          var content = await page.getTextContent();
+          var line = content.items.map(function (it) { return it.str; }).join(' ').replace(/\s+/g, ' ').trim();
+          out.push('— صفحة ' + i + ' —\n' + line);
+        }
+        var text = out.join('\n\n');
+        txt.value = text;
+        stats(text, pdf.numPages);
+        var empty = text.replace(/— صفحة \d+ —/g, '').trim().length === 0;
+        S.say(msg, empty ? 'الملف مفيهوش نص (يمكن سكانر صور).' : 'تم — ' + pdf.numPages + ' صفحة.', !empty);
+      } catch (e) {
+        S.say(msg, 'مش قادر أقرا الـPDF: ' + (e && e.message ? e.message : e), false);
+      }
+    }
+  });
+
+  document.getElementById('copy').addEventListener('click', async function () {
+    if (!txt.value) return;
+    try { await navigator.clipboard.writeText(txt.value); S.say(msg, 'اتنسخ.', true); }
+    catch (e) { txt.select(); S.say(msg, 'اختار النص وانسخه بـCtrl+C.'); }
+  });
+  document.getElementById('dl').addEventListener('click', function () {
+    if (!txt.value) return;
+    S.download(new Blob([txt.value], { type: 'text/plain;charset=utf-8' }), 'pdf-text.txt');
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    txt.value = ''; stats('', 0); S.say(msg, '');
+  });
+})();
+</script>
+</body>
+</html>

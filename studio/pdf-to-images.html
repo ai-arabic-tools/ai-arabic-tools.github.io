@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF لصور PNG — كل صفحة صورة</title>
+<meta name="description" content="حوّل كل صفحة في ملف PDF لصورة PNG بجودة تختارها، جوه المتصفح بدون رفع الملف.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/pdf-to-images.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=38">
+<link rel="stylesheet" href="studio.css?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>PDF ← صور</h1>
+  <p class="studio-sub">اختار ملف PDF، وكل صفحة هتطلع صورة PNG تنزّلها لوحدها أو كلهم في ZIP.</p>
+  <div class="privacy"><b>🔒</b><span>ملف الـPDF بيتقرا جوه المتصفح. مفيش رفع ولا تخزين.</span></div>
+  <section class="pane">
+    <div class="drop" id="zone"><p class="big">اختار ملف PDF أو اسحبه هنا</p><p class="hint2">بيتحوّل لصور PNG لكل صفحة</p></div>
+    <input class="srfile" type="file" id="file" accept="application/pdf,.pdf">
+    <div class="controls">
+      <div class="ctl"><label for="dpi">جودة الصورة</label>
+        <select id="dpi">
+          <option value="96">96 DPI — أصغر حجم</option>
+          <option value="150" selected>150 DPI — متوازن</option>
+          <option value="300">300 DPI — للطباعة</option>
+        </select>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="actions"><button class="btn btn-primary" id="zip" hidden>تحميل الكل ZIP</button></div>
+    <p class="note" id="msg"></p>
+  </section>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=2"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var msg = document.getElementById('msg');
+  var rows = document.getElementById('rows');
+  var zipBtn = document.getElementById('zip');
+  var dpi = document.getElementById('dpi');
+  var pages = [];
+  var base = 'pdf';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  function row(n, blob, w, h) {
+    var el = S.el('div', 'row');
+    var thumb = document.createElement('img');
+    thumb.className = 'thumb';
+    thumb.src = URL.createObjectURL(blob);
+    thumb.alt = 'صفحة ' + n;
+    var info = S.el('div');
+    info.appendChild(S.el('div', 'name', 'صفحة ' + n));
+    var meta = S.el('div', 'meta');
+    meta.appendChild(S.el('span', 'num', w + '×' + h));
+    meta.appendChild(document.createTextNode(' · '));
+    meta.appendChild(S.el('span', 'num', S.fmt(blob.size)));
+    info.appendChild(meta);
+    var btn = S.el('button', 'btn btn-ghost btn-sm rowbtn', 'تحميل PNG');
+    btn.addEventListener('click', function () { S.download(blob, base + '-page-' + n + '.png'); });
+    el.appendChild(thumb); el.appendChild(info); el.appendChild(btn);
+    rows.appendChild(el);
+  }
+
+  S.drop(document.getElementById('zone'), {
+    input: document.getElementById('file'),
+    onFiles: async function (files) {
+      var f = files[0];
+      if (!f) return;
+      if (S.ext(f.name) !== 'pdf') { S.say(msg, 'اختار ملف PDF.', false); return; }
+      base = S.baseName(f.name);
+      pages = []; rows.innerHTML = ''; zipBtn.hidden = true;
+      S.say(msg, 'بقرا الملف وأرسم الصفحات…', true);
+      try {
+        var pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        var scale = (+dpi.value) / 72;
+        for (var i = 1; i <= pdf.numPages; i++) {
+          var page = await pdf.getPage(i);
+          var vp = page.getViewport({ scale: scale });
+          var c = document.createElement('canvas');
+          c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          var blob = await S.toBlob(c, 'image/png');
+          pages.push(blob);
+          row(i, blob, c.width, c.height);
+        }
+        S.say(msg, 'خلصت: ' + pdf.numPages + ' صفحة.', true);
+        zipBtn.hidden = false;
+      } catch (e) {
+        S.say(msg, 'مش قادر أقرا الـPDF: ' + (e && e.message ? e.message : e), false);
+      }
+    }
+  });
+
+  zipBtn.addEventListener('click', async function () {
+    if (!pages.length) return;
+    S.say(msg, 'بجهّز الـZIP…', true);
+    var zip = new JSZip();
+    pages.forEach(function (b, i) { zip.file(base + '-page-' + (i + 1) + '.png', b); });
+    var out = await zip.generateAsync({ type: 'blob' });
+    S.download(out, base + '-images.zip');
+    S.say(msg, 'الـZIP اتنزّل (' + S.fmt(out.size) + ').', true);
+  });
+})();
+</script>
+</body>
+</html>
