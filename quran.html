@@ -55,6 +55,7 @@
   .qplayer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px}
   .qplayer button{border:0;background:var(--accent);color:var(--surface);font-family:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;cursor:pointer}
   .qplayer audio{flex:1;min-width:180px;height:38px}
+  .qhint{margin:8px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
   .qstatus{text-align:center;color:var(--muted);font-size:14px;padding:20px}
   .qsrc{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
   .qsrc h2{font-size:16px;margin:0 0 10px}
@@ -137,6 +138,7 @@
     <button type="button" id="play">تشغيل التلاوة</button>
     <audio id="audio" controls preload="none"></audio>
   </div>
+  <p class="qhint">النص والترجمة محليين وبيشتغلوا أوفلاين. الصوت بس هو اللي بيتحمّل من الإنترنت وقت التشغيل.</p>
 
   <div class="qmeta" id="meta"></div>
   <div class="qstatus" id="status">جارٍ تحميل السور…</div>
