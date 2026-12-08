@@ -11,6 +11,8 @@
     { code: 'nl', name: 'Nederlands', dir: 'ltr' },
     { code: 'de', name: 'Deutsch', dir: 'ltr' }
   ];
+  /* المبدّل مقفول لحد ما التغطية توصل ٩٥٪+ لكل لغة (قرار المستخدم). فعّله بتغيير القيمة لـ true. */
+  var SWITCH_ON = false;
   var STORE = 'ai_tools_lang', SEEN = 'ai_tools_lang_seen';
   var script = document.currentScript || [].slice.call(document.scripts).filter(function (s) { return /i18n\.js/.test(s.src); })[0];
   var BASE = script ? script.src.replace(/i18n\.js.*$/, '') : '/';
@@ -217,6 +219,11 @@
   }
 
   function start() {
+    if (!SWITCH_ON) {
+      /* الطبقة متاحة بالكود لكن مخفية: مفيش مبدّل ولا نافذة ولا ترجمة تلقائية */
+      if (urlLang()) translatePage(readLang());
+      return;
+    }
     injectCss();
     buildSwitch();
     var code = readLang();
