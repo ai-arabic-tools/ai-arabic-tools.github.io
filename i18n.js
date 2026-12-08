@@ -17,6 +17,7 @@
   var dict = null, current = 'ar';
   var textRecs = null, blockRecs = null, attrRecs = null;
 
+  var GLOBE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>';
   function langByCode(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === c) return LANGS[i]; return null; }
   function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
   function urlLang() {
@@ -132,7 +133,7 @@
     var box = document.createElement('div');
     box.className = 'langswitch';
     box.innerHTML = '<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false">' +
-      '<span class="langico">🌐</span><span class="langnow"></span></button>' +
+      '<span class="langico">' + GLOBE + '</span><span class="langnow"></span></button>' +
       '<div class="langmenu" role="listbox" hidden></div>';
     var btn = box.querySelector('.langbtn'), menu = box.querySelector('.langmenu');
     menu.innerHTML = LANGS.map(function (l) {
@@ -196,6 +197,11 @@
       '.langmenu[hidden]{display:none}' +
       '.langmenu button{text-align:start;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:inherit;font-family:inherit;font-size:14px;cursor:pointer}' +
       '.langmenu button:hover,.langmenu button.on{background:var(--accent-soft,rgba(198,255,61,.15));color:var(--accent,#c6ff3d)}' +
+      'html[dir="ltr"] body,html[dir="ltr"] main,html[dir="ltr"] .wrap,html[dir="ltr"] .results,html[dir="ltr"] .grid{text-align:left}' +
+      'html[dir="ltr"] .jdock,html[dir="ltr"] .jdockwrap{direction:ltr}' +
+      'html[dir="ltr"] .hero h1,html[dir="ltr"] .hero p,html[dir="ltr"] .hero{text-align:center}' +
+      'html[dir="ltr"] .card,html[dir="ltr"] .card p,html[dir="ltr"] .card h2,html[dir="ltr"] .card h3{text-align:left}' +
+      'html[dir="ltr"] .en{direction:ltr}' +
       '.langmodal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,6,20,.72)}' +
       '.langcard{width:min(440px,100%);padding:22px;border-radius:20px;border:1px solid var(--line,#333);background:var(--bg,#120e24);color:var(--ink,#f4f2ff);font-family:inherit;text-align:center}' +
       '.langcard h2{margin:0 0 6px;font-size:20px}' +
