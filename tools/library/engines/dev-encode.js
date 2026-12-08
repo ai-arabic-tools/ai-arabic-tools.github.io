@@ -159,7 +159,7 @@
 
   t({
     slug: 'hex-encoder', cat: 'developer', name: 'ترميز Hex', action: 'رمّز',
-    desc: 'يحوّل النص لبایتات UTF-8 بالهيكس.',
+    desc: 'يحوّل النص إلى بايتات UTF-8 بصيغة هيكس.',
     kw: 'hex ترميز سداسي',
     fields: [TA('input', 'النص', 'Hi'), { k: 'spaces', type: 'checkbox', label: 'بمسافة بين البايتات', value: true }],
     run: function (v) {
@@ -240,8 +240,8 @@
   });
 
   t({
-    slug: 'base32-encoder', cat: 'developer', name: 'Base32 ترميز وفك', action: 'حوّل',
-    desc: 'ترميز Base32 (RFC 4648) المستخدم في أسرار TOTP، وفكه.',
+    slug: 'base32-encoder', cat: 'developer', name: 'ترميز وفك Base32', action: 'حوّل',
+    desc: 'يحوّل النص لـBase32 (RFC 4648) والعكس — نفس الترميز اللي بيتستخدم في مفاتيح TOTP.',
     kw: 'base32 totp ترميز فك',
     fields: [TA('input', 'المدخل', 'hello'), { k: 'dir', type: 'select', label: 'الاتجاه', options: [{ value: 'enc', label: 'ترميز' }, { value: 'dec', label: 'فك' }], value: 'enc' }],
     run: function (v) {

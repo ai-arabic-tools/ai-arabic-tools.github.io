@@ -12,7 +12,7 @@
   /* ---------- مولّدات ويب ---------- */
   t({
     slug: 'html-boilerplate', cat: 'developer', name: 'هيكل صفحة HTML', action: 'ولّد',
-    desc: 'يولّد بداية صفحة HTML5 نظيفة باللغة والاتجاه والعنوان.',
+    desc: 'يولّد بداية صفحة HTML5 نظيفة مع تحديد اللغة والاتجاه والعنوان.',
     kw: 'html بداية قالب boilerplate',
     fields: [TXT('title', 'عنوان الصفحة', 'صفحتي'), TXT('lang', 'اللغة', 'ar'), SEL('dir', 'الاتجاه', [['rtl', 'من اليمين'], ['ltr', 'من الشمال']], 'rtl'), CHK('meta', 'ضيف viewport وcharset', true)],
     run: function (v) {

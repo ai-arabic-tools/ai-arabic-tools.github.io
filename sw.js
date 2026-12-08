@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-646';
+const VERSION = 'v20261208-672';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -271,6 +271,32 @@ const PRECACHE = [
  "/tools/library/css-placeholder-style.html",
  "/tools/library/css-focus-ring.html",
  "/tools/library/html-noscript-fallback.html",
+ "/tools/library/swap-first-last-word.html",
+ "/tools/library/censor-emails.html",
+ "/tools/library/censor-urls.html",
+ "/tools/library/normalize-punctuation.html",
+ "/tools/library/quote-each-word.html",
+ "/tools/library/remove-prefix-lines.html",
+ "/tools/library/remove-suffix-lines.html",
+ "/tools/library/split-paragraphs.html",
+ "/tools/library/csv-insert-column.html",
+ "/tools/library/csv-remove-empty-rows.html",
+ "/tools/library/csv-count-unique.html",
+ "/tools/library/json-to-sql-values.html",
+ "/tools/library/json-keys-rename-map.html",
+ "/tools/library/json-array-slice.html",
+ "/tools/library/json-array-group-count.html",
+ "/tools/library/distance-coords.html",
+ "/tools/library/cost-per-use.html",
+ "/tools/library/savings-rate.html",
+ "/tools/library/debt-payoff.html",
+ "/tools/library/body-fat-navy.html",
+ "/tools/library/bp-category.html",
+ "/tools/library/recipe-cost.html",
+ "/tools/library/html-meta-robots.html",
+ "/tools/library/css-list-style.html",
+ "/tools/library/sql-alter-table.html",
+ "/tools/library/html-tel-link.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -678,6 +704,7 @@ const PRECACHE = [
  "/tools/library/engines/batch16.js",
  "/tools/library/engines/batch17.js",
  "/tools/library/engines/batch18.js",
+ "/tools/library/engines/batch19.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",

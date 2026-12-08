@@ -76,7 +76,7 @@
 
   t({
     slug: 'json-minifier', cat: 'developer', name: 'تصغير JSON', action: 'صغّر',
-    desc: 'شيل المسافات والأسطر الزيادة من JSON، وشوف حجم الملف قبل وبعد.',
+    desc: 'يزيل المسافات والأسطر الزائدة من JSON ويعرض الحجم قبل وبعد.',
     kw: 'تصغير json minify ضغط',
     fields: [TA('input', 'JSON', '{"a": 1, "b": [1, 2]}')],
     run: function (v) {
@@ -90,7 +90,7 @@
 
   t({
     slug: 'json-sort-keys', cat: 'developer', name: 'ترتيب مفاتيح JSON', action: 'رتّب',
-    desc: 'رتّب مفاتيح JSON أبجديًا في كل المستويات.',
+    desc: 'يرتّب مفاتيح JSON أبجديًا في جميع المستويات.',
     kw: 'ترتيب مفاتيح json sort keys',
     fields: [TA('input', 'JSON', '{"b": 1, "a": 2}')],
     run: function (v) {

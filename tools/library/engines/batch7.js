@@ -113,7 +113,7 @@
 
   t({
     slug: 'git-remote-parse', cat: 'developer', name: 'قراءة لينك Git', action: 'اقرا',
-    desc: 'يفك لينك ريموت Git ويطلع المستودع والمالك والرابط.',
+    desc: 'يحلّل رابط ريموت Git ويستخرج المالك والمستودع والرابط.',
     kw: 'git remote github مستودع لينك',
     fields: [TXT('text', 'اللينك', 'git@github.com:ai-arabic-tools/ai-arabic-tools.github.io.git')],
     run: function (v) {

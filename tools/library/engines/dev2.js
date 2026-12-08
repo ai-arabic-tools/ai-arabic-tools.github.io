@@ -515,7 +515,7 @@
 
   t({
     slug: 'curl-generator', cat: 'developer', name: 'مولّد أوامر cURL', action: 'ولّد',
-    desc: 'يبني أمر cURL من الطريقة والرابط والهيدرز والجسم.',
+    desc: 'يبني أمر cURL من الطريقة والرابط والترويسات والمحتوى.',
     kw: 'curl امر http طلب',
     fields: [{ k: 'method', type: 'select', label: 'الطريقة', options: [{ value: 'GET', label: 'GET' }, { value: 'POST', label: 'POST' }, { value: 'PUT', label: 'PUT' }, { value: 'PATCH', label: 'PATCH' }, { value: 'DELETE', label: 'DELETE' }], value: 'POST' },
       IN('url', 'الرابط', 'https://api.example.com/users', 'https://api.example.com/users'),

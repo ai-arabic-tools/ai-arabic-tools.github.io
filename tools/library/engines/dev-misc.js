@@ -167,7 +167,7 @@
 
   t({
     slug: 'hash-generator', cat: 'developer', name: 'توليد Hash', action: 'احسب',
-    desc: 'SHA-1 وSHA-256 وSHA-384 وSHA-512 لنص، بالهيكس.',
+    desc: 'يحسب SHA-1 وSHA-256 وSHA-384 وSHA-512 لنص ويطلعها بالهيكس.',
     kw: 'hash sha256 sha1 تشفير بصمة',
     fields: [TA('input', 'النص', 'hello'), { k: 'alg', type: 'select', label: 'الخوارزمية', options: [{ value: 'SHA-256', label: 'SHA-256' }, { value: 'SHA-1', label: 'SHA-1' }, { value: 'SHA-384', label: 'SHA-384' }, { value: 'SHA-512', label: 'SHA-512' }], value: 'SHA-256' }],
     run: function (v) {
