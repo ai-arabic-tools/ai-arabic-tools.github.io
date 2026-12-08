@@ -6,6 +6,16 @@ from collections import Counter, OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
+def clean_url(s):
+    """يشيل .html من الروابط عشان مايبقاش فيه تحويل 308 (Pages بيخدم المسارات بدون امتداد)."""
+    if not isinstance(s, str):
+        return s
+    if s.endswith('/index.html'):
+        return s[:-len('index.html')]
+    if s.endswith('.html'):
+        return s[:-5]
+    return s
+
 items = []
 html = io.open('index.html', encoding='utf-8').read()
 
@@ -49,14 +59,14 @@ for f in sorted(glob.glob('alternatives/*.html')):
     if not t:
         continue
     name = t.group(1).strip()
-    items.append({'t': name, 'u': f, 'k': 'صفحة بدائل' if is_hub else 'بديل', 'c': 'extra', 'id': f,
+    items.append({'t': name, 'u': clean_url(f), 'k': 'صفحة بدائل' if is_hub else 'بديل', 'c': 'extra', 'id': clean_url(f),
                   's': name + ' ' + (d.group(1).strip() if d else '') + ' بديل بدائل alternatives'})
 
 try:
     extra = json.load(io.open('data/search-extra.json', encoding='utf-8'))
     for x in extra.get('items', []):
-        items.append({'t': x.get('title', ''), 'u': x.get('url', ''), 'k': x.get('kind', ''), 'd': x.get('desc', ''),
-                      'c': 'extra', 'id': x.get('url', ''),
+        items.append({'t': x.get('title', ''), 'u': clean_url(x.get('url', '')), 'k': x.get('kind', ''), 'd': x.get('desc', ''),
+                      'c': 'extra', 'id': clean_url(x.get('url', '')),
                       's': (x.get('title', '') + ' ' + x.get('desc', '') + ' ' + (x.get('kw') or ''))})
 except Exception as e:
     print('warn: search-extra', e)
@@ -156,4 +166,4 @@ print(cats[:4])
 
 # مزامنة الأرقام المكتوبة في الصفحات مع الـregistry (عدد الأدوات والمجالات وأدوات الاستوديو)
 import subprocess
-subprocess.run(['python3', os.path.join('scripts', 'sync-counts.py')], check=False)
+subprocess.run(['python3', os.path.join('_scripts', 'sync-counts.py')], check=False)

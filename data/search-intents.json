@@ -34,15 +34,15 @@
     "الخلفية وحشة عايز اشيلها"
    ],
    "targets": [
-    "remove-solid-bg.html",
+    "remove-solid-bg",
     "rembg",
     "birefnet",
-    "compare/remove-bg.html",
+    "compare/remove-bg",
     "pixelcut",
     "clipdrop",
     "photoroom",
-    "recipes/id-photo.html",
-    "recipes/product-photo.html"
+    "recipes/id-photo",
+    "recipes/product-photo"
    ],
    "note": "الخلفية السادة بتتحل جوه الموقع (remove-solid-bg) من غير تسجيل. الخلفية المعقدة محتاجة أداة زي erasebg/rembg.",
    "kind": "remove"
@@ -63,7 +63,7 @@
     "حجم الصورة كبير عايز اصغره"
    ],
    "targets": [
-    "compress-image.html",
+    "compress-image",
     "image-compress",
     "clipdrop",
     "pixlr",
@@ -87,7 +87,7 @@
     "اعمل الصورة مربعة"
    ],
    "targets": [
-    "resize-image.html",
+    "resize-image",
     "aspect-resize",
     "image-crop",
     "image-thumbnail"
@@ -109,7 +109,7 @@
     "احول صورة لصيغة يقراها الموقع"
    ],
    "targets": [
-    "convert-image.html",
+    "convert-image",
     "befunky",
     "pixlr",
     "image-to-base64"
@@ -135,8 +135,8 @@
     "تحويل صور لملف pdf"
    ],
    "targets": [
-    "images-to-pdf.html",
-    "merge-pdf.html",
+    "images-to-pdf",
+    "merge-pdf",
     "ilovepdf",
     "smallpdf"
    ],
@@ -155,7 +155,7 @@
     "عايز صورة من صفحة في الpdf"
    ],
    "targets": [
-    "pdf-to-images.html",
+    "pdf-to-images",
     "pdf-extract-pages"
    ],
    "kind": "convert"
@@ -173,9 +173,9 @@
     "اجمع المستندات في ملف واحد"
    ],
    "targets": [
-    "merge-pdf.html",
+    "merge-pdf",
     "pdf-merge",
-    "tools/workbench/pdf.html",
+    "tools/workbench/pdf",
     "ilovepdf",
     "smallpdf"
    ],
@@ -195,7 +195,7 @@
     "اعكس ترتيب صفحات pdf"
    ],
    "targets": [
-    "split-pdf.html",
+    "split-pdf",
     "pdf-extract-pages",
     "pdf-delete-pages",
     "pdf-reorder",
@@ -216,7 +216,7 @@
     "الpdf مش بيتبعت على الميل"
    ],
    "targets": [
-    "compress-pdf.html",
+    "compress-pdf",
     "ilovepdf",
     "smallpdf",
     "pdf24",
@@ -240,7 +240,7 @@
     "اغير بيانات ملف pdf"
    ],
    "targets": [
-    "tools/workbench/pdf.html",
+    "tools/workbench/pdf",
     "pdfgear",
     "sejda",
     "ilovepdf",
@@ -266,7 +266,7 @@
     "عايز امضي عقد"
    ],
    "targets": [
-    "tools/workbench/pdf.html",
+    "tools/workbench/pdf",
     "sejda",
     "pdfcandy",
     "ilovepdf",
@@ -294,7 +294,7 @@
     "عايز انسخ كلام من ورقه مصوره"
    ],
    "targets": [
-    "ocr.html",
+    "ocr",
     "tesseract",
     "surya",
     "datalab",
@@ -321,7 +321,7 @@
     "النص جوه الpdf مش قابل للنسخ"
    ],
    "targets": [
-    "pdf-text.html",
+    "pdf-text",
     "ocrmypdf",
     "olmocr",
     "surya"
@@ -356,10 +356,10 @@
     "تفريغ صوت"
    ],
    "targets": [
-    "compare/transcribe-ar.html",
+    "compare/transcribe-ar",
     "whisperx",
     "whispercpp",
-    "recipes/lecture-transcript.html",
+    "recipes/lecture-transcript",
     "buzz",
     "assemblyai",
     "shortwave",
@@ -408,7 +408,7 @@
     "المقال طويل عايز اختصره"
    ],
    "targets": [
-    "compare/summarize.html",
+    "compare/summarize",
     "quillbot",
     "monica",
     "humata",
@@ -434,7 +434,7 @@
     "اسأل اسئلة في pdf"
    ],
    "targets": [
-    "recipes/pdf-summary.html",
+    "recipes/pdf-summary",
     "humata",
     "notebooklm",
     "scholarcy",
@@ -469,8 +469,8 @@
     "rxresume",
     "zety",
     "rezi",
-    "compare/cv.html",
-    "recipes/clean-cv.html"
+    "compare/cv",
+    "recipes/clean-cv"
    ],
    "signals": [
     "سيره",
@@ -498,7 +498,7 @@
     "warmup",
     "careerflow",
     "resumeworded",
-    "compare/cv.html"
+    "compare/cv"
    ]
   },
   {
@@ -516,12 +516,12 @@
     "ترجم من غير نت"
    ],
    "targets": [
-    "compare/translate.html",
+    "compare/translate",
     "libretranslate",
     "argos",
     "lara",
     "bot-translatebot",
-    "recipes/translate-edit.html",
+    "recipes/translate-edit",
     "matecat"
    ],
    "signals": [
@@ -549,7 +549,7 @@
     "libretranslate",
     "matecat",
     "crowdin",
-    "compare/translate.html"
+    "compare/translate"
    ]
   },
   {
@@ -566,7 +566,7 @@
     "عايز لوجو لمشروع صغير"
    ],
    "targets": [
-    "recipes/logo.html",
+    "recipes/logo",
     "hatchful",
     "recraft",
     "durable",
@@ -594,7 +594,7 @@
     "realesrgan",
     "clipdrop",
     "pixelcut",
-    "tasks/enhance-photo.html",
+    "tasks/enhance-photo",
     "codeformer"
    ],
    "signals": [
@@ -621,7 +621,7 @@
    "targets": [
     "codeformer",
     "gfpgan",
-    "tasks/enhance-photo.html",
+    "tasks/enhance-photo",
     "realesrgan"
    ]
   },
@@ -647,8 +647,8 @@
     "امسح الصوت من الفيديو"
    ],
    "targets": [
-    "tools/workbench/mute.html",
-    "compare/video-edit.html",
+    "tools/workbench/mute",
+    "compare/video-edit",
     "capcut",
     "veed",
     "kdenlive",
@@ -685,7 +685,7 @@
     "veed",
     "clideo",
     "davinci",
-    "compare/video-edit.html",
+    "compare/video-edit",
     "vn"
    ]
   },
@@ -707,14 +707,14 @@
     "صوت يقرا الكلام بدالي"
    ],
    "targets": [
-    "text-to-speech.html",
+    "text-to-speech",
     "murf",
     "elevenlabs",
     "kokoro",
     "voicemaker",
     "luvvoice",
     "piper",
-    "recipes/voiceover.html"
+    "recipes/voiceover"
    ],
    "signals": [
     "يحكي",
@@ -767,7 +767,7 @@
     "aiva",
     "udio",
     "bandlab",
-    "tasks/make-music.html",
+    "tasks/make-music",
     "clipfly",
     "bark"
    ],
@@ -820,7 +820,7 @@
    "targets": [
     "auphonic",
     "cleanvoice",
-    "recipes/fix-audio.html",
+    "recipes/fix-audio",
     "audacity",
     "lalal"
    ]
@@ -839,7 +839,7 @@
     "عايز صورة مش موجودة على النت"
    ],
    "targets": [
-    "compare/image-gen.html",
+    "compare/image-gen",
     "leonardo",
     "firefly",
     "krea",
@@ -847,7 +847,7 @@
     "nightcafe",
     "tensorart",
     "clipfly",
-    "alternatives/midjourney.html"
+    "alternatives/midjourney"
    ],
    "kind": "create"
   },
@@ -866,7 +866,7 @@
    ],
    "targets": [
     "canva",
-    "alternatives/canva.html",
+    "alternatives/canva",
     "pixlr",
     "befunky",
     "penpot",
@@ -889,8 +889,8 @@
    ],
    "targets": [
     "slidesai",
-    "recipes/make-deck.html",
-    "compare/slides.html",
+    "recipes/make-deck",
+    "compare/slides",
     "canva"
    ],
    "kind": "create"
@@ -909,9 +909,9 @@
     "عايز مساعد يجاوب بالعربي"
    ],
    "targets": [
-    "compare/chatbot.html",
-    "tasks/choose-chatbot.html",
-    "alternatives/chatgpt.html",
+    "compare/chatbot",
+    "tasks/choose-chatbot",
+    "alternatives/chatgpt",
     "monica",
     "perplexity",
     "ms-copilot",
@@ -932,7 +932,7 @@
     "حول الكلام ده لصيغة احترافية"
    ],
    "targets": [
-    "compare/writing.html",
+    "compare/writing",
     "quillbot",
     "hyperwrite",
     "typeai",
@@ -961,7 +961,7 @@
     "prowritingaid",
     "trinka",
     "hemingway",
-    "compare/writing.html"
+    "compare/writing"
    ]
   },
   {
@@ -978,7 +978,7 @@
     "احول كود من لغة لتانية"
    ],
    "targets": [
-    "compare/code.html",
+    "compare/code",
     "copilot",
     "cline",
     "trae",
@@ -1064,7 +1064,7 @@
     "فاتورة عربي جاهزة"
    ],
    "targets": [
-    "invoice.html",
+    "invoice",
     "invoiceninja",
     "stripeinvoicing",
     "wave",
@@ -1091,9 +1091,9 @@
     "qr للكارت بتاعي"
    ],
    "targets": [
-    "qr.html",
+    "qr",
     "bitly",
-    "barcode.html"
+    "barcode"
    ],
    "signals": [
     "qr",
@@ -1114,8 +1114,8 @@
     "مولد باركود اونلاين"
    ],
    "targets": [
-    "barcode.html",
-    "qr.html"
+    "barcode",
+    "qr"
    ]
   },
   {
@@ -1132,7 +1132,7 @@
     "عدد الصفحات في النص"
    ],
    "targets": [
-    "count-text.html",
+    "count-text",
     "word-counter",
     "character-counter",
     "line-counter",
@@ -1161,7 +1161,7 @@
     "شيل الرموز الغريبة من النص"
    ],
    "targets": [
-    "clean-text.html",
+    "clean-text",
     "remove-diacritics",
     "arabic-normalize",
     "remove-extra-spaces",
@@ -1191,7 +1191,7 @@
     "عايز باسورد صعب"
    ],
    "targets": [
-    "password.html",
+    "password",
     "password-generator",
     "passphrase-generator",
     "pin-generator",
@@ -1211,7 +1211,7 @@
     "كام باوند في الكيلو"
    ],
    "targets": [
-    "units.html",
+    "units",
     "bytes-format",
     "number-base-converter",
     "cm-to-feet",
@@ -1233,7 +1233,7 @@
     "النسبة بين رقمين"
    ],
    "targets": [
-    "percent-date.html",
+    "percent-date",
     "percentage-calculator",
     "percent-of-number",
     "discount-calculator",
@@ -1256,7 +1256,7 @@
     "حول المحاضرة لاسئلة"
    ],
    "targets": [
-    "recipes/study-notes.html",
+    "recipes/study-notes",
     "quizgecko",
     "studyfetch",
     "quizlet",
@@ -1276,7 +1276,7 @@
     "عايز ورقة بحثية عن موضوع"
    ],
    "targets": [
-    "tasks/research-sources.html",
+    "tasks/research-sources",
     "perplexica",
     "undermind",
     "scholarcy",
@@ -1299,7 +1299,7 @@
     "احمي صوري بعلامة"
    ],
    "targets": [
-    "watermark-image.html",
+    "watermark-image",
     "image-watermark",
     "pdf-watermark"
    ]
@@ -1317,7 +1317,7 @@
     "صورة منتج زي المحلات"
    ],
    "targets": [
-    "recipes/product-photo.html",
+    "recipes/product-photo",
     "photoroom",
     "pixelcut",
     "clipdrop",
@@ -1338,7 +1338,7 @@
     "لخصلي الاجتماع"
    ],
    "targets": [
-    "recipes/meeting-notes.html",
+    "recipes/meeting-notes",
     "otter",
     "tldv",
     "notta",
@@ -1362,7 +1362,7 @@
     "image-crop",
     "image-circle",
     "image-thumbnail",
-    "resize-image.html",
+    "resize-image",
     "image-grid"
    ],
    "kind": "convert"

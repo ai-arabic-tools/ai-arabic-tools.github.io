@@ -26,9 +26,9 @@
    ]
   ],
   "tools": [
-   "studio/compress-image.html",
-   "studio/resize-image.html",
-   "tools/upscayl.html"
+   "studio/compress-image",
+   "studio/resize-image",
+   "tools/upscayl"
   ]
  },
  {
@@ -49,9 +49,9 @@
    ]
   ],
   "tools": [
-   "studio/images-to-pdf.html",
-   "studio/pdf-to-images.html",
-   "studio/merge-pdf.html"
+   "studio/images-to-pdf",
+   "studio/pdf-to-images",
+   "studio/merge-pdf"
   ]
  },
  {
@@ -77,9 +77,9 @@
    ]
   ],
   "tools": [
-   "studio/remove-solid-bg.html",
-   "tools/rembg.html",
-   "tools/pixelcut.html"
+   "studio/remove-solid-bg",
+   "tools/rembg",
+   "tools/pixelcut"
   ]
  },
  {
@@ -108,8 +108,8 @@
    ]
   ],
   "tools": [
-   "tools/whisperx.html",
-   "tools/subtitleedit.html"
+   "tools/whisperx",
+   "tools/subtitleedit"
   ]
  },
  {
@@ -136,9 +136,9 @@
    ]
   ],
   "tools": [
-   "tools/monica.html",
-   "tools/quillbot.html",
-   "tools/fathom.html"
+   "tools/monica",
+   "tools/quillbot",
+   "tools/fathom"
   ]
  },
  {
@@ -162,8 +162,8 @@
    ]
   ],
   "tools": [
-   "tools/flowcv.html",
-   "tools/resumeio.html"
+   "tools/flowcv",
+   "tools/resumeio"
   ]
  },
  {
@@ -182,8 +182,8 @@
    ]
   ],
   "tools": [
-   "tools/gtranslate.html",
-   "tools/deepl.html"
+   "tools/gtranslate",
+   "tools/deepl"
   ]
  },
  {
@@ -206,9 +206,9 @@
    ]
   ],
   "tools": [
-   "studio/ocr.html",
-   "tools/ocrmypdf.html",
-   "studio/pdf-text.html"
+   "studio/ocr",
+   "tools/ocrmypdf",
+   "studio/pdf-text"
   ]
  },
  {
@@ -231,9 +231,9 @@
    ]
   ],
   "tools": [
-   "studio/text-to-speech.html",
-   "tools/elevenlabs.html",
-   "tools/ttsmaker.html"
+   "studio/text-to-speech",
+   "tools/elevenlabs",
+   "tools/ttsmaker"
   ]
  },
  {
@@ -257,9 +257,9 @@
    ]
   ],
   "tools": [
-   "studio/merge-pdf.html",
-   "studio/split-pdf.html",
-   "studio/compress-pdf.html"
+   "studio/merge-pdf",
+   "studio/split-pdf",
+   "studio/compress-pdf"
   ]
  },
  {
@@ -284,9 +284,9 @@
    ]
   ],
   "tools": [
-   "studio/rotate-image.html",
-   "studio/watermark-image.html",
-   "studio/convert-image.html"
+   "studio/rotate-image",
+   "studio/watermark-image",
+   "studio/convert-image"
   ]
  },
  {
@@ -311,9 +311,9 @@
    ]
   ],
   "tools": [
-   "studio/csv-json.html",
-   "studio/json-format.html",
-   "tools/library/csv-column-sum.html"
+   "studio/csv-json",
+   "studio/json-format",
+   "tools/library/csv-column-sum"
   ]
  }
 ]
