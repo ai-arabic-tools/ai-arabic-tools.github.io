@@ -498,6 +498,7 @@
       ov.appendChild(layer);
       layer.addEventListener('pointerdown', function (ev) { startRedact(ev, layer, p); });
     }
+    updateRedactCount();
   }
 
   function attachMove(el, resizeEl, obj, bounds, done, keepAspect) {
