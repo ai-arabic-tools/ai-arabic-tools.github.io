@@ -256,14 +256,33 @@ for cat, items in newcards.items():
     if not os.path.exists(p):
         print('!! section page missing', p); continue
     s = rd(p)
-    for t in items:
-        li = "<li><b><a href='../tools/%s.html'>%s</a></b><small>%s</small><p>%s: %s</p><span class='tg'>%s</span></li>" % (
-            t['id'], t['ar'], t['en'], t['ar'], t['desc'], BADGE[t['free']])
-        m = re.search(r'(<ul class="seclist">)(.*?)(</ul>)', s, re.S)
-        lis = re.findall(r'<li>.*?</li>', m.group(2), re.S) + [li]
-        lis.sort(key=lambda x: re.search(r'>([^<]+)</a>', x).group(1))
-        s = s[:m.start()] + m.group(1) + '\n' + '\n'.join(lis) + '\n  ' + m.group(3) + s[m.end():]
-    n = len(re.findall(r'<li>', re.search(r'<ul class="seclist">(.*?)</ul>', s, re.S).group(1)))
+    if '<ul class="seclist">' in s:
+        for t in items:
+            li = "<li><b><a href='../tools/%s.html'>%s</a></b><small>%s</small><p>%s: %s</p><span class='tg'>%s</span></li>" % (
+                t['id'], t['ar'], t['en'], t['ar'], t['desc'], BADGE[t['free']])
+            m = re.search(r'(<ul class="seclist">)(.*?)(</ul>)', s, re.S)
+            lis = re.findall(r'<li>.*?</li>', m.group(2), re.S) + [li]
+            lis.sort(key=lambda x: re.search(r'>([^<]+)</a>', x).group(1))
+            s = s[:m.start()] + m.group(1) + '\n' + '\n'.join(lis) + '\n  ' + m.group(3) + s[m.end():]
+        n = len(re.findall(r'<li>', re.search(r'<ul class="seclist">(.*?)</ul>', s, re.S).group(1)))
+    else:
+        # صفحات الأقسام بقت بنفس كارت الدليل
+        for t in items:
+            card = ('<article class="card" data-cats="%s" data-free="%s" data-ar="en" data-name="%s" '
+                    'data-search="%s %s %s %s %s" data-id="%s">'
+                    '<div class="card-top"><div class="logo" aria-hidden="true"><span class="mono">%s</span></div>'
+                    '<div class="names"><h3><a href="../tools/%s.html">%s</a></h3><span class="en">%s</span></div>'
+                    '<span class="badge %s">%s</span></div><p class="desc">%s</p>'
+                    '<p class="limits"><b>حدود الفري:</b> %s</p>'
+                    '<div class="card-foot"><a class="go" href="../tools/%s.html">التفاصيل</a></div></article>') % (
+                t['cat'], t['free'], t['ar'], t['ar'], t['en'], t['desc'], t['limits'],
+                cats[t['cat']]['label'], t['id'], t['ar'][:1], t['id'], t['ar'], t['en'],
+                t['free'], BADGE[t['free']], t['desc'], t['limits'], t['id'])
+            k = s.find('<div class="grid">')
+            if k < 0:
+                print('!! section grid missing', p); break
+            s = s[:k+len('<div class="grid">')] + card + s[k+len('<div class="grid">'):]
+        n = len(re.findall(r'<article class="card"', s))
     s = re.sub(r'\(\d+ أداة\)', '(%d أداة)' % n, s)
     s = re.sub(r'<p class="sub">\d+ أداة', '<p class="sub">%d أداة' % n, s)
     wr(p, s)
