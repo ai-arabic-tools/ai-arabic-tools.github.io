@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENG_DIR = path.join(ROOT, 'tools/library/engines');
@@ -23,6 +24,14 @@ for (const f of fs.readdirSync(ENG_DIR).filter(f => f.endsWith('.js')).sort()) {
 const tools = global.LIB_REG;
 const fileOf = {};
 for (const [file, list] of Object.entries(global.LIB_FILES)) for (const t of list) fileOf[t.slug] = file;
+
+const hashOf = f => require_hash(f);
+function require_hash(rel) {
+  const p = path.join(ROOT, rel);
+  return fs.existsSync(p) ? crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '1';
+}
+const LIBV = require_hash('tools/library/lib.js');
+const CSSV = require_hash('tools/library/library.css');
 
 const norm = s => String(s).replace(/\r\n/g, '\n').trim();
 const seen = new Set();
@@ -88,7 +97,7 @@ function page(t) {
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${rel}theme.css?v=57">
 <link rel="stylesheet" href="${rel}studio/studio.css?v=8">
-<link rel="stylesheet" href="library.css?v=1">
+<link rel="stylesheet" href="library.css?v=${CSSV}">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -116,7 +125,7 @@ function page(t) {
   </footer>
 </main>
 <script src="${rel}theme.js?v=52" defer></script>
-<script src="lib.js?v=1"></script>
+<script src="lib.js?v=${LIBV}"></script>
 <script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
 </body>

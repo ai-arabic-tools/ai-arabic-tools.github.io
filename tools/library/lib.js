@@ -64,6 +64,12 @@
     }
     inp.id = id;
     if (f.placeholder) inp.placeholder = f.placeholder;
+    if (!inp.dir) inp.dir = f.dir || 'auto';
+    /* عيّنة جاهزة في الحقل عشان الأداة تبان شغالة أول ما الصفحة تفتح */
+    if (inp.value === '' && f.type !== 'date') {
+      var demo = f.demo !== undefined ? f.demo : f.placeholder;
+      if (demo && demo.indexOf('…') === -1 && !/^(اكتب|الصق)/.test(demo)) inp.value = demo;
+    }
     if (f.dir) inp.dir = f.dir;
     if (f.mono) inp.style.fontFamily = 'ui-monospace,SFMono-Regular,Menlo,monospace';
     wrap.appendChild(inp);
@@ -83,6 +89,8 @@
   }
 
   function mount(slug) {
+    REG = window.LIB_REG || REG;
+    index();  /* ملفات المحرّكات بتتحمّل بعد الملف ده، فالترتيب بيتحدّث هنا */
     var tool = bySlug[slug];
     var root = document.getElementById('tool');
     if (!root) return;
