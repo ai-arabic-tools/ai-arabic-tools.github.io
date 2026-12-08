@@ -1279,3 +1279,9 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
 
 /* ٤) من غير قصّ بنقط في نص الكارت */
 .card .desc,.card .limits{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important;max-height:none !important;text-overflow:clip !important;white-space:normal !important}
+
+/* المصحف في نفس السطر على ٣٧٥: تصغير بسيط */
+@media (max-width:400px){
+  .hero > .sitenav a{padding:4px 8px !important;font-size:12px !important}
+  .hero > .qlink{padding:4px 8px !important;font-size:11.5px !important}
+}
