@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENG_DIR = path.join(ROOT, 'tools/library/engines');
 const OUT_DIR = path.join(ROOT, 'tools/library');
-const BASE = 'https://ai-arabic-tools.pages.dev';
+const BASE = 'https://ai-arabic-tools.github.io';
 const CATS = {
   developer: 'أدوات المطوّرين',
   text: 'نصوص وكتابة',
@@ -28,6 +28,14 @@ const tools = global.LIB_REG;
 const fileOf = {};
 for (const [file, list] of Object.entries(global.LIB_FILES)) for (const t of list) fileOf[t.slug] = file;
 
+
+/* الأدوات اللي محتاجة مكتبة PDF أو محرّك مشترك لازم الصفحة تحمّله قبلها */
+function needsPdf(t) {
+  if (t.engine.indexOf('/pdf.js') >= 0) return true;
+  return (t.tests || []).some(x => /pdf/.test(x.kind || ''));
+}
+const SHARED_DEPS = { 'engines/batch5.js': ['engines/image.js'] };
+function engineDeps(t) { return SHARED_DEPS[t.engine] || []; }
 const hashOf = f => require_hash(f);
 function require_hash(rel) {
   const p = path.join(ROOT, rel);
@@ -177,8 +185,10 @@ function page(t) {
 <title>${esc(t.name)} — ${esc(t.desc)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${BASE}/tools/library/${t.slug}.html">
-<link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="${rel}theme.css?v=59">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${rel}theme.css?v=57">
 <link rel="stylesheet" href="${rel}studio/studio.css?v=8">
 <link rel="stylesheet" href="library.css?v=${CSSV}">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
@@ -208,9 +218,10 @@ function page(t) {
     </nav>
   </footer>
 </main>
-<script src="${rel}theme.js?v=${require_hash('theme.js')}" defer></script>
+<script src="${rel}theme.js?v=52" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
-${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
+${needsPdf(t) ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="lib/arabic-text.js?v=1"></script>
+${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
 </body>
 </html>
@@ -235,9 +246,20 @@ try {
 } catch { /* الصفحة الرئيسية مش موجودة */ }
 
 /* PWA: قائمة precache بتتولّد مع كل بناء */
-/* sw.js بيتولّد من scripts/build-sw.py — مش من هنا، عشان النسخ والprecache تفضل متزامنة مع theme.css/theme.js */
+const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.html',
+  '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
+  '/tools/library/lib.js?v=1', '/theme.js?v=52', '/logo-mark.svg', '/favicon.svg',
+  '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
+const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');
+const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
+const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
+const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;
+const sw = fs.readFileSync(path.join(ROOT, 'scripts/sw.template.js'), 'utf8')
+  .replace('__SW_VERSION__', version)
+  .replace('__SW_PRECACHE__', JSON.stringify(precache, null, 1));
+fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
 
-const report = { total: passed.length, counts, failed };
+const report = { total: passed.length, counts, failed, precache: precache.length, sw_version: version };
 fs.writeFileSync(path.join(ROOT, 'preview/data/library-report.json'), JSON.stringify(report, null, 1));
 console.log('نجحت:', passed.length, '| فشلت:', failed.length);
 console.log('الأقسام:', JSON.stringify(counts));

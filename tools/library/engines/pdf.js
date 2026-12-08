@@ -44,22 +44,57 @@
   function arabicSafe(txt) { return String(txt == null ? '' : txt).replace(/[\u0600-\u06FF]/g, function (ch) { return ch; }); }
   function hasArabic(t) { return /[\u0600-\u06FF]/.test(String(t || '')); }
   /* النص العربي بيتكتب على canvas (بيعمل تشكيل الحروف واتجاه RTL صح) وبعدين يتحول صورة PNG تتحط في الـPDF */
+  /* خط عربي مضمّن مع الموقع — مش بنعتمد على خطوط جهاز المستخدم */
+  var AR_FONT_URL = '../../vendor/fonts/noto-naskh-arabic-arabic-400-normal.woff2';
+  var arFontPromise = null;
+  function loadArabicFont() {
+    if (arFontPromise) return arFontPromise;
+    if (typeof document === 'undefined' || !document.fonts || typeof FontFace === 'undefined') return Promise.resolve(false);
+    try {
+      var ff = new FontFace('LibArabic', 'url(' + AR_FONT_URL + ')', { weight: '400', style: 'normal' });
+      arFontPromise = ff.load().then(function (f) {
+        document.fonts.add(f);
+        return document.fonts.ready.then(function () { return true; });
+      }).catch(function () { return false; });
+    } catch (e) { arFontPromise = Promise.resolve(false); }
+    return arFontPromise;
+  }
+  var AR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  function hasArabic(t) { return AR_RE.test(String(t || '')); }
+  /* دالة مشتركة لرسم نص عربي على كانفس: اتجاه تلقائي + خط مضمّن + رسم مرة واحدة */
+  function drawArabicText(ctx, text, opts) {
+    opts = opts || {};
+    var size = opts.size || 24;
+    var weight = opts.bold ? '700' : '400';
+    ctx.save();
+    ctx.font = weight + ' ' + size + 'px LibArabic, "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+    ctx.direction = hasArabic(text) ? 'rtl' : 'ltr';
+    ctx.textAlign = opts.align || (hasArabic(text) ? 'right' : 'left');
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = opts.color || '#000000';
+    if (opts.opacity != null) ctx.globalAlpha = opts.opacity;
+    var x = opts.x == null ? (ctx.direction === 'rtl' ? ctx.canvas.width - 5 : 5) : opts.x;
+    ctx.fillText(String(text || ''), x, opts.y == null ? ctx.canvas.height / 2 : opts.y);
+    ctx.restore();
+    return true;
+  }
   function textPng(text, size, color) {
     if (typeof document === 'undefined') return Promise.reject(new Error('رسم النص العربي محتاج متصفح.'));
     var txt = String(text || '');
-    var c = document.createElement('canvas'), ctx = c.getContext('2d');
-    var font = 'bold ' + size + 'px Cairo, Tahoma, sans-serif';
-    ctx.font = font;
-    var w = Math.ceil(ctx.measureText(txt).width) + 8, h = Math.ceil(size * 1.6);
-    c.width = Math.max(2, w); c.height = Math.max(2, h);
-    ctx = c.getContext('2d');
-    ctx.font = font; ctx.fillStyle = color || '#000000'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-    ctx.fillText(txt, 4, h / 2);
-    return new Promise(function (res, rej) {
-      c.toBlob(function (b) {
-        if (!b) { rej(new Error('مش قادر أرسم النص.')); return; }
-        b.arrayBuffer().then(function (buf) { res({ bytes: new Uint8Array(buf), w: c.width, h: c.height }); }, rej);
-      }, 'image/png');
+    return loadArabicFont().then(function () {
+      var c = document.createElement('canvas'), ctx = c.getContext('2d');
+      var font = '400 ' + size + 'px LibArabic, "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+      ctx.font = font;
+      var w = Math.ceil(ctx.measureText(txt).width) + 14, h = Math.ceil(size * 1.9);
+      c.width = Math.max(4, w); c.height = Math.max(4, h);
+      ctx = c.getContext('2d');
+      drawArabicText(ctx, txt, { size: size, color: color || '#000000' });
+      return new Promise(function (res, rej) {
+        c.toBlob(function (b) {
+          if (!b) { rej(new Error('مش قادر أرسم النص.')); return; }
+          b.arrayBuffer().then(function (buf) { res({ bytes: new Uint8Array(buf), w: c.width, h: c.height }); }, rej);
+        }, 'image/png');
+      });
     });
   }
   /* يرسم نص على صفحة: لو فيه عربي يستخدم صورة، وإلا خط قياسي */
@@ -207,7 +242,7 @@
     desc: 'يحط أرقام صفحات في مكان تختاره بصيغة زي "صفحة 3 من 12".',
     kw: 'ارقام صفحات pdf ترقيم',
     fields: [PDF('file', 'ملف PDF'), TXT('template', 'الصيغة ({n} رقم الصفحة، {total} الإجمالي)', 'صفحة {n} من {total}'),
-      SEL('pos', 'المكان', [['bc', 'تحت في النص'], ['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tc', 'فوق في النص']], 'bc'), NUM('size', 'حجم الخط', 10, 4, 40)],
+      SEL('pos', 'المكان', [['bc', 'تحت في النص'], ['br', 'تحت يمين'], ['bl', 'تحت شمال'], ['tc', 'فوق في النص']], 'bc'), NUM('size', 'حجم الخط', 14, 4, 40)],
     run: function (v) {
       var L = lib();
       return bytesOf(v.file).then(function (bytes) {
@@ -237,7 +272,7 @@
     slug: 'pdf-watermark', cat: 'pdf', name: 'علامة مائية على PDF', action: 'حط',
     desc: 'يكتب نص مائل على كل صفحة بشفافية تختارها.',
     kw: 'علامة مائية pdf واترمارك',
-    fields: [PDF('file', 'ملف PDF'), TXT('text', 'النص', 'سري'), NUM('size', 'حجم الخط', 48, 8, 160), NUM('opacity', 'الشفافية %', 15, 2, 100), SEL('angle', 'الميل', [['45', '٤٥°'], ['0', 'بدون ميل'], ['-45', '‎-٤٥°']], '45')],
+    fields: [PDF('file', 'ملف PDF'), TXT('text', 'النص', 'سري'), NUM('size', 'حجم الخط', 48, 8, 160), NUM('opacity', 'الشفافية %', 40, 2, 100), SEL('angle', 'الميل', [['45', '٤٥°'], ['0', 'بدون ميل'], ['-45', '‎-٤٥°']], '45')],
     run: function (v) {
       var L = lib();
       return bytesOf(v.file).then(function (bytes) {
@@ -281,6 +316,7 @@
     fields: [PDF('file', 'ملف PDF'), TXT('title', 'العنوان', ''), TXT('author', 'المؤلف', ''), TXT('subject', 'الموضوع', ''), TXT('keywords', 'كلمات مفتاحية', '')],
     run: function (v) {
       var L = lib();
+      if (!String(v.title || '').trim() && !String(v.author || '').trim() && !String(v.subject || '').trim() && !String(v.keywords || '').trim()) return { error: 'اكتب قيمة واحدة على الأقل (العنوان مثلًا).' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           if (v.title) doc.setTitle(v.title);
@@ -346,6 +382,7 @@
     fields: [PDF('file', 'ملف PDF'), NUM('top', 'من فوق (نقطة)', 0, 0), NUM('right', 'من اليمين', 0, 0), NUM('bottom', 'من تحت', 0, 0), NUM('left', 'من الشمال', 0, 0)],
     run: function (v) {
       var L = lib();
+      if (!(Number(v.top) || 0) && !(Number(v.bottom) || 0) && !(Number(v.left) || 0) && !(Number(v.right) || 0)) return { error: 'حدّد هامش واحد على الأقل (مثال: ٢٠ نقطة من كل ناحية).' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           doc.getPages().forEach(function (p) {
@@ -398,6 +435,7 @@
     fields: [PDF('file', 'ملف PDF'), TXT('header', 'نص فوق', ''), TXT('footer', 'نص تحت', ''), NUM('size', 'حجم الخط', 9, 4, 30)],
     run: function (v) {
       var L = lib();
+      if (!String(v.header || '').trim() && !String(v.footer || '').trim()) return { error: 'اكتب نص الهيدر أو الفوتر الأول.' };
       return bytesOf(v.file).then(function (bytes) {
         return L.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (doc) {
           return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
