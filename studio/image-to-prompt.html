@@ -127,6 +127,12 @@
     if (!/^image\//.test(f.type)) return say('الملف مش صورة. اختار PNG أو JPG أو WebP.', true);
     file = f; dataUrl = null;
     var url = URL.createObjectURL(f);
+    thumb.onerror = function(){
+      /* أحيانًا الصورة بتفشل في أول تحميل من الـblob، فبنجرّب تاني مرة واحدة */
+      var s = url;
+      thumb.onerror = null;
+      setTimeout(function(){ thumb.src = ''; thumb.src = s; }, 80);
+    };
     thumb.src = url;
     pmeta.textContent = f.name + ' — ' + human(f.size);
     prev.classList.add('on');
