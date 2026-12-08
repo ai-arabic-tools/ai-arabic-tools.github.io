@@ -31,7 +31,9 @@
     } catch (e) { return null; }
   }
 
-  var current = fromURL() || 'jelly';
+  /* الترتيب: ?theme= في الرابط، بعدين اللي اتحفظ في المتصفح، بعدين الجيلي */
+  var validSaved = saved && THEMES.some(function (x) { return x[0] === saved; }) ? saved : null;
+  var current = fromURL() || validSaved || 'jelly';
   function apply(t, persist) {
     if (t === 'auto') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     current = t;
@@ -99,7 +101,9 @@
     apply(current, false);
   }
 
-  /* مبدّل الثيم اتشال: الجيلي هو الثيم الوحيد */
+  /* نداء البناء: بيضيف زر الثيمات في .top (أو ثابت لو مفيش نافبار) */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
 
   /* إظهار تدريجي للكروت */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,9 +346,14 @@ document.documentElement.classList.add('js');
     return best;
   }
   function readLS(key, def){
-    try { return JSON.parse(localStorage.getItem(key) || def); } catch(e){ return JSON.parse(def); }
+    var fallback;
+    try { fallback = JSON.parse(def); } catch(e){ fallback = def; }
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || def);
+      return v === null || v === undefined ? fallback : v;
+    } catch(e){ return fallback; }
   }
-  function recent(){ return readLS(REC, '[]'); }
+  function recent(){ var r = readLS(REC, '[]'); return Array.isArray(r) ? r : []; }
   function remember(it){
     try {
       var r = recent().filter(function(x){ return x.u !== it.u; });

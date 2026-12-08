@@ -16,7 +16,8 @@
   };
 
   S.download = function (blob, name) {
-    S.lastBlob = blob;      /* آخر ملف اتنزّل — مفيد للمعاينة والتشخيص */
+    /* مش بنحتفظ بالبايتس في الذاكرة — الوصف بس */
+    S.lastMeta = { size: blob.size, type: blob.type, name: name };
     S.lastName = name;
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -42,16 +43,18 @@
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(blob);
       var img = new Image();
-      img.onload = function () { res(img); };
+      img.onload = function () { URL.revokeObjectURL(url); res(img); };
       img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('مش قادر أقرا الصورة')); };
       img.src = url;
     });
   };
 
+  S.MAX_DIM = 8192;   /* سقف أبعاد الكانفس: أكبر من كده التبويب بيموت */
+
   S.toBlob = function (canvas, mime, quality) {
-    return new Promise(function (res) {
+    return new Promise(function (res, rej) {
       if (canvas.toBlob) {
-        canvas.toBlob(function (b) { res(b); }, mime, quality);
+        canvas.toBlob(function (b) { if (b) res(b); else rej(new Error('التصدير فشل')); }, mime, quality);
       } else {
         var data = canvas.toDataURL(mime, quality);
         var bin = atob(data.split(',')[1]);
@@ -63,10 +66,12 @@
   };
 
   S.draw = function (img, w, h, bg) {
+    var scale = Math.min(1, S.MAX_DIM / Math.max(1, w, h));
     var c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(w));
-    c.height = Math.max(1, Math.round(h));
+    c.width = Math.max(1, Math.round(w * scale));
+    c.height = Math.max(1, Math.round(h * scale));
     var ctx = c.getContext('2d');
+    if (!ctx) throw new Error('الكانفس مش متاح في المتصفح ده');
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); }
