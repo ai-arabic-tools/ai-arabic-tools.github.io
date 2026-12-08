@@ -229,3 +229,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .jhero h1 { max-width: 100%; }
   .jnav a { padding: 7px 10px; font-size: 12px; }
 }
+
+/* منع أي تمرير أفقي: الكروت والعناوين الطويلة تتقلّص بدل ما تخرج بره الشاشة */
+.grid > .card, .tasks > .task, .xgrid > *, .studio-grid > * { min-width: 0; }
+.card h3, .card .name, .card .desc, .card p, .task .t b, .task .t span { min-width: 0; overflow-wrap: anywhere; }
+.jhero h1 { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .jdock { padding: 8px; }
+  .jhero h1 { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.22; }
+}
