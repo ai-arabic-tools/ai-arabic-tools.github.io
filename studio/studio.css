@@ -76,3 +76,8 @@ footer.foot a{color:var(--accent)}
 
 /* حقل الملف: مخفي بصريًا لكنه موجود لقارئات الشاشة وللأتمتة */
 input.srfile{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* أزرار الصفوف: صغيرة ومحايدة بدل البلوكات الكبيرة */
+.row .chips2{gap:4px}
+.row .iconbtn{min-width:34px;height:34px;font-size:15px;padding:0;background:var(--surface);border-color:var(--line);font-weight:700}
+.row .iconbtn:hover{border-color:var(--accent)}
