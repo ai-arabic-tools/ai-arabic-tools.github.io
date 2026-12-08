@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="دليل أدوات الذكاء الاصطناعي">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="150" y="150" width="724" height="724" rx="210" ry="210"/>
+    </clipPath>
+  </defs>
+  <rect x="150" y="150" width="724" height="724" rx="210" ry="210" fill="#3B2068"/>
+  <g clip-path="url(#squircle)">
+    <ellipse cx="405" cy="342" rx="175" ry="137" fill="#FFFFFF" opacity="0.27"/>
+  </g>
+  <circle cx="512" cy="542" r="212" fill="#C6F24E"/>
+  <ellipse cx="460" cy="439" rx="100" ry="53" fill="#FFFFFF" opacity="0.43"/>
+  <circle cx="710" cy="710" r="50" fill="#A8D836"/>
+</svg>

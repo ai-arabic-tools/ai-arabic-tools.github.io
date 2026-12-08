@@ -2107,3 +2107,35 @@ html,body{overflow-x:clip;max-width:100%}
 .deck-label{margin:0 auto 10px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.62);letter-spacing:.2px}
 .dir-h{font-size:19px;margin:0 0 4px;color:#fff}
 @media (max-width:700px){.dir-h{font-size:16.5px}.deck-label{font-size:12.5px}}
+
+/* ============ جيلي ١٢ — بار بحث ظاهر + نافذة بحث بصفوف كاملة ============ */
+.qbar{display:flex;align-items:center;gap:10px;width:min(560px,100%);margin:16px auto 18px;padding:11px 14px;
+  border-radius:14px;border:1px solid rgba(198,242,78,.26);background:rgba(255,255,255,.045);
+  color:rgba(242,238,255,.62);font:500 14px/1.4 Cairo,system-ui,sans-serif;cursor:text;text-align:start;
+  transition:border-color .18s,background .18s}
+.qbar:hover,.qbar:focus-visible{border-color:rgba(198,242,78,.5);background:rgba(198,242,78,.09);outline:none}
+.qbar-ic{flex:0 0 auto;opacity:.7}
+.qbar-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qbar-k{flex:0 0 auto;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:2px 7px;
+  font:600 10.5px/1.5 Cairo,system-ui,sans-serif;color:rgba(242,238,255,.55)}
+.cmdk-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;
+  text-decoration:none;color:inherit}
+.cmdk-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;
+  font-weight:700;font-size:14px;background:hsl(var(--h) 52% 20%);color:hsl(var(--h) 85% 80%);
+  border:1px solid hsl(var(--h) 60% 42% / .5)}
+.cmdk-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cmdk-row .cmdk-txt b{font-weight:600;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-row .cmdk-txt small{font-size:11.5px;color:rgba(242,238,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-badge{font-style:normal;font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;
+  background:hsl(var(--h) 52% 18%);color:hsl(var(--h) 85% 82%);border:1px solid hsl(var(--h) 60% 40% / .45)}
+@media (max-width:600px){
+  .cmdk{padding:0;align-items:stretch}
+  .cmdk-box{width:100%;height:100%;max-height:100%;border-radius:0;border:0;display:flex;flex-direction:column}
+  .cmdk-top{padding-inline-end:10px}
+  .cmdk-q{font-size:16px;padding:15px 14px}
+  .cmdk-list{max-height:none;flex:1;overflow:auto;padding-bottom:24px}
+  .cmdk-row{grid-template-columns:32px 1fr;gap:10px}
+  .cmdk-badge{grid-column:2;justify-self:start;margin-top:2px;font-size:10px;padding:3px 8px}
+  .qbar{width:100%;margin:14px auto 14px}
+  .qbar-k{display:none}
+}

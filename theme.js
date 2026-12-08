@@ -295,6 +295,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
+  var TOOLS_TOTAL = 805, BAR_TEXT = 'ابحث في 805 أداة…';
 
   function N(s){
     return (s || '').toString()
@@ -383,16 +384,30 @@ document.documentElement.classList.add('js');
       .then(function(j){
         CATS = j.cats || [];
         IDX = (j.items || []).map(function(x){
-          return {t: x.t, u: x.u, k: x.k, c: x.c, id: x.id,
+          return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, id: x.id,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });
         loading = false; cb();
       })
       .catch(function(){ loading = false; IDX = []; cb(); });
   }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function hue(s){ var h = 0; s = String(s || 'x'); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  function catName(r){
+    if (r.g) return r.g;
+    var c = String(r.c || '').split(',')[0];
+    if (c === 'studio') return 'استوديو';
+    if (c === 'library') return 'مكتبة';
+    if (c === 'bots') return 'بوتات';
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === c) return CATS[i].name;
+    return r.k || '';
+  }
   function rowHTML(r, i){
+    var h = hue(r.g || r.c || r.k || 'x');
     return '<a class="cmdk-row' + (i === 0 ? ' on' : '') + '" role="option" data-i="' + i + '" href="' + ROOT + r.u + '">' +
-      '<b>' + String(r.t).replace(/</g, '&lt;') + '</b><span>' + (r.k || '') + '</span></a>';
+      '<i class="cmdk-ic" style="--h:' + h + '">' + esc(String(r.t || '').trim().charAt(0)) + '</i>' +
+      '<span class="cmdk-txt"><b>' + esc(r.t) + '</b>' + (r.d ? '<small>' + esc(r.d) + '</small>' : '') + '</span>' +
+      '<em class="cmdk-badge" style="--h:' + h + '">' + esc(catName(r)) + '</em></a>';
   }
   function section(title){
     return '<p class="cmdk-sec">' + title + '</p>';
@@ -409,14 +424,14 @@ document.documentElement.classList.add('js');
       if (rec.length){
         html += section('آخر ما فتحت');
         rec.forEach(function(x){
-          rows.push({t: x.t, u: x.u, k: x.k});
+          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g});
           html += rowHTML(x, rows.length - 1);
         });
       }
       if (favs.length){
         html += section('المفضلة');
         favs.forEach(function(x){
-          rows.push({t: x.t, u: x.u, k: x.k});
+          rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g});
           html += rowHTML(x, rows.length - 1);
         });
       }
@@ -442,7 +457,7 @@ document.documentElement.classList.add('js');
         .filter(function(o){ return o.sc > 0; })
         .sort(function(a, b){ return b.sc - a.sc; })
         .slice(0, 14)
-        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k}; });
+        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g}; });
       rows = out; cur = out.length ? 0 : -1;
       if (!out.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
       list.innerHTML = out.map(rowHTML).join('');
@@ -469,8 +484,8 @@ document.documentElement.classList.add('js');
     if (!el) build();
     el.classList.add('in');
     document.documentElement.style.overflow = 'hidden';
-    input.placeholder = 'ابحث في ' + ((IDX || []).length || 285) + ' أداة…';
-    load(function(){ input.placeholder = 'ابحث في ' + IDX.length + ' أداة…'; render(); });
+    input.placeholder = BAR_TEXT;
+    load(function(){ render(); });
     render();
     setTimeout(function(){ input.focus(); }, 30);
   }
@@ -482,10 +497,34 @@ document.documentElement.classList.add('js');
   }
   document.addEventListener('keydown', function(e){
     var k = (e.key || '').toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && k === 'k'){ e.preventDefault(); el && el.classList.contains('in') ? close() : open(); }
-    else if (k === 'escape' && el && el.classList.contains('in')) close();
+    if ((e.ctrlKey || e.metaKey) && k === 'k'){ e.preventDefault(); el && el.classList.contains('in') ? close() : open(); return; }
+    if (k === 'escape' && el && el.classList.contains('in')){ close(); return; }
+    if (el && el.classList.contains('in')) return;
+    if (!e.key || e.key.length !== 1 || e.key === ' ' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = ((t && t.tagName) || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+    open();
+    setTimeout(function(){ input.value = e.key; render(); input.setSelectionRange(1, 1); }, 40);
   });
   window.adhkarCmdK = open;
+
+  /* بار البحث الظاهر في كل صفحة */
+  function injectBar(){
+    if (document.querySelector('.qbar')) return;
+    var bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'qbar';
+    bar.setAttribute('aria-label', 'ابحث في الأدوات');
+    bar.innerHTML = '<svg class="qbar-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+      '<span class="qbar-t">' + BAR_TEXT + '</span><kbd class="qbar-k">⌘K</kbd>';
+    bar.addEventListener('click', function(){ open(); });
+    var h1 = document.querySelector('.jhero h1, header h1, main h1, h1');
+    var host = (h1 && h1.parentNode) || document.querySelector('main') || document.body;
+    if (h1) host.insertBefore(bar, h1.nextSibling);
+    else host.insertBefore(bar, host.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectBar);
+  else injectBar();
 })();
 
 /* ====== أماكن إعلانات (مقفولة دلوقتي — مفيش أي سكربت إعلانات) ====== */

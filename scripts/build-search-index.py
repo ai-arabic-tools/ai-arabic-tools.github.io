@@ -23,19 +23,29 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', html, re.S
     if not name:
         continue
     tool_id = a('id')
+    pm = re.search(r'<p[^>]*>(.*?)</p>', m.group(2), re.S)
+    desc = re.sub(r'<[^>]+>', '', pm.group(1)).strip() if pm else ''
     items.append({'t': name, 'u': 'tools/%s.html' % tool_id if tool_id else '', 'k': 'أداة',
-                  'c': a('cats'), 'id': tool_id, 's': a('search')})
+                  'c': a('cats'), 'id': tool_id, 's': a('search'), 'd': desc})
+
+_studio_desc = {}
+_studio_html = io.open('studio/index.html', encoding='utf-8').read()
+for _m in re.finditer(r'<a class="tile" href="([a-z0-9-]+)[.]html"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', _studio_html):
+    _studio_desc[_m.group(1)] = _m.group(3).strip()
 
 for m in re.finditer(r'<a class="jpill[^"]*" href="(studio/#[a-z0-9-]+)">(?:<span class="jd"></span>)?([^<]+)</a>', html):
+    _slug = m.group(1).split('#')[-1]
     items.append({'t': m.group(2).strip(), 'u': m.group(1), 'k': 'أداة استوديو',
-                  'c': 'studio', 'id': m.group(1).split('#')[-1],
+                  'c': 'studio', 'd': _studio_desc.get(_slug, ''),
+                  'id': _slug,
                   's': m.group(2).strip() + ' أداة داخل الصفحة studio'})
 
 # أدوات الاستوديو من صفحة الاستوديو نفسها
 studio = io.open('studio/index.html', encoding='utf-8').read()
 for m in re.finditer('<a class="tile" href="([a-z0-9-]+[.]html)"><b>(?:<span class="ticon"[^>]*>[^<]*</span>)?([^<]+)</b><span>([^<]*)</span>', studio):
     items.append({'t': m.group(2).strip(), 'u': 'studio/' + m.group(1), 'k': 'أداة استوديو',
-                  'c': 'studio', 'id': m.group(1), 's': m.group(2).strip() + ' ' + m.group(3).strip() + ' أداة داخل الصفحة'})
+                  'c': 'studio', 'id': m.group(1), 'd': m.group(3).strip(),
+                  's': m.group(2).strip() + ' ' + m.group(3).strip() + ' أداة داخل الصفحة'})
 
 # صفحات «بديل X»
 for f in sorted(glob.glob('alternatives/*.html')):
@@ -52,7 +62,7 @@ for f in sorted(glob.glob('alternatives/*.html')):
 try:
     extra = json.load(io.open('data/search-extra.json', encoding='utf-8'))
     for x in extra.get('items', []):
-        items.append({'t': x.get('title', ''), 'u': x.get('url', ''), 'k': x.get('kind', ''),
+        items.append({'t': x.get('title', ''), 'u': x.get('url', ''), 'k': x.get('kind', ''), 'd': x.get('desc', ''),
                       'c': 'extra', 'id': x.get('url', ''),
                       's': (x.get('title', '') + ' ' + x.get('desc', '') + ' ' + (x.get('kw') or ''))})
 except Exception as e:
@@ -63,7 +73,7 @@ except Exception as e:
 try:
     tb = json.load(io.open('data/telegram-bots.json', encoding='utf-8'))
     for b in tb.get('bots', []):
-        items.append({'t': b['name'], 'u': 'bots.html#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots',
+        items.append({'t': b['name'], 'u': 'bots.html#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots', 'd': b['desc'],
                       'id': b['id'], 's': b['name'] + ' ' + (b.get('name_en') or '') + ' ' + b['desc'] + ' ' + b['group']})
 except Exception as e:
     print('warn: telegram-bots', e)
@@ -85,7 +95,7 @@ try:
             s_text = ' '.join(str(x) for x in [name, t.get('name') or '', t.get('desc') or '',
                                                t.get('kw') or '', t.get('cat_label') or '',
                                                t.get('cat') or ''])
-            items.append({'t': name, 'u': url, 'k': 'أداة مكتبة', 'c': 'library',
+            items.append({'t': name, 'u': url, 'k': 'أداة مكتبة', 'c': 'library', 'd': t.get('desc', ''), 'g': t.get('cat_label', ''),
                           'id': t.get('slug') or url, 's': s_text})
 except Exception as e:
     print('warn: library', e)
@@ -105,7 +115,12 @@ for it in out:
             counts[c] += 1
 cats = [{'id': c, 'name': cat_names.get(c, c), 'n': n} for c, n in counts.most_common() if c not in ('extra', 'studio', 'bots', 'library')]
 
-data = {'count': len(out), 'cats': cats, 'items': out}
+try:
+    _lib = json.load(io.open('preview/data/library.json', encoding='utf-8'))
+    tools_total = _lib.get('total') or len(_lib.get('tools', []))
+except Exception:
+    tools_total = sum(1 for it in out if it.get('k') in ('أداة', 'أداة مكتبة', 'أداة استوديو'))
+data = {'count': len(out), 'cats': cats, 'tools_total': tools_total, 'items': out}
 io.open('data/search-index.json', 'w', encoding='utf-8').write(
     json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 print('items:', len(out), '| cats:', len(cats))
