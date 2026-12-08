@@ -480,3 +480,41 @@ document.documentElement.classList.add('js');
   });
   window.adhkarCmdK = open;
 })();
+
+/* ====== أماكن إعلانات (مقفولة دلوقتي — مفيش أي سكربت إعلانات) ====== */
+(function(){
+  var ADS_ON = false;            // ← تتحول true لما يبقى فيه كود إعلانات معتمد
+  if (!ADS_ON) return;
+  document.documentElement.setAttribute('data-ads', 'on');
+  function slot(kind){
+    var d = document.createElement('div');
+    d.className = 'adslot ad-' + kind;
+    d.setAttribute('aria-hidden', 'true');
+    return d;
+  }
+  function ready(){
+    // ١) تحت الهيرو، عرض كامل (ديسكتوب فقط)
+    var hero = document.querySelector('header.hero, header.jhero, .jhero');
+    if (hero && !document.querySelector('.ad-leader')) {
+      var s = slot('leader');
+      if (hero.parentNode) hero.parentNode.insertBefore(s, hero.nextSibling);
+    }
+    // ٢) جوه شبكة الأدوات بعد أول ٦ كروت
+    var grid = document.querySelector('#grid .grid') || document.querySelector('#grid');
+    if (grid && !document.querySelector('.ad-rect')) {
+      var cards = grid.querySelectorAll('.card');
+      var s2 = slot('rect');
+      if (cards.length > 6 && cards[5].parentNode) cards[5].parentNode.insertBefore(s2, cards[6]);
+      else if (grid.parentNode) grid.parentNode.appendChild(s2);
+    }
+    // ٣) في صفحة الأداة: بعد المحتوى وقبل الفوتر
+    var main = document.querySelector('main.wrap');
+    var foot = document.querySelector('footer.sitefoot, footer');
+    if (main && foot && !document.querySelector('.ad-foot') && /\/tools\//.test(location.pathname)) {
+      var s3 = slot('foot');
+      if (foot.parentNode) foot.parentNode.insertBefore(s3, foot);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
+})();

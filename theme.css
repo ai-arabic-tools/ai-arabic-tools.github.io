@@ -2070,3 +2070,13 @@ html[data-theme="light"] .brandmark,html[data-theme="paper"] .brandmark,html[dat
 .cmdk-cat:hover{background:rgba(198,242,78,.15);border-color:rgba(198,242,78,.4)}
 .cmdk-cat i{font-style:normal;font-size:10.5px;color:rgba(242,238,255,.5)}
 .cmdk-cat:hover i{color:#eafbb9}
+
+/* ===== أماكن إعلانات محجوزة (مقفولة دلوقتي) ===== */
+html[data-ads="on"] .adslot{display:block}
+.adslot{display:none;margin:18px auto;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.10);
+  border-radius:14px;overflow:hidden;contain:layout paint}
+.adslot.ad-leader{width:min(728px,100%);height:90px}
+.adslot.ad-rect{width:300px;height:250px;margin:16px auto}
+.adslot.ad-foot{width:min(728px,100%);height:90px;margin:26px auto 10px}
+@media (max-width:899px){.adslot.ad-leader,.adslot.ad-foot{display:none!important}}
+@media (max-width:899px){.adslot.ad-rect{width:min(300px,100%);height:250px}}
