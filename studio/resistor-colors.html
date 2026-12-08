@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مقاومات بالألوان | قيمة المقاومة والتفاوت</title>
+<meta name="description" content="اختار ألوان حلقات المقاومة (٤ أو ٥ حلقات) وخد قيمتها بالأوم والتفاوت والمدى حسب معيار IEC 60062.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/resistor-colors.html"
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/resistor-colors.html">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="اختار ألوان حلقات المقاومة (٤ أو ٥ حلقات) وخد قيمتها بالأوم والتفاوت والمدى حسب معيار IEC 60062.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة مقاومات بالألوان | قيمة المقاومة والتفاوت">
+<meta name="twitter:description" content="اختار ألوان حلقات المقاومة (٤ أو ٥ حلقات) وخد قيمتها بالأوم والتفاوت والمدى حسب معيار IEC 60062.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+>
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.rc-body{display:flex;align-items:center;justify-content:center;gap:0;margin:8px auto 14px;max-width:420px;height:64px;position:relative}.rc-body:before{content:"";position:absolute;inset:50% 0 auto 0;height:4px;background:var(--line-strong);transform:translateY(-50%)}.rc-r{position:relative;display:flex;gap:12px;padding:0 24px;height:56px;align-items:stretch;background:var(--surface-2);border:2px solid var(--line-strong);border-radius:28px}.rc-r i{display:block;width:14px;border-radius:3px;border:1px solid rgba(128,128,128,.5)}.rc-r i.gap{width:20px;border:0;background:transparent}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة مقاومات بالألوان</h1>
+  <p class="studio-sub">اختار عدد الحلقات وألوانها من اليمين لليسار زي ما بتقرأ المقاومة، وهتعرف القيمة والتفاوت.</p>
+
+  <section class="pane">
+    <div class="chips2" style="margin-bottom:12px"><button type="button" class="chip2 on" id="b4">٤ حلقات</button><button type="button" class="chip2" id="b5">٥ حلقات</button></div>
+<div class="rc-body" id="body" aria-hidden="true"></div>
+<div class="tp-grid" id="sel"></div>
+<div class="tp-big"><div class="tp-card tp-next"><b>القيمة</b><span id="val" class="num">—</span></div><div class="tp-card"><b>التفاوت</b><span id="tol" class="num">—</span></div><div class="tp-card"><b>المدى</b><span id="rng" class="num" style="font-size:16px">—</span></div></div>
+<p class="tp-say" id="say" role="status"></p>
+<p class="tp-note">القراءة: الحلقات الأولى أرقام، وبعدها المضروب (×10 أُس الرقم)، والأخيرة التفاوت. الذهبي كمضروب = ×0.1 والفضي = ×0.01. الذهبي كتفاوت ±5% والفضي ±10%، وبدون حلقة تفاوت = ±20%. المعيار IEC 60062. ألوان الحلقات هنا للتوضيح بس.</p>
+  </section>
+</main>
+<script>
+/* resistor-colors — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+function $(i){return document.getElementById(i)}
+/* IEC 60062 */
+var COL=[
+['أسود','#111',0,0,null],['بني','#7a4a21',1,1,1],['أحمر','#d32f2f',2,2,2],['برتقالي','#f57c00',3,3,null],['أصفر','#fbc02d',4,4,null],['أخضر','#2e7d32',5,5,0.5],['أزرق','#1976d2',6,6,0.25],['بنفسجي','#7b1fa2',7,7,0.1],['رمادي','#757575',8,8,0.05],['أبيض','#f5f5f5',9,9,null],['ذهبي','#c9a227',null,-1,5],['فضي','#c0c0c0',null,-2,10]];
+var nb=4,sel=[];
+function opts(f,c){return COL.map(function(x,i){return f(x)?'<option value="'+i+'">'+x[0]+'</option>':''}).join('');}
+function build(){var h='',names=nb===4?['الحلقة 1 (رقم)','الحلقة 2 (رقم)','الحلقة 3 (المضروب)','الحلقة 4 (التفاوت)']:['الحلقة 1 (رقم)','الحلقة 2 (رقم)','الحلقة 3 (رقم)','الحلقة 4 (المضروب)','الحلقة 5 (التفاوت)'];
+ var def=nb===4?[4,7,2,10]:[4,7,0,1,1];
+ names.forEach(function(n,k){var last=k===nb-1,mul=k===nb-2;var f=last?function(x){return x[4]!==null}:(mul?function(x){return true}:function(x){return x[2]!==null});
+  var o=COL.map(function(x,i){return f(x)?'<option value="'+i+'"'+(i===def[k]?' selected':'')+'>'+x[0]+'</option>':'';}).join('');
+  if(last&&nb===4)o+='<option value="none">بدون (±20%)</option>';
+  h+='<label>'+n+'<select data-k="'+k+'">'+o+'</select></label>';});
+ $('sel').innerHTML=h;$('sel').querySelectorAll('select').forEach(function(s){s.onchange=calc;});calc();}
+function fmt(v){var u='Ω',d=1;if(v>=1e9){d=1e9;u='GΩ'}else if(v>=1e6){d=1e6;u='MΩ'}else if(v>=1e3){d=1e3;u='kΩ'}var x=Math.round(v/d*1000)/1000;return x+' '+u;}
+function calc(){var s=[].slice.call($('sel').querySelectorAll('select')).map(function(e){return e.value;});
+ var nd=nb-2,digits=0;for(var k=0;k<nd;k++)digits=digits*10+COL[+s[k]][2];
+ var mi=+s[nd],m=COL[mi][3],tolv;
+ var lastv=s[nb-1];tolv=lastv==='none'?20:COL[+lastv][4];
+ var val=digits*Math.pow(10,m);val=Math.round(val*1000)/1000;
+ $('say').textContent=COL[+s[0]][2]===0?'الحلقة الأولى مش بتبقى سودا في المقاومات العادية، راجع الترتيب.':'';
+ $('val').textContent=fmt(val);$('tol').textContent='±'+tolv+'%';$('rng').textContent=fmt(val*(1-tolv/100))+' إلى '+fmt(val*(1+tolv/100));
+ var bd=$('body');var h='<div class="rc-r">';for(var k=0;k<nb;k++){if(k===nb-1)h+='<i class="gap"></i>';var c=lastv==='none'&&k===nb-1?'transparent':COL[+s[k]][1];h+='<i style="background:'+c+'"></i>';}h+='</div>';bd.innerHTML=h;
+ window.__v=val;}
+$('b4').onclick=function(){nb=4;$('b4').classList.add('on');$('b5').classList.remove('on');build();};
+$('b5').onclick=function(){nb=5;$('b5').classList.add('on');$('b4').classList.remove('on');build();};
+build();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد حروف المنصات | حدود تويتر وإنستغرام وتيك توك</title>
+<meta name="description" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/platform-char-counter.html"
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/platform-char-counter.html">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="عدّاد حروف المنصات | حدود تويتر وإنستغرام وتيك توك">
+<meta name="twitter:description" content="اكتب النص وشوف المتبقي لكل منصة بحدودها الرسمية، مع عدّاد X الموزون اللي بيحسب الرابط 23 حرف.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+>
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>عدّاد حروف المنصات</h1>
+  <p class="studio-sub">اكتب النص مرة واحدة وشوف المتبقي في كل منصة. الأرقام من صفحات المساعدة الرسمية، وX بيحسب بطريقته: كل رابط 23 حرف وكل إيموجي 2.</p>
+
+  <section class="pane">
+    <div class="ctl">
+      <label for="cc-text">النص</label>
+      <textarea id="cc-text" rows="6" placeholder="اكتب أو الصق النص هنا...">تجربة عدّاد الحروف: شوف المتبقي في كل منصة قبل ما تنشر.</textarea>
+    </div>
+    <div class="stats3">
+      <div class="st"><b class="num" id="cc-chars">0</b><span>حرف (بعدد الحروف اللي بتشوفها)</span></div>
+      <div class="st"><b class="num" id="cc-xw">0</b><span>وزن X</span></div>
+      <div class="st"><b class="num" id="cc-lines">0</b><span>سطر</span></div>
+    </div>
+    <div class="rows" id="cc-rows" style="margin-top:14px"></div>
+    <p class="note">المصادر: X بتوثّق 280 حرف للحساب المجاني و25000 لـX Premium، وبتقيس بطريقتها (الرابط 23 حرف والإيموجي 2). إنستغرام 2200 للكابشن و150 للبايو. تيك توك 4000 في التطبيق، و2200 لو بتنشر من أداة بتستخدم Content Posting API. يوتيوب 100 للعنوان و5000 للوصف. لينكدإن 3000، ثريدز 500، فيسبوك 5000.</p>
+  </section>
+</main>
+<script>
+/* platform-char-counter — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  var text = document.getElementById('cc-text'),
+      rowsEl = document.getElementById('cc-rows'),
+      charsEl = document.getElementById('cc-chars'),
+      xwEl = document.getElementById('cc-xw'),
+      linesEl = document.getElementById('cc-lines');
+
+  var PLATFORMS = [
+    { name: 'X (تويتر) حساب مجاني', limit: 280, mode: 'x' },
+    { name: 'X Premium', limit: 25000, mode: 'x' },
+    { name: 'إنستغرام كابشن', limit: 2200, mode: 'plain' },
+    { name: 'إنستغرام بايو', limit: 150, mode: 'plain' },
+    { name: 'تيك توك كابشن (التطبيق)', limit: 4000, mode: 'plain' },
+    { name: 'تيك توك (Content Posting API)', limit: 2200, mode: 'utf16' },
+    { name: 'يوتيوب عنوان الفيديو', limit: 100, mode: 'plain' },
+    { name: 'يوتيوب وصف الفيديو', limit: 5000, mode: 'plain' },
+    { name: 'لينكدإن منشور', limit: 3000, mode: 'plain' },
+    { name: 'ثريدز منشور', limit: 500, mode: 'plain' },
+    { name: 'فيسبوك منشور', limit: 5000, mode: 'plain' }
+  ];
+
+  function codePoints(s) { return Array.from(s).length; }
+
+  function xWeight(s) {
+    var urlRe = /https?:\/\/[^\s]+/g;
+    var weight = 0;
+    var rest = s.replace(urlRe, function () { weight += 23; return ' '; });
+    var chars = Array.from(rest);
+    for (var i = 0; i < chars.length; i++) {
+      weight += chars[i].codePointAt(0) > 0xFFFF ? 2 : 1;
+    }
+    return weight;
+  }
+
+  function measure(s) {
+    return { plain: codePoints(s), utf16: s.length, x: xWeight(s) };
+  }
+
+  function build() {
+    var s = text.value;
+    var m = measure(s);
+    charsEl.textContent = String(m.plain);
+    xwEl.textContent = String(m.x);
+    linesEl.textContent = String(s ? s.split('\n').length : 0);
+    rowsEl.innerHTML = '';
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      var p = PLATFORMS[i];
+      var used = p.mode === 'x' ? m.x : p.mode === 'utf16' ? m.utf16 : m.plain;
+      var left = p.limit - used;
+      var pct = Math.min(100, Math.round(used / p.limit * 1000) / 10);
+      var row = document.createElement('div');
+      row.className = 'row';
+      row.style.gridTemplateColumns = '1fr auto';
+      row.style.alignItems = 'center';
+      var leftCol = document.createElement('div');
+      var nm = document.createElement('div');
+      nm.className = 'name';
+      nm.textContent = p.name;
+      var bar = document.createElement('div');
+      bar.style.height = '8px';
+      bar.style.marginTop = '6px';
+      bar.style.borderRadius = '999px';
+      bar.style.background = 'var(--surface)';
+      bar.style.border = '1px solid var(--line)';
+      bar.style.overflow = 'hidden';
+      var fill = document.createElement('i');
+      fill.style.display = 'block';
+      fill.style.height = '100%';
+      fill.style.width = pct + '%';
+      fill.style.background = left < 0 ? 'var(--warn)' : left <= p.limit * 0.1 ? 'var(--warn)' : 'var(--accent)';
+      bar.appendChild(fill);
+      leftCol.appendChild(nm); leftCol.appendChild(bar);
+      var numsCol = document.createElement('div');
+      numsCol.style.textAlign = 'center';
+      var nums = document.createElement('div');
+      nums.className = 'num';
+      nums.style.fontWeight = '800';
+      nums.style.fontSize = 'var(--f-base)';
+      nums.textContent = used + ' / ' + p.limit;
+      var rem = document.createElement('div');
+      rem.className = 'meta';
+      rem.textContent = left >= 0 ? 'فاضل ' + left : 'زيادة ' + (-left);
+      if (left < 0) rem.style.color = 'var(--warn)';
+      numsCol.appendChild(nums); numsCol.appendChild(rem);
+      row.appendChild(leftCol); row.appendChild(numsCol);
+      rowsEl.appendChild(row);
+    }
+  }
+
+  text.addEventListener('input', build);
+  build();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

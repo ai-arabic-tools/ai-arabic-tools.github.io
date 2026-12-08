@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة قانون أوم | جهد وتيار ومقاومة وقدرة</title>
+<meta name="description" content="اكتب أي قيمتين من الجهد والتيار والمقاومة والقدرة وخد الباقي بقانون أوم وقانون القدرة.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/ohms-law.html"
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/ohms-law.html">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="اكتب أي قيمتين من الجهد والتيار والمقاومة والقدرة وخد الباقي بقانون أوم وقانون القدرة.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة قانون أوم | جهد وتيار ومقاومة وقدرة">
+<meta name="twitter:description" content="اكتب أي قيمتين من الجهد والتيار والمقاومة والقدرة وخد الباقي بقانون أوم وقانون القدرة.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+>
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة قانون أوم</h1>
+  <p class="studio-sub">اكتب أي قيمتين من الأربعة (الجهد V، التيار I، المقاومة R، القدرة P) واترك الباقي فاضي، وهتتحسب القيمتين التانيين.</p>
+
+  <section class="pane">
+    <div class="tp-grid" id="f"></div>
+<div class="tp-acts"><button type="button" id="rs" class="ghost">مسح</button></div>
+<div class="tp-big" id="res"></div>
+<p class="tp-say" id="say" role="status"></p>
+<p class="tp-note">القوانين: V = I × R، P = V × I، ومنها P = I² × R و P = V² ÷ R. الجهد بالفولت، التيار بالأمبير، المقاومة بالأوم، القدرة بالوات.</p>
+  </section>
+</main>
+<script>
+/* ohms-law — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
+(function(){
+  'use strict';
+  
+function $(i){return document.getElementById(i)}
+var F=[['v','الجهد V',[['mV',1e-3],['V',1],['kV',1e3]],1],['i','التيار I',[['mA',1e-3],['A',1],['kA',1e3]],1],['r','المقاومة R',[['Ω',1],['kΩ',1e3],['MΩ',1e6]],0],['p','القدرة P',[['mW',1e-3],['W',1],['kW',1e3]],1]];
+var html='';F.forEach(function(f){html+='<label>'+f[1]+'<span style="display:flex;gap:6px"><input id="'+f[0]+'" type="number" step="any" min="0" inputmode="decimal" style="flex:1;min-width:0"><select id="u'+f[0]+'" style="width:auto">'+f[2].map(function(u,k){return '<option value="'+u[1]+'"'+(k===f[3]?' selected':'')+'>'+u[0]+'</option>'}).join('')+'</select></span></label>';});
+$('f').innerHTML=html;
+function fmt(x,u){var arr=u.slice().reverse(),pick=u[0];for(var k=0;k<arr.length;k++){if(x>=arr[k][1]){pick=arr[k];break;}}var n=x/pick[1];var s=(Math.abs(n)>=100?n.toFixed(1):n.toPrecision(4));s=String(parseFloat(s));return s+' '+pick[0];}
+function calc(){var val={},cnt=0,say=$('say');say.textContent='';
+ F.forEach(function(f){var t=$(f[0]).value;if(t!==''){var x=parseFloat(t)*parseFloat($('u'+f[0]).value);if(isFinite(x)){val[f[0]]=x;cnt++;}}});
+ if(cnt<2){$('res').innerHTML='';say.textContent='اكتب قيمتين.';return;}
+ if(cnt>2){$('res').innerHTML='';say.textContent='اكتب قيمتين بس واترك الباقي فاضي.';return;}
+ var V=val.v,I=val.i,R=val.r,P=val.p;
+ if((R!==undefined&&R<=0)||(I!==undefined&&I<=0&&R===undefined&&V!==undefined)||(P!==undefined&&P<=0&&V!==undefined)){}
+ try{
+ if(V!==undefined&&I!==undefined){R=V/I;P=V*I;}
+ else if(V!==undefined&&R!==undefined){I=V/R;P=V*V/R;}
+ else if(V!==undefined&&P!==undefined){I=P/V;R=V*V/P;}
+ else if(I!==undefined&&R!==undefined){V=I*R;P=I*I*R;}
+ else if(I!==undefined&&P!==undefined){V=P/I;R=P/(I*I);}
+ else {V=Math.sqrt(P*R);I=Math.sqrt(P/R);}}catch(e){}
+ if(![V,I,R,P].every(function(x){return isFinite(x)})){$('res').innerHTML='';say.textContent='القيم دي مش ممكن تتحسب (قسمة على صفر).';return;}
+ var all={v:[V,F[0][2]],i:[I,F[1][2]],r:[R,F[2][2]],p:[P,F[3][2]]};
+ $('res').innerHTML=F.map(function(f){var k=f[0],given=val[k]!==undefined;return '<div class="tp-card'+(given?'':' tp-next')+'"><b>'+f[1]+(given?' (مدخل)':'')+'</b><span class="num">'+fmt(all[k][0],all[k][1])+'</span></div>';}).join('');}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+$('rs').onclick=function(){F.forEach(function(f){$(f[0]).value=''});calc();};
+calc();
+
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
