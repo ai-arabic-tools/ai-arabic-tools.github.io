@@ -153,7 +153,7 @@
 
 <script>
 (function(){
-  var API="https://api.alquran.cloud/v1";
+  var API="data/quran/";   /* نصوص السور محليّة داخل الموقع — لا استدعاء لأي سيرفر خارجي */
   var CDN="https://cdn.islamic.network/quran/audio-surah/128/";
   var surahSel=document.getElementById("surah"),
       retryBtn=document.getElementById("qretry"),
@@ -377,7 +377,7 @@
     }).then(function(j){
       fillSurahs(j.surahs||j);
     }).catch(function(){
-      getJSON(API+"/surah",9000).then(function(j){fillSurahs(j.data)}).catch(surahError);
+      surahError();
     });
   }
   retryBtn.onclick=bootSurahs;
@@ -387,10 +387,9 @@
     cur=n;
     setStatus("جارٍ تحميل السورة…");
     ayahs.innerHTML="";
-    var want=[getJSONRetry(API+"/surah/"+n+"/quran-uthmani")];
-    if(trBox.checked) want.push(getJSONRetry(API+"/surah/"+n+"/en.sahih"));
+    var want=[getJSONRetry(API+pad3(n)+".json")];
     Promise.all(want).then(function(res){
-      var ar=res[0].data, en=res[1]?res[1].data:null;
+      var ar=res[0].ar, en=(trBox.checked&&res[0].en)?res[0].en:null;
       meta.innerHTML="<b>"+ar.name+"</b> · "+ar.englishNameTranslation+" · "+ar.numberOfAyahs+" آيات · "+(ar.revelationType==="Meccan"?"مكية":"مدنية");
       var first=ar.ayahs[0].numberInSurah;
       ayahs.innerHTML=ar.ayahs.map(function(a,i){
