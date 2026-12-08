@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-714';
+const VERSION = 'v20261208-734';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -339,6 +339,26 @@ const PRECACHE = [
  "/tools/library/savings-months.html",
  "/tools/library/html-details-faq.html",
  "/tools/library/css-scrollbar-style.html",
+ "/tools/library/remove-symbols.html",
+ "/tools/library/count-capital-words.html",
+ "/tools/library/swap-first-last-line.html",
+ "/tools/library/wrap-in-brackets.html",
+ "/tools/library/join-with-tabs.html",
+ "/tools/library/csv-column-reverse.html",
+ "/tools/library/csv-filter-rows.html",
+ "/tools/library/json-unique-values.html",
+ "/tools/library/json-array-pad.html",
+ "/tools/library/json-to-checklist.html",
+ "/tools/library/age-difference.html",
+ "/tools/library/hourly-earnings.html",
+ "/tools/library/loan-interest-total.html",
+ "/tools/library/weeks-between.html",
+ "/tools/library/cost-per-km.html",
+ "/tools/library/budget-left.html",
+ "/tools/library/html-progress-bar.html",
+ "/tools/library/css-badge-style.html",
+ "/tools/library/sql-grant-builder.html",
+ "/tools/library/html-meta-refresh.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -750,6 +770,7 @@ const PRECACHE = [
  "/tools/library/engines/batch20.js",
  "/tools/library/engines/batch21.js",
  "/tools/library/engines/batch23.js",
+ "/tools/library/engines/batch24.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",

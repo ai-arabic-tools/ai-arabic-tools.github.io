@@ -1,26 +1,26 @@
 {
  "generated": "2026-12-08",
- "total": 714,
+ "total": 734,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 165
+   "n": 169
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 189
+   "n": 194
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 138
+   "n": 143
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 157
+   "n": 163
   },
   {
    "slug": "security",
@@ -317,6 +317,20 @@
    "tests": 1,
    "name": "صندوق بنسبة أبعاد",
    "url": "tools/library/css-aspect-box.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-badge-style",
+   "name_ar": "تنسيق شارة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود CSS لشارة صغيرة (badge).",
+   "kw": "css شارة badge تنسيق",
+   "page": "tools/library/css-badge-style.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تنسيق شارة",
+   "url": "tools/library/css-badge-style.html",
    "cats": "developer"
   },
   {
@@ -1062,6 +1076,20 @@
    "cats": "developer"
   },
   {
+   "slug": "html-meta-refresh",
+   "name_ar": "تحويل تلقائي بصفحة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد وسوم تحويل الصفحة لرابط تاني بعد ثواني.",
+   "kw": "html redirect تحويل meta refresh",
+   "page": "tools/library/html-meta-refresh.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تحويل تلقائي بصفحة",
+   "url": "tools/library/html-meta-refresh.html",
+   "cats": "developer"
+  },
+  {
    "slug": "html-meta-robots",
    "name_ar": "منع الأرشفة",
    "cat": "developer",
@@ -1115,6 +1143,20 @@
    "tests": 1,
    "name": "بديل بدون JS",
    "url": "tools/library/html-noscript-fallback.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-progress-bar",
+   "name_ar": "شريط تقدم HTML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد شريط تقدم بـHTML وCSS من غير JS.",
+   "kw": "html progress شريط تقدم",
+   "page": "tools/library/html-progress-bar.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "شريط تقدم HTML",
+   "url": "tools/library/html-progress-bar.html",
    "cats": "developer"
   },
   {
@@ -2028,6 +2070,20 @@
    "cats": "developer"
   },
   {
+   "slug": "sql-grant-builder",
+   "name_ar": "بناء صلاحيات SQL",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يبني أمر GRANT لصلاحيات مستخدم على جدول.",
+   "kw": "sql grant صلاحيات مستخدم",
+   "page": "tools/library/sql-grant-builder.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "بناء صلاحيات SQL",
+   "url": "tools/library/sql-grant-builder.html",
+   "cats": "developer"
+  },
+  {
    "slug": "sql-in-clause",
    "name_ar": "قايمة SQL IN",
    "cat": "developer",
@@ -2742,6 +2798,20 @@
    "cats": "text"
   },
   {
+   "slug": "count-capital-words",
+   "name_ar": "عدّ الكلمات الكابيتال",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يعد الكلمات اللي بتبدأ بحرف كابيتال.",
+   "kw": "كلمات كابيتال عد",
+   "page": "tools/library/count-capital-words.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "عدّ الكلمات الكابيتال",
+   "url": "tools/library/count-capital-words.html",
+   "cats": "text"
+  },
+  {
    "slug": "count-line-endings",
    "name_ar": "عدّ نهايات السطور",
    "cat": "text",
@@ -3159,6 +3229,20 @@
    "tests": 1,
    "name": "ضم السطور",
    "url": "tools/library/join-lines.html",
+   "cats": "text"
+  },
+  {
+   "slug": "join-with-tabs",
+   "name_ar": "ضم السطور بتاب",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يضم السطور في سطر واحد بتابات (جاهز لإكسل).",
+   "kw": "تاب ضم سطور اكسل",
+   "page": "tools/library/join-with-tabs.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "ضم السطور بتاب",
+   "url": "tools/library/join-with-tabs.html",
    "cats": "text"
   },
   {
@@ -3876,6 +3960,20 @@
    "cats": "text"
   },
   {
+   "slug": "remove-symbols",
+   "name_ar": "شيل الرموز",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل الرموز الخاصة ويسيب الحروف والأرقام والمسافات.",
+   "kw": "رموز حذف تنظيف نص",
+   "page": "tools/library/remove-symbols.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "شيل الرموز",
+   "url": "tools/library/remove-symbols.html",
+   "cats": "text"
+  },
+  {
    "slug": "remove-vowels",
    "name_ar": "حذف حروف العلة",
    "cat": "text",
@@ -4363,6 +4461,20 @@
    "tests": 1,
    "name": "قلب حالة الحروف",
    "url": "tools/library/swap-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "swap-first-last-line",
+   "name_ar": "تبديل أول وآخر سطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يبدّل مكان أول سطر وآخر سطر.",
+   "kw": "تبديل سطور اول اخر",
+   "page": "tools/library/swap-first-last-line.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تبديل أول وآخر سطر",
+   "url": "tools/library/swap-first-last-line.html",
    "cats": "text"
   },
   {
@@ -4996,6 +5108,20 @@
    "cats": "text"
   },
   {
+   "slug": "wrap-in-brackets",
+   "name_ar": "تحط النص بين قوسين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحط النص كله بين قوسين أو علامتين تختارهم.",
+   "kw": "اقواس تغليف نص",
+   "page": "tools/library/wrap-in-brackets.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تحط النص بين قوسين",
+   "url": "tools/library/wrap-in-brackets.html",
+   "cats": "text"
+  },
+  {
    "slug": "csv-add-column",
    "name_ar": "إضافة عمود ثابت",
    "cat": "data",
@@ -5161,6 +5287,20 @@
    "tests": 1,
    "name": "إعادة تسمية أعمدة",
    "url": "tools/library/csv-column-rename.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-column-reverse",
+   "name_ar": "عكس ترتيب عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يعكس ترتيب القيم في عمود واحد بس.",
+   "kw": "csv عكس عمود ترتيب",
+   "page": "tools/library/csv-column-reverse.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "عكس ترتيب عمود",
+   "url": "tools/library/csv-column-reverse.html",
    "cats": "data"
   },
   {
@@ -5357,6 +5497,20 @@
    "tests": 1,
    "name": "تعبئة الخلايا الفاضية",
    "url": "tools/library/csv-fill-empty.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-filter-rows",
+   "name_ar": "فلترة صفوف بقيمة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يسيب الصفوف اللي عمود فيها يساوي قيمة معيّنة.",
+   "kw": "csv فلترة صفوف قيمة",
+   "page": "tools/library/csv-filter-rows.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "فلترة صفوف بقيمة",
+   "url": "tools/library/csv-filter-rows.html",
    "cats": "data"
   },
   {
@@ -6004,6 +6158,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-array-pad",
+   "name_ar": "تكميل مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يكمّل مصفوفة لطول معيّن بقيمة افتراضية.",
+   "kw": "json تكميل مصفوفة طول",
+   "page": "tools/library/json-array-pad.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تكميل مصفوفة",
+   "url": "tools/library/json-array-pad.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-rotate",
    "name_ar": "تدوير مصفوفة",
    "cat": "data",
@@ -6480,6 +6648,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-to-checklist",
+   "name_ar": "JSON ← قائمة مهام",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة كائنات لقائمة مهام Markdown.",
+   "kw": "json markdown مهام checklist",
+   "page": "tools/library/json-to-checklist.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "JSON ← قائمة مهام",
+   "url": "tools/library/json-to-checklist.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-to-csv",
    "name_ar": "JSON ← CSV",
    "cat": "data",
@@ -6687,6 +6869,20 @@
    "tests": 1,
    "name": "JSON ← YAML",
    "url": "tools/library/json-to-yaml.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-unique-values",
+   "name_ar": "قيم فريدة من مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يطلع القيم الفريدة في حقل عبر مصفوفة كائنات.",
+   "kw": "json قيم فريدة مفتاح",
+   "page": "tools/library/json-unique-values.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "قيم فريدة من مصفوفة",
+   "url": "tools/library/json-unique-values.html",
    "cats": "data"
   },
   {
@@ -6956,6 +7152,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "age-difference",
+   "name_ar": "الفرق بين تاريخين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الفرق بين تاريخين بالسنين والشهور والأيام.",
+   "kw": "فرق تواريخ عمر مدة",
+   "page": "tools/library/age-difference.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "الفرق بين تاريخين",
+   "url": "tools/library/age-difference.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "age-in-months",
    "name_ar": "العمر بالأشهر",
    "cat": "utilities",
@@ -7208,6 +7418,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "budget-left",
+   "name_ar": "الباقي من الميزانية",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الباقي من ميزانية الشهر بعد المصاريف.",
+   "kw": "ميزانية مصاريف باقي شهر",
+   "page": "tools/library/budget-left.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "الباقي من الميزانية",
+   "url": "tools/library/budget-left.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "business-days-add",
    "name_ar": "إضافة أيام عمل",
    "cat": "utilities",
@@ -7401,6 +7625,20 @@
    "tests": 1,
    "name": "حجم الخرسانة",
    "url": "tools/library/concrete-volume.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "cost-per-km",
+   "name_ar": "تكلفة الكيلومتر",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب تكلفة تشغيل العربية لكل كيلومتر.",
+   "kw": "عربية بنزين تكلفة كيلومتر",
+   "page": "tools/library/cost-per-km.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "تكلفة الكيلومتر",
+   "url": "tools/library/cost-per-km.html",
    "cats": "utilities"
   },
   {
@@ -7866,6 +8104,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "hourly-earnings",
+   "name_ar": "دخل بالساعة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الدخل من أجر الساعة وعدد الساعات.",
+   "kw": "دخل ساعة أجر حساب",
+   "page": "tools/library/hourly-earnings.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "دخل بالساعة",
+   "url": "tools/library/hourly-earnings.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "hours-to-days",
    "name_ar": "ساعات ← أيام",
    "cat": "utilities",
@@ -7961,6 +8213,20 @@
    "tests": 1,
    "name": "حاسبة القرض",
    "url": "tools/library/loan-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "loan-interest-total",
+   "name_ar": "إجمالي فوايد القرض",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب القسط وإجمالي الفوايد على قرض.",
+   "kw": "قرض فوايد قسط اجمالي",
+   "page": "tools/library/loan-interest-total.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "إجمالي فوايد القرض",
+   "url": "tools/library/loan-interest-total.html",
    "cats": "utilities"
   },
   {
@@ -9039,6 +9305,20 @@
    "tests": 1,
    "name": "يوم الأسبوع",
    "url": "tools/library/weekday-of-date.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "weeks-between",
+   "name_ar": "الأسابيع بين تاريخين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب عدد الأسابيع الكاملة بين تاريخين.",
+   "kw": "اسابيع بين تواريخ",
+   "page": "tools/library/weeks-between.html",
+   "engine": "engines/batch24.js",
+   "tests": 1,
+   "name": "الأسابيع بين تاريخين",
+   "url": "tools/library/weeks-between.html",
    "cats": "utilities"
   },
   {
