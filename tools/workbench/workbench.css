@@ -283,3 +283,21 @@ body.wb-fs{overflow:hidden}
   .wb-zoombar .wb-btn{padding:6px 8px}
   .wb-zoomval{min-width:40px}
 }
+
+/* ---------- كتم صوت الفيديو ---------- */
+.wb-mute-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;margin:0 0 16px}
+@media (max-width:980px){.wb-mute-grid{grid-template-columns:minmax(0,1fr)}}
+.wb-mute-grid .wb-stage{height:clamp(260px,46vh,520px)}
+@media (max-width:600px){.wb-mute-grid .wb-stage{height:clamp(170px,26vh,260px)}}
+.wb-drop.over{outline:2px dashed var(--accent);outline-offset:-8px}
+.wb-video{max-width:100%;max-height:100%;width:100%;border-radius:var(--r-sm);background:#000;
+  box-shadow:0 10px 30px rgba(4,0,16,.55)}
+.wb-vidinfo{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.wb-vidrow{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-size:12.5px;
+  color:var(--muted);border-bottom:1px solid var(--line)}
+.wb-vidrow:last-child{border-bottom:0}
+.wb-vidrow b{color:var(--ink);font-weight:700}
+.wb-stats{margin-top:12px;border:1px solid rgba(198,242,78,.35);border-radius:var(--r-sm);
+  background:rgba(198,242,78,.07);overflow:hidden;padding-bottom:10px}
+.wb-stats .wb-vidrow{border-bottom-color:rgba(198,242,78,.16)}
+.wb-panel .wb-status{margin-top:10px}
