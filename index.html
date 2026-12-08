@@ -241,7 +241,7 @@ footer p{margin:0 0 6px;font-size:13px}
   .studio-card span{font-size:11.5px}
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=40">
+<link rel="stylesheet" href="theme.css?v=42">
 <link rel="canonical" href="https://ai-arabic-tools.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -266,58 +266,68 @@ footer p{margin:0 0 6px;font-size:13px}
 <meta name="theme-color" content="#1f6feb">
 </head>
 <body>
-<div class="salawat" id="salawat" role="status">
-  <span>صلّي على النبي ﷺ</span>
-  <button type="button" aria-label="إغلاق" id="salawat-close">×</button>
-</div>
-<header class="hero">
+<header class="hero jhero">
   <div class="wrap">
-    
-    <h1>أدوات الذكاء الاصطناعي <span>المجانية</span></h1>
-    <p class="sub">كل أداة هنا فتحنا صفحة التسعير الرسمية وقرأنا حدود الخطة المجانية منها. لا أرقام من الذاكرة: اللي مش منشور رسميًا مش بنكتبه.</p>
+    <div class="jtop">
+      <a class="jbrand" href="index.html"><span class="jdot"></span>دليل أدوات الذكاء الاصطناعي</a>
+      <nav class="jnav" aria-label="أقسام الموقع">
+        <a class="on" href="index.html">الأدوات</a>
+        <a href="studio/index.html">الاستوديو</a>
+        <a href="compare.html">مقارنات</a>
+        <a href="recipes.html">وصفات</a>
+        <a href="tasks.html">مهام</a>
+        <a href="quran.html">المصحف</a>
+      </nav>
+    </div>
+    <h1>٢٣ أداة في <span class="jlime">جيبك</span>،<br>من غير ما تسيب الصفحة.</h1>
+    <p class="sub">وفهرس ٢٣١ أداة ذكاء اصطناعي مجانية، كل واحدة متحققة من صفحة تسعيرها.</p>
+    <div class="jdockwrap"><nav class="jdock" aria-label="أدوات سريعة">
+      <a class="jpill on" href="studio/#compress-image"><span class="jd"></span>ضغط الصور</a>
+      <a class="jpill" href="studio/#resize-image"><span class="jd"></span>تغيير مقاس صورة</a>
+      <a class="jpill" href="studio/#convert-image"><span class="jd"></span>تحويل صيغة صورة</a>
+      <a class="jpill" href="studio/#rotate-image"><span class="jd"></span>تدوير وقلب صورة</a>
+      <a class="jpill" href="studio/#merge-images"><span class="jd"></span>دمج صور في صورة واحدة</a>
+      <a class="jpill" href="studio/#watermark-image"><span class="jd"></span>علامة مائية على صورة</a>
+      <a class="jpill" href="studio/#pdf-to-images"><span class="jd"></span>PDF ← صور</a>
+      <a class="jpill" href="studio/#images-to-pdf"><span class="jd"></span>صور ← PDF</a>
+      <a class="jpill" href="studio/#merge-pdf"><span class="jd"></span>دمج PDF</a>
+      <a class="jpill" href="studio/#split-pdf"><span class="jd"></span>تقسيم PDF</a>
+      <a class="jpill" href="studio/#pdf-text"><span class="jd"></span>نص من PDF</a>
+      <a class="jpill" href="studio/#qr"><span class="jd"></span>مولّد QR</a>
+      <a class="jpill" href="studio/#count-text"><span class="jd"></span>عداد كلمات وحروف</a>
+      <a class="jpill" href="studio/#clean-text"><span class="jd"></span>تنظيف نص عربي</a>
+      <a class="jpill" href="studio/#password"><span class="jd"></span>مولّد كلمة سر</a>
+      <a class="jpill" href="studio/#base64"><span class="jd"></span>Base64</a>
+      <a class="jpill" href="studio/#uuid"><span class="jd"></span>مولّد UUID</a>
+      <a class="jpill" href="studio/#csv-json"><span class="jd"></span>CSV ↔ JSON</a>
+      <a class="jpill" href="studio/#json-format"><span class="jd"></span>تنسيق JSON</a>
+      <a class="jpill" href="studio/#units"><span class="jd"></span>محوّل وحدات</a>
+      <a class="jpill" href="studio/#percent-date"><span class="jd"></span>نسبة وتواريخ</a>
+      <a class="jpill" href="studio/#invoice"><span class="jd"></span>مولّد فاتورة PDF</a>
+      <a class="jpill" href="studio/#trim-audio"><span class="jd"></span>قص مقطع صوتي</a>
+      <a class="jpill jmore" href="studio/index.html">كل الـ٢٣ أداة ←</a>
+    </nav></div>
+    <div class="jupload">
+      <div class="jdrop" id="jdrop" role="button" tabindex="0" aria-label="اسحب صورة أو اختار من جهازك">
+        <p class="jbig">اسحب صورة هنا</p>
+        <p class="jhint">أو اختار من جهازك — PNG · JPG · WEBP</p>
+      </div>
+      <input type="file" id="jfile" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="jrow">
+        <label class="jq" for="jqual">الجودة <input type="range" id="jqual" min="10" max="100" step="1" value="78"><span class="num" id="jqv">78</span></label>
+        <button type="button" class="jbtn" id="jgo">اضغط الصورة</button>
+      </div>
+      <p class="jmsg" id="jmsg" aria-live="polite"></p>
+    </div>
     <div class="stats">
       <div class="stat"><b id="stat-tools">231</b><span>أداة</span></div>
       <div class="stat"><b id="stat-cats">22</b><span>مجال</span></div>
       <div class="stat"><b>8 ديسمبر 2026</b><span>آخر تحقق</span></div>
     </div>
   </div>
-  <p class="sitenav"><a href="compare.html">مقارنات</a><span>·</span><a href="recipes.html">وصفات</a><span>·</span><a href="tasks.html">مهام</a><span>·</span><a href="studio/index.html">أدوات المتصفح</a></p>
-  <a class="qlink" href="quran.html" title="المصحف الشريف · قراءة واستماع">المصحف ←</a>
 </header>
 
-<section class="studio-strip" aria-labelledby="studio-h">
-  <div class="wrap">
-    <div class="studio-head">
-      <h2 id="studio-h">٢٣ أداة، كلها هنا</h2>
-      <p><a class="studio-more" href="studio/index.html">كل أدوات المتصفح ←</a></p>
-    </div>
-    <div class="studio-grid">
-      <a class="studio-card" href="studio/compress-image.html"><b>ضغط الصور</b><span>JPG وPNG وWebP بجودة تتحكم فيها، ومقارنة الحجم قبل/بعد.</span></a>
-      <a class="studio-card" href="studio/resize-image.html"><b>تغيير مقاس صورة</b><span>بعرض أو ارتفاع أو نسبة مئوية، مع الحفاظ على التناسب.</span></a>
-      <a class="studio-card" href="studio/convert-image.html"><b>تحويل صيغة صورة</b><span>PNG ↔ JPG ↔ WebP بضغطة واحدة.</span></a>
-      <a class="studio-card" href="studio/rotate-image.html"><b>تدوير وقلب صورة</b><span>لف 90 أو 180 درجة أو قلب أفقي ورأسي.</span></a>
-      <a class="studio-card" href="studio/merge-images.html"><b>دمج صور في صورة واحدة</b><span>فوق بعض، جنب بعض، أو شبكة — صورة واحدة.</span></a>
-      <a class="studio-card" href="studio/watermark-image.html"><b>علامة مائية على صورة</b><span>نص على الصورة بحجم وشفافية ومكان تختارهم.</span></a>
-      <a class="studio-card" href="studio/pdf-to-images.html"><b>PDF ← صور</b><span>كل صفحة في PDF تطلع صورة PNG بجودة تختارها.</span></a>
-      <a class="studio-card" href="studio/images-to-pdf.html"><b>صور ← PDF</b><span>اجمع صورك في PDF واحد بترتيب تختاره.</span></a>
-      <a class="studio-card" href="studio/merge-pdf.html"><b>دمج PDF</b><span>اجمع كذا ملف PDF في ملف واحد.</span></a>
-      <a class="studio-card" href="studio/split-pdf.html"><b>تقسيم PDF</b><span>اطلع نطاق صفحات معين، أو كل صفحة لوحدها.</span></a>
-      <a class="studio-card" href="studio/pdf-text.html"><b>نص من PDF</b><span>اسحب النص من أي PDF وانسخه أو نزّله TXT.</span></a>
-      <a class="studio-card" href="studio/qr.html"><b>مولّد QR</b><span>كود QR لنص أو لينك أو شبكة واي فاي، PNG أو SVG.</span></a>
-      <a class="studio-card" href="studio/count-text.html"><b>عداد كلمات وحروف</b><span>كلمات، حروف، أسطر، جمل، وزمن القراءة.</span></a>
-      <a class="studio-card" href="studio/clean-text.html"><b>تنظيف نص عربي</b><span>مسافات زيادة، تشكيل، تطويل، وتحويل الأرقام.</span></a>
-      <a class="studio-card" href="studio/password.html"><b>مولّد كلمة سر</b><span>كلمة سر قوية بطول ونوع حروف تختارهم.</span></a>
-      <a class="studio-card" href="studio/base64.html"><b>Base64</b><span>ترميز وفك Base64 للنص والملفات.</span></a>
-      <a class="studio-card" href="studio/uuid.html"><b>مولّد UUID</b><span>UUID v4 بالعدد اللي تحبه.</span></a>
-      <a class="studio-card" href="studio/csv-json.html"><b>CSV ↔ JSON</b><span>حوّل CSV لـJSON والعكس.</span></a>
-      <a class="studio-card" href="studio/json-format.html"><b>تنسيق JSON</b><span>رتّب أو صغّر JSON واتأكد إنه صحيح.</span></a>
-      <a class="studio-card" href="studio/units.html"><b>محوّل وحدات</b><span>طول، وزن، حرارة، بيانات، مساحة، سرعة، وقت.</span></a>
-      <a class="studio-card" href="studio/percent-date.html"><b>نسبة وتواريخ</b><span>نسبة مئوية، فرق أيام، وإضافة أيام لتاريخ.</span></a>
-      <a class="studio-card" href="studio/invoice.html"><b>مولّد فاتورة PDF</b><span>فاتورة عربية ببنود وضريبة وإجمالي، PDF جاهز.</span></a>
-      <a class="studio-card" href="studio/trim-audio.html"><b>قص مقطع صوتي</b><span>حدد بداية ونهاية المقطع ونزّله WAV.</span></a>
-    </div>
-  </div>
-</section>
+
 
 
 
@@ -403,7 +413,49 @@ footer p{margin:0 0 6px;font-size:13px}
 </footer>
 <button type="button" class="totop" id="totop" aria-label="رجوع لأعلى">↑</button>
 
-<script src="theme.js?v=36" defer></script>
+<script>
+(function(){
+  var drop=document.getElementById('jdrop'),file=document.getElementById('jfile'),
+      q=document.getElementById('jqual'),qv=document.getElementById('jqv'),
+      go=document.getElementById('jgo'),msg=document.getElementById('jmsg'),
+      picked=null,blobUrl=null;
+  if(!drop)return;
+  function kb(n){return n<1024?n+' بايت':(n/1024).toFixed(1)+' ك.ب'}
+  q.addEventListener('input',function(){qv.textContent=q.value});
+  drop.addEventListener('click',function(){file.click()});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('hot')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('hot')})});
+  drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)take(f)});
+  file.addEventListener('change',function(){if(file.files[0])take(file.files[0])});
+  function take(f){
+    if(!/^image\//.test(f.type)){msg.textContent='اختار صورة PNG أو JPG أو WebP.';return}
+    picked=f;msg.textContent='جاهزة: '+f.name+' — '+kb(f.size)+'. دوس «اضغط الصورة».';
+  }
+  go.addEventListener('click',function(){
+    if(!picked){msg.textContent='اختار صورة الأول.';return}
+    go.disabled=true;msg.textContent='بضغط…';
+    var img=new Image(),url=URL.createObjectURL(picked);
+    img.onload=function(){
+      var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+      c.getContext('2d').drawImage(img,0,0);
+      c.toBlob(function(b){
+        URL.revokeObjectURL(url);go.disabled=false;
+        if(!b){msg.textContent='مش قادر أضغط الصورة دي.';return}
+        if(blobUrl)URL.revokeObjectURL(blobUrl);
+        blobUrl=URL.createObjectURL(b);
+        var a=document.createElement('a');
+        a.href=blobUrl;a.download=(picked.name||'image').replace(/\.[^.]+$/,'')+'-compressed.'+(b.type==='image/webp'?'webp':'jpg');
+        document.body.appendChild(a);a.click();a.remove();
+        msg.innerHTML='خلصت: <b>'+kb(picked.size)+'</b> ← <b>'+kb(b.size)+'</b> ('+Math.round((1-b.size/picked.size)*100)+'% أوفر). اتنزلت على جهازك.';
+      },'image/webp',q.value/100);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);go.disabled=false;msg.textContent='الملف مش صورة صالحة.'};
+    img.src=url;
+  });
+})();
+</script>
+<script src="theme.js?v=37" defer></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);

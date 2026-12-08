@@ -1,6 +1,7 @@
 (function () {
   var KEY = 'ai_tools_theme';
   var THEMES = [
+    ['jelly', 'الجيلي'],
     ['gold', 'أسود وذهبي'],
     ['light', 'فاتح'],
     ['dark', 'غامق'],
@@ -19,7 +20,7 @@
     } catch (e) { return null; }
   }
 
-  var current = fromURL() || saved || 'gold';
+  var current = fromURL() || 'jelly';
   function apply(t, persist) {
     if (t === 'auto') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     current = t;
@@ -35,7 +36,7 @@
     var btn = document.querySelector('.themebtn .tlabel');
     if (btn) {
       var name = (THEMES.filter(function (x) { return x[0] === t; })[0] || ['', 'تلقائي'])[1];
-      btn.textContent = name;
+      btn.textContent = 'الثيم: ' + name;
     }
     document.querySelectorAll('.themepanel .titem').forEach(function (b) {
       b.setAttribute('aria-checked', b.dataset.theme === (t || '') ? 'true' : 'false');
@@ -139,4 +140,111 @@
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
   })();
+})();
+
+/* ===== الجيلي: حركة وتفاصيل ===== */
+document.documentElement.classList.add('js');
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'150px'});
+    cards.forEach(function(c){ io.observe(c); });
+  } else { cards.forEach(function(c){ c.classList.add('in'); }); }
+  ['#stat-tools','#stat-cats'].forEach(function(sel){
+    var el=document.querySelector(sel); if(!el) return;
+    var target=parseInt(el.textContent,10)||0, t0=null;
+    function step(t){ if(t0===null) t0=t; var p=Math.min(1,(t-t0)/900);
+      el.textContent=Math.round(target*(0.25+0.75*p));
+      if(p<1) requestAnimationFrame(step); else el.textContent=target; }
+    requestAnimationFrame(step);
+  });
+})();
+
+/* ====== بوب أب الأذكار ====== */
+(function () {
+  var KEY = 'adhkar_dismissed';
+  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
+  var ADH = [
+    ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', 'تسبيح · متفق عليه'],
+    ['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'تسبيح · متفق عليه'],
+    ['سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ', 'تسبيح · صحيح مسلم'],
+    ['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', 'استغفار · متفق عليه'],
+    ['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', 'الصلاة على النبي'],
+    ['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', 'أذكار الصباح · صحيح مسلم'],
+    ['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ', 'أذكار الصباح · صحيح الترمذي'],
+    ['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', 'أذكار المساء · صحيح مسلم'],
+    ['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', 'أذكار النوم · صحيح البخاري'],
+    ['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَجْمَعُ عِبَادَكَ', 'أذكار النوم · صحيح الترمذي'],
+    ['حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', 'ذكر · سنن أبي داود'],
+    ['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'ذكر · متفق عليه']
+  ];
+  var box = null, last = 0, i = Math.floor(Math.random() * ADH.length);
+  function busy() {
+    if (document.querySelector('.studio, .grid-cards, #gridpane')) return true;
+    var f = document.querySelectorAll('input[type=file]');
+    for (var k = 0; k < f.length; k++) { if (f[k].files && f[k].files.length) return true; }
+    if (document.querySelector('[data-tool-busy="1"]')) return true;
+    return false;
+  }
+  function hide() {
+    if (!box) return;
+    var b = box; box = null; b.classList.remove('in');
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 220);
+  }
+  function close() {
+    hide();
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function show() {
+      if (box || busy()) return;
+    if (Date.now() - last < 60000) return;
+    last = Date.now();
+    i = (i + 1 + Math.floor(Math.random() * (ADH.length - 1))) % ADH.length;
+    var d = ADH[i];
+    box = document.createElement('aside');
+    box.className = 'adhkar';
+    box.setAttribute('role', 'status');
+    box.innerHTML = '<button type="button" class="adhkar-x" aria-label="إغلاق">×</button>' +
+      '<p class="adhkar-t"></p><span class="adhkar-s"></span>';
+    box.querySelector('.adhkar-t').textContent = d[0];
+    box.querySelector('.adhkar-s').textContent = d[1];
+    box.querySelector('.adhkar-x').addEventListener('click', close);
+    document.body.appendChild(box);
+    var shown = box;
+    requestAnimationFrame(function () { if (shown) shown.classList.add('in'); });
+    setTimeout(function () { if (box === shown) hide(); }, 7200);
+  }
+  function next() {
+    var wait = (15 + Math.random() * 5) * 60000;
+    setTimeout(function () { show(); next(); }, wait);
+  }
+  setTimeout(show, 10000);
+  next();
+  var navE = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  var origURL = (navE && navE.name) || location.href;
+  if (/[?&]adhkar=1/.test(origURL) || location.hash === '#adhkar') setTimeout(show, 1000);
+})();
+
+/* ====== دوك متحرك ====== */
+(function () {
+  var d = document.querySelector('.jdock');
+  if (!d || d.getAttribute('data-dup')) return;
+  var n = d.children.length;
+  var clone = d.cloneNode(true);
+  for (var i = 0; i < clone.children.length; i++) {
+    clone.children[i].setAttribute('aria-hidden', 'true');
+    clone.children[i].setAttribute('tabindex', '-1');
+  }
+  while (clone.firstChild) d.appendChild(clone.firstChild);
+  d.setAttribute('data-dup', '1');
+  d.setAttribute('data-n', n);
 })();
