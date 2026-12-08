@@ -1,5 +1,5 @@
 {
- "count": 19,
+ "count": 23,
  "groups": [
   "ذكاء اصطناعي",
   "صور",
@@ -528,7 +528,91 @@
    ],
    "in_page": "no",
    "hidden": false
+  },
+  {
+   "id": "saveas",
+   "name": "سيف آز",
+   "name_en": "SaveAsBot",
+   "group": "ملفات وتحويل",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت بيحفظ الملفات والصور اللي تبعتها له ويرجّعلك لينك تحميل.",
+   "limits": "مجاني، والحدود مش معلنة. الملفات بتتحفظ على سيرفر البوت.",
+   "tasks": [
+    "حفظ ملفات",
+    "لينك تحميل"
+   ],
+   "tme": "https://t.me/SaveAsBot",
+   "lang": "en",
+   "cats": [
+    "ملفات وتحويل"
+   ],
+   "in_page": "no",
+   "hidden": false
+  },
+  {
+   "id": "allsaver",
+   "name": "أول سيفر",
+   "name_en": "allsaverbot",
+   "group": "تحميل صور وفيديو",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت تحميل من مواقع التواصل: تبعتله لينك الفيديو ويرجّعلك الملف في الشات.",
+   "limits": "مجاني. بعض المواقع بتمنع التحميل أو بتحتاج حساب.",
+   "tasks": [
+    "تحميل فيديو",
+    "تحميل ريلز"
+   ],
+   "tme": "https://t.me/allsaverbot",
+   "lang": "en",
+   "cats": [
+    "تحميل"
+   ],
+   "in_page": "no",
+   "hidden": false
+  },
+  {
+   "id": "almaktabh",
+   "name": "المكتبة الشاملة بوت",
+   "name_en": "almaktabhBot",
+   "group": "دين",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت للبحث في كتب المكتبة الشاملة وقراءتها جوه تيليجرام.",
+   "limits": "مجاني، والبحث بيرجّع مقتطفات من الكتب.",
+   "tasks": [
+    "بحث في الكتب",
+    "قراءة كتب"
+   ],
+   "tme": "https://t.me/almaktabhBot",
+   "lang": "ar",
+   "cats": [
+    "دين"
+   ],
+   "in_page": "no",
+   "hidden": false
+  },
+  {
+   "id": "hisnalmuslim_bot",
+   "name": "حصن المسلم (بوت)",
+   "name_en": "HisnAlMuslim_Bot",
+   "group": "دين",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "أذكار وأدعية من حصن المسلم جوه تيليجرام.",
+   "limits": "مجاني، بس لازم تشترك في قناة معيّنة الأول (اشتراك إجباري) قبل ما يشتغل.",
+   "tasks": [
+    "أذكار",
+    "أدعية"
+   ],
+   "tme": "https://t.me/HisnAlMuslim_Bot",
+   "lang": "ar",
+   "cats": [
+    "دين"
+   ],
+   "in_page": "no",
+   "hidden": false
   }
  ],
- "total": 26
+ "total": 30
 }
