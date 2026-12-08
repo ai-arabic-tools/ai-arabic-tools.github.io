@@ -42,6 +42,7 @@ meta_rules = [
     (r'لـ\d+ أداة ذكاء اصطناعي', 'لـ%d أداة ذكاء اصطناعي' % tools),
     (r'<span class="num">\d+</span> أداة داخل الصفحة', '<span class="num">%d</span> أداة داخل الصفحة' % LIB),
     (r'<h1><span class="num">\d+</span> أداة عربية — أغلبها بيشتغل', '<h1><span class="num">%d</span> أداة عربية — أغلبها بيشتغل' % (tools + LIB + studio)),
+    (r'كل الأدوات \(\d+ أداة\)', 'كل الأدوات (%d أداة)' % tools),
     (r'<p id="count" class="count">\d+ أداة في الدليل</p>', '<p id="count" class="count">%d أداة في الدليل</p>' % tools),
     (r'<p class="sub"><span class="num">\d+</span> أداة بتشتغل جوه المتصفح · <span class="num">\d+</span> أداة خارجية مجانية · <span class="num">\d+</span> في الاستوديو</p>',
      '<p class="sub"><span class="num">%d</span> أداة بتشتغل جوه المتصفح · <span class="num">%d</span> أداة خارجية مجانية · <span class="num">%d</span> في الاستوديو</p>' % (LIB, tools, studio)),
