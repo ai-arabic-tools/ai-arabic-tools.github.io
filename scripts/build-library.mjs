@@ -15,7 +15,8 @@ const CATS = {
   data: 'بيانات وجداول',
   utilities: 'حسابات وأدوات مساعدة',
   images: 'صور',
-  pdf: 'ملفات PDF'
+  pdf: 'ملفات PDF',
+  security: 'أمان وتشفير'
 };
 
 global.LIB_REG = [];
@@ -71,6 +72,23 @@ for (const t of tools) {
     let r;
     try { r = await t.run(tc.in || {}); } catch (e) { errs.push('رمى خطأ: ' + e.message); continue; }
     if (!r || r.error) { errs.push('رجّع خطأ: ' + (r && r.error)); continue; }
+    if (tc.check === 'roundtrip') {
+      const enc = await t.run(tc.in);
+      if (!enc || enc.error || !enc.out) { errs.push('التشفير فشل: ' + (enc && enc.error)); continue; }
+      const dec2 = await t.run({ ...tc.in, dir: 'dec', text: enc.out });
+      if (!dec2 || dec2.error) { errs.push('فك التشفير فشل: ' + (dec2 && dec2.error)); continue; }
+      if (norm(dec2.out) !== norm(tc.in.text)) errs.push('النص رجع مختلف: ' + dec2.out);
+      else ok++;
+      continue;
+    }
+    if (tc.check === 'hmac') {
+      const { createHmac } = await import('node:crypto');
+      const algo = String(tc.in.algo || 'SHA-256').toLowerCase().replace('-', '');
+      const want = createHmac(algo, tc.in.key).update(tc.in.text).digest('hex');
+      if (norm(r.out) !== want) errs.push('HMAC غلط: ' + r.out);
+      else ok++;
+      continue;
+    }
     if (tc.check === 'password') {
       const lines = String(r.out || '').split('\n').filter(Boolean);
       const bad = lines.filter(l => l.length !== tc.in.len || !/^[\x21-\x7e]+$/.test(l));
@@ -89,7 +107,7 @@ for (const t of tools) {
   else passed.push(Object.assign({}, t, { tests_n: ok, engine: fileOf[t.slug] }));
 }
 
-const catOrder = ['developer', 'text', 'data', 'utilities', 'images', 'pdf'];
+const catOrder = ['developer', 'text', 'data', 'utilities', 'security', 'images', 'pdf'];
 const counts = {};
 for (const t of passed) counts[t.cat] = (counts[t.cat] || 0) + 1;
 

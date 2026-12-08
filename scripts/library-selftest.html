@@ -57,6 +57,7 @@ function checkImage(r, e) {
   if (!r || r.error) return Promise.resolve(['error: ' + (r && r.error)]);
   if (e.type && (!r.blob || r.blob.type.indexOf(e.type) !== 0)) errs.push('type=' + (r.blob && r.blob.type));
   if (e.out && (typeof r.out !== 'string' || r.out.indexOf(e.out) === -1)) errs.push('out missing ' + e.out);
+  if (e.hex) { var hx = String(r.out || '').trim(); if (!new RegExp('^[0-9a-f]{' + e.hex + '}$').test(hx)) errs.push('hex bad: ' + hx.slice(0, 20)); }
   if (!(e.w || e.h || e.gray || e.invert)) return Promise.resolve(errs);
   var getC = r.canvas ? Promise.resolve(r.canvas) : (r.blob ? loadImg(r.blob).then(function (i) {
     var c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;

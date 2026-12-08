@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-249';
+const VERSION = 'v20261208-270';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -55,6 +55,27 @@ const PRECACHE = [
  "/tools/library/px-rem.html",
  "/tools/library/bytes-format.html",
  "/tools/library/basic-auth.html",
+ "/tools/library/css-specificity.html",
+ "/tools/library/box-shadow-generator.html",
+ "/tools/library/gradient-generator.html",
+ "/tools/library/http-headers-parse.html",
+ "/tools/library/curl-to-fetch.html",
+ "/tools/library/user-agent-parse.html",
+ "/tools/library/uuid-validate.html",
+ "/tools/library/filename-sanitize.html",
+ "/tools/library/aes-gcm.html",
+ "/tools/library/hmac-generate.html",
+ "/tools/library/caesar-cipher.html",
+ "/tools/library/vigenere-cipher.html",
+ "/tools/library/credit-card-luhn.html",
+ "/tools/library/hash-file.html",
+ "/tools/library/csv-to-html-table.html",
+ "/tools/library/text-to-csv.html",
+ "/tools/library/json-array-to-object.html",
+ "/tools/library/timezone-convert.html",
+ "/tools/library/date-format.html",
+ "/tools/library/weekday-of-date.html",
+ "/tools/library/color-palette.html",
  "/tools/library/json-formatter.html",
  "/tools/library/json-validator.html",
  "/tools/library/json-to-csv.html",
@@ -273,6 +294,7 @@ const PRECACHE = [
  "/tools/library/age-calculator.html",
  "/tools/library/add-days.html",
  "/tools/library/engines/batch3.js",
+ "/tools/library/engines/batch4.js",
  "/tools/library/engines/data.js",
  "/tools/library/engines/data2.js",
  "/tools/library/engines/dev-encode.js",

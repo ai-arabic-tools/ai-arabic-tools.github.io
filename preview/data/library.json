@@ -1,11 +1,11 @@
 {
  "generated": "2026-12-08",
- "total": 249,
+ "total": 270,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 66
+   "n": 73
   },
   {
    "slug": "text",
@@ -15,12 +15,17 @@
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 30
+   "n": 33
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 53
+   "n": 58
+  },
+  {
+   "slug": "security",
+   "label": "أمان وتشفير",
+   "n": 6
   },
   {
    "slug": "images",
@@ -133,6 +138,20 @@
    "cats": "developer"
   },
   {
+   "slug": "box-shadow-generator",
+   "name_ar": "مولّد ظل CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود box-shadow من الإزاحة والتمويه واللون.",
+   "kw": "css ظل shadow box-shadow",
+   "page": "tools/library/box-shadow-generator.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "مولّد ظل CSS",
+   "url": "tools/library/box-shadow-generator.html",
+   "cats": "developer"
+  },
+  {
    "slug": "chmod-calculator",
    "name_ar": "حاسبة chmod",
    "cat": "developer",
@@ -217,6 +236,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-specificity",
+   "name_ar": "حاسبة أولوية CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "تحسب وزن المحدِّد (specificity) في CSS وتقول أنهي أقوى.",
+   "kw": "css specificity اولوية محدد",
+   "page": "tools/library/css-specificity.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "حاسبة أولوية CSS",
+   "url": "tools/library/css-specificity.html",
+   "cats": "developer"
+  },
+  {
    "slug": "csv-to-sql",
    "name_ar": "CSV ← SQL",
    "cat": "developer",
@@ -242,6 +275,20 @@
    "tests": 1,
    "name": "مولّد أوامر cURL",
    "url": "tools/library/curl-generator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "curl-to-fetch",
+   "name_ar": "curl ← fetch",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يحوّل أمر curl لاستدعاء fetch في JavaScript.",
+   "kw": "curl fetch javascript تحويل",
+   "page": "tools/library/curl-to-fetch.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "curl ← fetch",
+   "url": "tools/library/curl-to-fetch.html",
    "cats": "developer"
   },
   {
@@ -298,6 +345,20 @@
    "tests": 1,
    "name": "مولّد .gitignore",
    "url": "tools/library/gitignore-generator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "gradient-generator",
+   "name_ar": "مولّد تدرّج CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود linear-gradient أو radial-gradient بلونين أو أكتر.",
+   "kw": "css تدرج gradient الوان",
+   "page": "tools/library/gradient-generator.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "مولّد تدرّج CSS",
+   "url": "tools/library/gradient-generator.html",
    "cats": "developer"
   },
   {
@@ -396,6 +457,20 @@
    "tests": 1,
    "name": "ضغط HTML",
    "url": "tools/library/html-minifier.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "http-headers-parse",
+   "name_ar": "قراءة هيدرز HTTP",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يفك هيدرز HTTP الخام لقايمة اسم وقيمة.",
+   "kw": "http headers هيدرز قراءة",
+   "page": "tools/library/http-headers-parse.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "قراءة هيدرز HTTP",
+   "url": "tools/library/http-headers-parse.html",
    "cats": "developer"
   },
   {
@@ -903,6 +978,20 @@
    "cats": "developer"
   },
   {
+   "slug": "user-agent-parse",
+   "name_ar": "قراءة User-Agent",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يستخرج المتصفح والنظام من نص User-Agent.",
+   "kw": "user agent متصفح نظام قراءة",
+   "page": "tools/library/user-agent-parse.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "قراءة User-Agent",
+   "url": "tools/library/user-agent-parse.html",
+   "cats": "developer"
+  },
+  {
    "slug": "utm-builder",
    "name_ar": "بناء لينك UTM",
    "cat": "developer",
@@ -928,6 +1017,20 @@
    "tests": 2,
    "name": "مولّد UUID",
    "url": "tools/library/uuid-generator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "uuid-validate",
+   "name_ar": "تحقق من صيغة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يتأكد إن النص UUID أو Base64 أو Hex أو بريد إلكتروني صحيح.",
+   "kw": "تحقق uuid base64 hex email",
+   "page": "tools/library/uuid-validate.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "تحقق من صيغة",
+   "url": "tools/library/uuid-validate.html",
    "cats": "developer"
   },
   {
@@ -2065,6 +2168,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-to-html-table",
+   "name_ar": "CSV ← جدول HTML",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل CSV لجدول HTML جاهز، بصف عناوين وحدود.",
+   "kw": "csv html جدول تحويل",
+   "page": "tools/library/csv-to-html-table.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "CSV ← جدول HTML",
+   "url": "tools/library/csv-to-html-table.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-to-json",
    "name_ar": "CSV ← JSON",
    "cat": "data",
@@ -2146,6 +2263,20 @@
    "tests": 1,
    "name": "متغيّرات بيئة ← JSON",
    "url": "tools/library/env-to-json.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-array-to-object",
+   "name_ar": "مصفوفة JSON ← كائن",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة كائنات لكائن مفهرس بمفتاح تختاره.",
+   "kw": "json مصفوفة كائن فهرسة",
+   "page": "tools/library/json-array-to-object.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "مصفوفة JSON ← كائن",
+   "url": "tools/library/json-array-to-object.html",
    "cats": "data"
   },
   {
@@ -2345,6 +2476,20 @@
    "cats": "data"
   },
   {
+   "slug": "text-to-csv",
+   "name_ar": "نص ← CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل الأسطر لصفوف CSV بفاصل تختاره.",
+   "kw": "csv تحويل نص اسطر",
+   "page": "tools/library/text-to-csv.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "نص ← CSV",
+   "url": "tools/library/text-to-csv.html",
+   "cats": "data"
+  },
+  {
    "slug": "tsv-to-csv",
    "name_ar": "TSV ← CSV",
    "cat": "data",
@@ -2485,6 +2630,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "color-palette",
+   "name_ar": "توليد لوحة ألوان",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يطلع درجات أفتح وأغمق من لون واحد، بأكواد HEX جاهزة.",
+   "kw": "الوان لوحة palette تدرجات",
+   "page": "tools/library/color-palette.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "توليد لوحة ألوان",
+   "url": "tools/library/color-palette.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "date-difference",
    "name_ar": "فرق التواريخ",
    "cat": "utilities",
@@ -2496,6 +2655,20 @@
    "tests": 1,
    "name": "فرق التواريخ",
    "url": "tools/library/date-difference.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "date-format",
+   "name_ar": "تنسيق التاريخ",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل تاريخ لصيغ مختلفة (عربي، ISO، أمريكي، أوروبي).",
+   "kw": "تاريخ تنسيق صيغة date format",
+   "page": "tools/library/date-format.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "تنسيق التاريخ",
+   "url": "tools/library/date-format.html",
    "cats": "utilities"
   },
   {
@@ -2580,6 +2753,20 @@
    "tests": 1,
    "name": "حاسبة المضروب",
    "url": "tools/library/factorial-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "filename-sanitize",
+   "name_ar": "تنظيف اسم ملف",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يشيل الرموز الممنوعة من اسم الملف ويرتّبه.",
+   "kw": "اسم ملف تنظيف رموز filename",
+   "page": "tools/library/filename-sanitize.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "تنظيف اسم ملف",
+   "url": "tools/library/filename-sanitize.html",
    "cats": "utilities"
   },
   {
@@ -3003,6 +3190,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "timezone-convert",
+   "name_ar": "تحويل بين المناطق الزمنية",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل وقت من منطقة زمنية لمنطقة تانية بالاسم (Africa/Cairo مثلاً).",
+   "kw": "منطقة زمنية توقيت تحويل timezone",
+   "page": "tools/library/timezone-convert.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "تحويل بين المناطق الزمنية",
+   "url": "tools/library/timezone-convert.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "tip-calculator",
    "name_ar": "حاسبة البقشيش",
    "cat": "utilities",
@@ -3073,6 +3274,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "weekday-of-date",
+   "name_ar": "يوم الأسبوع",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يقول التاريخ ده يوم إيه، وكام يوم فاضل عليه.",
+   "kw": "يوم اسبوع تاريخ",
+   "page": "tools/library/weekday-of-date.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "يوم الأسبوع",
+   "url": "tools/library/weekday-of-date.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "weighted-average",
    "name_ar": "المتوسط المرجّح",
    "cat": "utilities",
@@ -3099,6 +3314,90 @@
    "name": "أيام العمل",
    "url": "tools/library/working-days.html",
    "cats": "utilities"
+  },
+  {
+   "slug": "aes-gcm",
+   "name_ar": "تشفير AES-GCM",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يشفّر نص بكلمة سر أو يفك تشفيره محليًا بـWebCrypto (AES-256-GCM).",
+   "kw": "تشفير aes فك تشفير كلمة سر",
+   "page": "tools/library/aes-gcm.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "تشفير AES-GCM",
+   "url": "tools/library/aes-gcm.html",
+   "cats": "security"
+  },
+  {
+   "slug": "caesar-cipher",
+   "name_ar": "شيفرة قيصر",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يشفّر أو يفك شيفرة قيصر بإزاحة تحددها (الإنجليزي).",
+   "kw": "شيفرة قيصر تشفير ازاحة",
+   "page": "tools/library/caesar-cipher.html",
+   "engine": "engines/batch4.js",
+   "tests": 2,
+   "name": "شيفرة قيصر",
+   "url": "tools/library/caesar-cipher.html",
+   "cats": "security"
+  },
+  {
+   "slug": "credit-card-luhn",
+   "name_ar": "فحص رقم بطاقة (Luhn)",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يتحقق من رقم بطاقة بخوارزمية Luhn ويقول نوع البطاقة. الأداة بتشتغل على جهازك بس.",
+   "kw": "بطاقة luhn تحقق فيزا ماستر",
+   "page": "tools/library/credit-card-luhn.html",
+   "engine": "engines/batch4.js",
+   "tests": 2,
+   "name": "فحص رقم بطاقة (Luhn)",
+   "url": "tools/library/credit-card-luhn.html",
+   "cats": "security"
+  },
+  {
+   "slug": "hash-file",
+   "name_ar": "بصمة ملف (SHA-256)",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يحسب SHA-256 أو SHA-1 لملف من جهازك من غير رفعه.",
+   "kw": "هاش ملف sha256 بصمة تحقق",
+   "page": "tools/library/hash-file.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "بصمة ملف (SHA-256)",
+   "url": "tools/library/hash-file.html",
+   "cats": "security"
+  },
+  {
+   "slug": "hmac-generate",
+   "name_ar": "توقيع HMAC",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يحسب HMAC للرسالة بمفتاح، بـSHA-256 أو 384 أو 512.",
+   "kw": "hmac توقيع sha256 مفتاح",
+   "page": "tools/library/hmac-generate.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "توقيع HMAC",
+   "url": "tools/library/hmac-generate.html",
+   "cats": "security"
+  },
+  {
+   "slug": "vigenere-cipher",
+   "name_ar": "شيفرة فيجينير",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "تشفير فيجينير بمفتاح حروف، بيدعم العربي كمان.",
+   "kw": "فيجينير تشفير مفتاح",
+   "page": "tools/library/vigenere-cipher.html",
+   "engine": "engines/batch4.js",
+   "tests": 1,
+   "name": "شيفرة فيجينير",
+   "url": "tools/library/vigenere-cipher.html",
+   "cats": "security"
   },
   {
    "slug": "image-blur",

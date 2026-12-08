@@ -118,5 +118,11 @@
   "ok": true,
   "errs": [],
   "kind": "image"
+ },
+ {
+  "slug": "hash-file",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
  }
 ]
