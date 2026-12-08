@@ -1496,3 +1496,6 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
   .grid .card,.grid > .card{max-width:100% !important;min-width:0 !important}
   .grid,.results,.group,.toolbar{margin-inline:0 !important;padding-inline:0 !important;max-width:100% !important}
 }
+
+/* [hidden] لازم يغلب قواعد .card/.oss-card (display:flex !important) */
+.card[hidden],.oss-card[hidden],.card-2[hidden],.ayah[hidden],.qplayer[hidden],.reveal[hidden]{display:none !important}

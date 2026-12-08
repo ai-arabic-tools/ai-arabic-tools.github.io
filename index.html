@@ -241,7 +241,7 @@ footer p{margin:0 0 6px;font-size:13px}
   .studio-card span{font-size:11.5px}
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=38">
+<link rel="stylesheet" href="theme.css?v=39">
 <link rel="canonical" href="https://ai-arabic-tools.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -482,7 +482,7 @@ footer p{margin:0 0 6px;font-size:13px}
     }
     emptyEl.hidden = true;
 
-    const grouped = state.cat === 'all' && !state.q && state.sort === 'cat' && !state.eg && state.ar === 'all' && !state.fav;
+    const grouped = state.cat === 'all' && !state.q && state.sort === 'cat' && !state.eg && state.ar === 'all' && !state.fav && state.free === 'all';
     if (grouped){
       flat.hidden = true; grid.hidden = false;
       const keep = new Set(list);
