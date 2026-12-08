@@ -3630,8 +3630,8 @@
 "أداة ترجمة احترافية بذاكرة ترجمة وقاموس، بتشتغل من المتصفح من غير تثبيت.": "A professional translation tool with translation memory and dictionary, that works from the browser without installation.",
 "أداة ترمنال بتكلّم الموديل من سطر الأوامر وبتدخل في pipeline.": "A terminal tool that talks to the model from the command line and plugs into pipelines.",
 "أداة خارجية في الدليل": "External tool in the directory",
-"أداة خارجية مجانية": "Free external tool",
-"أداة عربية — من غير رفع ولا حساب": "An Arabic tool, with no upload and no account",
+"أداة خارجية مجانية": "Free external tools",
+"أداة عربية — من غير رفع ولا حساب": "Arabic tools, with no upload and no account",
 "أداة من AI2 لتحويل PDF لـMarkdown نظيف بموديل مفتوح.": "A tool from AI2 that turns a PDF into clean Markdown with an open model.",
 "أداة من NVIDIA لاختبار أمان موديلات LLM بالهجمات والهلوسة.": "A tool from NVIDIA to test the security of LLM models with attacks and hallucinations.",
 "أداة من جوجل بتدرّبك على أسئلة المقابلات وتوريك تحليل لإجاباتك.": "A tool from Google that trains you on interview questions and shows you an analysis of your answers.",
@@ -9509,5 +9509,8 @@
 "＋ صورة": "＋ Image",
 "＋ فتح PDF": "＋ Open PDF",
 "＋ فتح صورة": "＋ Open image",
-"＋ نص": "＋ Text"
+"＋ نص": "＋ Text",
+"بوتات تيليجرام — ٢٤ بوت": "Telegram bots — 24 bots",
+"كل بوت ليه وصف قصير وسبب استخدامه.": "Each bot has a short description and a reason to use it.",
+"بوتات على تيليجرام، مقسومة بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.": "Bots on Telegram, grouped by section. Each bot opens in Telegram in a new tab."
 }
