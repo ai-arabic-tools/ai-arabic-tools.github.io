@@ -101,7 +101,7 @@
   "url": "https://github.com/facebookresearch/audiocraft",
   "cat": "audio",
   "free": "free",
-  "desc": "مكتبة من Meta لتوليد موسيقى وصوت من نص (MusicGen وAudioGen).",
+  "desc": "مكتبة من Meta لتوليد موسيقى وصوت من نص (MusicGen و AudioGen).",
   "limits": "مفتوح المصدر برخصة MIT ومجاني.",
   "ci": "نص، وصف صوت",
   "co": "موسيقى، مؤثرات صوتية",
@@ -292,7 +292,7 @@
   "cat": "devops",
   "free": "free",
   "desc": "ملف تنفيذي واحد بيشغّل موديل LLM على جهازك من غير تثبيت.",
-  "limits": "مفتوح المصدر (Apache 2.0 وMIT) ومجاني.",
+  "limits": "مفتوح المصدر (Apache 2.0 و MIT) ومجاني.",
   "ci": "موديل GGUF",
   "co": "شات محلي",
   "plat": "ويندوز، ماك، لينكس",
@@ -356,7 +356,7 @@
   "faq": [
    [
     "بيفحص إيه؟",
-    "ملفات pickle وsafetensors وغيرها من صيغ الموديلات."
+    "ملفات pickle و safetensors وغيرها من صيغ الموديلات."
    ]
   ]
  },
@@ -519,7 +519,7 @@
   "url": "https://www.subframe.com",
   "cat": "design",
   "free": "limited",
-  "desc": "محرر واجهات بصري بيصدّر كود React وTailwind.",
+  "desc": "محرر واجهات بصري بيصدّر كود React و Tailwind.",
   "limits": "خطة مجانية للبداية بحدود مشاريع.",
   "ci": "تصميم بصري",
   "co": "كود React/Tailwind",
@@ -603,7 +603,7 @@
   "faq": [
    [
     "بيشتغل مع Gmail؟",
-    "أيوه، بيشتغل مع Gmail وGoogle Workspace."
+    "أيوه، بيشتغل مع Gmail و Google Workspace."
    ]
   ]
  },

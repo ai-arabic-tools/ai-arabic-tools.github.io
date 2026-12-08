@@ -6,7 +6,7 @@
   "url": "https://github.com/docling-project/docling",
   "cat": "docs",
   "free": "free",
-  "desc": "من IBM: بيحوّل PDF وWord والعروض لصيغة منظمة جاهزة للـRAG.",
+  "desc": "من IBM: بيحوّل PDF و Word والعروض لصيغة منظمة جاهزة للـRAG.",
   "limits": "مفتوح المصدر برخصة MIT ومجاني.",
   "ci": "PDF، DOCX، PPTX",
   "co": "Markdown/JSON منظم",
@@ -546,7 +546,7 @@
   "faq": [
    [
     "بيشغّل سكربتات؟",
-    "أيوه، بايثون وشل وSQL وأي لغة."
+    "أيوه، بايثون وشل و SQL وأي لغة."
    ]
   ]
  },
@@ -850,7 +850,7 @@
   "faq": [
    [
     "بيشتغل مع موديل محلي؟",
-    "أيوه، ومع مزوّدين زي OpenAI وClaude."
+    "أيوه، ومع مزوّدين زي OpenAI و Claude."
    ]
   ]
  },

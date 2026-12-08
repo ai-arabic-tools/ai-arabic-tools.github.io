@@ -87,7 +87,7 @@ function show(){var R=rows(),r=R[+$('sz').value];if(!r)return;var res=$('res');
  var h='<tr><th>US</th><th>UK</th><th>EU</th>'+(cat==='w'?'<th>IT</th>':'')+'<th>حروف</th></tr>';
  R.forEach(function(x){h+='<tr'+(x===r?' class="hit"':'')+'><td>'+x.us+'</td><td>'+x.uk+'</td><td>'+x.eu+'</td>'+(cat==='w'?'<td>'+x.it+'</td>':'')+'<td>'+x.l+'</td></tr>';});
  $('tbl').innerHTML=h;
- $('note').textContent=cat==='w'?'المصدر: جدول المقاسات الحريمي المبني على ASTM D5585 وEN 13402 (UK = US + 4، EU = US + 32، IT = US + 36). المقاسات تختلف من براند للتاني، راجع جدول البراند قبل الشراء.':'المقاسات الرجالي: الـUS والـUK هما محيط الصدر بالبوصة، والـEU = US + 10. توافق الحروف تقريبي وبيختلف بين البراندات.';}
+ $('note').textContent=cat==='w'?'المصدر: جدول المقاسات الحريمي المبني على ASTM D5585 و EN 13402 (UK = US + 4، EU = US + 32، IT = US + 36). المقاسات تختلف من براند للتاني، راجع جدول البراند قبل الشراء.':'المقاسات الرجالي: الـUS والـUK هما محيط الصدر بالبوصة، والـEU = US + 10. توافق الحروف تقريبي وبيختلف بين البراندات.';}
 function setCat(c){cat=c;$('cw').classList.toggle('on',c==='w');$('cm').classList.toggle('on',c==='m');fill();$('sz').value=c==='w'?3:2;show();}
 $('cw').onclick=function(){setCat('w')};$('cm').onclick=function(){setCat('m')};
 $('sys').onchange=function(){var i=$('sz').value;fill();$('sz').value=i;show();};

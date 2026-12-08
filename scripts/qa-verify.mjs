@@ -120,7 +120,7 @@ for (let i = 0; i < slugs.length; i++) {
   const loaded = new Promise(r => { loadR = r; setTimeout(r, 5000); });
   await send('Page.navigate', { url: 'http://127.0.0.1:8899/tools/library/' + slug + '.html' });
   await loaded;
-  // استنى الصفحة تخلص تحميل وlib يتركّب قبل أي حقن أو كليك
+  // استنى الصفحة تخلص تحميل و lib يتركّب قبل أي حقن أو كليك
   for (let n = 0; n < 40; n++) {
     const r0 = await send('Runtime.evaluate', { expression: `document.readyState === 'complete' && !!document.getElementById('msg')`, returnByValue: true });
     if (r0.result.result.value) break;
