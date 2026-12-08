@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENG_DIR = path.join(ROOT, 'tools/library/engines');
 const OUT_DIR = path.join(ROOT, 'tools/library');
-const BASE = 'https://ai-arabic-tools.github.io';
+const BASE = 'https://ai-arabic-tools.pages.dev';
 const CATS = {
   developer: 'أدوات المطوّرين',
   text: 'نصوص وكتابة',

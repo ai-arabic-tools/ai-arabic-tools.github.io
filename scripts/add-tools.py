@@ -80,7 +80,7 @@ PAGE = u"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{ar} ({en}) — حدود الخطة المجانية</title>
 <meta name="description" content="{ar}: {desc} حدود المجاني: {limits}">
-<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/{id}.html">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/tools/{id}.html">
 <meta property="og:title" content="{ar} ({en}) — حدود الخطة المجانية">
 <meta property="og:description" content="{ar}: {desc} حدود المجاني: {limits}">
 <meta property="og:type" content="article">
@@ -112,8 +112,8 @@ h1{{font-size:clamp(22px,4vw,30px);margin:6px 0 4px;line-height:1.35}}
 </style>
 <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "{en}", "alternateName": "{ar}", "applicationCategory": "WebApplication", "operatingSystem": "Web", "url": "{url}", "description": "{desc}", "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}}</script>
 <meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
-<meta property="og:url" content="https://ai-arabic-tools.github.io/tools/{id}.html">
-<meta property="og:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/tools/{id}.html">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="دليل أدوات الذكاء الاصطناعي المجانية">
@@ -121,12 +121,12 @@ h1{{font-size:clamp(22px,4vw,30px);margin:6px 0 4px;line-height:1.35}}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{ar} ({en}) — حدود الخطة المجانية">
 <meta name="twitter:description" content="{ar}: {desc} حدود المجاني: {limits}">
-<meta name="twitter:image" content="https://ai-arabic-tools.github.io/og.png">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/og.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1f6feb">
-<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.github.io/"}}, {{"@type": "ListItem", "position": 2, "name": "{ar}", "item": "https://ai-arabic-tools.github.io/tools/{id}.html"}}]}}</script>
+<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.pages.dev/"}}, {{"@type": "ListItem", "position": 2, "name": "{ar}", "item": "https://ai-arabic-tools.pages.dev/tools/{id}.html"}}]}}</script>
 </head>
 <body>
 <main class="wrap">
@@ -283,7 +283,7 @@ wr('tools/index.html', s)
 s = rd('sitemap.xml')
 urls = re.findall(r'<url>.*?</url>', s, re.S)
 for t in added:
-    urls.append('<url><loc>https://ai-arabic-tools.github.io/tools/%s.html</loc><lastmod>%s</lastmod></url>' % (t['id'], DATE))
+    urls.append('<url><loc>https://ai-arabic-tools.pages.dev/tools/%s.html</loc><lastmod>%s</lastmod></url>' % (t['id'], DATE))
 urls.sort(key=lambda x: re.search(r'<loc>([^<]+)</loc>', x).group(1))
 s = s[:s.find('<url>')] + '\n'.join(urls) + '\n</urlset>\n'
 wr('sitemap.xml', s)

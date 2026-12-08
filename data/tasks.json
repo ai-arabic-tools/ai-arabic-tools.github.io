@@ -1,0 +1,323 @@
+[
+ {
+  "id": "compress",
+  "title": "أصغّر صور أو أضغطها",
+  "hint": "تصغير الأبعاد أو تقليل حجم الملف قبل ما تبعتها",
+  "kw": [
+   [
+    "صغر",
+    "اصغر",
+    "أصغر",
+    "تصغير",
+    "صغيره",
+    "حجم كبير",
+    "كبيره"
+   ],
+   [
+    "صوره",
+    "صور",
+    "صورة",
+    "صوره شخصيه"
+   ],
+   [
+    "ضغط",
+    "اضغط",
+    "وفر مساحه"
+   ]
+  ],
+  "tools": [
+   "studio/compress-image.html",
+   "studio/resize-image.html",
+   "tools/upscayl.html"
+  ]
+ },
+ {
+  "id": "img2pdf",
+  "title": "أحوّل صور لملف PDF",
+  "hint": "تجمع صور في ملف PDF واحد أو تفك PDF لصور",
+  "kw": [
+   [
+    "pdf",
+    "بي دي اف",
+    "بيدياف"
+   ],
+   [
+    "صوره",
+    "صور",
+    "صورة",
+    "سكان"
+   ]
+  ],
+  "tools": [
+   "studio/images-to-pdf.html",
+   "studio/pdf-to-images.html",
+   "studio/merge-pdf.html"
+  ]
+ },
+ {
+  "id": "bg",
+  "title": "أشيل خلفية صورة",
+  "hint": "خلفية شفافة لمنتج أو صورة شخصية",
+  "kw": [
+   [
+    "خلفيه",
+    "خلفية",
+    "background"
+   ],
+   [
+    "شيل",
+    "اشيل",
+    "ازيل",
+    "أزيل",
+    "امسح",
+    "اقطع",
+    "ازاله",
+    "إزالة",
+    "غير الخلفيه"
+   ]
+  ],
+  "tools": [
+   "tools/erasebg.html",
+   "studio/remove-solid-bg.html",
+   "tools/rembg.html",
+   "tools/pixelcut.html"
+  ]
+ },
+ {
+  "id": "video2text",
+  "title": "أفرّغ فيديو أو صوت لنص",
+  "hint": "تحويل الكلام المسموع لكتابة مع التوقيت",
+  "kw": [
+   [
+    "فيديو",
+    "فديو",
+    "صوت",
+    "تسجيل",
+    "مقطع",
+    "ريكورد",
+    "اجتماع"
+   ],
+   [
+    "نص",
+    "تفريغ",
+    "افرغ",
+    "أفرغ",
+    "كلام",
+    "ترانسكريبت",
+    "سب تايتل",
+    "subtitle"
+   ]
+  ],
+  "tools": [
+   "tools/whisperx.html",
+   "tools/openaiwhisper.html",
+   "tools/subtitleedit.html"
+  ]
+ },
+ {
+  "id": "summarize",
+  "title": "ألخّص مقال أو نص طويل",
+  "hint": "ملخص سريع لمقال أو صفحة أو محاضرة",
+  "kw": [
+   [
+    "لخص",
+    "تلخيص",
+    "ملخص",
+    "اختصر",
+    "مختصر"
+   ],
+   [
+    "مقال",
+    "مقاله",
+    "نص",
+    "صفحه",
+    "محتوى",
+    "بحث",
+    "محاضره",
+    "فيديو"
+   ]
+  ],
+  "tools": [
+   "tools/monica.html",
+   "tools/quillbot.html",
+   "tools/fathom.html"
+  ]
+ },
+ {
+  "id": "cv",
+  "title": "أعمل سيرة ذاتية",
+  "hint": "قالب CV جاهز وتصدير PDF",
+  "kw": [
+   [
+    "سيره",
+    "سيرة",
+    "cv",
+    "ريزومي",
+    "ذاتيه",
+    "resume"
+   ],
+   [
+    "اعمل",
+    "أعمل",
+    "كتابه",
+    "انشئ"
+   ]
+  ],
+  "tools": [
+   "tools/flowcv.html",
+   "tools/kickresume.html",
+   "tools/resumeio.html"
+  ]
+ },
+ {
+  "id": "translate",
+  "title": "أترجم نص أو مستند",
+  "hint": "ترجمة عربي إنجليزي مع الحفاظ على التنسيق",
+  "kw": [
+   [
+    "ترجم",
+    "ترجمه",
+    "ترجمة",
+    "translate",
+    "انجليزي",
+    "عربي",
+    "لغه تانيه"
+   ]
+  ],
+  "tools": [
+   "tools/gtranslate.html",
+   "tools/deepl.html",
+   "tools/mstranslator.html"
+  ]
+ },
+ {
+  "id": "ocr",
+  "title": "أطلّع نص من صورة",
+  "hint": "قراءة نص من صورة أو سكان أو PDF مصوّر",
+  "kw": [
+   [
+    "نص",
+    "كلام",
+    "مكتوب"
+   ],
+   [
+    "صوره",
+    "صورة",
+    "سكان",
+    "scan",
+    "مصور",
+    "pdf مصور"
+   ]
+  ],
+  "tools": [
+   "studio/ocr.html",
+   "tools/ocrmypdf.html",
+   "studio/pdf-text.html"
+  ]
+ },
+ {
+  "id": "tts",
+  "title": "أحوّل نص لكلام مسموع",
+  "hint": "صوت طبيعي من نص عربي أو إنجليزي",
+  "kw": [
+   [
+    "صوت",
+    "فويس",
+    "كلام مسموع",
+    "اسمعه",
+    "نطق"
+   ],
+   [
+    "نص",
+    "تحويل",
+    "تحول",
+    "قراءه"
+   ]
+  ],
+  "tools": [
+   "studio/text-to-speech.html",
+   "tools/elevenlabs.html",
+   "tools/ttsmaker.html"
+  ]
+ },
+ {
+  "id": "pdfops",
+  "title": "أدمج أو أقسّم أو أضغط PDF",
+  "hint": "عمليات PDF الأساسية جوه المتصفح",
+  "kw": [
+   [
+    "pdf",
+    "بي دي اف"
+   ],
+   [
+    "دمج",
+    "اجمع",
+    "أجمع",
+    "قسم",
+    "فصل",
+    "ضغط",
+    "صفحات",
+    "ترتيب"
+   ]
+  ],
+  "tools": [
+   "studio/merge-pdf.html",
+   "studio/split-pdf.html",
+   "studio/compress-pdf.html"
+  ]
+ },
+ {
+  "id": "imgedit",
+  "title": "أعدّل صورة: قص وتدوير وعلامة مائية",
+  "hint": "تعديل سريع للصورة بدون برامج",
+  "kw": [
+   [
+    "صوره",
+    "صورة",
+    "صور"
+   ],
+   [
+    "قص",
+    "تدوير",
+    "اقلب",
+    "علامه مائيه",
+    "ووتر مارك",
+    "صيغه",
+    "حول",
+    "تحويل الصيغه"
+   ]
+  ],
+  "tools": [
+   "studio/rotate-image.html",
+   "studio/watermark-image.html",
+   "studio/convert-image.html"
+  ]
+ },
+ {
+  "id": "datafmt",
+  "title": "أحوّل CSV وJSON وأنسّقهم",
+  "hint": "تحويل بين صيغ البيانات وتنسيق JSON",
+  "kw": [
+   [
+    "csv",
+    "json",
+    "اكسل",
+    "اكسيل",
+    "excel",
+    "جدول"
+   ],
+   [
+    "حول",
+    "تحويل",
+    "تنسيق",
+    "نسق",
+    "دمج"
+   ]
+  ],
+  "tools": [
+   "studio/csv-json.html",
+   "studio/json-format.html",
+   "tools/library/csv-column-sum.html"
+  ]
+ }
+]
