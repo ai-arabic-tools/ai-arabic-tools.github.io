@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-342';
+const VERSION = 'v20261208-369';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -148,6 +148,33 @@ const PRECACHE = [
  "/tools/library/recipe-scale.html",
  "/tools/library/base32-decode.html",
  "/tools/library/bmi-range.html",
+ "/tools/library/html-boilerplate.html",
+ "/tools/library/meta-tags-generator.html",
+ "/tools/library/robots-txt-generator.html",
+ "/tools/library/htaccess-redirect.html",
+ "/tools/library/package-json-generator.html",
+ "/tools/library/json-to-curl.html",
+ "/tools/library/fetch-to-curl.html",
+ "/tools/library/hex-dump.html",
+ "/tools/library/text-to-bullets.html",
+ "/tools/library/remove-numbers.html",
+ "/tools/library/keep-only-numbers.html",
+ "/tools/library/mirror-lines.html",
+ "/tools/library/text-entropy.html",
+ "/tools/library/sql-like-escape.html",
+ "/tools/library/capitalize-words.html",
+ "/tools/library/json-to-markdown-list.html",
+ "/tools/library/csv-to-xml.html",
+ "/tools/library/json-array-split.html",
+ "/tools/library/json-array-dedupe.html",
+ "/tools/library/ndjson-to-csv.html",
+ "/tools/library/time-until.html",
+ "/tools/library/overtime-pay.html",
+ "/tools/library/phone-format.html",
+ "/tools/library/email-validate-bulk.html",
+ "/tools/library/sleep-cycle.html",
+ "/tools/library/water-intake.html",
+ "/tools/library/grade-needed.html",
  "/tools/library/json-formatter.html",
  "/tools/library/json-validator.html",
  "/tools/library/json-to-csv.html",
@@ -370,6 +397,7 @@ const PRECACHE = [
  "/tools/library/engines/batch5.js",
  "/tools/library/engines/batch6.js",
  "/tools/library/engines/batch7.js",
+ "/tools/library/engines/batch8.js",
  "/tools/library/engines/data.js",
  "/tools/library/engines/data2.js",
  "/tools/library/engines/dev-encode.js",
