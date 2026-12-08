@@ -12,7 +12,9 @@
     { code: 'de', name: 'Deutsch', dir: 'ltr' }
   ];
   /* المبدّل مقفول لحد ما التغطية توصل ٩٥٪+ لكل لغة (قرار المستخدم). فعّله بتغيير القيمة لـ true. */
-  var SWITCH_ON = false;
+  var SWITCH_ON = true;
+  var BLOCKS_ON = false; /* استبدال محتوى عنصر كامل بيمسح التنسيق جواه وبيخلط نصين؛ النصوص لوحدها أأمن */
+  var MODAL_ON = false; /* نافذة أول زيارة: مقفولة، المبدّل في الهيدر كفاية */
   var STORE = 'ai_tools_lang', SEEN = 'ai_tools_lang_seen';
   var script = document.currentScript || [].slice.call(document.scripts).filter(function (s) { return /i18n\.js/.test(s.src); })[0];
   var BASE = script ? script.src.replace(/i18n\.js.*$/, '') : '/';
@@ -63,9 +65,12 @@
       if (el.closest && el.closest('.langmodal,.langswitch,#i18n-style')) continue;
       if (el.children.length > 3) continue;
       if (el.querySelector('.num')) continue;
+      /* مايستبدلش محتوى عنصر جواه لينك أو زرار أو صورة أو أي عنصر تفاعلي */
+      if (!BLOCKS_ON) continue;
+      if (!blockSafe(el)) continue;
       var full = norm(el.textContent);
       if (full.length < 3 || full.length > 600) continue;
-      blockRecs.push({ el: el, key: full, orig: el.innerHTML, bold: !!el.querySelector('b') });
+      blockRecs.push({ el: el, key: full, orig: el.innerHTML, bold: !!el.querySelector('b'), applied: false });
     }
 
     var attrs = ['placeholder', 'aria-label', 'title', 'alt'];
@@ -82,23 +87,45 @@
     if (titleEl) attrRecs.push({ el: titleEl, attr: '__text', orig: titleEl.textContent });
   }
 
+  var OKTAG = /^(B|STRONG|I|EM|BR|SMALL)$/;
+  function blockSafe(el) {
+    var ch = el.children;
+    for (var i = 0; i < ch.length; i++) {
+      if (!OKTAG.test(ch[i].tagName)) return false;
+      if (ch[i].className && /(^|\s)num(\s|$)/.test(ch[i].className)) return false;
+    }
+    return true;
+  }
+
   function applyDict(d) {
     dict = d || {};
-    var i, miss = 0, hit = 0, msample = [];
-    for (i = 0; i < textRecs.length; i++) {
-      var r = textRecs[i];
-      var k = norm(r.orig), v = dict[k];
-      if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) { miss++; if (msample.length < 6000) msample.push(k); } continue; }
-      hit++;
-      var lead = r.orig.match(/^\s*/)[0], tail = r.orig.match(/\s*$/)[0];
-      r.node.nodeValue = lead + v + tail;
-    }
+    var i, miss = 0, hit = 0, msample = [], covNum = 0, covDen = 0;
+    /* الكتل الأول: عناصر نصها كله نص. اللي مالوش ترجمة بنسيبه زي ما هو،
+       فتمر عليه مرحلة النصوص تحت وتترجم اللي جواه بدل ما ترجعه عربي تاني. */
     for (i = 0; i < blockRecs.length; i++) {
       var b = blockRecs[i], bv = dict[b.key];
-      if (typeof bv !== 'string') { b.el.innerHTML = b.orig; miss++; continue; }
+      if (typeof bv !== 'string') {
+        if (b.applied) { b.el.innerHTML = b.orig; b.applied = false; }
+        miss++;
+        if (b.key.length > 2 && msample.length < 6000) msample.push(b.key);
+        continue;
+      }
+      hit++;
+      covDen += b.key.length; covNum += bv.length;
       var idx = bv.indexOf(':');
       if (b.bold && idx > 0 && idx < 40) b.el.innerHTML = '<b>' + bv.slice(0, idx + 1) + '</b> ' + bv.slice(idx + 1).trim();
       else b.el.textContent = bv;
+      b.applied = true;
+    }
+    for (i = 0; i < textRecs.length; i++) {
+      var r = textRecs[i];
+      if (!r.node.isConnected) continue; /* جوه كتلة اتستبدلت خلاص */
+      var k = norm(r.orig), v = dict[k];
+      covDen += k.length;
+      if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) { miss++; if (msample.length < 6000) msample.push(k); } continue; }
+      hit++; covNum += v.length;
+      var lead = r.orig.match(/^\s*/)[0], tail = r.orig.match(/\s*$/)[0];
+      r.node.nodeValue = lead + v + tail;
     }
     for (i = 0; i < attrRecs.length; i++) {
       var ar = attrRecs[i], av = dict[norm(ar.orig)];
@@ -106,7 +133,7 @@
       if (ar.attr === '__text') ar.el.textContent = (typeof av === 'string') ? av : ar.orig;
       else ar.el.setAttribute(ar.attr, (typeof av === 'string') ? av : ar.orig);
     }
-    window.__i18n = { code: current, changed: hit, missed: miss, keys: Object.keys(dict).length, blocks: blockRecs.length, attrs: attrRecs.length, sample: msample };
+    window.__i18n = { code: current, changed: hit, missed: miss, keys: Object.keys(dict).length, blocks: blockRecs.length, attrs: attrRecs.length, sample: msample, covNum: covNum, covDen: covDen, cov: covDen ? Math.round(1000 * covNum / covDen) / 1000 : 1 };
     /* شريط «ناقص X مفتاح» داخلي بس — مش بيظهر للزائر */
   }
 
@@ -120,6 +147,27 @@
     el.textContent = 'ناقص ' + n + ' مفتاح في الترجمة (' + (langByCode(code) || {}).name + ')';
     el.style.cssText = 'position:fixed;inset-inline-start:12px;bottom:12px;z-index:9998;background:#3a2a12;color:#ffd9a0;border:1px solid #7a5a22;border-radius:12px;padding:8px 12px;font:600 12.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35)';
     document.body.appendChild(el);
+  }
+
+  var NOTR = {
+    en: 'This page is not translated yet, so it is shown in Arabic.',
+    de: 'Diese Seite ist noch nicht uebersetzt, deshalb zeigen wir sie auf Arabisch.',
+    es: 'Esta pagina aun no esta traducida, por eso se muestra en arabe.',
+    fr: "Cette page n'est pas encore traduite, elle s'affiche donc en arabe.",
+    ru: 'Эта страница ещё не переведена, поэтому показываем её на арабском.',
+    tr: 'Bu sayfa henüz çevrilmedi, Arapça gösteriliyor.',
+    nl: 'Deze pagina is nog niet vertaald en wordt daarom in het Arabisch getoond.'
+  };
+  function notReadyToast(code) {
+    var el = document.getElementById('i18n-notr');
+    if (el) el.remove();
+    el = document.createElement('div');
+    el.id = 'i18n-notr';
+    el.setAttribute('dir', 'auto');
+    el.textContent = NOTR[code] || NOTR.en;
+    el.style.cssText = 'position:fixed;inset-inline:12px;bottom:12px;z-index:9998;max-width:430px;margin:0 auto;background:#241a10;color:#ffd9a0;border:1px solid #7a5a22;border-radius:12px;padding:9px 13px;font:600 12.5px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)';
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 7000);
   }
 
   function applyDir(code) {
@@ -141,7 +189,18 @@
     applyDir(code);
     if (!textRecs) collect();
     if (code === 'ar') { applyDict({}); return Promise.resolve(); }
-    return loadDict(code).then(function (d) { applyDict(d); });
+    return loadDict(code).then(function (d) {
+      applyDict(d);
+      var st = window.__i18n;
+      /* صفحة نصها العربي لسه كتير: نرجّع العربي بدل صفحة عربي مقلوب لـLTR بنص لاتيني */
+      if (st && st.covDen > 300 && st.cov < 0.6) {
+        current = 'ar'; applyDir('ar');
+        applyDict({});
+        if (window.__i18n) window.__i18n.fallback = true;
+        setUrlLang('ar');
+        notReadyToast(code);
+      }
+    });
   }
 
   /* ---------- مبدّل اللغة ---------- */
@@ -236,7 +295,6 @@
 
   function start() {
     if (!SWITCH_ON) {
-      /* الطبقة متاحة بالكود لكن مخفية: مفيش مبدّل ولا نافذة ولا ترجمة تلقائية */
       if (urlLang()) translatePage(readLang());
       return;
     }
@@ -246,7 +304,7 @@
     translatePage(code).then(paintSwitch);
     paintSwitch();
     if (urlLang()) { try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
-    else if (code === 'ar') firstVisitModal();
+    else if (MODAL_ON && code === 'ar') firstVisitModal();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
