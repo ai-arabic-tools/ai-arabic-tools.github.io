@@ -174,9 +174,18 @@
       var hint = document.getElementById('hint').value.trim();
       if (hint) fd.append('prompt', hint);
       go.innerHTML = '<span class="spin"></span>بيحلّل الصورة…';
-      var r = await fetch(API, {method: 'POST', body: fd});
-      var j = null;
-      try { j = await r.json(); } catch (e) {}
+      /* جيميني بيرجع 503 «الطلب عالي» وقت الذروة، فالـWorker بيحوّله 502.
+         بنجرّب تاني تلقائيًا مرتين قبل ما نعتبره فشل. */
+      var r = null, j = null;
+      for (var attempt = 0; attempt < 3; attempt++){
+        r = await fetch(API, {method: 'POST', body: fd});
+        j = null;
+        try { j = await r.json(); } catch (e) {}
+        var busy = r.status >= 500 || (j && j.status >= 500);
+        if (!busy || attempt === 2) break;
+        go.innerHTML = '<span class="spin"></span>الخدمة مشغولة، بجرّب تاني…';
+        await new Promise(function(res){ setTimeout(res, attempt === 0 ? 1200 : 2600); });
+      }
       if (r.status === 429){
         var quota = j && /quota|daily|limit reached|exceed/i.test(JSON.stringify(j));
         throw {kind: quota ? 'quota' : 'rate'};
