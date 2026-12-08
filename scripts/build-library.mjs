@@ -14,7 +14,8 @@ const CATS = {
   text: 'نصوص وكتابة',
   data: 'بيانات وجداول',
   utilities: 'حسابات وأدوات مساعدة',
-  images: 'صور'
+  images: 'صور',
+  pdf: 'ملفات PDF'
 };
 
 global.LIB_REG = [];
@@ -34,9 +35,14 @@ function require_hash(rel) {
 const LIBV = require_hash('tools/library/lib.js');
 const CSSV = require_hash('tools/library/library.css');
 
-/* نتائج اختبار أدوات الصور (canvas) اللي بتتشغّل في متصفح حقيقي عبر scripts/library-selftest.html */
+/* نتائج الاختبارات اللي مش بتشتغل في Node: أدوات الصور (canvas) والنص العربي في PDF.
+   بتتولّد من scripts/library-selftest.html في Chrome حقيقي، وأدوات PDF الباقية من scripts/test-pdf.mjs */
 let browserTests = {};
-try { browserTests = JSON.parse(fs.readFileSync(path.join(ROOT, 'preview/data/library-browser-tests.json'), 'utf8')).reduce((a, r) => (a[r.slug] = r, a), {}); } catch { browserTests = {}; }
+for (const f of ['preview/data/library-browser-tests.json', 'preview/data/library-pdf-tests.json']) {
+  try {
+    for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))) browserTests[r.slug] = r;
+  } catch { /* الملف لسه مش موجود */ }
+}
 
 const norm = s => String(s).replace(/\r\n/g, '\n').trim();
 const seen = new Set();
@@ -56,10 +62,10 @@ for (const t of tools) {
   if (problems.length) { failed.push({ slug: t.slug, problems }); continue; }
   let ok = 0, errs = [];
   for (const tc of t.tests) {
-    if (tc.kind === 'image') {
+    if (tc.kind === 'image' || tc.kind === 'pdf' || tc.kind === 'pdf-browser') {
       const b = browserTests[t.slug];
       if (b && b.ok) ok++;
-      else errs.push('اختبار المتصفح: ' + (b ? b.errs.join(', ') : 'مش متسجل — شغّل سيلف تست المتصفح'));
+      else errs.push('اختبار خارجي: ' + (b ? b.errs.join(', ') : 'مش متسجل — شغّل سيلف تست المتصفح'));
       continue;
     }
     let r;
@@ -74,7 +80,7 @@ for (const t of tools) {
   else passed.push(Object.assign({}, t, { tests_n: ok, engine: fileOf[t.slug] }));
 }
 
-const catOrder = ['developer', 'text', 'data', 'utilities', 'images'];
+const catOrder = ['developer', 'text', 'data', 'utilities', 'images', 'pdf'];
 const counts = {};
 for (const t of passed) counts[t.cat] = (counts[t.cat] || 0) + 1;
 
@@ -139,7 +145,7 @@ function page(t) {
 </main>
 <script src="${rel}theme.js?v=52" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
-<script src="${t.engine}?v=1"></script>
+${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
 </body>
 </html>
@@ -161,7 +167,7 @@ const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.htm
   '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
 const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
-const precache = shells.concat(pageUrls).concat(engineUrls);
+const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js']);
 const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;
 const sw = fs.readFileSync(path.join(ROOT, 'scripts/sw.template.js'), 'utf8')
   .replace('__SW_VERSION__', version)

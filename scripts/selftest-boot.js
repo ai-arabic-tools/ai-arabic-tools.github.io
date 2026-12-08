@@ -1,6 +1,6 @@
 (function () {
   var base = '../tools/library/engines/';
-  var files = ['dev-json.js','dev-encode.js','dev-misc.js','dev2.js','text-case.js','text-lines.js','text-extract.js','text-extra.js','text2.js','data.js','data2.js','utilities.js','util2.js','image.js'];
+  var files = ['dev-json.js','dev-encode.js','dev-misc.js','dev2.js','text-case.js','text-lines.js','text-extract.js','text-extra.js','text2.js','data.js','data2.js','utilities.js','util2.js','image.js','pdf.js'];
   var i = 0;
   function next() {
     if (i >= files.length) { window.runAll(); return; }

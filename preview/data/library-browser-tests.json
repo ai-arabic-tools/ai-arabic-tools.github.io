@@ -2,81 +2,115 @@
  {
   "slug": "image-compress",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-resize",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-convert",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-rotate",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-crop",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-grayscale",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-invert",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-blur",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-sepia",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-watermark",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-merge",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-border",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-thumbnail",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-placeholder",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-to-base64",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
  },
  {
   "slug": "image-metadata",
   "ok": true,
-  "errs": []
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "pdf-page-numbers",
+  "ok": true,
+  "errs": [],
+  "kind": "pdf-browser"
+ },
+ {
+  "slug": "pdf-watermark",
+  "ok": true,
+  "errs": [],
+  "kind": "pdf-browser"
+ },
+ {
+  "slug": "pdf-header-footer",
+  "ok": true,
+  "errs": [],
+  "kind": "pdf-browser"
  }
 ]

@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "pdf-merge",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-info",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-extract-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-delete-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-rotate",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-page-numbers",
+  "ok": true,
+  "skipped": "browser"
+ },
+ {
+  "slug": "pdf-watermark",
+  "ok": true,
+  "skipped": "browser"
+ },
+ {
+  "slug": "pdf-metadata",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-insert-blank",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-reorder",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-crop",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-fit-a4",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-header-footer",
+  "ok": true,
+  "skipped": "browser"
+ },
+ {
+  "slug": "pdf-validate",
+  "ok": true,
+  "errs": []
+ }
+]

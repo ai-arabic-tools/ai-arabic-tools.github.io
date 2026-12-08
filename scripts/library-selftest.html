@@ -1,5 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>selftest</title></head>
 <body><pre id="out">running</pre>
+<script src="../vendor/pdf-lib.min.js"></script>
 <script>
 function sampleFile(w, h, name) {
   var c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -15,6 +16,22 @@ function sampleFile(w, h, name) {
     }, 'image/png');
   });
 }
+function samplePdf(pages, name) {
+  var L = window.PDFLib;
+  return L.PDFDocument.create().then(function (doc) {
+    var fontP = doc.embedFont(L.StandardFonts.Helvetica);
+    return fontP.then(function (font) {
+      for (var i = 0; i < pages; i++) {
+        var p = doc.addPage([595.28, 841.89]);
+        p.drawText('page ' + (i + 1), { x: 50, y: 700, size: 24, font: font });
+      }
+      return doc.save();
+    });
+  }).then(function (bytes) {
+    try { return new File([bytes], name || 'sample.pdf', { type: 'application/pdf' }); }
+    catch (e) { var b = new Blob([bytes], { type: 'application/pdf' }); b.name = name || 'sample.pdf'; return b; }
+  });
+}
 function loadImg(blob) {
   return new Promise(function (res, rej) {
     var u = URL.createObjectURL(blob), i = new Image();
@@ -25,55 +42,68 @@ function px(canvas, x, y) {
   var d = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
   return [d[0], d[1], d[2], d[3]];
 }
+function defaults(tool) {
+  var vals = {};
+  (tool.fields || []).forEach(function (f) {
+    if (f.type === 'file') return;
+    vals[f.k] = f.value;
+    if (f.type === 'checkbox') vals[f.k] = !!f.value;
+  });
+  return vals;
+}
+function checkImage(r, e) {
+  var errs = [];
+  if (!r || r.error) return Promise.resolve(['error: ' + (r && r.error)]);
+  if (e.type && (!r.blob || r.blob.type.indexOf(e.type) !== 0)) errs.push('type=' + (r.blob && r.blob.type));
+  if (e.out && (typeof r.out !== 'string' || r.out.indexOf(e.out) === -1)) errs.push('out missing ' + e.out);
+  if (!(e.w || e.h || e.gray || e.invert)) return Promise.resolve(errs);
+  var getC = r.canvas ? Promise.resolve(r.canvas) : (r.blob ? loadImg(r.blob).then(function (i) {
+    var c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
+    c.getContext('2d').drawImage(i, 0, 0); return c;
+  }) : Promise.reject(new Error('no canvas/blob')));
+  return getC.then(function (c) {
+    if (e.w && c.width !== e.w) errs.push('w=' + c.width + ' want ' + e.w);
+    if (e.h && c.height !== e.h) errs.push('h=' + c.height + ' want ' + e.h);
+    if (e.gray) { var p = px(c, 5, 5); if (!(p[0] === p[1] && p[1] === p[2])) errs.push('not gray ' + p.join(',')); }
+    if (e.invert) { var q = px(c, 5, 5); if (!(q[0] > 200 && q[1] < 60)) errs.push('not inverted ' + q.join(',')); }
+    return errs;
+  });
+}
+function checkPdf(r, pages) {
+  if (!r || r.error) return Promise.resolve(['error: ' + (r && r.error)]);
+  if (!r.blob) return Promise.resolve(['no blob']);
+  return r.blob.arrayBuffer().then(function (buf) {
+    return window.PDFLib.PDFDocument.load(new Uint8Array(buf)).then(function (doc) {
+      var n = doc.getPageCount();
+      return n === pages ? [] : ['pages=' + n + ' want ' + pages];
+    }, function (e) { return ['bad pdf: ' + e.message]; });
+  });
+}
 window.runAll = function () {
   var results = [];
-  var engines = Object.keys(window.LIB_FILES || {});
   var jobs = [];
   (window.LIB_REG || []).forEach(function (tool) {
     var test = (tool.tests || [])[0];
-    if (!test || test.kind !== 'image') return;
-    jobs.push(function () {
-      var vals = {};
-      (tool.fields || []).forEach(function (f) {
-        if (f.type === 'file') return;
-        vals[f.k] = f.value;
-        if (f.type === 'checkbox') vals[f.k] = !!f.value;
+    if (!test) return;
+    if (test.kind === 'image') {
+      jobs.push(function () {
+        var vals = defaults(tool);
+        return Promise.all([sampleFile(200, 100, 'a.png'), sampleFile(200, 100, 'b.png')]).then(function (files) {
+          vals.file = test.multi ? files.slice(0, test.multi) : files[0];
+          return tool.run(vals);
+        }).then(function (r) { return checkImage(r, test.expect || {}); })
+          .then(function (errs) { results.push({ slug: tool.slug, ok: errs.length === 0, errs: errs, kind: 'image' }); },
+            function (err) { results.push({ slug: tool.slug, ok: false, errs: ['throw: ' + (err && err.message)], kind: 'image' }); });
       });
-      return Promise.all([sampleFile(200, 100, 'a.png'), sampleFile(200, 100, 'b.png')]).then(function (files) {
-        if (test.multi) vals.file = files.slice(0, test.multi);
-        else vals.file = files[0];
-        return tool.run(vals);
-      }).then(function (r) {
-        var e = test.expect || {}, errs = [];
-        if (!r || r.error) { errs.push('error: ' + (r && r.error)); }
-        else {
-          if (e.type) {
-            if (!r.blob || r.blob.type.indexOf(e.type) !== 0) errs.push('type=' + (r.blob && r.blob.type));
-          }
-          if (e.out) {
-            if (typeof r.out !== 'string' || r.out.indexOf(e.out) === -1) errs.push('out missing ' + e.out);
-          }
-          if (e.w || e.h || e.gray || e.invert) {
-            var getC = r.canvas ? Promise.resolve(r.canvas) : (r.blob ? loadImg(r.blob).then(function (i) {
-              var c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
-              c.getContext('2d').drawImage(i, 0, 0); return c;
-            }) : Promise.reject(new Error('no canvas/blob')));
-            return getC.then(function (c) {
-              if (e.w && c.width !== e.w) errs.push('w=' + c.width + ' want ' + e.w);
-              if (e.h && c.height !== e.h) errs.push('h=' + c.height + ' want ' + e.h);
-              if (e.gray) { var p = px(c, 5, 5); if (!(p[0] === p[1] && p[1] === p[2])) errs.push('not gray ' + p.join(',')); }
-              if (e.invert) { var q = px(c, 5, 5); if (!(q[0] > 200 && q[1] < 60)) errs.push('not inverted ' + q.join(',')); }
-              return errs;
-            });
-          }
-        }
-        return errs;
-      }).then(function (errs) {
-        results.push({ slug: tool.slug, ok: errs.length === 0, errs: errs });
-      }, function (err) {
-        results.push({ slug: tool.slug, ok: false, errs: ['throw: ' + (err && err.message)] });
+    } else if (test.kind === 'pdf-browser') {
+      jobs.push(function () {
+        var vals = defaults(tool);
+        return samplePdf(2, 'two.pdf').then(function (f) { vals.file = f; return tool.run(vals); })
+          .then(function (r) { return checkPdf(r, 2); })
+          .then(function (errs) { results.push({ slug: tool.slug, ok: errs.length === 0, errs: errs, kind: 'pdf-browser' }); },
+            function (err) { results.push({ slug: tool.slug, ok: false, errs: ['throw: ' + (err && err.message)], kind: 'pdf-browser' }); });
       });
-    });
+    }
   });
   return jobs.reduce(function (p, job) { return p.then(job); }, Promise.resolve()).then(function () {
     document.getElementById('out').textContent = 'RESULT_JSON:' + JSON.stringify(results);

@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-201';
+const VERSION = 'v20261208-215';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -123,6 +123,20 @@ const PRECACHE = [
  "/tools/library/image-placeholder.html",
  "/tools/library/image-to-base64.html",
  "/tools/library/image-metadata.html",
+ "/tools/library/pdf-merge.html",
+ "/tools/library/pdf-info.html",
+ "/tools/library/pdf-extract-pages.html",
+ "/tools/library/pdf-delete-pages.html",
+ "/tools/library/pdf-rotate.html",
+ "/tools/library/pdf-page-numbers.html",
+ "/tools/library/pdf-watermark.html",
+ "/tools/library/pdf-metadata.html",
+ "/tools/library/pdf-insert-blank.html",
+ "/tools/library/pdf-reorder.html",
+ "/tools/library/pdf-crop.html",
+ "/tools/library/pdf-fit-a4.html",
+ "/tools/library/pdf-header-footer.html",
+ "/tools/library/pdf-validate.html",
  "/tools/library/camel-case.html",
  "/tools/library/pascal-case.html",
  "/tools/library/snake-case.html",
@@ -231,13 +245,15 @@ const PRECACHE = [
  "/tools/library/engines/dev-misc.js",
  "/tools/library/engines/dev2.js",
  "/tools/library/engines/image.js",
+ "/tools/library/engines/pdf.js",
  "/tools/library/engines/text-case.js",
  "/tools/library/engines/text-extra.js",
  "/tools/library/engines/text-extract.js",
  "/tools/library/engines/text-lines.js",
  "/tools/library/engines/text2.js",
  "/tools/library/engines/util2.js",
- "/tools/library/engines/utilities.js"
+ "/tools/library/engines/utilities.js",
+ "/vendor/pdf-lib.min.js"
 ];
 
 self.addEventListener('install', function (event) {
