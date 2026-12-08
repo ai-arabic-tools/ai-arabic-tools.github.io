@@ -460,16 +460,16 @@ document.documentElement.classList.add('js');
       if (CATS.length){
         html += section('الأقسام');
         html += '<div class="cmdk-cats">' + CATS.map(function(c){
-          return '<a class="cmdk-cat" href="' + ROOT + 'index.html?cat=' + c.id + '"><span>' + c.name + '</span><i>' + c.n + '</i></a>';
+          return '<a class="cmdk-cat" href="' + (ROOT || './') + '?cat=' + c.id + '"><span>' + c.name + '</span><i>' + c.n + '</i></a>';
         }).join('') + '</div>';
       }
       html += section('معلومات وإعدادات');
       html += '<div class="cmdk-cats">' +
-        '<a class="cmdk-cat" href="' + ROOT + 'index.html"><span>كل الأدوات</span><i>' + TOOLS_TOTAL + '</i></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'about.html"><span>من نحن</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'privacy.html"><span>الخصوصية</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'terms.html"><span>الشروط</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'contact.html"><span>اتصل بنا</span></a>' +
+        '<a class="cmdk-cat" href="' + (ROOT || './') + '"><span>كل الأدوات</span><i>' + TOOLS_TOTAL + '</i></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'about"><span>من نحن</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'privacy"><span>الخصوصية</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'terms"><span>الشروط</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'contact"><span>اتصل بنا</span></a>' +
         '</div>';
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;

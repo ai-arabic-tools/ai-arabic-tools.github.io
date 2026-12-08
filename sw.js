@@ -12,7 +12,7 @@ const PRECACHE = [[
  "/studio/studio.css?v=8",
  "/tools/library/library.css?v=2f9f72bb",
  "/tools/library/lib.js?v=1",
- "/theme.js?v=52",
+ "/theme.js?v=60",
  "/logo-mark.svg",
  "/favicon.svg",
  "/manifest.json",

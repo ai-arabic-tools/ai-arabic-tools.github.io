@@ -229,7 +229,7 @@ function page(t) {
     </nav>
   </footer>
 </main>
-<script src="${rel}theme.js?v=52" defer></script>
+<script src="${rel}theme.js?v=60" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
 ${needsPdf(t) ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="lib/arabic-text.js?v=1"></script>
 ${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script src="${t.engine}?v=1"></script>
@@ -260,7 +260,7 @@ try {
 /* PWA: قائمة precache بتتولّد مع كل بناء */
 const shells = ['/', '/tools/library/',
   '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
-  '/tools/library/lib.js?v=1', '/theme.js?v=52', '/logo-mark.svg', '/favicon.svg',
+  '/tools/library/lib.js?v=1', '/theme.js?v=60', '/logo-mark.svg', '/favicon.svg',
   '/manifest.json', '/privacy', '/terms', '/about', '/contact', '/tools/'];
 const pageUrls = passed.map(t => '/tools/library/' + t.slug);
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
