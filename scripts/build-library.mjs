@@ -63,6 +63,39 @@ for (const t of tools) {
   if (problems.length) { failed.push({ slug: t.slug, problems }); continue; }
   let ok = 0, errs = [];
   for (const tc of t.tests) {
+    if (tc.check === 'jwt') {
+      const { createHmac } = await import('node:crypto');
+      const b64u = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const head = b64u({ alg: 'HS256', typ: 'JWT' }), pay = b64u({ sub: '1', exp: Math.floor(Date.now() / 1000) + 3600 });
+      const sig = createHmac('sha256', tc.in.secret).update(head + '.' + pay).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const rj = await t.run({ ...tc.in, token: head + '.' + pay + '.' + sig });
+      if (!rj || rj.error) errs.push('JWT: ' + (rj && rj.error));
+      else if (String(rj.out).indexOf('✅') === -1) errs.push('JWT مرفوض واتوقع صحيح: ' + String(rj.out).slice(0, 80));
+      else ok++;
+      continue;
+    }
+    if (tc.check === 'totp') {
+      const { createHmac } = await import('node:crypto');
+      const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const clean = String(tc.in.secret).toUpperCase().replace(/[=\s]/g, '');
+      let bits = 0, value = 0; const key = [];
+      for (const ch of clean) { const idx = alpha.indexOf(ch); if (idx < 0) continue; value = (value << 5) | idx; bits += 5; if (bits >= 8) { key.push((value >>> (bits - 8)) & 255); bits -= 8; } }
+      const codeFor = (counter) => {
+        const buf = Buffer.alloc(8); let c = counter;
+        for (let i = 7; i >= 0; i--) { buf[i] = c & 255; c = Math.floor(c / 256); }
+        const h = createHmac('sha1', Buffer.from(key)).update(buf).digest();
+        const off = h[h.length - 1] & 0xf;
+        const code = ((h[off] & 0x7f) << 24) | ((h[off + 1] & 255) << 16) | ((h[off + 2] & 255) << 8) | (h[off + 3] & 255);
+        return String(code % 1000000).padStart(6, '0');
+      };
+      const c0 = Math.floor(Date.now() / 1000 / 30);
+      const want = [codeFor(c0), codeFor(c0 - 1)];
+      const rt = await t.run(tc.in);
+      if (!rt || rt.error) errs.push('TOTP: ' + (rt && rt.error));
+      else if (want.indexOf(String(rt.out).trim()) === -1) errs.push('TOTP غلط: ' + rt.out + ' بدل ' + want.join('/'));
+      else ok++;
+      continue;
+    }
     if (tc.kind === 'image' || tc.kind === 'pdf' || tc.kind === 'pdf-browser' || tc.kind === 'pdf-images') {
       const b = browserTests[t.slug];
       if (b && b.ok) ok++;

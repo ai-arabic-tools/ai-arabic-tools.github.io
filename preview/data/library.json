@@ -1,31 +1,31 @@
 {
  "generated": "2026-12-08",
- "total": 290,
+ "total": 315,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 73
+   "n": 80
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 74
+   "n": 80
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 37
+   "n": 41
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 58
+   "n": 63
   },
   {
    "slug": "security",
    "label": "أمان وتشفير",
-   "n": 6
+   "n": 9
   },
   {
    "slug": "images",
@@ -110,6 +110,20 @@
    "cats": "developer"
   },
   {
+   "slug": "base64url",
+   "name_ar": "Base64 آمن للروابط",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يحوّل لـBase64 URL-safe أو يفكّه (بدون + و/ و=).",
+   "kw": "base64url رابط ترميز",
+   "page": "tools/library/base64url.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "Base64 آمن للروابط",
+   "url": "tools/library/base64url.html",
+   "cats": "developer"
+  },
+  {
    "slug": "basic-auth",
    "name_ar": "هيدر Basic Auth",
    "cat": "developer",
@@ -163,6 +177,20 @@
    "tests": 1,
    "name": "حاسبة chmod",
    "url": "tools/library/chmod-calculator.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "code-lines-count",
+   "name_ar": "عدّ أسطر الكود",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يعدّ الأسطر الكلية والكود الفعلي والتعليقات والفاضي في ملف.",
+   "kw": "اسطر كود loc sloc تعليقات",
+   "page": "tools/library/code-lines-count.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "عدّ أسطر الكود",
+   "url": "tools/library/code-lines-count.html",
    "cats": "developer"
   },
   {
@@ -247,6 +275,20 @@
    "tests": 1,
    "name": "حاسبة أولوية CSS",
    "url": "tools/library/css-specificity.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-vars-extract",
+   "name_ar": "استخراج متغيّرات CSS",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يسرد متغيّرات CSS (--name) وقيمها في الكود.",
+   "kw": "css متغيرات var استخراج",
+   "page": "tools/library/css-vars-extract.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "استخراج متغيّرات CSS",
+   "url": "tools/library/css-vars-extract.html",
    "cats": "developer"
   },
   {
@@ -404,6 +446,20 @@
    "cats": "developer"
   },
   {
+   "slug": "html-attributes",
+   "name_ar": "استخراج خصائص HTML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يسرد خصائص أي عنصر HTML وقيمها.",
+   "kw": "html خصائص attributes استخراج",
+   "page": "tools/library/html-attributes.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "استخراج خصائص HTML",
+   "url": "tools/library/html-attributes.html",
+   "cats": "developer"
+  },
+  {
    "slug": "html-decode",
    "name_ar": "فك ترميز HTML",
    "cat": "developer",
@@ -485,6 +541,20 @@
    "tests": 1,
    "name": "أكواد HTTP",
    "url": "tools/library/http-status.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "indent-convert",
+   "name_ar": "تحويل المسافات البادئة",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يحوّل بين تاب ومسافات، أو بين ٢ و٤ مسافات.",
+   "kw": "مسافات بادئة تاب indent",
+   "page": "tools/library/indent-convert.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "تحويل المسافات البادئة",
+   "url": "tools/library/indent-convert.html",
    "cats": "developer"
   },
   {
@@ -796,6 +866,20 @@
    "cats": "developer"
   },
   {
+   "slug": "remove-html-comments",
+   "name_ar": "شيل تعليقات HTML",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يشيل تعليقات <!-- --> من الكود.",
+   "kw": "html تعليقات ازالة comments",
+   "page": "tools/library/remove-html-comments.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "شيل تعليقات HTML",
+   "url": "tools/library/remove-html-comments.html",
+   "cats": "developer"
+  },
+  {
    "slug": "rot13",
    "name_ar": "ROT13",
    "cat": "developer",
@@ -807,6 +891,20 @@
    "tests": 1,
    "name": "ROT13",
    "url": "tools/library/rot13.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "semver-bump",
+   "name_ar": "ترقية إصدار SemVer",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يزوّد نسخة major أو minor أو patch ويطلع النسخة الجديدة.",
+   "kw": "اصدار semver نسخة ترقية",
+   "page": "tools/library/semver-bump.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "ترقية إصدار SemVer",
+   "url": "tools/library/semver-bump.html",
    "cats": "developer"
   },
   {
@@ -1244,6 +1342,20 @@
    "cats": "text"
   },
   {
+   "slug": "emoji-strip",
+   "name_ar": "شيل الإيموجي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل الإيموجي من النص ويسيب الكلام.",
+   "kw": "ايموجي ازالة emoji",
+   "page": "tools/library/emoji-strip.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "شيل الإيموجي",
+   "url": "tools/library/emoji-strip.html",
+   "cats": "text"
+  },
+  {
    "slug": "extract-emails",
    "name_ar": "استخراج الإيميلات",
    "cat": "text",
@@ -1468,6 +1580,20 @@
    "cats": "text"
   },
   {
+   "slug": "lorem-arabic",
+   "name_ar": "نص عربي تجريبي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يولّد نص عربي تجريبي بعدد فقرات أو جمل.",
+   "kw": "نص تجريبي عربي lorem",
+   "page": "tools/library/lorem-arabic.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "نص عربي تجريبي",
+   "url": "tools/library/lorem-arabic.html",
+   "cats": "text"
+  },
+  {
    "slug": "lorem-ipsum",
    "name_ar": "نص عشوائي",
    "cat": "text",
@@ -1538,6 +1664,20 @@
    "cats": "text"
   },
   {
+   "slug": "markdown-to-plain",
+   "name_ar": "Markdown ← نص عادي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل رموز Markdown ويسيب النص واللينكات.",
+   "kw": "markdown نص عادي تحويل",
+   "page": "tools/library/markdown-to-plain.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "Markdown ← نص عادي",
+   "url": "tools/library/markdown-to-plain.html",
+   "cats": "text"
+  },
+  {
    "slug": "markdown-toc",
    "name_ar": "فهرس Markdown",
    "cat": "text",
@@ -1549,6 +1689,20 @@
    "tests": 1,
    "name": "فهرس Markdown",
    "url": "tools/library/markdown-toc.html",
+   "cats": "text"
+  },
+  {
+   "slug": "number-format",
+   "name_ar": "تنسيق الأرقام",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحط فواصل الآلاف ويظبط الخانات العشرية.",
+   "kw": "ارقام فواصل تنسيق format",
+   "page": "tools/library/number-format.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "تنسيق الأرقام",
+   "url": "tools/library/number-format.html",
    "cats": "text"
   },
   {
@@ -1958,6 +2112,20 @@
    "cats": "text"
   },
   {
+   "slug": "text-to-hex",
+   "name_ar": "نص ← HEX",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل النص لبصمة HEX (UTF-8) أو العكس.",
+   "kw": "hex نص تحويل utf8",
+   "page": "tools/library/text-to-hex.html",
+   "engine": "engines/batch6.js",
+   "tests": 2,
+   "name": "نص ← HEX",
+   "url": "tools/library/text-to-hex.html",
+   "cats": "text"
+  },
+  {
    "slug": "text-to-html-list",
    "name_ar": "سطور ← قائمة HTML",
    "cat": "text",
@@ -2095,6 +2263,20 @@
    "tests": 1,
    "name": "تكرار الكلمات",
    "url": "tools/library/word-frequency.html",
+   "cats": "text"
+  },
+  {
+   "slug": "word-scramble",
+   "name_ar": "خلط حروف الكلمات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يخلط حروف كل كلمة مع الحفاظ على أول وآخر حرف.",
+   "kw": "خلط حروف كلمات scramble",
+   "page": "tools/library/word-scramble.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "خلط حروف الكلمات",
+   "url": "tools/library/word-scramble.html",
    "cats": "text"
   },
   {
@@ -2280,6 +2462,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-to-sql-insert",
+   "name_ar": "CSV ← INSERT SQL",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يولّد أوامر INSERT من جدول CSV باسم جدول تحدده.",
+   "kw": "csv sql insert تحويل",
+   "page": "tools/library/csv-to-sql-insert.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "CSV ← INSERT SQL",
+   "url": "tools/library/csv-to-sql-insert.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-to-tsv",
    "name_ar": "CSV ← TSV",
    "cat": "data",
@@ -2333,6 +2529,20 @@
    "tests": 1,
    "name": "متغيّرات بيئة ← JSON",
    "url": "tools/library/env-to-json.html",
+   "cats": "data"
+  },
+  {
+   "slug": "html-table-to-csv",
+   "name_ar": "جدول HTML ← CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل جدول HTML بسيط لـCSV.",
+   "kw": "html جدول csv تحويل",
+   "page": "tools/library/html-table-to-csv.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "جدول HTML ← CSV",
+   "url": "tools/library/html-table-to-csv.html",
    "cats": "data"
   },
   {
@@ -2403,6 +2613,20 @@
    "tests": 1,
    "name": "دمج JSON",
    "url": "tools/library/json-merge.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-rename-keys",
+   "name_ar": "إعادة تسمية مفاتيح JSON",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يغيّر أسماء مفاتيح JSON حسب خريطة old:new.",
+   "kw": "json مفاتيح اعادة تسمية",
+   "page": "tools/library/json-rename-keys.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "إعادة تسمية مفاتيح JSON",
+   "url": "tools/library/json-rename-keys.html",
    "cats": "data"
   },
   {
@@ -2574,6 +2798,20 @@
    "cats": "data"
   },
   {
+   "slug": "text-to-array",
+   "name_ar": "نص ← مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يقسّم النص لفاصل تختاره ويطلع مصفوفة JSON.",
+   "kw": "مصفوفة تقسيم json فاصل",
+   "page": "tools/library/text-to-array.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "نص ← مصفوفة",
+   "url": "tools/library/text-to-array.html",
+   "cats": "data"
+  },
+  {
    "slug": "text-to-csv",
    "name_ar": "نص ← CSV",
    "cat": "data",
@@ -2644,6 +2882,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "angle-convert",
+   "name_ar": "تحويل الزوايا",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل بين الدرجات والراديان والجراد.",
+   "kw": "زاوية راديان درجة تحويل",
+   "page": "tools/library/angle-convert.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "تحويل الزوايا",
+   "url": "tools/library/angle-convert.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "aspect-ratio",
    "name_ar": "حاسبة نسبة العرض",
    "cat": "utilities",
@@ -2711,6 +2963,20 @@
    "tests": 1,
    "name": "معدل النمو السنوي",
    "url": "tools/library/cagr-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "calorie-needs",
+   "name_ar": "احتياج السعرات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب السعرات اليومية من الوزن والطول والعمر ومستوى الحركة.",
+   "kw": "سعرات كالوري bmr تديي",
+   "page": "tools/library/calorie-needs.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "احتياج السعرات",
+   "url": "tools/library/calorie-needs.html",
    "cats": "utilities"
   },
   {
@@ -2921,6 +3187,34 @@
    "tests": 1,
    "name": "القاسم والمضاعف المشترك",
    "url": "tools/library/gcd-lcm.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "gpa-calculator",
+   "name_ar": "حساب المعدل التراكمي",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب GPA من الدرجات وعدد الساعات بنظام ٤ نقاط.",
+   "kw": "معدل تراكمي gpa جامعة درجات",
+   "page": "tools/library/gpa-calculator.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "حساب المعدل التراكمي",
+   "url": "tools/library/gpa-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "hijri-date",
+   "name_ar": "التاريخ الهجري",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل بين التاريخ الميلادي والهجري.",
+   "kw": "هجري ميلادي تاريخ تحويل",
+   "page": "tools/library/hijri-date.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "التاريخ الهجري",
+   "url": "tools/library/hijri-date.html",
    "cats": "utilities"
   },
   {
@@ -3428,6 +3722,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "zakat-calculator",
+   "name_ar": "حساب الزكاة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب زكاة المال ٢.٥٪ ويقارنها بالنصاب.",
+   "kw": "زكاة مال نصاب ٢.٥",
+   "page": "tools/library/zakat-calculator.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "حساب الزكاة",
+   "url": "tools/library/zakat-calculator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "aes-gcm",
    "name_ar": "تشفير AES-GCM",
    "cat": "security",
@@ -3495,6 +3803,48 @@
    "tests": 1,
    "name": "توقيع HMAC",
    "url": "tools/library/hmac-generate.html",
+   "cats": "security"
+  },
+  {
+   "slug": "jwt-verify",
+   "name_ar": "تحقق من JWT (HS256)",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يتحقق من توقيع JWT بمفتاح HS256/384/512 ويقرا المحتوى.",
+   "kw": "jwt تحقق توقيع hs256",
+   "page": "tools/library/jwt-verify.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "تحقق من JWT (HS256)",
+   "url": "tools/library/jwt-verify.html",
+   "cats": "security"
+  },
+  {
+   "slug": "otpauth-uri",
+   "name_ar": "لينك تطبيق المصادقة",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يبني رابط otpauth:// لبرامج المصادقة من المفتاح.",
+   "kw": "otpauth 2fa رابط مصادقة",
+   "page": "tools/library/otpauth-uri.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "لينك تطبيق المصادقة",
+   "url": "tools/library/otpauth-uri.html",
+   "cats": "security"
+  },
+  {
+   "slug": "totp-generate",
+   "name_ar": "كود TOTP",
+   "cat": "security",
+   "cat_label": "أمان وتشفير",
+   "desc": "يولّد كود التحقق بخطوتين (6 أرقام) من مفتاح Base32.",
+   "kw": "totp 2fa تحقق كود مصادقة",
+   "page": "tools/library/totp-generate.html",
+   "engine": "engines/batch6.js",
+   "tests": 1,
+   "name": "كود TOTP",
+   "url": "tools/library/totp-generate.html",
    "cats": "security"
   },
   {

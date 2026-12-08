@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-290';
+const VERSION = 'v20261208-315';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -96,6 +96,31 @@ const PRECACHE = [
  "/tools/library/yaml-to-json.html",
  "/tools/library/sql-in-list.html",
  "/tools/library/csv-columns.html",
+ "/tools/library/semver-bump.html",
+ "/tools/library/base64url.html",
+ "/tools/library/code-lines-count.html",
+ "/tools/library/indent-convert.html",
+ "/tools/library/html-attributes.html",
+ "/tools/library/remove-html-comments.html",
+ "/tools/library/css-vars-extract.html",
+ "/tools/library/jwt-verify.html",
+ "/tools/library/totp-generate.html",
+ "/tools/library/otpauth-uri.html",
+ "/tools/library/markdown-to-plain.html",
+ "/tools/library/emoji-strip.html",
+ "/tools/library/text-to-hex.html",
+ "/tools/library/word-scramble.html",
+ "/tools/library/lorem-arabic.html",
+ "/tools/library/number-format.html",
+ "/tools/library/csv-to-sql-insert.html",
+ "/tools/library/html-table-to-csv.html",
+ "/tools/library/text-to-array.html",
+ "/tools/library/json-rename-keys.html",
+ "/tools/library/gpa-calculator.html",
+ "/tools/library/zakat-calculator.html",
+ "/tools/library/hijri-date.html",
+ "/tools/library/angle-convert.html",
+ "/tools/library/calorie-needs.html",
  "/tools/library/json-formatter.html",
  "/tools/library/json-validator.html",
  "/tools/library/json-to-csv.html",
@@ -316,6 +341,7 @@ const PRECACHE = [
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",
+ "/tools/library/engines/batch6.js",
  "/tools/library/engines/data.js",
  "/tools/library/engines/data2.js",
  "/tools/library/engines/dev-encode.js",
