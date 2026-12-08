@@ -1900,7 +1900,7 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
 }
 
 /* ============ الجيلي ١١ — توست الأذكار ============ */
-.adhkar{position:fixed;z-index:9990;bottom:18px;inset-inline-start:18px;max-width:340px;
+.adhkar{position:fixed;z-index:9990;bottom:18px;inset-inline-end:18px;max-width:340px;
   padding:11px 40px 11px 15px;border-radius:14px;background:rgba(30,16,58,.96);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border:1px solid rgba(198,242,78,.28);box-shadow:0 18px 44px rgba(0,0,0,.5);
@@ -1914,7 +1914,8 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
   line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s}
 .adhkar-x:hover{background:rgba(198,242,78,.2)}
 @media (max-width:600px){
-  .adhkar{bottom:12px;inset-inline:12px;max-width:none;padding:10px 38px 10px 13px;border-radius:13px}
+  .adhkar{bottom:12px;inset-inline-start:auto;inset-inline-end:12px;max-width:min(300px,78vw);padding:10px 34px 10px 13px;border-radius:13px;pointer-events:none}
+  .adhkar-x{pointer-events:auto}
   .adhkar-t{font-size:12.5px;line-height:1.7}
 }
 @media (prefers-reduced-motion:reduce){.adhkar{transition:none}}
@@ -1927,7 +1928,7 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .jdock{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;
   width:max-content!important;gap:10px!important;direction:ltr;
-  animation:jmarq 62s linear infinite;padding-inline:10px}
+  animation:jmarq 62s linear infinite;padding-inline:72px}
 .jdockwrap:hover .jdock,.jdockwrap:focus-within .jdock{animation-play-state:paused}
 .jdock .jpill{font-size:13px!important;padding:10px 15px!important;white-space:nowrap;flex:0 0 auto;
   display:inline-flex!important;align-items:center;gap:8px}
@@ -1943,8 +1944,8 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
 }
 
 /* ============ الجيلي ١٣ — تدرّج أطراف الدوك ============ */
-.jdockwrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)!important;
-  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)!important}
+.jdockwrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important}
 .jdock{animation-duration:95s!important}
 @media (prefers-reduced-motion:reduce){.jdock{animation:none!important}}
 
