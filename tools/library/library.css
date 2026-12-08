@@ -1,0 +1,44 @@
+/* مكتبة الأدوات — كل الكلاسات هنا باسم library- ومبنية على توكنات theme.css */
+.library-out{display:block;width:100%;min-height:120px;max-height:460px;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--f-sm);line-height:1.8;color:var(--ink);white-space:pre;direction:ltr;text-align:left;resize:vertical}
+.library-html{white-space:normal;direction:rtl;text-align:right;font-family:inherit;font-size:var(--f-base);max-height:520px}
+.library-html h1,.library-html h2,.library-html h3{margin:var(--s4) 0 var(--s2);line-height:1.4}
+.library-html p{margin:0 0 var(--s3)}
+.library-html ul,.library-html ol{margin:0 0 var(--s3);padding-inline-start:var(--s5)}
+.library-html pre{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);overflow:auto;direction:ltr;text-align:left}
+.library-html code{background:var(--bg-2);border-radius:6px;padding:1px 5px;font-family:ui-monospace,Menlo,monospace;font-size:var(--f-sm);direction:ltr;display:inline-block}
+.library-html blockquote{margin:0 0 var(--s3);padding:var(--s2) var(--s3);border-inline-start:3px solid var(--accent);color:var(--muted)}
+.library-html table{border-collapse:collapse;margin:0 0 var(--s3)}
+.library-html td,.library-html th{border:1px solid var(--line);padding:6px 10px}
+
+/* الهَب */
+.library-head{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between;margin:0 0 var(--s3)}
+.library-count{color:var(--muted);font-size:var(--f-sm)}
+.library-searchrow{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s3)}
+.library-searchrow input[type=text]{flex:1 1 260px}
+.library-kbd{font-family:ui-monospace,Menlo,monospace;font-size:var(--f-xs);border:1px solid var(--line-strong);border-radius:6px;padding:2px 6px;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+.library-cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4)}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s3)}
+.library-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);box-shadow:var(--sh-1);transition:transform var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast)}
+.library-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--sh-2);text-decoration:none}
+.library-card b{display:block;font-size:var(--f-lg);margin-bottom:4px;color:var(--ink)}
+.library-card span{font-size:var(--f-sm);color:var(--muted);line-height:1.6}
+.library-badge{display:inline-block;font-size:var(--f-xs);font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--r-full);padding:2px 9px;margin-top:var(--s2)}
+.library-empty{color:var(--muted);font-size:var(--f-md);padding:var(--s4) 0}
+
+/* نافذة ⌘K */
+.library-palette{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:10vh var(--s3) var(--s3)}
+.library-palette[hidden]{display:none}
+.library-palette-box{width:100%;max-width:620px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--sh-3);overflow:hidden}
+.library-palette-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:var(--surface);padding:var(--s4);font:inherit;font-size:var(--f-lg);color:var(--ink);outline:none}
+.library-palette-list{max-height:52vh;overflow:auto;padding:var(--s2)}
+.library-palette-item{display:flex;gap:var(--s2);align-items:center;justify-content:space-between;padding:10px var(--s3);border-radius:var(--r-sm);color:var(--ink)}
+.library-palette-item:hover,.library-palette-item.on{background:var(--accent-soft);text-decoration:none}
+.library-palette-item small{color:var(--muted);font-size:var(--f-xs)}
+.library-palette-sec{font-size:var(--f-xs);color:var(--muted);padding:var(--s2) var(--s3);font-weight:700}
+.library-palette-foot{border-top:1px solid var(--line);padding:var(--s2) var(--s3);font-size:var(--f-xs);color:var(--muted);display:flex;gap:var(--s3);flex-wrap:wrap}
+
+/* شريط المكتبة في الصفحة الرئيسية */
+.library-band{padding:var(--s6) 0 var(--s4)}
+.library-band h2{font-size:var(--f-xl);margin:0 0 var(--s2);font-weight:800}
+.library-band .library-head{align-items:flex-start}
+.library-band .library-card{max-width:280px}

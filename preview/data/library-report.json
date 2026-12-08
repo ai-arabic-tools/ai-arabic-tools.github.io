@@ -1,0 +1,12 @@
+{
+ "total": 104,
+ "counts": {
+  "data": 14,
+  "developer": 38,
+  "text": 31,
+  "utilities": 21
+ },
+ "failed": [],
+ "precache": 130,
+ "sw_version": "v20261208-104"
+}

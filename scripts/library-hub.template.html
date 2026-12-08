@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الأدوات — __LIB_TOTAL__ أداة عربية بتشتغل جوه المتصفح</title>
+<meta name="description" content="مكتبة أدوات عربية بتشتغل جوه المتصفح بالكامل: أدوات مطوّرين ونصوص وبيانات وحسابات. مفيش رفع ولا حساب.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/library/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../theme.css?v=57">
+<link rel="stylesheet" href="../../studio/studio.css?v=8">
+<link rel="stylesheet" href="library.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../../index.html">كل الأدوات</a>
+    <a href="../index.html">فهرس الأدوات</a>
+    <a href="../../tasks.html">مهام</a>
+    <a href="../../quran.html">المصحف</a>
+  </nav>
+
+  <h1>مكتبة الأدوات</h1>
+  <p class="studio-sub">__LIB_TOTAL__ أداة عربية بتشتغل جوه المتصفح بالكامل. مفيش رفع، مفيش حساب، ومفيش أي أداة بتودّيك لموقع تاني.</p>
+  <p class="privacy"><b>خصوصية</b> كل الحساب بيحصل على جهازك. الملفات والنصوص مش بتسيب المتصفح، ومفيش تتبّع ولا إعلانات.</p>
+
+  <section class="pane">
+    <div class="library-head">
+      <div class="library-searchrow">
+        <input type="text" id="q" placeholder="ابحث باسم الأداة أو الكلمات المفتاحية…" aria-label="بحث في المكتبة">
+        <button type="button" class="btn btn-ghost btn-sm" id="openpalette">⌘K بحث سريع</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="favtoggle">المفضلة</button>
+      </div>
+      <span class="library-count" id="count"></span>
+    </div>
+    <div class="library-cats" id="cats"></div>
+    <div class="library-grid" id="grid"></div>
+    <p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="../../index.html">دليل أدوات الذكاء الاصطناعي المجانية</a>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../../about.html">من نحن</a>
+      <a href="../../privacy.html">الخصوصية</a>
+      <a href="../../terms.html">الشروط</a>
+      <a href="../../contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="library-palette" id="palette" hidden>
+  <div class="library-palette-box" role="dialog" aria-modal="true" aria-label="بحث سريع">
+    <input type="text" id="pq" placeholder="اكتب اسم الأداة…" aria-label="بحث سريع">
+    <div class="library-palette-list" id="plist"></div>
+    <div class="library-palette-foot"><span>↑↓ للتنقل</span><span>Enter للفتح</span><span>Esc للإغلاق</span></div>
+  </div>
+</div>
+
+<script src="../../theme.js?v=52" defer></script>
+<script>
+window.LIB_TOOLS = /*__LIB_DATA__*/;
+window.LIB_CATS = /*__LIB_CATS__*/;
+(function () {
+  var tools = window.LIB_TOOLS, cats = window.LIB_CATS;
+  var q = document.getElementById('q'), grid = document.getElementById('grid'), catsEl = document.getElementById('cats'),
+      countEl = document.getElementById('count'), empty = document.getElementById('empty'), favBtn = document.getElementById('favtoggle');
+  var cat = 'all', favOnly = false;
+  function store(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var favs = store('lib-fav');
+  function isFav(s) { return favs.indexOf(s) > -1; }
+  function toggleFav(s) { var i = favs.indexOf(s); if (i > -1) favs.splice(i, 1); else favs.push(s); save('lib-fav', favs); render(); }
+  function rec(s) { var r = store('lib-rec').filter(function (x) { return x !== s; }); r.unshift(s); save('lib-rec', r.slice(0, 12)); }
+  function match(t, needle) {
+    if (!needle) return true;
+    var hay = (t.n + ' ' + t.d + ' ' + t.k + ' ' + t.s).toLowerCase();
+    return needle.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function card(t) {
+    var a = document.createElement('a');
+    a.className = 'library-card';
+    a.href = t.s + '.html';
+    a.addEventListener('click', function () { rec(t.s); });
+    var b = document.createElement('b');
+    b.textContent = t.n;
+    var sp = document.createElement('span');
+    sp.textContent = t.d;
+    var badge = document.createElement('span');
+    badge.className = 'library-badge';
+    var lab = { developer: 'مطوّرين', text: 'نصوص', data: 'بيانات', utilities: 'حسابات' }[t.c] || t.c;
+    badge.textContent = lab;
+    a.appendChild(b); a.appendChild(sp); a.appendChild(badge);
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'btn btn-ghost btn-sm';
+    star.style.marginTop = 'var(--s2)';
+    star.textContent = isFav(t.s) ? '★ في المفضلة' : '☆ ضيف للمفضلة';
+    star.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggleFav(t.s); });
+    a.appendChild(star);
+    return a;
+  }
+  function render() {
+    var needle = q.value.trim();
+    var list = tools.filter(function (t) { return (cat === 'all' || t.c === cat) && (!favOnly || isFav(t.s)) && match(t, needle); });
+    grid.innerHTML = '';
+    list.forEach(function (t) { grid.appendChild(card(t)); });
+    empty.hidden = list.length > 0;
+    countEl.textContent = list.length + ' أداة من ' + tools.length;
+  }
+  function buildCats() {
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'chip2 on'; all.textContent = 'الكل (' + tools.length + ')';
+    all.addEventListener('click', function () { cat = 'all'; setChip(all); render(); });
+    catsEl.appendChild(all);
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip2'; b.textContent = c.label + ' (' + c.n + ')';
+      b.addEventListener('click', function () { cat = c.slug; setChip(b); render(); });
+      catsEl.appendChild(b);
+    });
+  }
+  function setChip(el) { [].forEach.call(catsEl.children, function (c) { c.classList.remove('on'); }); el.classList.add('on'); }
+  q.addEventListener('input', render);
+  favBtn.addEventListener('click', function () { favOnly = !favOnly; favBtn.classList.toggle('btn-primary', favOnly); render(); });
+  buildCats(); render();
+
+  /* نافذة ⌘K */
+  var pal = document.getElementById('palette'), pq = document.getElementById('pq'), plist = document.getElementById('plist'), sel = 0, items = [];
+  function openPal() { pal.hidden = false; pq.value = ''; paint(''); pq.focus(); }
+  function closePal() { pal.hidden = true; }
+  function paint(needle) {
+    plist.innerHTML = ''; items = [];
+    function add(title) { var d = document.createElement('div'); d.className = 'library-palette-sec'; d.textContent = title; plist.appendChild(d); }
+    function row(t) {
+      var a = document.createElement('a');
+      a.className = 'library-palette-item'; a.href = t.s + '.html';
+      var n = document.createElement('span'); n.textContent = t.n;
+      var sm = document.createElement('small'); sm.textContent = t.d;
+      a.appendChild(n); a.appendChild(sm);
+      a.addEventListener('click', function () { rec(t.s); });
+      plist.appendChild(a); items.push(a);
+    }
+    var hit = tools.filter(function (t) { return match(t, needle); });
+    if (needle) { add('نتايج البحث (' + hit.length + ')'); hit.slice(0, 40).forEach(row); }
+    else {
+      var recs = store('lib-rec').map(function (s) { return tools.filter(function (t) { return t.s === s; })[0]; }).filter(Boolean);
+      var fs = tools.filter(function (t) { return isFav(t.s); });
+      if (recs.length) { add('آخر اللي استخدمته'); recs.forEach(row); }
+      if (fs.length) { add('المفضلة'); fs.forEach(row); }
+      add('كل الأقسام');
+      cats.forEach(function (c) {
+        var d = document.createElement('div');
+        d.className = 'library-palette-item';
+        var n = document.createElement('span'); n.textContent = c.label;
+        var sm = document.createElement('small'); sm.textContent = c.n + ' أداة';
+        d.appendChild(n); d.appendChild(sm);
+        d.addEventListener('click', function () { closePal(); cat = c.slug; [].forEach.call(catsEl.children, function (x) { x.classList.toggle('on', x.textContent.indexOf(c.label) === 0); }); render(); });
+        plist.appendChild(d);
+      });
+    }
+    sel = 0; mark();
+  }
+  function mark() { items.forEach(function (a, i) { a.classList.toggle('on', i === sel); }); if (items[sel]) items[sel].scrollIntoView({ block: 'nearest' }); }
+  pq.addEventListener('input', function () { paint(pq.value.trim()); });
+  pq.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+    else if (e.key === 'Enter' && items[sel]) { items[sel].click(); location.href = items[sel].href; }
+    else if (e.key === 'Escape') closePal();
+  });
+  pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
+  document.getElementById('openpalette').addEventListener('click', openPal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPal(); }
+    else if (e.key === 'Escape' && !pal.hidden) closePal();
+  });
+})();
+</script>
+</body>
+</html>

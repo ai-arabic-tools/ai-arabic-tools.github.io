@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الأدوات — 104 أداة عربية بتشتغل جوه المتصفح</title>
+<meta name="description" content="مكتبة أدوات عربية بتشتغل جوه المتصفح بالكامل: أدوات مطوّرين ونصوص وبيانات وحسابات. مفيش رفع ولا حساب.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/library/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../theme.css?v=57">
+<link rel="stylesheet" href="../../studio/studio.css?v=8">
+<link rel="stylesheet" href="library.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../../index.html">كل الأدوات</a>
+    <a href="../index.html">فهرس الأدوات</a>
+    <a href="../../tasks.html">مهام</a>
+    <a href="../../quran.html">المصحف</a>
+  </nav>
+
+  <h1>مكتبة الأدوات</h1>
+  <p class="studio-sub">104 أداة عربية بتشتغل جوه المتصفح بالكامل. مفيش رفع، مفيش حساب، ومفيش أي أداة بتودّيك لموقع تاني.</p>
+  <p class="privacy"><b>خصوصية</b> كل الحساب بيحصل على جهازك. الملفات والنصوص مش بتسيب المتصفح، ومفيش تتبّع ولا إعلانات.</p>
+
+  <section class="pane">
+    <div class="library-head">
+      <div class="library-searchrow">
+        <input type="text" id="q" placeholder="ابحث باسم الأداة أو الكلمات المفتاحية…" aria-label="بحث في المكتبة">
+        <button type="button" class="btn btn-ghost btn-sm" id="openpalette">⌘K بحث سريع</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="favtoggle">المفضلة</button>
+      </div>
+      <span class="library-count" id="count"></span>
+    </div>
+    <div class="library-cats" id="cats"></div>
+    <div class="library-grid" id="grid"></div>
+    <p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="../../index.html">دليل أدوات الذكاء الاصطناعي المجانية</a>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../../about.html">من نحن</a>
+      <a href="../../privacy.html">الخصوصية</a>
+      <a href="../../terms.html">الشروط</a>
+      <a href="../../contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="library-palette" id="palette" hidden>
+  <div class="library-palette-box" role="dialog" aria-modal="true" aria-label="بحث سريع">
+    <input type="text" id="pq" placeholder="اكتب اسم الأداة…" aria-label="بحث سريع">
+    <div class="library-palette-list" id="plist"></div>
+    <div class="library-palette-foot"><span>↑↓ للتنقل</span><span>Enter للفتح</span><span>Esc للإغلاق</span></div>
+  </div>
+</div>
+
+<script src="../../theme.js?v=52" defer></script>
+<script>
+window.LIB_TOOLS = [{"s":"ascii-converter","n":"نص ⇄ ASCII","c":"developer","d":"يحوّل الحروف لأرقام بايت عشرية أو العكس.","k":"ascii تحويل أرقام"},{"s":"base32-encoder","n":"Base32 ترميز وفك","c":"developer","d":"ترميز Base32 (RFC 4648) المستخدم في أسرار TOTP، وفكه.","k":"base32 totp ترميز فك"},{"s":"base64","n":"ترميز Base64","c":"developer","d":"يحوّل نص عربي أو إنجليزي لـBase64 (UTF-8) وdata URL اختياري.","k":"base64 ترميز encode"},{"s":"base64-decode","n":"فك Base64","c":"developer","d":"يفك Base64 لنص UTF-8، ويتجاهل data URL والمسافات.","k":"base64 فك decode"},{"s":"binary-converter","n":"نص ⇄ ثنائي","c":"developer","d":"يحوّل النص لبايتات ثنائية 8 بت أو العكس.","k":"binary ثنائي تحويل"},{"s":"csv-to-sql","n":"CSV ← SQL","c":"developer","d":"يحوّل CSV لبيانات INSERT وCREATE TABLE جاهزة.","k":"csv sql insert تحويل"},{"s":"hash-generator","n":"توليد Hash","c":"developer","d":"SHA-1 وSHA-256 وSHA-384 وSHA-512 لنص، بالهيكس.","k":"hash sha256 sha1 تشفير بصمة"},{"s":"hex-decoder","n":"فك Hex","c":"developer","d":"يرجّع بايتات الهيكس لنص UTF-8.","k":"hex decode فك سداسي"},{"s":"hex-encoder","n":"ترميز Hex","c":"developer","d":"يحوّل النص لبایتات UTF-8 بالهيكس.","k":"hex ترميز سداسي"},{"s":"html-decode","n":"فك ترميز HTML","c":"developer","d":"يرجّع &amp; و&quot; والرموز الرقمية لأصلها.","k":"html decode فك entities"},{"s":"html-entities","n":"ترميز HTML","c":"developer","d":"يهرّب الرموز اللي بتكسر HTML (& < > \" ').","k":"html entities escape ترميز"},{"s":"json-escape","n":"تحويل نص لـJSON String","c":"developer","d":"يحوّل أي نص لسلسلة JSON صالحة بعلامات تنصيص وتهريب الحروف.","k":"json escape string literal نص"},{"s":"json-flatten","n":"تسطيح JSON","c":"developer","d":"يحوّل JSON المتداخل لمفاتيح بمسارات نقطية a.b.c.","k":"تسطيح json flatten dot path"},{"s":"json-minifier","n":"تصغير JSON","c":"developer","d":"شيل المسافات والأسطر الزيادة من JSON، وشوف حجم الملف قبل وبعد.","k":"تصغير json minify ضغط"},{"s":"json-sort-keys","n":"ترتيب مفاتيح JSON","c":"developer","d":"رتّب مفاتيح JSON أبجديًا في كل المستويات.","k":"ترتيب مفاتيح json sort keys"},{"s":"json-to-sql","n":"JSON ← SQL INSERT","c":"developer","d":"يحوّل مصفوفة كائنات JSON لبيانات INSERT مع CREATE TABLE.","k":"sql insert json تحويل قاعدة بيانات"},{"s":"json-to-typescript","n":"JSON ← TypeScript","c":"developer","d":"يولّد واجهات TypeScript من عيّنة JSON.","k":"typescript interface توليد json"},{"s":"json-unescape","n":"فك JSON String","c":"developer","d":"يحوّل سلسلة JSON (بين علامات تنصيص) لنص عادي.","k":"json unescape string فك"},{"s":"json-unflatten","n":"فك تسطيح JSON","c":"developer","d":"يرجّع مفاتيح المسارات النقطية لـJSON متداخل تاني.","k":"فك تسطيح json unflatten nested"},{"s":"jwt-decoder","n":"فك JWT","c":"developer","d":"يعرض هيدر وclaims أي JWT من غير تحقّق من التوقيع.","k":"jwt decode توكن فك"},{"s":"morse-code","n":"شفرة مورس","c":"developer","d":"يحوّل النص لمورس والعكس، بفاصل / بين الكلمات.","k":"morse مورس تحويل"},{"s":"nanoid-generator","n":"مولّد Nano ID","c":"developer","d":"معرّفات قصيرة آمنة للروابط بحروف وأرقام تختارها.","k":"nanoid توليد معرّف قصير"},{"s":"query-string-builder","n":"بناء Query String","c":"developer","d":"يحوّل قائمة key=value لاستعلام مرمّز صح.","k":"query string builder استعلام"},{"s":"query-string-parser","n":"فك Query String","c":"developer","d":"يعرض كل باراميتر في اللينك بعد فك الترميز، أو يرجّعه JSON.","k":"query string parse باراميتر"},{"s":"regex-escape","n":"تهريب Regex","c":"developer","d":"يهرّب الرموز الخاصة عشان النص يتطابق حرفيًا في التعبير النمطي.","k":"regex escape تهريب تعبير نمطي"},{"s":"rot13","n":"ROT13","c":"developer","d":"شيفرة ROT13 الكلاسيكية: كل حرف إنجليزي بيتزحزح ١٣ خطوة.","k":"rot13 شيفرة تشفير"},{"s":"semver-calculator","n":"حاسبة SemVer","c":"developer","d":"يفكّك الإصدار لأجزاءه، يقارن إصدارين، ويطلع الإصدار التالي.","k":"semver version إصدار مقارنة"},{"s":"sql-formatter","n":"تنسيق SQL","c":"developer","d":"ينسّق استعلام SQL: كلمات كبيرة وأسطر مرتبة.","k":"sql format تنسيق"},{"s":"sql-in-clause","n":"قايمة SQL IN","c":"developer","d":"يحوّل قائمة قيم لشرط IN (…) جاهز، بأرقام أو نصوص.","k":"sql in clause قائمة"},{"s":"sql-minifier","n":"ضغط SQL","c":"developer","d":"يحوّل استعلام SQL لسطر واحد من غير مسافات زيادة.","k":"sql minify ضغط سطر"},{"s":"timestamp-converter","n":"محوّل الوقت Unix","c":"developer","d":"يحوّل توقيت Unix لثواني أو ميلي أو ISO 8601 والعكس.","k":"unix timestamp epoch تحويل وقت"},{"s":"unicode-converter","n":"ترميز Unicode","c":"developer","d":"يحوّل النص لتهريب \\uXXXX أو العكس.","k":"unicode escape ترميز"},{"s":"url-cleaner","n":"تنظيف روابط التتبع","c":"developer","d":"يشيل utm_ وfbclid وgclid وأي باراميتر تتبع من اللينك.","k":"url cleaner utm fbclid gclid تتبع"},{"s":"url-decoder","n":"فك ترميز URL","c":"developer","d":"يفك الروابط المرمّزة ويرجّع النص الأصلي.","k":"url decode فك رابط"},{"s":"url-encoder","n":"ترميز URL","c":"developer","d":"يحوّل النص لشكل آمن في الروابط (%D9%85…).","k":"url encode ترميز رابط"},{"s":"url-parser","n":"تفكيك URL","c":"developer","d":"يقسّم اللينك لبروتوكول وهوست ومسار وباراميترات وfragment.","k":"url parse تفكيك رابط"},{"s":"utm-builder","n":"بناء لينك UTM","c":"developer","d":"يجهّز لينك حملة بـutm_source وmedium وcampaign وباقي الوسوم.","k":"utm builder حملة تسويق لينك"},{"s":"uuid-generator","n":"مولّد UUID","c":"developer","d":"يولّد UUID v4 بالعدد اللي تحدده وبأشكال مختلفة.","k":"uuid v4 توليد معرّف"},{"s":"camel-case","n":"camelCase","c":"text","d":"يحوّل النص لصيغة camelCase مناسبة للأسماء البرمجية.","k":"camelcase حالة الجمل متغير"},{"s":"character-counter","n":"عداد الحروف","c":"text","d":"الحروف مع وبدون مسافات، وحجم النص بالبايت، وعدد الرموز.","k":"حروف حروف بدون مسافات bytes"},{"s":"constant-case","n":"CONSTANT_CASE","c":"text","d":"يحوّل النص لثوابت بأحرف كبيرة وشرطة سفلية.","k":"constant case ثوابت"},{"s":"dot-case","n":"dot.case","c":"text","d":"يحوّل النص لكلمات صغيرة مفصولة بنقطة.","k":"dot case نقطة"},{"s":"extract-emails","n":"استخراج الإيميلات","c":"text","d":"يلاقي كل عناوين الإيميل في النص.","k":"استخراج ايميل email"},{"s":"extract-hashtags","n":"استخراج الهاشتاجات","c":"text","d":"يجمع كل #هاشتاج من البوست.","k":"هاشتاج hashtag استخراج"},{"s":"extract-mentions","n":"استخراج المنشن","c":"text","d":"يجمع كل @منشن من النص.","k":"منشن mention استخراج"},{"s":"extract-numbers","n":"استخراج الأرقام","c":"text","d":"يسحب كل الأرقام من النص، مع جمع الإجمالي.","k":"استخراج أرقام numbers مجموع"},{"s":"extract-urls","n":"استخراج الروابط","c":"text","d":"يسحب كل اللينكات من النص، مع خيار إزالة التكرار.","k":"استخراج روابط url links"},{"s":"find-replace","n":"بحث واستبدال","c":"text","d":"يبحث عن نص ويستبدله، عادي أو بتعبير نمطي.","k":"بحث استبدال replace regex"},{"s":"kebab-case","n":"kebab-case","c":"text","d":"يحوّل النص لكلمات صغيرة مفصولة بشرطة، زي روابط المواقع.","k":"kebab case شرطة سلاج"},{"s":"line-counter","n":"عداد الأسطر","c":"text","d":"عدد الأسطر والفاضية وأطول سطر.","k":"أسطر عدد أطول سطر"},{"s":"line-numbers","n":"ترقيم الأسطر","c":"text","d":"يضيف أرقام للأسطر أو يشيلها.","k":"ترقيم أسطر numbers"},{"s":"lowercase","n":"حروف صغيرة","c":"text","d":"يحوّل كل النص لحروف صغيرة.","k":"lowercase صغيرة"},{"s":"pascal-case","n":"PascalCase","c":"text","d":"يحوّل النص لصيغة PascalCase لأسماء الكلاسات والمكوّنات.","k":"pascalcase حالة باسكال"},{"s":"path-case","n":"path/case","c":"text","d":"يحوّل النص لمسار ملفات بحروف صغيرة وخط مائل.","k":"path case مسار ملفات"},{"s":"reading-time","n":"زمن القراءة","c":"text","d":"يقدّر زمن القراءة الصامتة والقراءة بصوت عالي.","k":"زمن قراءة دقايق"},{"s":"remove-duplicate-lines","n":"شيل الأسطر المكررة","c":"text","d":"يسيب أول ظهور لكل سطر ويشيل التكرار.","k":"تكرار أسطر unique فريد"},{"s":"remove-empty-lines","n":"شيل الأسطر الفاضية","c":"text","d":"يشيل الأسطر الفاضية واللي فيها مسافات بس.","k":"أسطر فاضية فراغات"},{"s":"remove-extra-spaces","n":"شيل المسافات الزيادة","c":"text","d":"يجمع أي مسافات متكررة في مسافة واحدة.","k":"مسافات زيادة collapse"},{"s":"reverse-lines","n":"عكس ترتيب الأسطر","c":"text","d":"يقلب ترتيب الأسطر من الآخر للأول.","k":"عكس أسطر reverse"},{"s":"sentence-case","n":"Sentence case","c":"text","d":"يكبّر أول حرف من الجملة ويسيب الباقي زي ما هو.","k":"sentence case جملة"},{"s":"slug-generator","n":"مولّد Slug","c":"text","d":"يحوّل العنوان لسلاج نضيف للروابط، ويدعم العربي.","k":"slug رابط عنوان seo"},{"s":"snake-case","n":"snake_case","c":"text","d":"يحوّل النص لحروف صغيرة بشرطة سفلية بين الكلمات.","k":"snake case شرطة سفلية"},{"s":"sort-lines","n":"ترتيب الأسطر","c":"text","d":"يرتّب الأسطر أبجديًا أو طبيعيًا أو بطول السطر.","k":"ترتيب أسطر sort"},{"s":"strip-html-tags","n":"شيل وسوم HTML","c":"text","d":"يطلّع النص الصافي من أي HTML، مع خيار سيب أسطر الفقرات.","k":"html نصوص وسوم strip"},{"s":"text-cleaner","n":"تنظيف نص عربي","c":"text","d":"يشيل التشكيل والتطويل والمسافات الزيادة ويظبط علامات الترقيم.","k":"تنظيف نص عربي تشكيل تطويل"},{"s":"title-case","n":"Title Case","c":"text","d":"يكبّر أول كل كلمة، ويسيب أدوات الربط الصغيرة صغيرة.","k":"title case عنوان"},{"s":"trim-whitespace","n":"قص المسافات","c":"text","d":"يشيل المسافات من أول وآخر كل سطر.","k":"مسافات trim قص"},{"s":"uppercase","n":"حروف كبيرة","c":"text","d":"يحوّل كل النص لحروف كبيرة.","k":"uppercase كبيرة"},{"s":"word-counter","n":"عداد الكلمات","c":"text","d":"يعدّ الكلمات والحروف والأسطر وزمن القراءة التقريبي.","k":"عدد كلمات حروف count"},{"s":"csv-delimiter-converter","n":"تغيير فاصل CSV","c":"data","d":"يبدّل بين الفاصلة والفاصلة المنقوطة والتاب والخط العمودي.","k":"csv delimiter فاصل تحويل"},{"s":"csv-duplicates","n":"الصفوف المكررة","c":"data","d":"يعدّ الصفوف المكررة في CSV ويعرضها أو يشيلها.","k":"تكرار صفوف csv duplicates"},{"s":"csv-formatter","n":"تنسيق CSV","c":"data","d":"يظبط علامات التنصيص والمسافات ونهايات الأسطر.","k":"csv تنسيق quote"},{"s":"csv-merge-columns","n":"دمج أعمدة","c":"data","d":"يجمع أكتر من عمود في عمود واحد بفاصل تختاره.","k":"csv دمج أعمدة merge"},{"s":"csv-missing","n":"الخلايا الفاضية","c":"data","d":"يوضّح كل عمود فيه كام خلية فاضية ونسبتها.","k":"csv خلايا فاضية missing"},{"s":"csv-split-column","n":"تقسيم عمود","c":"data","d":"يقسّم عمود واحد لأكتر من عمود بفاصل تختاره.","k":"csv تقسيم عمود split"},{"s":"csv-to-json","n":"CSV ← JSON","c":"data","d":"يحوّل صفوف CSV لمصفوفة كائنات JSON، مع تحويل الأرقام.","k":"csv json تحويل"},{"s":"csv-to-tsv","n":"CSV ← TSV","c":"data","d":"يحوّل CSV لجدول مفصول بتاب.","k":"csv tsv tab تحويل"},{"s":"json-formatter","n":"تنسيق JSON","c":"data","d":"يرتّب JSON بمسافات بادئة تختارها أو يضغطه في سطر واحد.","k":"json تنسيق beautify validate"},{"s":"json-to-csv","n":"JSON ← CSV","c":"data","d":"يحوّل مصفوفة كائنات JSON لجدول CSV بكل المفاتيح.","k":"json csv تحويل جدول"},{"s":"json-validator","n":"التحقق من JSON","c":"data","d":"يقول JSON صالح ولا لأ، ولو فيه غلط يحدد السطر والعمود.","k":"json validate غلط سطر"},{"s":"percentile-calculator","n":"حاسبة المئينات","c":"data","d":"الربيعات والمدى الربيعي وP10 لحد P99.","k":"مئين ربيعي iqr percentile"},{"s":"statistics-calculator","n":"حاسبة الإحصاء","c":"data","d":"المتوسط والوسيط والمنوال والانحراف المعياري والمدى.","k":"احصاء متوسط وسيط انحراف معياري"},{"s":"tsv-to-csv","n":"TSV ← CSV","c":"data","d":"يحوّل الجداول المفصولة بتاب لـCSV بعلامات تنصيص صح.","k":"tsv csv tab تحويل"},{"s":"add-days","n":"إضافة أيام لتاريخ","c":"utilities","d":"التاريخ اللي قبل أو بعد تاريخ معيّن بعدد أيام.","k":"اضافة ايام تاريخ حساب"},{"s":"age-calculator","n":"حاسبة العمر","c":"utilities","d":"العمر بالسنين والشهور والأيام، والعدّاد لعيد الميلاد الجاي.","k":"عمر سنين ميلاد age"},{"s":"aspect-ratio","n":"حاسبة نسبة العرض","c":"utilities","d":"تحسب الأبعاد المكافئة لأي نسبة عرض لارتفاع.","k":"aspect ratio نسبة ابعاد صورة"},{"s":"average-calculator","n":"حاسبة المتوسط","c":"utilities","d":"المتوسط والمجموع والعدد لأي قائمة أرقام.","k":"متوسط معدل average مجموع"},{"s":"cagr-calculator","n":"معدل النمو السنوي","c":"utilities","d":"معدل النمو السنوي المركّب بين قيمة أولى وأخيرة.","k":"cagr نمو سنوي استثمار"},{"s":"date-difference","n":"فرق التواريخ","c":"utilities","d":"الأيام والأسابيع وأيام العمل بين تاريخين.","k":"فرق تواريخ أيام عمل"},{"s":"discount-calculator","n":"حاسبة الخصم","c":"utilities","d":"السعر بعد الخصم، وقيمة التوفير، وخصمين متتاليين.","k":"خصم تخفيض discount سعر"},{"s":"factorial-calculator","n":"حاسبة المضروب","c":"utilities","d":"مضروب أي رقم بدقة كاملة لحد ١٧٠.","k":"مضروب factorial n"},{"s":"fraction-calculator","n":"حاسبة الكسور","c":"utilities","d":"جمع وطرح وضرب وقسمة الكسور، والنتيجة مبسطة.","k":"كسر كسور جمع طرح"},{"s":"gcd-lcm","n":"القاسم والمضاعف المشترك","c":"utilities","d":"القاسم المشترك الأكبر والمضاعف المشترك الأصغر لأي أرقام.","k":"قاسم مشترك مضاعف gcd lcm"},{"s":"loan-calculator","n":"حاسبة القرض","c":"utilities","d":"القسط الشهري وإجمالي الفوايد وجدول السداد.","k":"قرض قسط فايدة loan"},{"s":"number-base-converter","n":"محوّل أنظمة الأرقام","c":"utilities","d":"يحوّل بين ثنائي وثماني وعشري وهيكس وأي أساس من ٢ لـ٣٦.","k":"اساس ثنائي هيكس تحويل ارقام"},{"s":"percentage-calculator","n":"حاسبة النسبة المئوية","c":"utilities","d":"نسبة من رقم، الرقم ده كام في المية من رقم، والفرق بين رقمين.","k":"نسبة مئوية percent حساب"},{"s":"percentage-change","n":"نسبة التغيّر","c":"utilities","d":"الزيادة أو النقصان بين قيمتين بنسبة مئوية.","k":"تغير نسبة زيادة نقصان"},{"s":"prime-checker","n":"فحص الأعداد الأولية","c":"utilities","d":"هل الرقم أولي؟ مع التحليل لعوامله والعدد الأولي اللي بعده.","k":"عدد أولي prime تحليل عوامل"},{"s":"quadratic-solver","n":"حل المعادلة التربيعية","c":"utilities","d":"جذور ax² + bx + c الحقيقية والمركّبة.","k":"معادلة تربيعية جذور quadratic"},{"s":"ratio-calculator","n":"حاسبة النسب","c":"utilities","d":"تبسّط النسب وتحل a : b = c : x.","k":"نسبة تبسيط ratio"},{"s":"roman-numerals","n":"الأرقام الرومانية","c":"utilities","d":"تحويل الأرقام للرومانية والعكس (١–٣٩٩٩).","k":"رومانية roman تحويل"},{"s":"time-calculator","n":"حاسبة الوقت","c":"utilities","d":"جمع وطرح مدد زمنية بالساعات والدقايق والثواني.","k":"وقت ساعات دقايق جمع طرح"},{"s":"tip-calculator","n":"حاسبة البقشيش","c":"utilities","d":"قيمة البقشيش والإجمالي ونصيب كل واحد في الحساب.","k":"بقشيش تيب تقسيم فاتورة"},{"s":"unit-converter","n":"محوّل وحدات","c":"utilities","d":"طول ووزن وحرارة وبيانات ومساحة وسرعة وحجم في أداة واحدة.","k":"وحدات تحويل طول وزن حرارة"}];
+window.LIB_CATS = [{"slug":"developer","label":"أدوات المطوّرين","n":38},{"slug":"text","label":"نصوص وكتابة","n":31},{"slug":"data","label":"بيانات وجداول","n":14},{"slug":"utilities","label":"حسابات وأدوات مساعدة","n":21}];
+(function () {
+  var tools = window.LIB_TOOLS, cats = window.LIB_CATS;
+  var q = document.getElementById('q'), grid = document.getElementById('grid'), catsEl = document.getElementById('cats'),
+      countEl = document.getElementById('count'), empty = document.getElementById('empty'), favBtn = document.getElementById('favtoggle');
+  var cat = 'all', favOnly = false;
+  function store(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var favs = store('lib-fav');
+  function isFav(s) { return favs.indexOf(s) > -1; }
+  function toggleFav(s) { var i = favs.indexOf(s); if (i > -1) favs.splice(i, 1); else favs.push(s); save('lib-fav', favs); render(); }
+  function rec(s) { var r = store('lib-rec').filter(function (x) { return x !== s; }); r.unshift(s); save('lib-rec', r.slice(0, 12)); }
+  function match(t, needle) {
+    if (!needle) return true;
+    var hay = (t.n + ' ' + t.d + ' ' + t.k + ' ' + t.s).toLowerCase();
+    return needle.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function card(t) {
+    var a = document.createElement('a');
+    a.className = 'library-card';
+    a.href = t.s + '.html';
+    a.addEventListener('click', function () { rec(t.s); });
+    var b = document.createElement('b');
+    b.textContent = t.n;
+    var sp = document.createElement('span');
+    sp.textContent = t.d;
+    var badge = document.createElement('span');
+    badge.className = 'library-badge';
+    var lab = { developer: 'مطوّرين', text: 'نصوص', data: 'بيانات', utilities: 'حسابات' }[t.c] || t.c;
+    badge.textContent = lab;
+    a.appendChild(b); a.appendChild(sp); a.appendChild(badge);
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'btn btn-ghost btn-sm';
+    star.style.marginTop = 'var(--s2)';
+    star.textContent = isFav(t.s) ? '★ في المفضلة' : '☆ ضيف للمفضلة';
+    star.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggleFav(t.s); });
+    a.appendChild(star);
+    return a;
+  }
+  function render() {
+    var needle = q.value.trim();
+    var list = tools.filter(function (t) { return (cat === 'all' || t.c === cat) && (!favOnly || isFav(t.s)) && match(t, needle); });
+    grid.innerHTML = '';
+    list.forEach(function (t) { grid.appendChild(card(t)); });
+    empty.hidden = list.length > 0;
+    countEl.textContent = list.length + ' أداة من ' + tools.length;
+  }
+  function buildCats() {
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'chip2 on'; all.textContent = 'الكل (' + tools.length + ')';
+    all.addEventListener('click', function () { cat = 'all'; setChip(all); render(); });
+    catsEl.appendChild(all);
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip2'; b.textContent = c.label + ' (' + c.n + ')';
+      b.addEventListener('click', function () { cat = c.slug; setChip(b); render(); });
+      catsEl.appendChild(b);
+    });
+  }
+  function setChip(el) { [].forEach.call(catsEl.children, function (c) { c.classList.remove('on'); }); el.classList.add('on'); }
+  q.addEventListener('input', render);
+  favBtn.addEventListener('click', function () { favOnly = !favOnly; favBtn.classList.toggle('btn-primary', favOnly); render(); });
+  buildCats(); render();
+
+  /* نافذة ⌘K */
+  var pal = document.getElementById('palette'), pq = document.getElementById('pq'), plist = document.getElementById('plist'), sel = 0, items = [];
+  function openPal() { pal.hidden = false; pq.value = ''; paint(''); pq.focus(); }
+  function closePal() { pal.hidden = true; }
+  function paint(needle) {
+    plist.innerHTML = ''; items = [];
+    function add(title) { var d = document.createElement('div'); d.className = 'library-palette-sec'; d.textContent = title; plist.appendChild(d); }
+    function row(t) {
+      var a = document.createElement('a');
+      a.className = 'library-palette-item'; a.href = t.s + '.html';
+      var n = document.createElement('span'); n.textContent = t.n;
+      var sm = document.createElement('small'); sm.textContent = t.d;
+      a.appendChild(n); a.appendChild(sm);
+      a.addEventListener('click', function () { rec(t.s); });
+      plist.appendChild(a); items.push(a);
+    }
+    var hit = tools.filter(function (t) { return match(t, needle); });
+    if (needle) { add('نتايج البحث (' + hit.length + ')'); hit.slice(0, 40).forEach(row); }
+    else {
+      var recs = store('lib-rec').map(function (s) { return tools.filter(function (t) { return t.s === s; })[0]; }).filter(Boolean);
+      var fs = tools.filter(function (t) { return isFav(t.s); });
+      if (recs.length) { add('آخر اللي استخدمته'); recs.forEach(row); }
+      if (fs.length) { add('المفضلة'); fs.forEach(row); }
+      add('كل الأقسام');
+      cats.forEach(function (c) {
+        var d = document.createElement('div');
+        d.className = 'library-palette-item';
+        var n = document.createElement('span'); n.textContent = c.label;
+        var sm = document.createElement('small'); sm.textContent = c.n + ' أداة';
+        d.appendChild(n); d.appendChild(sm);
+        d.addEventListener('click', function () { closePal(); cat = c.slug; [].forEach.call(catsEl.children, function (x) { x.classList.toggle('on', x.textContent.indexOf(c.label) === 0); }); render(); });
+        plist.appendChild(d);
+      });
+    }
+    sel = 0; mark();
+  }
+  function mark() { items.forEach(function (a, i) { a.classList.toggle('on', i === sel); }); if (items[sel]) items[sel].scrollIntoView({ block: 'nearest' }); }
+  pq.addEventListener('input', function () { paint(pq.value.trim()); });
+  pq.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+    else if (e.key === 'Enter' && items[sel]) { items[sel].click(); location.href = items[sel].href; }
+    else if (e.key === 'Escape') closePal();
+  });
+  pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
+  document.getElementById('openpalette').addEventListener('click', openPal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPal(); }
+    else if (e.key === 'Escape' && !pal.hidden) closePal();
+  });
+})();
+</script>
+</body>
+</html>

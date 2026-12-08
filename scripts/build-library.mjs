@@ -1,0 +1,153 @@
+/* يبني مكتبة الأدوات: يختبر كل أداة، ويكتب الـregistry وصفحات الأدوات وصفحة المكتبة.
+   التشغيل: node scripts/build-library.mjs */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ENG_DIR = path.join(ROOT, 'tools/library/engines');
+const OUT_DIR = path.join(ROOT, 'tools/library');
+const BASE = 'https://ai-arabic-tools.github.io';
+const CATS = {
+  developer: 'أدوات المطوّرين',
+  text: 'نصوص وكتابة',
+  data: 'بيانات وجداول',
+  utilities: 'حسابات وأدوات مساعدة'
+};
+
+global.LIB_REG = [];
+global.LIB_FILES = {};
+for (const f of fs.readdirSync(ENG_DIR).filter(f => f.endsWith('.js')).sort()) {
+  await import('file://' + path.join(ENG_DIR, f));
+}
+const tools = global.LIB_REG;
+const fileOf = {};
+for (const [file, list] of Object.entries(global.LIB_FILES)) for (const t of list) fileOf[t.slug] = file;
+
+const norm = s => String(s).replace(/\r\n/g, '\n').trim();
+const seen = new Set();
+const passed = [], failed = [];
+
+for (const t of tools) {
+  const problems = [];
+  if (!t.slug || !/^[a-z0-9-]+$/.test(t.slug)) problems.push('سلاج غير صالح');
+  if (seen.has(t.slug)) problems.push('سلاج مكرر');
+  seen.add(t.slug);
+  if (!t.name) problems.push('مفيش اسم عربي');
+  if (!t.desc) problems.push('مفيش وصف');
+  if (!t.kw) problems.push('مفيش كلمات مفتاحية');
+  if (!CATS[t.cat]) problems.push('قسم غير معروف: ' + t.cat);
+  if (!t.run) problems.push('مفيش دالة تشغيل');
+  if (!t.tests || !t.tests.length) problems.push('مفيش اختبار');
+  if (problems.length) { failed.push({ slug: t.slug, problems }); continue; }
+  let ok = 0, errs = [];
+  for (const tc of t.tests) {
+    let r;
+    try { r = await t.run(tc.in || {}); } catch (e) { errs.push('رمى خطأ: ' + e.message); continue; }
+    if (!r || r.error) { errs.push('رجّع خطأ: ' + (r && r.error)); continue; }
+    const got = r.out === undefined ? '' : r.out;
+    if (tc.out !== undefined && norm(got) !== norm(tc.out)) errs.push('متوقع ' + JSON.stringify(tc.out) + ' وطلع ' + JSON.stringify(norm(got)).slice(0, 120));
+    else if (tc.has !== undefined && String(got).indexOf(tc.has) < 0) errs.push('المخرَج مش فيه ' + JSON.stringify(tc.has));
+    else ok++;
+  }
+  if (errs.length) failed.push({ slug: t.slug, problems: errs });
+  else passed.push(Object.assign({}, t, { tests_n: ok, engine: fileOf[t.slug] }));
+}
+
+const catOrder = ['developer', 'text', 'data', 'utilities'];
+const counts = {};
+for (const t of passed) counts[t.cat] = (counts[t.cat] || 0) + 1;
+
+const registry = {
+  generated: new Date().toISOString().slice(0, 10),
+  total: passed.length,
+  categories: catOrder.map(id => ({ slug: id, label: CATS[id], n: counts[id] || 0 })),
+  tools: passed.map(t => ({
+    slug: t.slug, name_ar: t.name, cat: t.cat, cat_label: CATS[t.cat],
+    desc: t.desc, kw: t.kw, page: 'tools/library/' + t.slug + '.html',
+    engine: t.engine, tests: t.tests_n
+  })).sort((a, b) => catOrder.indexOf(a.cat) - catOrder.indexOf(b.cat) || a.slug.localeCompare(b.slug))
+};
+fs.mkdirSync(path.join(ROOT, 'preview/data'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'preview/data/library.json'), JSON.stringify(registry, null, 1));
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function page(t) {
+  const rel = '../../';
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.name)} — ${esc(t.desc)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="canonical" href="${BASE}/tools/library/${t.slug}.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${rel}theme.css?v=57">
+<link rel="stylesheet" href="${rel}studio/studio.css?v=8">
+<link rel="stylesheet" href="library.css?v=1">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="${rel}index.html" aria-label="الرئيسية"><img class="brandmark" src="${rel}logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="${rel}index.html">كل الأدوات</a>
+    <a href="index.html">مكتبة الأدوات</a>
+    <a href="${rel}tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>${esc(t.name)}</h1>
+  <p class="studio-sub">${esc(t.desc)}</p>
+  <p class="privacy"><b>خصوصية</b> الأداة دي بتشتغل جوه المتصفح بالكامل. مفيش أي ملف أو نص بيترفع لأي سيرفر.</p>
+  <div id="tool"></div>
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المكتبة</a>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="${rel}about.html">من نحن</a>
+      <a href="${rel}privacy.html">الخصوصية</a>
+      <a href="${rel}terms.html">الشروط</a>
+      <a href="${rel}contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+<script src="${rel}theme.js?v=52" defer></script>
+<script src="lib.js?v=1"></script>
+<script src="${t.engine}?v=1"></script>
+<script>LIB.mount(${JSON.stringify(t.slug)});</script>
+</body>
+</html>
+`;
+}
+
+for (const t of passed) fs.writeFileSync(path.join(OUT_DIR, t.slug + '.html'), page(t));
+
+const hub = fs.readFileSync(path.join(ROOT, 'scripts/library-hub.template.html'), 'utf8')
+  .replace('/*__LIB_DATA__*/', JSON.stringify(registry.tools.map(t => ({ s: t.slug, n: t.name_ar, c: t.cat, d: t.desc, k: t.kw }))))
+  .replaceAll('__LIB_TOTAL__', String(registry.total))
+  .replace('/*__LIB_CATS__*/', JSON.stringify(registry.categories));
+fs.writeFileSync(path.join(OUT_DIR, 'index.html'), hub);
+
+/* PWA: قائمة precache بتتولّد مع كل بناء */
+const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.html',
+  '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=1',
+  '/tools/library/lib.js?v=1', '/theme.js?v=52', '/logo-mark.svg', '/favicon.svg',
+  '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
+const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');
+const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
+const precache = shells.concat(pageUrls).concat(engineUrls);
+const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;
+const sw = fs.readFileSync(path.join(ROOT, 'scripts/sw.template.js'), 'utf8')
+  .replace('__SW_VERSION__', version)
+  .replace('__SW_PRECACHE__', JSON.stringify(precache, null, 1));
+fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
+
+const report = { total: passed.length, counts, failed, precache: precache.length, sw_version: version };
+fs.writeFileSync(path.join(ROOT, 'preview/data/library-report.json'), JSON.stringify(report, null, 1));
+console.log('نجحت:', passed.length, '| فشلت:', failed.length);
+console.log('الأقسام:', JSON.stringify(counts));
+if (failed.length) { console.log('فشل:'); for (const f of failed) console.log(' -', f.slug, '::', f.problems.join(' | ')); process.exitCode = 1; }
