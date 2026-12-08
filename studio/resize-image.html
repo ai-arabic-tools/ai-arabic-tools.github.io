@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغيير مقاس صورة أونلاين بدون رفع — عرض أو نسبة</title>
+<meta name="description" content="غيّر مقاس صورك بالعرض أو الارتفاع أو نسبة مئوية، مع الحفاظ على التناسب. الأداة بتشتغل جوه متصفحك بدون رفع أي ملف.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/resize-image.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=36">
+<link rel="stylesheet" href="studio.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>تغيير مقاس صورة</h1>
+  <p class="studio-sub">صغّر أو كبّر صورتك بالعرض اللي تحتاجه، أو بنسبة مئوية، مع الحفاظ على الشكل.</p>
+  <div class="privacy"><b>🔒</b><span>الصورة بتتعدل جوه متصفحك، ومفيش نسخة بتروح لأي سيرفر.</span></div>
+
+  <section class="pane">
+    <div class="drop" id="drop">
+      <p class="big">اسحب الصور هنا أو اضغط للاختيار</p>
+      <p class="hint2">JPG · PNG · WebP — أكتر من صورة في نفس الوقت</p>
+    </div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+
+    <div class="controls">
+      <div class="ctl">
+        <label>طريقة التغيير</label>
+        <div class="chips2" id="modes">
+          <button type="button" class="chip2 on" data-mode="percent">نسبة مئوية</button>
+          <button type="button" class="chip2" data-mode="width">عرض بس</button>
+          <button type="button" class="chip2" data-mode="dims">عرض وارتفاع</button>
+        </div>
+      </div>
+      <div class="two">
+        <div class="ctl" id="pctWrap">
+          <label for="pct">النسبة: <span class="val" id="pctv">50</span>%</label>
+          <input type="range" id="pct" min="10" max="200" step="5" value="50">
+        </div>
+        <div class="ctl" id="wWrap" hidden>
+          <label for="w">العرض بالبكسل</label>
+          <input type="number" id="w" min="1" step="1" value="1200">
+        </div>
+        <div class="ctl" id="hWrap" hidden>
+          <label for="h">الارتفاع بالبكسل</label>
+          <input type="number" id="h" min="1" step="1" value="800">
+        </div>
+        <div class="ctl">
+          <label for="fmt">صيغة الناتج</label>
+          <select id="fmt">
+            <option value="auto">نفس صيغة الأصل</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+            <option value="png">PNG</option>
+          </select>
+        </div>
+      </div>
+      <label class="check" id="ratioWrap"><input type="checkbox" id="ratio" checked> حافظ على التناسب بين العرض والارتفاع</label>
+      <div class="ctl">
+        <label for="q">جودة الضغط: <span class="val" id="qv">90</span></label>
+        <input type="range" id="q" min="30" max="100" step="5" value="90">
+      </div>
+    </div>
+
+    <div class="rows" id="rows"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="all" disabled>تحميل الكل (ZIP)</button>
+      <button class="btn btn-ghost" id="clear" disabled>مسح القائمة</button>
+    </div>
+    <p class="note" id="msg"></p>
+  </section>
+
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=1"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var items = [];
+  var mode = 'percent';
+  var rowsEl = document.getElementById('rows');
+  var msg = document.getElementById('msg');
+  var pct = document.getElementById('pct'), pctv = document.getElementById('pctv');
+  var wEl = document.getElementById('w'), hEl = document.getElementById('h');
+  var fmtEl = document.getElementById('fmt'), qEl = document.getElementById('q'), qv = document.getElementById('qv');
+  var ratio = document.getElementById('ratio');
+  var allBtn = document.getElementById('all'), clearBtn = document.getElementById('clear');
+
+  document.querySelectorAll('#modes .chip2').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#modes .chip2').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      mode = b.dataset.mode;
+      document.getElementById('pctWrap').hidden = mode !== 'percent';
+      document.getElementById('wWrap').hidden = mode === 'percent';
+      document.getElementById('hWrap').hidden = mode !== 'dims';
+      document.getElementById('ratioWrap').hidden = mode !== 'dims';
+      items.forEach(function (i) { i.done = false; });
+      processAll();
+    });
+  });
+
+  function extFor(mime) {
+    return mime === 'image/jpeg' ? 'jpg' : (mime === 'image/webp' ? 'webp' : 'png');
+  }
+  function outMimeFor(file) {
+    var f = fmtEl.value;
+    if (f !== 'auto') return 'image/' + f;
+    if (file.type === 'image/png') return 'image/png';
+    if (file.type === 'image/webp') return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  function targetSize(item) {
+    var nw = item.w, nh = item.h;
+    if (mode === 'percent') {
+      var p = parseInt(pct.value, 10) / 100;
+      nw = Math.round(item.w * p); nh = Math.round(item.h * p);
+    } else if (mode === 'width') {
+      nw = parseInt(wEl.value, 10) || item.w;
+      nh = Math.round(item.h * nw / item.w);
+    } else {
+      nw = parseInt(wEl.value, 10) || item.w;
+      nh = parseInt(hEl.value, 10) || item.h;
+    }
+    return { w: Math.max(1, nw), h: Math.max(1, nh) };
+  }
+
+  function rowFor(item) {
+    var row = S.el('div', 'row');
+    var thumb = S.el('img', 'thumb'); thumb.alt = ''; thumb.src = URL.createObjectURL(item.file);
+    var mid = S.el('div');
+    mid.appendChild(S.el('div', 'name', item.file.name));
+    item.metaEl = S.el('div', 'meta', 'جاري المعالجة…');
+    mid.appendChild(item.metaEl);
+    var btn = S.el('button', 'btn btn-ghost btn-sm rowbtn', 'تحميل');
+    btn.disabled = true;
+    btn.addEventListener('click', function () { if (item.out) S.download(item.out, item.outName); });
+    item.btn = btn;
+    row.appendChild(thumb); row.appendChild(mid); row.appendChild(btn);
+    return row;
+  }
+
+  async function processAll() {
+    S.say(msg, '');
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (item.done && item.key === keyOf()) continue;
+      try {
+        var img = await S.loadImage(item.file);
+        item.w = img.naturalWidth; item.h = img.naturalHeight;
+        if (mode === 'dims' && ratio.checked) {
+          if (document.activeElement === wEl && wEl.value) {
+            hEl.value = Math.round(item.h * (parseInt(wEl.value, 10) || item.w) / item.w);
+          } else if (document.activeElement === hEl && hEl.value) {
+            wEl.value = Math.round(item.w * (parseInt(hEl.value, 10) || item.h) / item.h);
+          }
+        }
+        var t = targetSize(item);
+        var mime = outMimeFor(item.file);
+        var bg = mime === 'image/jpeg' ? '#ffffff' : null;
+        var canvas = S.draw(img, t.w, t.h, bg);
+        var blob = await S.toBlob(canvas, mime, parseInt(qEl.value, 10) / 100);
+        if (!blob) throw new Error('المتصفح مش قادر يطلع صيغة ' + extFor(mime).toUpperCase());
+        item.out = blob;
+        item.outName = S.baseName(item.file.name) + '-' + t.w + 'x' + t.h + '.' + extFor(mime);
+        item.metaEl.textContent = item.w + '×' + item.h + ' ← ' + t.w + '×' + t.h + ' · ' + S.fmt(item.file.size) + ' ← ' + S.fmt(blob.size);
+        item.btn.disabled = false;
+        item.done = true;
+        item.key = keyOf();
+      } catch (err) {
+        item.metaEl.textContent = err.message || 'فشل';
+        item.btn.disabled = true;
+        item.out = null;
+      }
+    }
+    refreshButtons();
+  }
+
+  function keyOf() {
+    return [mode, pct.value, wEl.value, hEl.value, fmtEl.value, qEl.value, ratio.checked ? 1 : 0].join('|');
+  }
+
+  function refreshButtons() {
+    var ready = items.filter(function (i) { return i.out; }).length;
+    allBtn.disabled = ready === 0;
+    clearBtn.disabled = items.length === 0;
+    allBtn.textContent = ready > 1 ? 'تحميل الكل (' + ready + ') ZIP' : 'تحميل';
+  }
+
+  function add(files) {
+    var imgs = files.filter(S.isImage);
+    if (!imgs.length) { S.say(msg, 'اختار صور بس (JPG أو PNG أو WebP).'); return; }
+    imgs.forEach(function (f) {
+      var item = { file: f, out: null, done: false };
+      items.push(item);
+      rowsEl.appendChild(rowFor(item));
+    });
+    refreshButtons();
+    processAll();
+  }
+
+  S.drop(document.getElementById('drop'), { input: document.getElementById('file'), onFiles: add });
+
+  [pct, wEl, hEl, fmtEl, qEl].forEach(function (el) {
+    el.addEventListener('input', function () { pctv.textContent = pct.value; qv.textContent = qEl.value; items.forEach(function (i) { i.done = false; }); processAll(); });
+  });
+  ratio.addEventListener('change', function () { items.forEach(function (i) { i.done = false; }); processAll(); });
+  clearBtn.addEventListener('click', function () { items = []; rowsEl.innerHTML = ''; refreshButtons(); S.say(msg, ''); });
+  allBtn.addEventListener('click', async function () {
+    var ready = items.filter(function (i) { return i.out; });
+    if (ready.length === 1) { S.download(ready[0].out, ready[0].outName); return; }
+    if (!window.JSZip) { S.say(msg, 'مكتبة ZIP مش متحمّلة. حمّل الصور واحدة واحدة.'); return; }
+    var zip = new JSZip();
+    ready.forEach(function (i) { zip.file(i.outName, i.out); });
+    S.say(msg, 'بنجهّز الـZIP…', true);
+    S.download(await zip.generateAsync({ type: 'blob' }), 'resized-images.zip');
+    S.say(msg, 'تم: ' + ready.length + ' صور.', true);
+  });
+  refreshButtons();
+})();
+</script>
+</body>
+</html>
