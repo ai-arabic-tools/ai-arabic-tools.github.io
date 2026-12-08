@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج نص عربي من صورة (OCR) — جوّه المتصفح من غير رفع</title>
+<meta name="description" content="حوّل صورة فيها كلام عربي لنص تقدر تنسخه أو تنزّله. التعرّف بيحصل جوّه متصفحك — الصورة مش بتترفع لأي سيرفر.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/ocr-arabic.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:title" content="استخراج نص عربي من صورة (OCR) — جوّه المتصفح من غير رفع">
+<meta property="og:description" content="حوّل صورة فيها كلام عربي لنص تقدر تنسخه أو تنزّله. التعرّف بيحصل جوّه متصفحك — الصورة مش بتترفع لأي سيرفر.">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/ocr-arabic.html">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/og.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="استخراج نص عربي من صورة (OCR)">
+<meta name="twitter:description" content="التعرّف على الكلام العربي في الصور جوّه المتصفح، بدون رفع وبدون حساب.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/og.png">
+<style>
+.ocr-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ocr-acts .go{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.ocr-acts .go.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.ocr-acts .go[disabled]{opacity:.45;cursor:not-allowed}
+.ocr-bar{position:relative;height:12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:12px 0}
+.ocr-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.ocr-bar span{position:absolute;inset-inline-end:10px;top:-2px;font-size:11px;color:var(--muted)}
+#out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical;min-height:220px}
+.ocr-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.ocr-say{margin:10px 0;font-size:14px;color:var(--accent)}
+.ocr-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>استخراج نص عربي من صورة</h1>
+  <p class="studio-sub">ارفع صورة فيها كلام عربي (سكانر، سكرين شوت، صورة موبايل) وطلّع النص قابل للنسخ والتعديل. كل حاجة بتحصل جوّه متصفحك.</p>
+
+  <section class="pane">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختار صورة أو اسحبها هنا">
+      <b>اسحب صورة هنا أو اضغط للاختيار</b>
+      <span>PNG · JPG · WEBP · BMP — وتقدر تختار أكتر من صورة</span>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+    </div>
+    <p class="ocr-note" id="note">أول تشغيل بينزّل محرك التعرّف (٩ ميجا) من موقعنا مرة واحدة، وبعدها بيشتغل أوفلاين.</p>
+    <div class="ocr-bar" id="bar" hidden><i id="barfill"></i><span id="barpct">0%</span></div>
+    <p class="ocr-say" id="say" role="status" aria-live="polite"></p>
+    <div class="ocr-acts">
+      <button class="go" id="copy" type="button" disabled>انسخ النص</button>
+      <button class="go ghost" id="dl" type="button" disabled>نزّل txt</button>
+      <button class="go ghost" id="again" type="button" disabled>صورة تانية</button>
+    </div>
+    <label class="ocr-lbl" for="out">النص المستخرج</label>
+    <textarea id="out" dir="auto" rows="14" spellcheck="false" placeholder="النص هيظهر هنا…"></textarea>
+    <p class="ocr-note" id="stats"></p>
+  </section>
+
+  <section class="pane">
+    <h2>إزاي تطلع أحسن نتيجة؟</h2>
+    <ul class="tips">
+      <li>خلّي الصورة مفرودة (مش مايلة) وبإضاءة متساوية.</li>
+      <li>صوّر من فوق الورقة مباشرة، وخلّي الكلام ياخد أغلب الصورة.</li>
+      <li>لو الصورة قديمة أو ممسوحة، جرّب تزوّد التباين قبل ما ترفعها.</li>
+      <li>النص العربي اللي جاي من PDF ممسوح غالبًا بيطلع حروف مقطّعة — فيه أداة تانية عندنا بتصلّح ده.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var drop = document.getElementById('drop'), file = document.getElementById('file');
+  var out = document.getElementById('out'), say = document.getElementById('say'), note = document.getElementById('note');
+  var bar = document.getElementById('bar'), fill = document.getElementById('barfill'), pct = document.getElementById('barpct');
+  var copyB = document.getElementById('copy'), dlB = document.getElementById('dl'), againB = document.getElementById('again');
+  var stats = document.getElementById('stats');
+  var worker = null, busy = false, lastName = 'ocr';
+
+  function setSay(t){ say.textContent = t || ''; }
+  function setBar(p){ if (p == null){ bar.hidden = true; return; } bar.hidden = false; var v = Math.max(0, Math.min(100, Math.round(p))); fill.style.width = v + '%'; pct.textContent = v + '%'; }
+  function loadScript(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error('load ' + src)); }; document.head.appendChild(s); }); }
+
+  async function getWorker(){
+    if (worker) return worker;
+    setSay('بنجهّز محرك التعرّف… أول مرة بس.');
+    if (!window.Tesseract) await loadScript('vendor/tesseract/tesseract.min.js');
+    var BASE = new URL('vendor/tesseract/', location.href).href;
+    worker = await Tesseract.createWorker('ara', 1, {
+      workerPath: BASE + 'worker.min.js',
+      corePath: BASE + 'tesseract-core-simd.wasm.js',
+      langPath: BASE + 'lang',
+      gzip: false,
+      workerBlobURL: false,
+      logger: function(m){
+        if (m.status === 'recognizing text') setBar(m.progress * 100);
+        else if (m.progress != null) setBar(m.progress * 100);
+      }
+    });
+    setBar(null);
+    return worker;
+  }
+
+  async function run(files){
+    if (busy || !files || !files.length) return;
+    busy = true;
+    copyB.disabled = dlB.disabled = true;
+    out.value = '';
+    var texts = [], ok = 0;
+    try {
+      var w = await getWorker();
+      for (var i = 0; i < files.length; i++){
+        var f = files[i];
+        lastName = (f.name || 'ocr').replace(/\.[^.]+$/, '') + '.txt';
+        setSay('بنقرا الصورة ' + (i + 1) + ' من ' + files.length + '…');
+        setBar(0);
+        var res = await w.recognize(f);
+        var t = (res && res.data && res.data.text || '').replace(/[ \t]+\n/g, '\n').trim();
+        texts.push(files.length > 1 ? '— ' + f.name + ' —' + '\n' + t : t);
+        ok++;
+        out.value = texts.join('\n\n');
+      }
+      var chars = out.value.replace(/\s+/g, '').length;
+      stats.textContent = 'خلصت: ' + ok + ' صورة، ' + chars + ' حرف. راجع النص وصلّح اللي محتاج تصليح قبل ما تستخدمه.';
+      setSay('تم.');
+      copyB.disabled = dlB.disabled = againB.disabled = !out.value;
+    } catch (e) {
+      setSay('حصلت مشكلة: ' + (e && e.message ? e.message : 'مش عارف أقرا الصورة دي'));
+    } finally {
+      setBar(null);
+      busy = false;
+    }
+  }
+
+  drop.addEventListener('click', function(){ file.click(); });
+  drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files) run(e.dataTransfer.files); });
+  file.addEventListener('change', function(){ run(file.files); });
+
+  copyB.addEventListener('click', async function(){
+    try { await navigator.clipboard.writeText(out.value); setSay('النص اتنسخ.'); }
+    catch (e) { out.select(); document.execCommand('copy'); setSay('النص اتنسخ.'); }
+  });
+  dlB.addEventListener('click', function(){
+    var blob = new Blob([out.value], {type: 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = lastName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+  againB.addEventListener('click', function(){ out.value = ''; stats.textContent = ''; setSay(''); copyB.disabled = dlB.disabled = againB.disabled = true; file.value = ''; file.click(); });
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
