@@ -11,7 +11,7 @@
     if (box) box.innerHTML = '<p class="wb-empty">مكتبات الـPDF ماحمّلتش. اتأكد إن النت شغال وجرّب تحديث الصفحة.</p>';
     return;
   }
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../../vendor/pdf.worker.min.js';
 
   var PDFLib = window.PDFLib;
   var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];

@@ -6,8 +6,8 @@
 <title>استخراج النص من PDF — عربي وإنجليزي</title>
 <meta name="description" content="استخرج النص من أي ملف PDF في المتصفح، وانسخه أو نزّله ملف نصي. مفيش رفع للسيرفر.">
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/pdf-text.html">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../theme.css?v=57">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=59">
 <link rel="stylesheet" href="studio.css?v=8">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -91,15 +91,15 @@
     </nav>
 </footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="../theme.js?v=53" defer></script>
+<script src="../vendor/pdf.min.js"></script>
+<script src="../theme.js?v=54" defer></script>
 <script src="studio.js?v=2"></script>
 <script>
 (function () {
   var S = window.Studio;
   var msg = document.getElementById('msg');
   var txt = document.getElementById('txt');
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdf.worker.min.js';
 
   function stats(text, n) {
     document.getElementById('pages').textContent = n;

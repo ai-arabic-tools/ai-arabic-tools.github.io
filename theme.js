@@ -230,7 +230,14 @@ document.documentElement.classList.add('js');
     box.className = 'adhkar adhkar-inline';
     if (host) {
       var anchor = host.querySelector('.results, #grid, .card, article, .caps, .recs');
-      if (anchor) host.insertBefore(box, anchor); else host.insertBefore(box, host.firstChild);
+      var guard = 0;
+      while (anchor && anchor.parentElement && guard++ < 4) {
+        var pd = getComputedStyle(anchor.parentElement).display || '';
+        if (pd.indexOf('grid') === -1 && pd.indexOf('flex') === -1) break;
+        anchor = anchor.parentElement;
+      }
+      if (anchor && anchor !== host) host.insertBefore(box, anchor);
+      else host.insertBefore(box, host.firstChild);
     } else { document.body.appendChild(box); }
     var shown = box;
     requestAnimationFrame(function () { if (shown) shown.classList.add('in'); });
