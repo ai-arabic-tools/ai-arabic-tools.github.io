@@ -128,6 +128,13 @@
   }
 
   function mount(slug) {
+    /* عدّاد استخدام محلي: بيمشي مع المستخدم على جهازه بس (بيغذّي قسم «الأكثر استخدامًا») */
+    try {
+      var om = JSON.parse(localStorage.getItem('lib-opens') || '{}');
+      om[slug] = (om[slug] || 0) + 1;
+      om.__t = Date.now();
+      localStorage.setItem('lib-opens', JSON.stringify(om));
+    } catch (e) {}
     REG = window.LIB_REG || REG;
     index();
     var tool = bySlug[slug];

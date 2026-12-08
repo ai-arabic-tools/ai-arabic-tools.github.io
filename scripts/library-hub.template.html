@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../theme.css?v=57">
 <link rel="stylesheet" href="../../studio/studio.css?v=8">
-<link rel="stylesheet" href="library.css?v=1">
+<link rel="stylesheet" href="library.css?v=__CSSV__">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 </head>
@@ -29,6 +29,14 @@
   <p class="studio-sub">__LIB_TOTAL__ أداة عربية بتشتغل جوه المتصفح بالكامل. مفيش رفع، مفيش حساب، ومفيش أي أداة بتودّيك لموقع تاني.</p>
   <p class="privacy"><b>خصوصية</b> كل الحساب بيحصل على جهازك. الملفات والنصوص مش بتسيب المتصفح، ومفيش تتبّع ولا إعلانات.</p>
 
+  <section class="library-popular" id="popular" hidden>
+    <div class="library-popular-head">
+      <b>الأكثر استخدامًا</b>
+      <span id="popularnote">على جهازك</span>
+    </div>
+    <div class="library-popular-row" id="popularrow"></div>
+  </section>
+
   <section class="pane">
     <div class="library-head">
       <div class="library-searchrow">
@@ -41,6 +49,18 @@
     <div class="library-cats" id="cats"></div>
     <div class="library-grid" id="grid"></div>
     <p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <section class="pane library-share">
+    <div class="library-share-text">
+      <b>شارك مكتبة الأدوات</b>
+      <p><span class="library-share-count" id="sharecount">__LIB_TOTAL__</span> أداة عربية بتشتغل جوه المتصفح، من غير رفع ولا تسجيل.</p>
+    </div>
+    <div class="library-share-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="shshare">شارك</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="shcopy">انسخ اللينك</button>
+      <span class="library-share-msg" id="shmsg" role="status"></span>
+    </div>
   </section>
 
   <footer class="foot">
@@ -93,7 +113,7 @@ window.LIB_CATS = /*__LIB_CATS__*/;
     sp.textContent = t.d;
     var badge = document.createElement('span');
     badge.className = 'library-badge';
-    var lab = { developer: 'مطوّرين', text: 'نصوص', data: 'بيانات', utilities: 'حسابات' }[t.c] || t.c;
+    var lab = (cats.filter(function (x) { return x.slug === t.c; })[0] || {}).label || t.c;
     badge.textContent = lab;
     a.appendChild(b); a.appendChild(sp); a.appendChild(badge);
     var star = document.createElement('button');
@@ -129,6 +149,70 @@ window.LIB_CATS = /*__LIB_CATS__*/;
   q.addEventListener('input', render);
   favBtn.addEventListener('click', function () { favOnly = !favOnly; favBtn.classList.toggle('btn-primary', favOnly); render(); });
   buildCats(); render();
+
+  /* الأكثر استخدامًا: من فتحات المستخدم الحقيقية (lib-opens)، وبقايمة بداية معقولة لو لسه مفيش بيانات */
+  var POP_DEFAULT = ['image-compress', 'image-resize', 'pdf-merge', 'base64', 'character-counter', 'json-sort-keys', 'uuid-generator', 'hash-generator', 'image-convert', 'pdf-extract-pages', 'json-minifier', 'line-counter'];
+  function opensMap() { try { return JSON.parse(localStorage.getItem('lib-opens') || '{}'); } catch (e) { return {}; } }
+  function buildPopular() {
+    var m = opensMap(), out = [], seen = {};
+    tools.map(function (t) { return { t: t, n: m[t.s] || 0 }; })
+      .filter(function (x) { return x.n > 0; })
+      .sort(function (a, b) { return b.n - a.n; })
+      .forEach(function (x) { if (out.length < 16 && !seen[x.t.s]) { seen[x.t.s] = 1; out.push(x.t); } });
+    var real = out.length;
+    POP_DEFAULT.forEach(function (s) {
+      if (out.length >= 12) return;
+      var t = tools.filter(function (x) { return x.s === s; })[0];
+      if (t && !seen[s]) { seen[s] = 1; out.push(t); }
+    });
+    if (!out.length) return;
+    var row = document.getElementById('popularrow'), sec = document.getElementById('popular'), note = document.getElementById('popularnote');
+    row.innerHTML = '';
+    out.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'library-pop';
+      b.setAttribute('data-slug', t.s);
+      var n = document.createElement('b'); n.textContent = t.n;
+      var sp = document.createElement('span');
+      var c = m[t.s] || 0;
+      sp.textContent = c ? c + ' فتحة' : 'ابدأ من هنا';
+      b.appendChild(n); b.appendChild(sp);
+      b.addEventListener('click', function () { location.href = t.s + '.html'; });
+      row.appendChild(b);
+    });
+    note.textContent = real ? 'حسب استخدامك على الجهاز' : 'اقتراحات للبداية — هتتغيّر حسب استخدامك';
+    sec.hidden = false;
+  }
+  buildPopular();
+
+  /* كارت المشاركة: العدد بيتحدّث من نفس بيانات المكتبة */
+  var shareCountEl = document.getElementById('sharecount');
+  if (shareCountEl) shareCountEl.textContent = String(tools.length);
+  var shareMsg = document.getElementById('shmsg');
+  function shareUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
+  function shareText() { return 'مكتبة الأدوات — ' + tools.length + ' أداة عربية بتشتغل في المتصفح، من غير رفع ولا تسجيل'; }
+  function flash(msg) { if (!shareMsg) return; shareMsg.textContent = msg; setTimeout(function () { shareMsg.textContent = ''; }, 2600); }
+  function copyLink() {
+    var url = shareUrl();
+    function done() { flash('اتنسخ اللينك.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { legacyCopy(url, done); });
+    } else legacyCopy(url, done);
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('انسخ اللينك من شريط العنوان.'); }
+    document.body.removeChild(ta);
+  }
+  var shCopy = document.getElementById('shcopy'), shShare = document.getElementById('shshare');
+  if (shCopy) shCopy.addEventListener('click', copyLink);
+  if (shShare) shShare.addEventListener('click', function () {
+    var data = { title: 'مكتبة الأدوات', text: shareText(), url: shareUrl() };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else copyLink();
+  });
 
   /* نافذة ⌘K */
   var pal = document.getElementById('palette'), pq = document.getElementById('pq'), plist = document.getElementById('plist'), sel = 0, items = [];

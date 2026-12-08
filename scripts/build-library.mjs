@@ -157,12 +157,13 @@ for (const t of passed) fs.writeFileSync(path.join(OUT_DIR, t.slug + '.html'), p
 const hub = fs.readFileSync(path.join(ROOT, 'scripts/library-hub.template.html'), 'utf8')
   .replace('/*__LIB_DATA__*/', JSON.stringify(registry.tools.map(t => ({ s: t.slug, n: t.name_ar, c: t.cat, d: t.desc, k: t.kw }))))
   .replaceAll('__LIB_TOTAL__', String(registry.total))
-  .replace('/*__LIB_CATS__*/', JSON.stringify(registry.categories));
+  .replace('/*__LIB_CATS__*/', JSON.stringify(registry.categories))
+  .replaceAll('__CSSV__', CSSV);
 fs.writeFileSync(path.join(OUT_DIR, 'index.html'), hub);
 
 /* PWA: قائمة precache بتتولّد مع كل بناء */
 const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.html',
-  '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=1',
+  '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
   '/tools/library/lib.js?v=1', '/theme.js?v=52', '/logo-mark.svg', '/favicon.svg',
   '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
 const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');

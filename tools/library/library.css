@@ -50,3 +50,24 @@
 .library-json-tree details{margin:2px 0}
 .library-json-tree summary{cursor:pointer}
 .library-json-tree small{color:var(--muted)}
+
+/* الأكثر استخدامًا */
+.library-popular { margin: 0 0 var(--s4); }
+.library-popular-head { display: flex; align-items: baseline; gap: var(--s2); margin-bottom: var(--s2); }
+.library-popular-head b { font-size: 1.05rem; }
+.library-popular-head span { font-size: .82rem; opacity: .65; }
+.library-popular-row { display: flex; gap: var(--s2); overflow-x: auto; padding-bottom: var(--s2); scrollbar-width: thin; }
+.library-pop { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: start;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 14px;
+  padding: 10px 14px; cursor: pointer; color: inherit; font: inherit; }
+.library-pop:hover { border-color: var(--accent, #c9a227); }
+.library-pop b { font-size: .95rem; font-weight: 700; }
+.library-pop span { font-size: .72rem; opacity: .6; }
+
+/* كارت المشاركة */
+.library-share { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; margin-top: var(--s4); }
+.library-share-text b { font-size: 1.05rem; }
+.library-share-text p { margin: 4px 0 0; opacity: .8; font-size: .92rem; }
+.library-share-count { font-weight: 800; }
+.library-share-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.library-share-msg { font-size: .82rem; opacity: .75; }
