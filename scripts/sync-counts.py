@@ -40,7 +40,8 @@ INPAGE = LIB + studio
 meta_rules = [
     (r'\d+ أداة ذكاء اصطناعي مجانية في \d+ مجالًا', '%d أداة ذكاء اصطناعي مجانية في %d مجالًا' % (tools, cats)),
     (r'لـ\d+ أداة ذكاء اصطناعي', 'لـ%d أداة ذكاء اصطناعي' % tools),
-    (r'<span class="num">\d+</span> أداة داخل الصفحة', '<span class="num">%d</span> أداة داخل الصفحة' % INPAGE),
+    (r'<span class="num">\d+</span> أداة داخل الصفحة', '<span class="num">%d</span> أداة داخل الصفحة' % LIB),
+    (r'<span class="num">\d+</span> أداة بتشتغل <span class="jlime">جوه المتصفح</span>', '<span class="num">%d</span> أداة بتشتغل <span class="jlime">جوه المتصفح</span>' % LIB),
     (r'<span class="num">\d+</span> أداة في المكتبة', '<span class="num">%d</span> أداة في المكتبة' % LIB),
     (r'<span class="num">\d+</span> أداة في الاستوديو', '<span class="num">%d</span> أداة في الاستوديو' % studio),
 ]
