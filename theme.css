@@ -2023,6 +2023,11 @@ footer.sitefoot p{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 .brandmark{width:34px;height:34px;display:block;border-radius:10px;flex:none}
 .brandlink{display:inline-flex;align-items:center;justify-content:center;line-height:0;border-radius:10px;text-decoration:none;flex:none}
 .brandrow{display:flex;align-items:center;padding:10px 0 0}
+.top .brandlink{flex:none;margin-inline-end:2px}
+.top a.brandlink{padding:0!important;background:transparent!important;border:0!important;border-radius:10px!important;box-shadow:none!important;transform:none!important}
+.top a.brandlink:hover{background:transparent!important;border:0!important;transform:none!important}
+
+.top .brandlink img{box-shadow:0 0 0 1px rgba(255,255,255,.10)}
 .jbrand{display:inline-flex;align-items:center;gap:8px}
 .jbrand .brandmark{width:34px;height:34px}
 html[data-theme="light"] .brandmark,html[data-theme="paper"] .brandmark,html[data-theme="mint"] .brandmark{box-shadow:0 0 0 1px rgba(0,0,0,.10)}
