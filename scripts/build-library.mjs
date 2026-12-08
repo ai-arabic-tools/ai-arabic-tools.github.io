@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ENG_DIR = path.join(ROOT, 'tools/library/engines');
 const OUT_DIR = path.join(ROOT, 'tools/library');
-const BASE = 'https://ai-arabic-tools.github.io';
+const BASE = 'https://ai-arabic-tools.pages.dev';
 const CATS = {
   developer: 'أدوات المطوّرين',
   text: 'نصوص وكتابة',
@@ -185,10 +185,21 @@ function page(t) {
 <title>${esc(t.name)} — ${esc(t.desc)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${BASE}/tools/library/${t.slug}.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${rel}theme.css?v=57">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="${BASE}/tools/library/${t.slug}.html">
+<meta property="og:title" content="${esc(t.name)} — ${esc(t.desc)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:image" content="${BASE}/assets/og/og-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="فهرس أدوات الذكاء الاصطناعي المجانية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t.name)} — ${esc(t.desc)}">
+<meta name="twitter:description" content="${esc(t.desc)}">
+<meta name="twitter:image" content="${BASE}/assets/og/og-4.png">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="${rel}theme.css?v=68">
 <link rel="stylesheet" href="${rel}studio/studio.css?v=8">
 <link rel="stylesheet" href="library.css?v=${CSSV}">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
@@ -223,6 +234,7 @@ function page(t) {
 ${needsPdf(t) ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="lib/arabic-text.js?v=1"></script>
 ${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
+<script src="../../i18n.js?v=2" defer></script>
 </body>
 </html>
 `;
