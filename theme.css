@@ -1974,3 +1974,10 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
 .idx-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .idx-b i{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
   background:rgba(198,242,78,.1);border:1px solid rgba(198,242,78,.28);color:#dcf79a;white-space:nowrap}
+
+/* ============ كارت القدرات ============ */
+.card.caps .caps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card.caps .caps-grid>div{background:rgba(198,242,78,.06);border:1px solid rgba(198,242,78,.16);border-radius:12px;padding:10px 12px}
+.card.caps .caps-grid b{display:block;font-size:11px;letter-spacing:.06em;color:#c6f24e;margin-bottom:4px}
+.card.caps .caps-grid span{font-size:13.5px;color:#e9e3ff;line-height:1.6}
+@media (max-width:600px){.card.caps .caps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
