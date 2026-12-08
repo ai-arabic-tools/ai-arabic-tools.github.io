@@ -46,6 +46,10 @@ for m in re.finditer(r'<article class="card"([^>]*)>', idx):
     if cid in cats and cats[cid]['order'] is None and order:
         cats[cid]['order'] = order.group(1)
 
+for cid in list(cats):
+    if not cats[cid]['section'] and os.path.exists('sections/%s.html' % cid):
+        cats[cid]['section'] = cid
+
 existing_ids = set(re.findall(r'data-id="([^"]+)"', idx))
 existing_names = set(re.findall(r'data-name="([^"]+)"', idx))
 existing_urls = set()

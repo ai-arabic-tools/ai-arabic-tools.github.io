@@ -73,4 +73,20 @@ if os.path.exists(lib_path):
     ])
     print('library:', lib_total, 'tools /', len(reg.get('categories', [])), 'cats')
 
+# رقم واحد للأدوات كلها (دليل + مكتبة + استوديو) بيتكتب في theme.js (بار البحث وعدّاد النافذة)
+try:
+    lib_total = 0
+    if os.path.exists('preview/data/library.json'):
+        lib_total = json.load(io.open('preview/data/library.json', encoding='utf-8')).get('total') or 0
+    all_tools = tools + studio + lib_total
+    tjs = io.open('theme.js', encoding='utf-8').read()
+    new_tjs = re.sub(r"var TOOLS_TOTAL = \d+, BAR_TEXT = '[^']*';",
+                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d أداة…';" % (all_tools, all_tools), tjs)
+    if new_tjs != tjs:
+        io.open('theme.js', 'w', encoding='utf-8').write(new_tjs)
+        changed.append('theme.js')
+    print('all tools:', all_tools)
+except Exception as e:
+    print('warn: theme.js count', e)
+
 print('files updated:', len(changed))

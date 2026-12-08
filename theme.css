@@ -2139,3 +2139,22 @@ html,body{overflow-x:clip;max-width:100%}
   .qbar{width:100%;margin:14px auto 14px}
   .qbar-k{display:none}
 }
+
+/* ============ جيلي ١٣ — كروت صفحات الأدوات: مفيش صناديق فاضية ============ */
+.card.in{display:block}
+.card.in h2{margin:0 0 6px}
+.card.in > p:last-child{margin-bottom:0}
+.card.in .caps-grid:empty,.card.in .faq:empty,.card.in ul:empty,.card.in ol:empty{display:none}
+.caps-grid{gap:8px}
+.caps-grid > div{padding:8px 10px}
+@media (max-width:600px){.card.in{padding:12px 13px}}
+/* لوجو جوه نافذة البحث */
+.cmdk-logo{display:flex;align-items:center;gap:9px;padding:10px 14px 0;color:rgba(242,238,255,.8);
+  font:600 13px/1.4 Cairo,system-ui,sans-serif}
+.cmdk-logo img{width:22px;height:22px;border-radius:7px;display:block}
+.cmdk-logo span{opacity:.75;font-weight:500}
+.cmdk-x{margin-inline-start:auto;width:44px;height:44px;min-width:44px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.05);
+  color:rgba(242,238,255,.8);font-size:15px;line-height:1;cursor:pointer}
+.cmdk-x:hover{background:rgba(198,242,78,.14);border-color:rgba(198,242,78,.45);color:#fff}
+@media (max-width:600px){.cmdk-logo{padding:10px 12px 0}.cmdk-x{width:44px;height:44px}}

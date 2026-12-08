@@ -295,7 +295,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 805, BAR_TEXT = 'ابحث في 805 أداة…';
+  var TOOLS_TOTAL = 1286, BAR_TEXT = 'ابحث في 1286 أداة…';
 
   function N(s){
     return (s || '').toString()
@@ -359,6 +359,8 @@ document.documentElement.classList.add('js');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'بحث سريع');
     el.innerHTML = '<div class="cmdk-box">' +
+      '<div class="cmdk-logo"><img src="' + ROOT + 'assets/logo/logo-a.svg" alt="" width="22" height="22"><b>دليل أدوات الذكاء الاصطناعي</b><span>' + TOOLS_TOTAL + ' أداة</span>' +
+        '<button type="button" class="cmdk-x" aria-label="إغلاق البحث">✕</button></div>' +
       '<div class="cmdk-top"><input class="cmdk-q" type="search" autocomplete="off" aria-label="بحث سريع">' +
       '<span class="cmdk-k">Ctrl K</span></div>' +
       '<div class="cmdk-list" role="listbox"></div>' +
@@ -367,6 +369,8 @@ document.documentElement.classList.add('js');
     input = el.querySelector('.cmdk-q');
     list = el.querySelector('.cmdk-list');
     el.addEventListener('click', function(e){ if (e.target === el) close(); });
+    var xb = el.querySelector('.cmdk-x');
+    if (xb) xb.addEventListener('click', function(e){ e.preventDefault(); close(); });
     input.addEventListener('input', render);
     input.addEventListener('keydown', function(e){
       if (e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
@@ -443,7 +447,7 @@ document.documentElement.classList.add('js');
       }
       html += section('معلومات وإعدادات');
       html += '<div class="cmdk-cats">' +
-        '<a class="cmdk-cat" href="' + ROOT + 'index.html"><span>كل الأدوات</span><i>' + ((IDX || []).length) + '</i></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'index.html"><span>كل الأدوات</span><i>' + TOOLS_TOTAL + '</i></a>' +
         '<a class="cmdk-cat" href="' + ROOT + 'about.html"><span>من نحن</span></a>' +
         '<a class="cmdk-cat" href="' + ROOT + 'privacy.html"><span>الخصوصية</span></a>' +
         '<a class="cmdk-cat" href="' + ROOT + 'terms.html"><span>الشروط</span></a>' +
@@ -480,21 +484,35 @@ document.documentElement.classList.add('js');
     remember(r);
     location.href = ROOT + r.u;
   }
+  var LAST_FOCUS = null, PUSHED = false;
   function open(){
     if (!el) build();
+    if (el.classList.contains('in')) return;
+    LAST_FOCUS = document.activeElement;
     el.classList.add('in');
     document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
     input.placeholder = BAR_TEXT;
     load(function(){ render(); });
     render();
     setTimeout(function(){ input.focus(); }, 30);
+    try { history.pushState({cmdk: 1}, ''); PUSHED = true; } catch(e){}
   }
-  function close(){
-    if (!el) return;
+  function hide(){
+    if (!el || !el.classList.contains('in')) return;
     el.classList.remove('in');
     document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
     input.value = '';
+    try { input.blur(); } catch(e){}
+    if (LAST_FOCUS && LAST_FOCUS.focus) { try { LAST_FOCUS.focus(); } catch(e){} }
   }
+  function close(){
+    if (!el || !el.classList.contains('in')) return;
+    if (PUSHED) { PUSHED = false; history.back(); }
+    else hide();
+  }
+  window.addEventListener('popstate', function(){ PUSHED = false; hide(); });
   document.addEventListener('keydown', function(e){
     var k = (e.key || '').toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === 'k'){ e.preventDefault(); el && el.classList.contains('in') ? close() : open(); return; }
@@ -525,6 +543,19 @@ document.documentElement.classList.add('js');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectBar);
   else injectBar();
+
+  /* أي كارت في صفحة أداة مفيهوش محتوى غير العنوان بيتشال */
+  function dropEmptyCards(){
+    var cards = document.querySelectorAll('.card.in, .card');
+    Array.prototype.forEach.call(cards, function(k){
+      var h2 = k.querySelector('h2');
+      if (!h2) return;
+      var body = (k.textContent || '').replace(h2.textContent || '', '').replace(/\s+/g, '');
+      if (!body || body === '-' || body === '—') k.parentNode.removeChild(k);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dropEmptyCards);
+  else dropEmptyCards();
 })();
 
 /* ====== أماكن إعلانات (مقفولة دلوقتي — مفيش أي سكربت إعلانات) ====== */
