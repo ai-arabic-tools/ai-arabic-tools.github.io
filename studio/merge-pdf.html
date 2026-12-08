@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/merge-pdf.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css?v=36">
-<link rel="stylesheet" href="studio.css?v=4">
+<link rel="stylesheet" href="studio.css?v=5">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -90,15 +90,15 @@
       var ctr = S.el('div');
       ctr.style.display = 'flex';
       ctr.style.gap = '4px';
-      var up = S.el('button', 'btn btn-ghost btn-sm', '↑');
+      var up = S.el('button', 'btn btn-ghost btn-sm iconbtn', '↑');
       up.title = 'لأعلى'; up.setAttribute('aria-label', 'حرّك الملف لأعلى');
       up.disabled = idx === 0;
       up.addEventListener('click', function () { move(idx, idx - 1); });
-      var down = S.el('button', 'btn btn-ghost btn-sm', '↓');
+      var down = S.el('button', 'btn btn-ghost btn-sm iconbtn', '↓');
       down.title = 'لأسفل'; down.setAttribute('aria-label', 'حرّك الملف لأسفل');
       down.disabled = idx === items.length - 1;
       down.addEventListener('click', function () { move(idx, idx + 1); });
-      var del = S.el('button', 'btn btn-ghost btn-sm', '×');
+      var del = S.el('button', 'btn btn-ghost btn-sm iconbtn', '×');
       del.title = 'شيل'; del.setAttribute('aria-label', 'شيل الملف');
       del.addEventListener('click', function () { items.splice(idx, 1); render(); });
       ctr.appendChild(up); ctr.appendChild(down); ctr.appendChild(del);
