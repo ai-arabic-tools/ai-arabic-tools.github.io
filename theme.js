@@ -1,3 +1,14 @@
+/* تنظيف ?theme= من الرابط */
+(function () {
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.has('theme')) {
+      u.searchParams.delete('theme');
+      var clean = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash;
+      history.replaceState(null, '', clean);
+    }
+  } catch (e) {}
+})();
 (function () {
   var KEY = 'ai_tools_theme';
   var THEMES = [
