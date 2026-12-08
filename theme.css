@@ -1481,3 +1481,7 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
     white-space:nowrap !important;max-width:100% !important;overflow:hidden !important;text-overflow:ellipsis !important}
   .side{width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin-inline:0 !important}
 }
+@media (max-width:640px){
+  main.wrap{width:100% !important;max-width:100% !important;margin-inline:0 !important;box-sizing:border-box !important;padding-inline:12px !important}
+  main.wrap .results,main.wrap .toolbar,main.wrap .group,main.wrap .grid{max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+}
