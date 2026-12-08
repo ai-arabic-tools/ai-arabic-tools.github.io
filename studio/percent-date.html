@@ -20,7 +20,7 @@
   </nav>
   <h1>حاسبة نسبة وتواريخ</h1>
   <p class="studio-sub">حاسبتين في صفحة: نسبة مئوية، وفرق بين تاريخين أو إضافة أيام لتاريخ.</p>
-  <div class="privacy"><b>🔒</b><span>كل الحساب جوه المتصفح. مفيش إرسال ولا تخزين.</span></div>
+  <div class="privacy"><b>🔒</b><span>كل حاجة بتحصل في المتصفح — مفيش رفع ملفات.</span></div>
   <section class="pane">
     <h2>حاسبة نسبة مئوية</h2>
     <div class="two">
@@ -59,7 +59,7 @@
     <p class="note" id="dmsg"></p>
   </section>
   <footer class="foot">
-    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+    <a href="index.html">باقي أدوات المتصفح</a>
   </footer>
 </main>
 
@@ -111,8 +111,9 @@
       var anchor = new Date(Math.min(a, b)); anchor.setMonth(anchor.getMonth() + m);
       var extra = Math.round((Math.max(a, b) - anchor) / 86400000);
       if (extra < 0) { m -= 1; anchor = new Date(Math.min(a, b)); anchor.setMonth(anchor.getMonth() + m); extra = Math.round((Math.max(a, b) - anchor) / 86400000); }
-      document.getElementById('dmonths').textContent = m + ' شهر و' + extra + ' يوم';
-      document.getElementById('dwd').textContent = DAYS[Math.max(a, b).getDay()];
+      document.getElementById('dmonths').textContent = m === 0 ? extra + ' يوم' : (m + ' شهر و' + extra + ' يوم');
+      var later = a > b ? a : b;
+      document.getElementById('dwd').textContent = DAYS[later.getDay()];
       S.say(msg, days === 0 ? 'نفس اليوم.' : (days > 0 ? 'التاني بعد الأول بـ' : 'التاني قبل الأول بـ') + fmt(Math.abs(days)) + ' يوم.', true);
     }
     var base = document.getElementById('dbase').value, add = +document.getElementById('dadd').value;

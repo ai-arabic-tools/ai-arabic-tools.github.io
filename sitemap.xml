@@ -278,4 +278,19 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/dreamina.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/huggingface.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/consensus.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/rotate-image.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/merge-images.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/watermark-image.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/pdf-to-images.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/images-to-pdf.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/pdf-text.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/password.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/base64.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/uuid.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/csv-json.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/json-format.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/units.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/percent-date.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/invoice.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.github.io/studio/trim-audio.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
