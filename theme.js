@@ -518,3 +518,13 @@ document.documentElement.classList.add('js');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();
 })();
+
+/* ====== service worker (الملف نفسه بيعمله وكيل المكتبة) ====== */
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function(){
+    try {
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    } catch (e) {}
+  });
+})();
