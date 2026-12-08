@@ -1295,3 +1295,4 @@ html[data-theme="midnight"]{--ok-text:var(--ok);--warn-text:var(--warn);--accent
   .hero:has(> .sitenav) > .qlink{margin:8px 0 0 !important;white-space:nowrap !important;min-width:0 !important;
     overflow:hidden !important;text-overflow:ellipsis !important;max-width:100% !important}
 }
+@media (max-width:400px){ .hero:has(> .sitenav) > .qlink{font-size:11px !important;padding:4px 8px !important} }
