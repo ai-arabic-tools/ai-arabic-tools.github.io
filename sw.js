@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-270';
+const VERSION = 'v20261208-290';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -76,6 +76,26 @@ const PRECACHE = [
  "/tools/library/date-format.html",
  "/tools/library/weekday-of-date.html",
  "/tools/library/color-palette.html",
+ "/tools/library/image-favicon.html",
+ "/tools/library/image-grid.html",
+ "/tools/library/image-flip.html",
+ "/tools/library/image-pixelate.html",
+ "/tools/library/image-adjust.html",
+ "/tools/library/image-circle.html",
+ "/tools/library/image-remove-exif.html",
+ "/tools/library/pdf-images-to-pdf.html",
+ "/tools/library/pdf-reverse.html",
+ "/tools/library/pdf-duplicate-page.html",
+ "/tools/library/pdf-add-blank-pages.html",
+ "/tools/library/pdf-odd-even.html",
+ "/tools/library/arabic-normalize.html",
+ "/tools/library/detect-script.html",
+ "/tools/library/text-similarity.html",
+ "/tools/library/remove-zero-width.html",
+ "/tools/library/json-to-html-table.html",
+ "/tools/library/yaml-to-json.html",
+ "/tools/library/sql-in-list.html",
+ "/tools/library/csv-columns.html",
  "/tools/library/json-formatter.html",
  "/tools/library/json-validator.html",
  "/tools/library/json-to-csv.html",
@@ -295,6 +315,7 @@ const PRECACHE = [
  "/tools/library/add-days.html",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
+ "/tools/library/engines/batch5.js",
  "/tools/library/engines/data.js",
  "/tools/library/engines/data2.js",
  "/tools/library/engines/dev-encode.js",

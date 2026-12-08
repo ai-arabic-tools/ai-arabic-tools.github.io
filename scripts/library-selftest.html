@@ -97,6 +97,16 @@ window.runAll = function () {
           .then(function (errs) { results.push({ slug: tool.slug, ok: errs.length === 0, errs: errs, kind: 'image' }); },
             function (err) { results.push({ slug: tool.slug, ok: false, errs: ['throw: ' + (err && err.message)], kind: 'image' }); });
       });
+    } else if (test.kind === 'pdf-images') {
+      jobs.push(function () {
+        var vals = defaults(tool);
+        return Promise.all([sampleFile(200, 100, 'a.png'), sampleFile(120, 80, 'b.png')]).then(function (files) {
+          vals.file = files;
+          return tool.run(vals);
+        }).then(function (r) { return checkPdf(r, 2); })
+          .then(function (errs) { results.push({ slug: tool.slug, ok: errs.length === 0, errs: errs, kind: 'pdf-images' }); },
+            function (err) { results.push({ slug: tool.slug, ok: false, errs: ['throw: ' + (err && err.message)], kind: 'pdf-images' }); });
+      });
     } else if (test.kind === 'pdf-browser') {
       jobs.push(function () {
         var vals = defaults(tool);

@@ -63,7 +63,7 @@ for (const t of tools) {
   if (problems.length) { failed.push({ slug: t.slug, problems }); continue; }
   let ok = 0, errs = [];
   for (const tc of t.tests) {
-    if (tc.kind === 'image' || tc.kind === 'pdf' || tc.kind === 'pdf-browser') {
+    if (tc.kind === 'image' || tc.kind === 'pdf' || tc.kind === 'pdf-browser' || tc.kind === 'pdf-images') {
       const b = browserTests[t.slug];
       if (b && b.ok) ok++;
       else errs.push('اختبار خارجي: ' + (b ? b.errs.join(', ') : 'مش متسجل — شغّل سيلف تست المتصفح'));

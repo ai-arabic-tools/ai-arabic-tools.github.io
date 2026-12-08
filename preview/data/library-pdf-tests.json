@@ -1,5 +1,25 @@
 [
  {
+  "slug": "pdf-reverse",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-duplicate-page",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-add-blank-pages",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "slug": "pdf-odd-even",
+  "ok": true,
+  "errs": []
+ },
+ {
   "slug": "pdf-merge",
   "ok": true,
   "errs": []
@@ -25,16 +45,6 @@
   "errs": []
  },
  {
-  "slug": "pdf-page-numbers",
-  "ok": true,
-  "skipped": "browser"
- },
- {
-  "slug": "pdf-watermark",
-  "ok": true,
-  "skipped": "browser"
- },
- {
   "slug": "pdf-metadata",
   "ok": true,
   "errs": []
@@ -58,11 +68,6 @@
   "slug": "pdf-fit-a4",
   "ok": true,
   "errs": []
- },
- {
-  "slug": "pdf-header-footer",
-  "ok": true,
-  "skipped": "browser"
  },
  {
   "slug": "pdf-validate",

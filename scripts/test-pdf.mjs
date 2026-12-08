@@ -9,8 +9,11 @@ const require = createRequire(import.meta.url);
 const PDFLib = require('../vendor/pdf-lib.min.js');
 global.PDFLib = PDFLib;
 global.LIB_REG = []; global.LIB_FILES = {};
-await import('file://' + path.join(ROOT, 'tools/library/engines/pdf.js'));
-const tools = global.LIB_REG;
+const ENG = path.join(ROOT, 'tools/library/engines');
+for (const f of fs.readdirSync(ENG).filter(f => f.endsWith('.js')).sort()) {
+  await import('file://' + path.join(ENG, f));
+}
+const tools = global.LIB_REG.filter(t => t.tests && t.tests[0] && t.tests[0].kind === 'pdf');
 
 const mkPdf = async (pages) => {
   const doc = await PDFLib.PDFDocument.create();
@@ -23,7 +26,18 @@ const mkPdf = async (pages) => {
 const fileOf = (bytes, name) => ({ name, size: bytes.length, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) });
 const bytesOut = async (r) => new Uint8Array(await r.blob.arrayBuffer());
 
+const pdf3rot = async () => {
+  const doc = await PDFLib.PDFDocument.create();
+  const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  for (let i = 0; i < 3; i++) {
+    const p = doc.addPage([595.28, 841.89]);
+    p.setRotation(PDFLib.degrees(i * 90));
+    p.drawText('page ' + (i + 1), { x: 50, y: 700, size: 24, font });
+  }
+  return new Uint8Array(await doc.save());
+};
 const pdf2 = await mkPdf(2);
+const f3rot = fileOf(await pdf3rot(), 'three.pdf');
 const f2 = fileOf(pdf2, 'two.pdf');
 
 const checks = {
@@ -40,6 +54,10 @@ const checks = {
   'pdf-crop': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); const b = d.getPages()[0].getCropBox(); return Math.abs(b.width - 535.28) < 1 ? [] : ['cropW=' + b.width]; },
   'pdf-fit-a4': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); const s = d.getPages()[0].getSize(); return Math.abs(s.width - 595.28) < 1 ? [] : ['w=' + s.width]; },
   'pdf-header-footer': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); return d.getPageCount() === 2 ? [] : ['pages=' + d.getPageCount()]; },
+  'pdf-reverse': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); const a = d.getPages()[0].getRotation().angle; return (d.getPageCount() === 3 && a === 180) ? [] : ['pages=' + d.getPageCount() + ' rot=' + a]; },
+  'pdf-duplicate-page': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); return d.getPageCount() === 3 ? [] : ['pages=' + d.getPageCount()]; },
+  'pdf-add-blank-pages': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); return d.getPageCount() === 4 ? [] : ['pages=' + d.getPageCount()]; },
+  'pdf-odd-even': async (r) => { const d = await PDFLib.PDFDocument.load(await bytesOut(r)); return d.getPageCount() === 2 ? [] : ['pages=' + d.getPageCount()]; },
   'pdf-validate': async (r) => (String(r.out).includes('سليم') ? [] : ['out=' + r.out])
 };
 
@@ -57,7 +75,11 @@ const inputs = {
   'pdf-crop': { file: f2, top: 50, right: 30, bottom: 50, left: 30 },
   'pdf-fit-a4': { file: f2, orient: 'p' },
   'pdf-header-footer': { file: f2, header: 'Header', footer: 'Footer', size: 9 },
-  'pdf-validate': { file: f2 }
+  'pdf-validate': { file: f2 },
+  'pdf-reverse': { file: f3rot },
+  'pdf-duplicate-page': { file: f2, page: 1, times: 1 },
+  'pdf-add-blank-pages': { file: f2, count: 2 },
+  'pdf-odd-even': { file: f3rot, which: 'odd' }
 };
 
 const results = [];

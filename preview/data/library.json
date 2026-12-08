@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-08",
- "total": 270,
+ "total": 290,
  "categories": [
   {
    "slug": "developer",
@@ -10,12 +10,12 @@
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 70
+   "n": 74
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 33
+   "n": 37
   },
   {
    "slug": "utilities",
@@ -30,12 +30,12 @@
   {
    "slug": "images",
    "label": "صور",
-   "n": 16
+   "n": 23
   },
   {
    "slug": "pdf",
    "label": "ملفات PDF",
-   "n": 14
+   "n": 19
   }
  ],
  "tools": [
@@ -1062,6 +1062,20 @@
    "cats": "developer"
   },
   {
+   "slug": "arabic-normalize",
+   "name_ar": "توحيد الحروف العربية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يظبط الهمزات والألف المقصورة والتاء المربوطة والحروف الفارسية.",
+   "kw": "همزات الف مقصورة تاء مربوطة توحيد عربي",
+   "page": "tools/library/arabic-normalize.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "توحيد الحروف العربية",
+   "url": "tools/library/arabic-normalize.html",
+   "cats": "text"
+  },
+  {
    "slug": "arabic-numerals",
    "name_ar": "تحويل الأرقام العربية",
    "cat": "text",
@@ -1185,6 +1199,20 @@
    "tests": 1,
    "name": "نص سكريبت",
    "url": "tools/library/cursive-text-generator.html",
+   "cats": "text"
+  },
+  {
+   "slug": "detect-script",
+   "name_ar": "كشف نوع الحروف",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقول نسبة العربي والإنجليزي والأرقام والرموز في النص.",
+   "kw": "كشف لغة حروف نص",
+   "page": "tools/library/detect-script.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "كشف نوع الحروف",
+   "url": "tools/library/detect-script.html",
    "cats": "text"
   },
   {
@@ -1650,6 +1678,20 @@
    "cats": "text"
   },
   {
+   "slug": "remove-zero-width",
+   "name_ar": "شيل الحروف المخفية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل الحروف الصفرية وعلامات الاتجاه المخفية اللي بتلخبط النصوص.",
+   "kw": "حروف مخفية zero width اتجاه",
+   "page": "tools/library/remove-zero-width.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "شيل الحروف المخفية",
+   "url": "tools/library/remove-zero-width.html",
+   "cats": "text"
+  },
+  {
    "slug": "repeated-phrase-finder",
    "name_ar": "عبارات مكررة",
    "cat": "text",
@@ -1902,6 +1944,20 @@
    "cats": "text"
   },
   {
+   "slug": "text-similarity",
+   "name_ar": "نسبة تشابه نصين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقارن نصين ويطلع نسبة التشابه بينهم.",
+   "kw": "تشابه مقارنة نصين",
+   "page": "tools/library/text-similarity.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "نسبة تشابه نصين",
+   "url": "tools/library/text-similarity.html",
+   "cats": "text"
+  },
+  {
    "slug": "text-to-html-list",
    "name_ar": "سطور ← قائمة HTML",
    "cat": "text",
@@ -2067,6 +2123,20 @@
    "tests": 1,
    "name": "استخراج عمود من CSV",
    "url": "tools/library/csv-column.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-columns",
+   "name_ar": "تحليل أعمدة CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يعرض أعمدة الجدول ونوع كل عمود وعدد القيم الفاضية.",
+   "kw": "csv اعمدة تحليل انواع",
+   "page": "tools/library/csv-columns.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "تحليل أعمدة CSV",
+   "url": "tools/library/csv-columns.html",
    "cats": "data"
   },
   {
@@ -2378,6 +2448,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-to-html-table",
+   "name_ar": "JSON ← جدول HTML",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل مصفوفة كائنات JSON لجدول HTML بعناوين.",
+   "kw": "json html جدول تحويل",
+   "page": "tools/library/json-to-html-table.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "JSON ← جدول HTML",
+   "url": "tools/library/json-to-html-table.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-to-yaml",
    "name_ar": "JSON ← YAML",
    "cat": "data",
@@ -2462,6 +2546,20 @@
    "cats": "data"
   },
   {
+   "slug": "sql-in-list",
+   "name_ar": "قايمة ← IN SQL",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل سطور لقايمة SQL جاهزة لجوه IN (...) مع علامات اقتباس.",
+   "kw": "sql in قايمة قيم",
+   "page": "tools/library/sql-in-list.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "قايمة ← IN SQL",
+   "url": "tools/library/sql-in-list.html",
+   "cats": "data"
+  },
+  {
    "slug": "statistics-calculator",
    "name_ar": "حاسبة الإحصاء",
    "cat": "data",
@@ -2501,6 +2599,20 @@
    "tests": 1,
    "name": "TSV ← CSV",
    "url": "tools/library/tsv-to-csv.html",
+   "cats": "data"
+  },
+  {
+   "slug": "yaml-to-json",
+   "name_ar": "YAML ← JSON",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل YAML بسيط (مفاتيح وقوايم) لكائن JSON.",
+   "kw": "yaml json تحويل",
+   "page": "tools/library/yaml-to-json.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "YAML ← JSON",
+   "url": "tools/library/yaml-to-json.html",
    "cats": "data"
   },
   {
@@ -3400,6 +3512,20 @@
    "cats": "security"
   },
   {
+   "slug": "image-adjust",
+   "name_ar": "تعديل إضاءة وألوان",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يظبط السطوع والتباين والتشبّع والسطوع اللوني.",
+   "kw": "سطوع تباين تشبع صورة تعديل",
+   "page": "tools/library/image-adjust.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "تعديل إضاءة وألوان",
+   "url": "tools/library/image-adjust.html",
+   "cats": "images"
+  },
+  {
    "slug": "image-blur",
    "name_ar": "تمويه صورة",
    "cat": "images",
@@ -3425,6 +3551,20 @@
    "tests": 1,
    "name": "إطار وحواف دائرية",
    "url": "tools/library/image-border.html",
+   "cats": "images"
+  },
+  {
+   "slug": "image-circle",
+   "name_ar": "قص دائري",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يقص الصورة دايرة بخلفية شفافة — مناسبة لصور البروفايل.",
+   "kw": "قص دايرة بروفايل صورة",
+   "page": "tools/library/image-circle.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "قص دائري",
+   "url": "tools/library/image-circle.html",
    "cats": "images"
   },
   {
@@ -3470,6 +3610,34 @@
    "cats": "images"
   },
   {
+   "slug": "image-favicon",
+   "name_ar": "مولّد أيقونة موقع",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يحوّل صورة لأيقونة مربعة جاهزة للفافيكون بمقاس تحدده.",
+   "kw": "فافيكون ايقونة favicon",
+   "page": "tools/library/image-favicon.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "مولّد أيقونة موقع",
+   "url": "tools/library/image-favicon.html",
+   "cats": "images"
+  },
+  {
+   "slug": "image-flip",
+   "name_ar": "قلب صورة",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يقلب الصورة أفقي أو رأسي من غير تدوير.",
+   "kw": "قلب صورة افقي رأسي flip",
+   "page": "tools/library/image-flip.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "قلب صورة",
+   "url": "tools/library/image-flip.html",
+   "cats": "images"
+  },
+  {
    "slug": "image-grayscale",
    "name_ar": "صورة أبيض وأسود",
    "cat": "images",
@@ -3481,6 +3649,20 @@
    "tests": 1,
    "name": "صورة أبيض وأسود",
    "url": "tools/library/image-grayscale.html",
+   "cats": "images"
+  },
+  {
+   "slug": "image-grid",
+   "name_ar": "دمج شبكي للصور",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يرتّب كذا صورة في شبكة بأعمدة ومسافات محددة.",
+   "kw": "شبكة صور grid دمج",
+   "page": "tools/library/image-grid.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "دمج شبكي للصور",
+   "url": "tools/library/image-grid.html",
    "cats": "images"
   },
   {
@@ -3526,6 +3708,20 @@
    "cats": "images"
   },
   {
+   "slug": "image-pixelate",
+   "name_ar": "تبكيس الصورة",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يخفي التفاصيل بتبكيس الصورة (مناسب لإخفاء الوشوش).",
+   "kw": "تبكيس pixelate اخفاء",
+   "page": "tools/library/image-pixelate.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "تبكيس الصورة",
+   "url": "tools/library/image-pixelate.html",
+   "cats": "images"
+  },
+  {
    "slug": "image-placeholder",
    "name_ar": "مولّد صورة نائبة",
    "cat": "images",
@@ -3537,6 +3733,20 @@
    "tests": 1,
    "name": "مولّد صورة نائبة",
    "url": "tools/library/image-placeholder.html",
+   "cats": "images"
+  },
+  {
+   "slug": "image-remove-exif",
+   "name_ar": "شيل بيانات الصورة (EXIF)",
+   "cat": "images",
+   "cat_label": "صور",
+   "desc": "يعيد ترميز الصورة عشان يشيل بيانات الكاميرا والموقع.",
+   "kw": "exif بيانات موقع خصوصية صور",
+   "page": "tools/library/image-remove-exif.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "شيل بيانات الصورة (EXIF)",
+   "url": "tools/library/image-remove-exif.html",
    "cats": "images"
   },
   {
@@ -3624,6 +3834,20 @@
    "cats": "images"
   },
   {
+   "slug": "pdf-add-blank-pages",
+   "name_ar": "إضافة صفحات فاضية",
+   "cat": "pdf",
+   "cat_label": "ملفات PDF",
+   "desc": "يضيف عدد صفحات فاضية في آخر الملف.",
+   "kw": "صفحات فاضية pdf اضافة",
+   "page": "tools/library/pdf-add-blank-pages.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "إضافة صفحات فاضية",
+   "url": "tools/library/pdf-add-blank-pages.html",
+   "cats": "pdf"
+  },
+  {
    "slug": "pdf-crop",
    "name_ar": "قص هوامش PDF",
    "cat": "pdf",
@@ -3649,6 +3873,20 @@
    "tests": 1,
    "name": "حذف صفحات من PDF",
    "url": "tools/library/pdf-delete-pages.html",
+   "cats": "pdf"
+  },
+  {
+   "slug": "pdf-duplicate-page",
+   "name_ar": "تكرار صفحة في PDF",
+   "cat": "pdf",
+   "cat_label": "ملفات PDF",
+   "desc": "يضيف نسخة من صفحة محددة بعدها أو بعد آخر صفحة.",
+   "kw": "تكرار صفحة pdf duplicate",
+   "page": "tools/library/pdf-duplicate-page.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "تكرار صفحة في PDF",
+   "url": "tools/library/pdf-duplicate-page.html",
    "cats": "pdf"
   },
   {
@@ -3691,6 +3929,20 @@
    "tests": 1,
    "name": "هيدر وفوتر نصي",
    "url": "tools/library/pdf-header-footer.html",
+   "cats": "pdf"
+  },
+  {
+   "slug": "pdf-images-to-pdf",
+   "name_ar": "صور ← PDF",
+   "cat": "pdf",
+   "cat_label": "ملفات PDF",
+   "desc": "يحوّل صورك لملف PDF، كل صورة في صفحة بمقاسها.",
+   "kw": "صور pdf تحويل",
+   "page": "tools/library/pdf-images-to-pdf.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "صور ← PDF",
+   "url": "tools/library/pdf-images-to-pdf.html",
    "cats": "pdf"
   },
   {
@@ -3750,6 +4002,20 @@
    "cats": "pdf"
   },
   {
+   "slug": "pdf-odd-even",
+   "name_ar": "صفحات فردية أو زوجية",
+   "cat": "pdf",
+   "cat_label": "ملفات PDF",
+   "desc": "يطلع ملف فيه الصفحات الفردية بس أو الزوجية بس.",
+   "kw": "فردي زوجي صفحات pdf",
+   "page": "tools/library/pdf-odd-even.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "صفحات فردية أو زوجية",
+   "url": "tools/library/pdf-odd-even.html",
+   "cats": "pdf"
+  },
+  {
    "slug": "pdf-page-numbers",
    "name_ar": "ترقيم صفحات PDF",
    "cat": "pdf",
@@ -3775,6 +4041,20 @@
    "tests": 1,
    "name": "ترتيب صفحات PDF",
    "url": "tools/library/pdf-reorder.html",
+   "cats": "pdf"
+  },
+  {
+   "slug": "pdf-reverse",
+   "name_ar": "عكس ترتيب صفحات PDF",
+   "cat": "pdf",
+   "cat_label": "ملفات PDF",
+   "desc": "يقلب ترتيب الصفحات من الآخر للأول.",
+   "kw": "عكس ترتيب صفحات pdf",
+   "page": "tools/library/pdf-reverse.html",
+   "engine": "engines/batch5.js",
+   "tests": 1,
+   "name": "عكس ترتيب صفحات PDF",
+   "url": "tools/library/pdf-reverse.html",
    "cats": "pdf"
   },
   {

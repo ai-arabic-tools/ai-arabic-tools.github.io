@@ -124,5 +124,53 @@
   "ok": true,
   "errs": [],
   "kind": "image"
+ },
+ {
+  "slug": "image-favicon",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-grid",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-flip",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-pixelate",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-adjust",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-circle",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "image-remove-exif",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
+ },
+ {
+  "slug": "pdf-images-to-pdf",
+  "ok": true,
+  "errs": [],
+  "kind": "pdf-images"
  }
 ]
