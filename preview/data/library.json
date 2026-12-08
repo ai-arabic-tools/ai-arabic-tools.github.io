@@ -4213,7 +4213,7 @@
   },
   {
    "slug": "remove-extra-spaces",
-   "name_ar": "شيل المسافات الزيادة",
+   "name_ar": "قص المسافات من الأطراف",
    "cat": "text",
    "cat_label": "نصوص وكتابة",
    "desc": "يجمع أي مسافات متكررة في مسافة واحدة.",
@@ -4221,7 +4221,7 @@
    "page": "tools/library/remove-extra-spaces.html",
    "engine": "engines/text-lines.js",
    "tests": 1,
-   "name": "شيل المسافات الزيادة",
+   "name": "قص المسافات من الأطراف",
    "url": "tools/library/remove-extra-spaces.html",
    "cats": "text"
   },
@@ -5347,7 +5347,7 @@
   },
   {
    "slug": "trim-whitespace",
-   "name_ar": "شيل المسافات الزيادة",
+   "name_ar": "قص المسافات من الأطراف",
    "cat": "text",
    "cat_label": "نصوص وكتابة",
    "desc": "يشيل المسافات من أول وآخر كل سطر.",
@@ -5355,7 +5355,7 @@
    "page": "tools/library/trim-whitespace.html",
    "engine": "engines/text-lines.js",
    "tests": 1,
-   "name": "شيل المسافات الزيادة",
+   "name": "قص المسافات من الأطراف",
    "url": "tools/library/trim-whitespace.html",
    "cats": "text"
   },

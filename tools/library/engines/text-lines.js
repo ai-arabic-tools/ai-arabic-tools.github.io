@@ -63,7 +63,7 @@
   });
 
   t({
-    slug: 'trim-whitespace', cat: 'text', name: 'شيل المسافات الزيادة', action: 'نظّف',
+    slug: 'trim-whitespace', cat: 'text', name: 'قص المسافات من الأطراف', action: 'نظّف',
     desc: 'يشيل المسافات من أول وآخر كل سطر.',
     kw: 'مسافات trim قص',
     fields: [TA('input', 'الأسطر', '  a  \n\tb\t')],
@@ -72,7 +72,7 @@
   });
 
   t({
-    slug: 'remove-extra-spaces', cat: 'text', name: 'شيل المسافات الزيادة', action: 'نظّف',
+    slug: 'remove-extra-spaces', cat: 'text', name: 'قص المسافات من الأطراف', action: 'نظّف',
     desc: 'يجمع أي مسافات متكررة في مسافة واحدة.',
     kw: 'مسافات زيادة collapse',
     fields: [TA('input', 'النص', 'a    b\t\tc')],
