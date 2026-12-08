@@ -6,25 +6,35 @@
 <title>jelly test</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
-<style>
-  body{padding:24px;font-family:'Cairo',sans-serif}
-  .row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
-  h2{font-size:16px;color:var(--ink-2);margin:18px 0 6px}
-</style>
 <style id="jelly-tokens">
 :root{
-  --jelly-color-background-accent: var(--accent);
-  --jelly-color-background-neutral: var(--surface-2, #241a44);
+  /* خلفيات */
+  --jelly-color-background-default: var(--bg);
   --jelly-color-background-surface: var(--surface);
-  --jelly-color-background-muted: var(--surface-2, #241a44);
-  --jelly-color-foreground-default: var(--ink);
-  --jelly-color-foreground-muted: var(--ink-2);
-  --jelly-color-border-default: var(--line);
+  --jelly-color-background-neutral: #191426;
+  --jelly-color-foreground-on-emphasis: #14101f;
+  --jelly-color-background-neutral-emphasis: #221a35;
+  --jelly-color-background-muted: #221a35;
+  --jelly-color-background-accent: var(--accent);
+  --jelly-color-background-mint: var(--accent);
+  --jelly-color-background-amber: rgba(198,255,61,.15);
+  --jelly-color-background-rose: rgba(255,99,132,.15);
+  --jelly-color-background-white: #191426;
+  /* نصوص */
+  --jelly-color-foreground-default: #ffffff;
+  --jelly-color-foreground-muted: #b9b3d4;
+  --jelly-color-foreground-on-neutral: #ffffff;
+  --jelly-color-foreground-on-emphasis: #ffffff;
+  --jelly-color-foreground-on-accent: #14101f;
+  --jelly-color-foreground-on-white: #ffffff;
+  /* حدود */
+  --jelly-color-border-default: rgba(255,255,255,.07);
   --jelly-color-border-focus: var(--accent);
+  --jelly-color-shadow: rgba(0,0,0,.35);
   --jelly-accent: var(--accent);
-  --jelly-fill: var(--surface-2, #241a44);
-  --jelly-label: var(--ink);
-  --jelly-track: var(--line);
+  --jelly-fill: #191426;
+  --jelly-label: #ffffff;
+  --jelly-track: #221a35;
   --jelly-on: var(--accent);
   --jelly-ring: var(--accent);
   --jelly-font-text: 'Cairo','Segoe UI',sans-serif;
@@ -33,20 +43,24 @@
   --jelly-select-radius: 14px;
   --jelly-icon-button-radius: 12px;
 }
+body{padding:24px;font-family:'Cairo',sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;align-items:center}
+h2{font-size:16px;color:var(--ink-2);margin:18px 0 6px}
 </style>
 </head>
 <body>
 <h2>buttons</h2>
 <div class="row">
-  <jelly-button variant="mint">تشغيل التلاوة</jelly-button>
-  <jelly-button variant="secondary">التفاصيل</jelly-button>
-  <jelly-button>عادي</jelly-button>
-  <jelly-icon-button aria-label="مفضلة">★</jelly-icon-button>
+  <jelly-button variant="mint">الإجراء الأساسي</jelly-button>
+  <jelly-button variant="platinum">التفاصيل</jelly-button>
+  <jelly-button variant="platinum">افتراضي</jelly-button>
+  <jelly-icon-button variant="platinum" aria-label="مفضلة">★</jelly-icon-button>
 </div>
 <h2>chips + badge</h2>
 <div class="row">
   <jelly-chip selected>الكل</jelly-chip>
   <jelly-chip>مجاني فعلاً</jelly-chip>
+  <jelly-chip>مجاني بحدود</jelly-chip>
   <jelly-badge>مجاني بحدود</jelly-badge>
 </div>
 <h2>inputs</h2>
@@ -54,12 +68,13 @@
   <jelly-input placeholder="ابحث باسم الأداة أو بما تعمله…" style="min-width:320px"></jelly-input>
   <jelly-switch>تشغيل تلقائي</jelly-switch>
 </div>
-<h2>select</h2>
+<h2>select + slider</h2>
 <div class="row">
   <jelly-select placeholder="ترتيب حسب المجال">
     <jelly-option value="cat">ترتيب حسب المجال</jelly-option>
     <jelly-option value="az">أبجدي</jelly-option>
   </jelly-select>
+  <jelly-slider min="1" max="100" value="78" style="min-width:220px"></jelly-slider>
 </div>
 <script type="module">
   import './vendor/jelly-ui/jelly.js';
