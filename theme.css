@@ -337,7 +337,7 @@ td,th{border-color:var(--line) !important}
 .card{padding:var(--s3) !important; gap:var(--s2) !important}
 .card .names h3{font-size:15px}
 .card .desc{font-size:13px; line-height:1.55; margin:0}
-.card .limits{font-size:12px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; max-height:3em; padding:6px 8px !important}
+.card .limits{font-size:12px; line-height:1.5; padding:6px 8px !important}
 .card-foot,.go{font-size:12px}
 .card .logo img,.card .logo{width:34px; height:34px}
 @media (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
