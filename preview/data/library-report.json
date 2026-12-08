@@ -1,15 +1,15 @@
 {
- "total": 672,
+ "total": 702,
  "counts": {
-  "developer": 161,
-  "data": 125,
-  "utilities": 143,
-  "text": 178,
+  "developer": 163,
+  "data": 135,
+  "utilities": 153,
+  "text": 186,
   "security": 23,
   "images": 23,
   "pdf": 19
  },
  "failed": [],
- "precache": 724,
- "sw_version": "v20261208-672"
+ "precache": 756,
+ "sw_version": "v20261208-702"
 }

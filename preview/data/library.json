@@ -1,26 +1,26 @@
 {
  "generated": "2026-12-08",
- "total": 672,
+ "total": 702,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 161
+   "n": 163
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 178
+   "n": 186
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 125
+   "n": 135
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 143
+   "n": 153
   },
   {
    "slug": "security",
@@ -334,6 +334,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-button-reset",
+   "name_ar": "تصفير الأزرار",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود CSS لتصفير شكل الزرار الافتراضي.",
+   "kw": "css زرار button reset تصفير",
+   "page": "tools/library/css-button-reset.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "تصفير الأزرار",
+   "url": "tools/library/css-button-reset.html",
+   "cats": "developer"
+  },
+  {
    "slug": "css-clamp",
    "name_ar": "مولّد خط متجاوب clamp",
    "cat": "developer",
@@ -345,6 +359,20 @@
    "tests": 1,
    "name": "مولّد خط متجاوب clamp",
    "url": "tools/library/css-clamp.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-container-query",
+   "name_ar": "استعلام الحاوية",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود container queries لعنصر متجاوب.",
+   "kw": "css container query حاوية متجاوب",
+   "page": "tools/library/css-container-query.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "استعلام الحاوية",
+   "url": "tools/library/css-container-query.html",
    "cats": "developer"
   },
   {
@@ -2630,6 +2658,20 @@
    "cats": "text"
   },
   {
+   "slug": "chunk-words",
+   "name_ar": "تقسيم بكل N كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقسّم النص لأسطر كل واحد فيه عدد كلمات ثابت.",
+   "kw": "تقسيم كلمات اسطر",
+   "page": "tools/library/chunk-words.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "تقسيم بكل N كلمة",
+   "url": "tools/library/chunk-words.html",
+   "cats": "text"
+  },
+  {
    "slug": "collapse-blank-lines",
    "name_ar": "ضغط السطور الفاضية",
    "cat": "text",
@@ -2655,6 +2697,20 @@
    "tests": 1,
    "name": "CONSTANT_CASE",
    "url": "tools/library/constant-case.html",
+   "cats": "text"
+  },
+  {
+   "slug": "count-line-endings",
+   "name_ar": "عدّ نهايات السطور",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يعد السطور اللي بتنتهي بحرف أو علامة معيّنة.",
+   "kw": "نهايات سطور عد حرف",
+   "page": "tools/library/count-line-endings.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "عدّ نهايات السطور",
+   "url": "tools/library/count-line-endings.html",
    "cats": "text"
   },
   {
@@ -2907,6 +2963,20 @@
    "tests": 1,
    "name": "استخراج الأرقام",
    "url": "tools/library/extract-numbers.html",
+   "cats": "text"
+  },
+  {
+   "slug": "extract-parens",
+   "name_ar": "استخراج ما بين الأقواس",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع كل اللي بين الأقواس الدائرية.",
+   "kw": "اقواس استخراج محتوى",
+   "page": "tools/library/extract-parens.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "استخراج ما بين الأقواس",
+   "url": "tools/library/extract-parens.html",
    "cats": "text"
   },
   {
@@ -3397,6 +3467,20 @@
    "tests": 1,
    "name": "تنسيق الأرقام",
    "url": "tools/library/number-format.html",
+   "cats": "text"
+  },
+  {
+   "slug": "number-prefix-lines",
+   "name_ar": "ترقيم بأقواس",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحط رقم كل سطر بصيغة أقواس أو نقاط.",
+   "kw": "ترقيم سطور اقواس",
+   "page": "tools/library/number-prefix-lines.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "ترقيم بأقواس",
+   "url": "tools/library/number-prefix-lines.html",
    "cats": "text"
   },
   {
@@ -4156,6 +4240,20 @@
    "cats": "text"
   },
   {
+   "slug": "strip-markdown",
+   "name_ar": "شيل تنسيق Markdown",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل رموز Markdown ويسيب النص العادي.",
+   "kw": "markdown ازالة تنسيق نص",
+   "page": "tools/library/strip-markdown.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "شيل تنسيق Markdown",
+   "url": "tools/library/strip-markdown.html",
+   "cats": "text"
+  },
+  {
    "slug": "strip-urls",
    "name_ar": "شيل اللينكات",
    "cat": "text",
@@ -4209,6 +4307,20 @@
    "tests": 1,
    "name": "تبديل أول وآخر كلمة",
    "url": "tools/library/swap-first-last-word.html",
+   "cats": "text"
+  },
+  {
+   "slug": "swap-two-lines",
+   "name_ar": "تبديل سطرين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يبدّل مكان سطرين بالرقم.",
+   "kw": "تبديل سطور ترتيب",
+   "page": "tools/library/swap-two-lines.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "تبديل سطرين",
+   "url": "tools/library/swap-two-lines.html",
    "cats": "text"
   },
   {
@@ -4618,6 +4730,20 @@
    "cats": "text"
   },
   {
+   "slug": "underline-lines",
+   "name_ar": "تسطير العناوين",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحط خط تحت كل سطر لتنسيق العناوين في Markdown.",
+   "kw": "markdown عنوان تسطير خط",
+   "page": "tools/library/underline-lines.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "تسطير العناوين",
+   "url": "tools/library/underline-lines.html",
+   "cats": "text"
+  },
+  {
    "slug": "unique-chars",
    "name_ar": "الحروف الفريدة",
    "cat": "text",
@@ -4730,6 +4856,20 @@
    "cats": "text"
   },
   {
+   "slug": "word-positions",
+   "name_ar": "مواضع كلمة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع مواضع ظهور كلمة في النص.",
+   "kw": "بحث موضع كلمة نص",
+   "page": "tools/library/word-positions.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "مواضع كلمة",
+   "url": "tools/library/word-positions.html",
+   "cats": "text"
+  },
+  {
    "slug": "word-reverse-each",
    "name_ar": "عكس حروف كل كلمة",
    "cat": "text",
@@ -4814,6 +4954,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-append-rows",
+   "name_ar": "إضافة صفوف فاضية",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضيف عدد صفوف فاضية في آخر CSV.",
+   "kw": "csv اضافة صفوف فاضية",
+   "page": "tools/library/csv-append-rows.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "إضافة صفوف فاضية",
+   "url": "tools/library/csv-append-rows.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-chunk-rows",
    "name_ar": "تقسيم CSV لدفعات",
    "cat": "data",
@@ -4839,6 +4993,20 @@
    "tests": 1,
    "name": "استخراج عمود من CSV",
    "url": "tools/library/csv-column.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-column-concat",
+   "name_ar": "ضم قيم عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضم كل قيم عمود في نص واحد بفاصل.",
+   "kw": "csv ضم قيم عمود",
+   "page": "tools/library/csv-column-concat.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "ضم قيم عمود",
+   "url": "tools/library/csv-column-concat.html",
    "cats": "data"
   },
   {
@@ -4926,6 +5094,34 @@
    "cats": "data"
   },
   {
+   "slug": "csv-column-split-pair",
+   "name_ar": "تقسيم عمود لقيمتين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يقسّم عمود على فاصل لعمودين جديدين.",
+   "kw": "csv تقسيم عمود فاصل",
+   "page": "tools/library/csv-column-split-pair.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "تقسيم عمود لقيمتين",
+   "url": "tools/library/csv-column-split-pair.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-column-substring",
+   "name_ar": "اقتطاع حروف عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يقتطع عدد حروف من كل قيم عمود.",
+   "kw": "csv عمود اقتطاع حروف",
+   "page": "tools/library/csv-column-substring.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "اقتطاع حروف عمود",
+   "url": "tools/library/csv-column-substring.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-column-sum",
    "name_ar": "مجموع عمود",
    "cat": "data",
@@ -4951,6 +5147,20 @@
    "tests": 1,
    "name": "أنواع أعمدة CSV",
    "url": "tools/library/csv-column-types.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-column-uppercase",
+   "name_ar": "حالة حروف عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يغيّر حالة حروف قيم عمود في CSV.",
+   "kw": "csv عمود حالة حروف",
+   "page": "tools/library/csv-column-uppercase.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "حالة حروف عمود",
+   "url": "tools/library/csv-column-uppercase.html",
    "cats": "data"
   },
   {
@@ -5049,6 +5259,20 @@
    "tests": 1,
    "name": "خلايا فاضية",
    "url": "tools/library/csv-empty-cells.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-fill-down",
+   "name_ar": "تعبئة لأسفل",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يملأ الخلايا الفاضية بقيمة الخلية اللي فوقها.",
+   "kw": "csv تعبئة لاسفل خلايا",
+   "page": "tools/library/csv-fill-down.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "تعبئة لأسفل",
+   "url": "tools/library/csv-fill-down.html",
    "cats": "data"
   },
   {
@@ -5696,6 +5920,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-array-rotate",
+   "name_ar": "تدوير مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يدوّر ترتيب عناصر المصفوفة بعدد خطوات.",
+   "kw": "json تدوير مصفوفة ترتيب",
+   "page": "tools/library/json-array-rotate.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "تدوير مصفوفة",
+   "url": "tools/library/json-array-rotate.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-slice",
    "name_ar": "اقتطاع مصفوفة",
    "cat": "data",
@@ -5721,6 +5959,20 @@
    "tests": 1,
    "name": "ترتيب مصفوفة بمفتاح",
    "url": "tools/library/json-array-sort-key.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-array-sort-multi",
+   "name_ar": "ترتيب بمفتاحين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يرتّب مصفوفة بمفتاح أول ثم مفتاح تاني عند التعادل.",
+   "kw": "json ترتيب مفتاحين مصفوفة",
+   "page": "tools/library/json-array-sort-multi.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "ترتيب بمفتاحين",
+   "url": "tools/library/json-array-sort-multi.html",
    "cats": "data"
   },
   {
@@ -5805,6 +6057,20 @@
    "tests": 1,
    "name": "شيل التكرار بمفتاح",
    "url": "tools/library/json-array-unique-key.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-array-zip",
+   "name_ar": "دمج مصفوفتين",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يدمج مصفوفتين عنصر بعنصر في كائنات.",
+   "kw": "json دمج مصفوفتين zip",
+   "page": "tools/library/json-array-zip.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "دمج مصفوفتين",
+   "url": "tools/library/json-array-zip.html",
    "cats": "data"
   },
   {
@@ -6169,6 +6435,20 @@
    "tests": 1,
    "name": "JSON ← جدول HTML",
    "url": "tools/library/json-to-html-table.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-to-lines-kv",
+   "name_ar": "JSON ← KEY=VALUE",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل JSON مسطّح لسطور KEY=VALUE.",
+   "kw": "json kv متغيرات سطور",
+   "page": "tools/library/json-to-lines-kv.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "JSON ← KEY=VALUE",
+   "url": "tools/library/json-to-lines-kv.html",
    "cats": "data"
   },
   {
@@ -6606,6 +6886,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "area-convert",
+   "name_ar": "تحويل المساحات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل المساحة بين م² وفدان وقيراط وقدم².",
+   "kw": "مساحة فدان قيراط متر تحويل",
+   "page": "tools/library/area-convert.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "تحويل المساحات",
+   "url": "tools/library/area-convert.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "aspect-ratio",
    "name_ar": "حاسبة نسبة العرض",
    "cat": "utilities",
@@ -6900,6 +7194,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "cm-to-feet",
+   "name_ar": "سم ← قدم وبوصة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل الطول من سم لقدم وبوصة.",
+   "kw": "طول قدم بوصة سم تحويل",
+   "page": "tools/library/cm-to-feet.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "سم ← قدم وبوصة",
+   "url": "tools/library/cm-to-feet.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "coffee-ratio",
    "name_ar": "نسبة القهوة",
    "cat": "utilities",
@@ -7149,6 +7457,20 @@
    "tests": 1,
    "name": "حاسبة الخصم",
    "url": "tools/library/discount-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "discount-stack",
+   "name_ar": "خصمين متتاليين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب السعر النهائي بعد خصمين متتاليين.",
+   "kw": "خصم خصمين تخفيض سعر",
+   "page": "tools/library/discount-stack.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "خصمين متتاليين",
+   "url": "tools/library/discount-stack.html",
    "cats": "utilities"
   },
   {
@@ -7474,6 +7796,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "km-to-steps",
+   "name_ar": "مسافة ← خطوات",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل مسافة بالكيلومتر لعدد خطوات تقريبي.",
+   "kw": "خطوات كيلومتر مسافة مشي",
+   "page": "tools/library/km-to-steps.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "مسافة ← خطوات",
+   "url": "tools/library/km-to-steps.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "leap-year",
    "name_ar": "فحص السنة الكبيسة",
    "cat": "utilities",
@@ -7639,6 +7975,20 @@
    "tests": 1,
    "name": "أقصى وزن تكرار واحد",
    "url": "tools/library/one-rep-max.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "oven-fan-adjust",
+   "name_ar": "حرارة الفرن بالمراوح",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يعدّل حرارة الوصفة بين فرن عادي وفرن بمراوح.",
+   "kw": "فرن مراوح حرارة وصفة",
+   "page": "tools/library/oven-fan-adjust.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "حرارة الفرن بالمراوح",
+   "url": "tools/library/oven-fan-adjust.html",
    "cats": "utilities"
   },
   {
@@ -8258,6 +8608,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "sleep-hours-by-age",
+   "name_ar": "ساعات النوم حسب العمر",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يطلع ساعات النوم الموصى بها حسب العمر.",
+   "kw": "نوم ساعات عمر توصية",
+   "page": "tools/library/sleep-hours-by-age.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "ساعات النوم حسب العمر",
+   "url": "tools/library/sleep-hours-by-age.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "split-bill",
    "name_ar": "تقسيم الحساب",
    "cat": "utilities",
@@ -8297,6 +8661,34 @@
    "tests": 1,
    "name": "مسافة السباحة",
    "url": "tools/library/swim-distance.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "tank-fill-time",
+   "name_ar": "زمن تعبئة التانك",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب وقت تعبئة التانك من سعة الطلمبة.",
+   "kw": "تانك تعبئة وقت طلمبة",
+   "page": "tools/library/tank-fill-time.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "زمن تعبئة التانك",
+   "url": "tools/library/tank-fill-time.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "tank-volume",
+   "name_ar": "حجم تانك",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب حجم تانك دائري أو مستطيل باللتر.",
+   "kw": "تانك خزان حجم لتر ماء",
+   "page": "tools/library/tank-volume.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "حجم تانك",
+   "url": "tools/library/tank-volume.html",
    "cats": "utilities"
   },
   {
@@ -8367,6 +8759,20 @@
    "tests": 1,
    "name": "حاسبة البقشيش",
    "url": "tools/library/tip-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "two-stroke-mix",
+   "name_ar": "خلطة زيت الموتور",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب كمية الزيت لخلطة وقود بنسبة معيّنة.",
+   "kw": "زيت موتور خلطة وقود نسبة",
+   "page": "tools/library/two-stroke-mix.html",
+   "engine": "engines/batch21.js",
+   "tests": 1,
+   "name": "خلطة زيت الموتور",
+   "url": "tools/library/two-stroke-mix.html",
    "cats": "utilities"
   },
   {
@@ -8479,6 +8885,20 @@
    "tests": 1,
    "name": "أسابيع ← شهور",
    "url": "tools/library/weeks-to-months.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "weight-stones",
+   "name_ar": "تحويل الوزن",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل الوزن بين كجم ورطل وستون.",
+   "kw": "وزن كيلو رطل ستون تحويل",
+   "page": "tools/library/weight-stones.html",
+   "engine": "engines/batch20.js",
+   "tests": 1,
+   "name": "تحويل الوزن",
+   "url": "tools/library/weight-stones.html",
    "cats": "utilities"
   },
   {

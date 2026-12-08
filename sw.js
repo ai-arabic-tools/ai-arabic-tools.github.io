@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-672';
+const VERSION = 'v20261208-702';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -297,6 +297,36 @@ const PRECACHE = [
  "/tools/library/css-list-style.html",
  "/tools/library/sql-alter-table.html",
  "/tools/library/html-tel-link.html",
+ "/tools/library/chunk-words.html",
+ "/tools/library/underline-lines.html",
+ "/tools/library/strip-markdown.html",
+ "/tools/library/number-prefix-lines.html",
+ "/tools/library/extract-parens.html",
+ "/tools/library/csv-column-uppercase.html",
+ "/tools/library/csv-column-substring.html",
+ "/tools/library/csv-fill-down.html",
+ "/tools/library/json-to-lines-kv.html",
+ "/tools/library/json-array-zip.html",
+ "/tools/library/json-array-rotate.html",
+ "/tools/library/km-to-steps.html",
+ "/tools/library/tank-volume.html",
+ "/tools/library/weight-stones.html",
+ "/tools/library/cm-to-feet.html",
+ "/tools/library/oven-fan-adjust.html",
+ "/tools/library/sleep-hours-by-age.html",
+ "/tools/library/two-stroke-mix.html",
+ "/tools/library/discount-stack.html",
+ "/tools/library/tank-fill-time.html",
+ "/tools/library/area-convert.html",
+ "/tools/library/csv-append-rows.html",
+ "/tools/library/csv-column-concat.html",
+ "/tools/library/json-array-sort-multi.html",
+ "/tools/library/csv-column-split-pair.html",
+ "/tools/library/swap-two-lines.html",
+ "/tools/library/count-line-endings.html",
+ "/tools/library/word-positions.html",
+ "/tools/library/css-button-reset.html",
+ "/tools/library/css-container-query.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -705,6 +735,8 @@ const PRECACHE = [
  "/tools/library/engines/batch17.js",
  "/tools/library/engines/batch18.js",
  "/tools/library/engines/batch19.js",
+ "/tools/library/engines/batch20.js",
+ "/tools/library/engines/batch21.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",
