@@ -9,7 +9,7 @@ const out = {};
 for (const t of global.LIB_REG) {
   out[t.slug] = {
     cat: t.cat,
-    fields: (t.fields || []).map(f => ({ k: f.k, type: f.type, required: !!f.required, options: (f.options || []).map(o => o.value) })),
+    fields: (t.fields || []).map(f => ({ k: f.k, type: f.type, required: !!f.required, accept: f.accept || '', multi: !!f.multi, options: (f.options || []).map(o => o.value) })),
     tests: (t.tests || []).map(x => ({ in: x.in || null, out: x.out !== undefined ? x.out : null, has: x.has !== undefined ? x.has : null, re: x.re ? String(x.re) : null, check: x.check || null, kind: x.kind || 'plain' }))
   };
 }
