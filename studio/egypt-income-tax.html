@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ضريبة الدخل المصرية — شرائح ٢٠٢٤/٢٠٢٥ بالسقوط</title>
+<meta name="description" content="احسب ضريبة الدخل على مرتبك في مصر بشرائح قانون ٩١ لسنة ٢٠٠٥ بعد تعديل ٢٠٢٤: الإعفاء الشخصي، سقوط الشرائح، والمعدل الفعلي.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/egypt-income-tax.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة ضريبة الدخل المصرية</h1>
+  <p class="studio-sub">اكتب مرتبك الشهري أو دخلك السنوي، وهيطلعلك الضريبة السنوية والوعاء الخاضع والصافي شهريًا، مع تفصيل كل شريحة اتطبقت.</p>
+
+  <section class="pane">
+    <div class="tp-grid">
+      <label>طريقة الإدخال
+        <select id="mode"><option value="m">مرتب شهري (إجمالي)</option><option value="y">دخل سنوي</option></select>
+      </label>
+      <label>المبلغ (جنيه)<input id="amt" type="number" min="0" step="100" value="20000"></label>
+      <label>اشتراكات تأمينات سنوية (اختياري)<input id="ins" type="number" min="0" step="100" value="0"></label>
+    </div>
+    <div class="tp-acts"><button id="go" type="button">احسب الضريبة</button></div>
+    <p class="tp-say" id="say" role="status" aria-live="polite"></p>
+    <div class="tp-big" id="out"></div>
+    <div id="table"></div>
+    <p class="tp-note" id="note"></p>
+  </section>
+  <section class="pane">
+    <h2>إزاي الحساب؟</h2>
+    <ul class="tips">
+      <li>الإعفاء الشخصي السنوي ٢٠ ألف جنيه بيتخصم من دخل المرتبات الأول (المادة ١٣ من قانون ٩١ لسنة ٢٠٠٥ بعد تعديل ٢٠٢٤).</li>
+      <li>الشرائح: أول ٤٠ ألف معفاة، وبعدها ١٠٪ حتى ٥٥ ألف، و١٥٪ حتى ٧٠ ألف، و٢٠٪ حتى ٢٠٠ ألف، و٢٢.٥٪ حتى ٤٠٠ ألف، و٢٥٪ لما فوق.</li>
+      <li>لو الوعاء الخاضع زاد عن ٦٠٠ ألف، بتسقط شريحة أو أكتر من الأقل عن الدخل كله — مش عن الزيادة بس. الجدول تحت بيوضّح الشريحة اللي اتطبقت.</li>
+      <li>الوعاء بيتقرّب لأقرب ١٠ جنيه أقل قبل الحساب.</li>
+      <li>ده تقدير لحسابك الشخصي، مش إقرار ضريبي. راجع مصلحة الضرائب أو محاسبك للحالات الخاصة (بدلات، إعفاءات إضافية، دخل من أكتر من مصدر).</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var out=document.getElementById('out'), say=document.getElementById('say'), table=document.getElementById('table'), note=document.getElementById('note');
+  // جدول المادة 8 كما استبدلته المادة الأولى من القانون 7 لسنة 2024 (حدود بالجنيه، نسب)
+  function bracketsFor(base){
+    var T;
+    if (base <= 600000) T=[[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+    else if (base <= 700000) T=[[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+    else if (base <= 800000) T=[[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+    else if (base <= 900000) T=[[200000,0.20],[400000,0.225],[Infinity,0.25]];
+    else if (base <= 1200000) T=[[400000,0.225],[Infinity,0.25]];
+    else T=[[1200000,0.25],[Infinity,0.275]];
+    return T;
+  }
+  function taxOf(base){
+    var T=bracketsFor(base), prev=0, total=0, rows=[];
+    for (var i=0;i<T.length;i++){
+      var cap=T[i][0], rate=T[i][1];
+      if (base<=prev) break;
+      var part=Math.min(base,cap)-prev;
+      if (part>0){ total+=part*rate; rows.push([prev,Math.min(base,cap),rate,part*rate]); }
+      prev=cap;
+    }
+    return {total:total, rows:rows};
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('ar-EG'); }
+  function run(){
+    var mode=document.getElementById('mode').value;
+    var amt=parseFloat(document.getElementById('amt').value)||0;
+    var ins=parseFloat(document.getElementById('ins').value)||0;
+    var annual = mode==='m' ? amt*12 : amt;
+    var base = Math.floor((annual - 20000 - ins)/10)*10;
+    if (base<0) base=0;
+    var r=taxOf(base);
+    var net = annual - ins - r.total;
+    out.innerHTML='<div class="tp-card tp-next"><b>الضريبة السنوية</b><span>'+fmt(r.total)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>الوعاء الخاضع</b><span>'+fmt(base)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>الصافي سنويًا</b><span>'+fmt(net)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>الصافي شهريًا</b><span>'+fmt(net/12)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>المعدل الفعلي</b><span>'+(annual>0?((r.total/annual)*100).toFixed(1):'0')+'%</span></div>';
+    table.innerHTML='<h2>تفصيل الشرائح المطبقة</h2>'+ (r.rows.length? '<div class="tp-big">'+r.rows.map(function(x){
+      return '<div class="tp-card"><b>'+fmt(x[0])+'–'+fmt(x[1])+' × '+(x[2]*100)+'%</b><span>'+fmt(x[3])+' جنيه</span></div>';}).join('')+'</div>' : '<p class="tp-note">الدخل أقل من حد الإعفاء، مفيش ضريبة.</p>');
+    note.textContent='الإعفاء الشخصي ٢٠٬٠٠٠ جنيه اتخصم قبل الحساب. الحساب على دخل المرتبات؛ لو عندك مصادر دخل تانية اجمعها في الإدخال السنوي.';
+    say.textContent='تم.';
+  }
+  document.getElementById('go').addEventListener('click',run);
+  document.getElementById('mode').addEventListener('change',run);
+  document.getElementById('amt').addEventListener('input',run);
+  document.getElementById('ins').addEventListener('input',run);
+  run();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>

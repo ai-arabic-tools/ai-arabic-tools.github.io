@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة زكاة الذهب والفضة — النصاب و٢.٥٪</title>
+<meta name="description" content="احسب زكاة الذهب والفضة: حوّل العيارات للخالص، شوف النصاب، واعرف ٢.٥٪ كام. كل الحساب جوّه المتصفح بأسعار بتكتبها إنت.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/gold-zakat.html">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-acts button[disabled]{opacity:.45;cursor:not-allowed}
+.tp-in,.tp-out{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:14px}
+.tp-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+</style>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+  <a class="brandlink" href="../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../index.html">كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة زكاة الذهب والفضة</h1>
+  <p class="studio-sub">اكتب سعر الجرام ووزن اللي معاك بأي عيار، وهيطلعلك وزنه بالخالص وقيمته والنصاب والزكاة. الأسعار من عندك، مفيش أي جلب من الإنترنت.</p>
+
+  <section class="pane">
+    <div class="tp-grid">
+      <label>سعر جرام الذهب عيار ٢٤ (جنيه)<input id="p24" type="number" min="0" step="10" value="6000"></label>
+      <label>وزن الذهب عيار ٢٤ (جرام)<input id="g24" type="number" min="0" step="0.1" value="0"></label>
+      <label>وزن الذهب عيار ٢١ (جرام)<input id="g21" type="number" min="0" step="0.1" value="0"></label>
+      <label>وزن الذهب عيار ١٨ (جرام)<input id="g18" type="number" min="0" step="0.1" value="0"></label>
+      <label>سعر جرام الفضة (جنيه)<input id="ps" type="number" min="0" step="1" value="80"></label>
+      <label>وزن الفضة (جرام)<input id="gs" type="number" min="0" step="1" value="0"></label>
+    </div>
+    <div class="tp-acts"><button id="go" type="button">احسب الزكاة</button></div>
+    <p class="tp-say" id="say" role="status" aria-live="polite"></p>
+    <div class="tp-big" id="out"></div>
+    <p class="tp-note" id="note"></p>
+  </section>
+  <section class="pane">
+    <h2>قواعد الحساب</h2>
+    <ul class="tips">
+      <li>نصاب الذهب ٨٥ جرام من الذهب الخالص (عيار ٢٤)، ونصاب الفضة ٥٩٥ جرام.</li>
+      <li>الذهب بيُحسب بقيمته الحالية، والعيارات الأقل بتتحول للخالص: عيار ٢١ = ٢١÷٢٤، وعيار ١٨ = ١٨÷٢٤.</li>
+      <li>الزكاة ٢.٥٪ من القيمة لما تبلغ النصاب.</li>
+      <li>الأسعار بتكتبها إنت من السوق، والأداة مش بتجيب أي سعر من الإنترنت.</li>
+      <li>لو الذهب مستعمل للبس الشخصي المعتاد، في اختلاف بين أهل العلم؛ الأداة بتحسب القيمة كاملة — استشر عالم تثق فيه.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var out=document.getElementById('out'), say=document.getElementById('say'), note=document.getElementById('note');
+  var NISAB_GOLD=85, NISAB_SILVER=595, RATE=0.025;
+  function val(id){ return parseFloat(document.getElementById(id).value)||0; }
+  function fmt(n){ return Math.round(n).toLocaleString('ar-EG'); }
+  function run(){
+    var p24=val('p24');
+    var grams = val('g24') + val('g21')*21/24 + val('g18')*18/24;
+    var goldValue = grams*p24;
+    var silverValue = val('gs')*val('ps');
+    var nisabGold = NISAB_GOLD*p24;
+    var goldDue = goldValue>=nisabGold ? goldValue*RATE : 0;
+    var silverDue = silverValue>=(NISAB_SILVER*val('ps')) ? silverValue*RATE : 0;
+    out.innerHTML='<div class="tp-card"><b>قيمة الذهب</b><span>'+fmt(goldValue)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>وزنه بالخالص</b><span>'+grams.toFixed(1)+' جرام</span></div>'+
+      '<div class="tp-card"><b>النصاب</b><span>'+fmt(nisabGold)+' جنيه</span></div>'+
+      '<div class="tp-card tp-next"><b>زكاة الذهب</b><span>'+fmt(goldDue)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>زكاة الفضة</b><span>'+fmt(silverDue)+' جنيه</span></div>'+
+      '<div class="tp-card"><b>الإجمالي</b><span>'+fmt(goldDue+silverDue)+' جنيه</span></div>';
+    note.textContent = goldValue>=nisabGold ? 'الذهب بلغ النصاب، والزكاة ٢.٥٪ من قيمته.' : 'الذهب أقل من النصاب، فمفيش زكاة عليه (بس لو معاك ذهب تاني ضيفه).';
+    say.textContent='';
+  }
+  ['p24','g24','g21','g18','ps','gs'].forEach(function(id){ document.getElementById(id).addEventListener('input',run); });
+  document.getElementById('go').addEventListener('click',run);
+  run();
+})();
+</script>
+<script src="../i18n.js?v=1" defer></script>
+</body>
+</html>
