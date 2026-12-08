@@ -9512,5 +9512,8 @@
 "＋ نص": "＋ Text",
 "بوتات تيليجرام — ٢٤ بوت": "Telegram bots — 24 bots",
 "كل بوت ليه وصف قصير وسبب استخدامه.": "Each bot has a short description and a reason to use it.",
-"بوتات على تيليجرام، مقسومة بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.": "Bots on Telegram, grouped by section. Each bot opens in Telegram in a new tab."
+"بوتات على تيليجرام، مقسومة بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.": "Bots on Telegram, grouped by section. Each bot opens in Telegram in a new tab.",
+"كود مفتوح المصدر للمطورين": "Open-source code for developers",
+"الكود على GitHub ↗": "Code on GitHub ↗",
+"للمطورين: الكود بيتشغّل على جهازك، مش خدمة جاهزة تفتحها في المتصفح.": "For developers: you run the code on your machine. It is not a ready-to-use web service."
 }
