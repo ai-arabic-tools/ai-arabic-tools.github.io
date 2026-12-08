@@ -1941,3 +1941,9 @@ h1 .h1logo{width:38px;height:38px;border-radius:11px;vertical-align:-8px;margin-
   .jdock .jpill{font-size:12.5px!important;padding:9px 13px!important}
   .jdockwrap{padding:9px 0;border-radius:18px}
 }
+
+/* ============ الجيلي ١٣ — تدرّج أطراف الدوك ============ */
+.jdockwrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)!important;
+  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)!important}
+.jdock{animation-duration:95s!important}
+@media (prefers-reduced-motion:reduce){.jdock{animation:none!important}}
