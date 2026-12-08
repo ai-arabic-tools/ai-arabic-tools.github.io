@@ -171,6 +171,14 @@ const hub = fs.readFileSync(path.join(ROOT, 'scripts/library-hub.template.html')
   .replaceAll('__CSSV__', CSSV);
 fs.writeFileSync(path.join(OUT_DIR, 'index.html'), hub);
 
+/* عدّاد قسم المكتبة في الصفحة الرئيسية بيتحدّث من الـregistry (القسم ده بتاعنا) */
+try {
+  const homePath = path.join(ROOT, 'index.html');
+  let home = fs.readFileSync(homePath, 'utf8');
+  const updated = home.replace(/(<h2>مكتبة الأدوات — )[\d٠-٩]+( أداة بتشتغل جوه المتصفح<\/h2>)/, '$1' + registry.total + '$2');
+  if (updated !== home) fs.writeFileSync(homePath, updated);
+} catch { /* الصفحة الرئيسية مش موجودة */ }
+
 /* PWA: قائمة precache بتتولّد مع كل بناء */
 const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.html',
   '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
