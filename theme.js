@@ -280,3 +280,203 @@ document.documentElement.classList.add('js');
   d.setAttribute('data-dup', '1');
   d.setAttribute('data-n', n);
 })();
+
+/* ====== بحث سريع Ctrl+K ====== */
+(function(){
+  var seg = location.pathname.replace(/\/[^/]*$/, '').split('/').filter(Boolean);
+  var ROOT = new Array(seg.length + 1).join('../');
+  var REC = 'cmdk_recent_v1';
+  var FAV = 'ai_tools_favs';
+  var IDX = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
+
+  function N(s){
+    return (s || '').toString()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0660-\u0669]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); })
+      .replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  var PH = [
+    ['شيل الخلفيه', ['ازاله الخلفيه', 'خلفيه', 'background']],
+    ['نص من صوت', ['تحويل الصوت الي نص', 'تفريغ', 'transcrib']],
+    ['قص فيديو', ['تحرير فيديو', 'مونتاج', 'فيديو', 'capcut', 'descript']],
+    ['سي في', ['سيره ذاتيه', 'cv', 'resume']],
+    ['لوجو', ['لوجو', 'شعار', 'logo']],
+    ['ضغط صوره', ['ضغط الصور', 'compress']],
+    ['ضغط بي دي اف', ['ضغط pdf', 'pdf']],
+    ['ترجمه', ['ترجمه', 'translate']],
+    ['تلخيص', ['تلخيص', 'summar']]
+  ];
+  function terms(q){
+    var nq = N(q), out = [nq];
+    for (var i = 0; i < PH.length; i++) if (nq.indexOf(N(PH[i][0])) !== -1) out = out.concat(PH[i][1].map(N));
+    return out.filter(Boolean);
+  }
+  function has(text, t){
+    // مصطلح متعدد الكلمات لازم يبدأ من أول كلمة، مش جوه كلمة
+    if (t.indexOf(' ') !== -1){
+      return new RegExp('(^|\\s)' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(text);
+    }
+    if (t.length <= 3 && /^[a-z0-9]+$/.test(t)){
+      return new RegExp('(^|[^a-z0-9])' + t + '([^a-z0-9]|$)').test(text);
+    }
+    return text.indexOf(t) !== -1;
+  }
+  function score(it, ts){
+    var name = it._n, body = it._s, best = 0;
+    for (var i = 0; i < ts.length; i++){
+      var t = ts[i];
+      var shortLatin = t.length <= 3 && /^[a-z0-9]+$/.test(t);
+      var sc = name.indexOf(t) === 0 ? 12 : (name.indexOf(t) !== -1 ? 9 : (shortLatin ? 0 : (has(body, t) ? 3 : 0)));
+      if (sc > best) best = sc;
+    }
+    return best;
+  }
+  function readLS(key, def){
+    try { return JSON.parse(localStorage.getItem(key) || def); } catch(e){ return JSON.parse(def); }
+  }
+  function recent(){ return readLS(REC, '[]'); }
+  function remember(it){
+    try {
+      var r = recent().filter(function(x){ return x.u !== it.u; });
+      r.unshift({t: it.t, u: it.u, k: it.k});
+      localStorage.setItem(REC, JSON.stringify(r.slice(0, 6)));
+    } catch(e){}
+  }
+  function build(){
+    el = document.createElement('div');
+    el.className = 'cmdk';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'بحث سريع');
+    el.innerHTML = '<div class="cmdk-box">' +
+      '<div class="cmdk-top"><input class="cmdk-q" type="search" autocomplete="off" aria-label="بحث سريع">' +
+      '<span class="cmdk-k">Ctrl K</span></div>' +
+      '<div class="cmdk-list" role="listbox"></div>' +
+      '<div class="cmdk-foot"><span>↑↓ تنقّل</span><span>Enter فتح</span><span>Esc إغلاق</span></div></div>';
+    document.body.appendChild(el);
+    input = el.querySelector('.cmdk-q');
+    list = el.querySelector('.cmdk-list');
+    el.addEventListener('click', function(e){ if (e.target === el) close(); });
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+      else if (e.key === 'Enter'){ e.preventDefault(); var r = rows[cur] || rows[0]; if (r) go(r); }
+      else if (e.key === 'Escape'){ e.preventDefault(); close(); }
+    });
+  }
+  function load(cb){
+    if (IDX) return cb();
+    if (loading) return;
+    loading = true;
+    fetch(ROOT + 'data/search-index.json', {cache: 'force-cache'})
+      .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; })
+      .then(function(j){
+        CATS = j.cats || [];
+        IDX = (j.items || []).map(function(x){
+          return {t: x.t, u: x.u, k: x.k, c: x.c, id: x.id,
+                  _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
+        });
+        loading = false; cb();
+      })
+      .catch(function(){ loading = false; IDX = []; cb(); });
+  }
+  function rowHTML(r, i){
+    return '<a class="cmdk-row' + (i === 0 ? ' on' : '') + '" role="option" data-i="' + i + '" href="' + ROOT + r.u + '">' +
+      '<b>' + String(r.t).replace(/</g, '&lt;') + '</b><span>' + (r.k || '') + '</span></a>';
+  }
+  function section(title){
+    return '<p class="cmdk-sec">' + title + '</p>';
+  }
+  function render(){
+    var q = input.value.trim();
+    if (!q){
+      var html = '', idx = 0, rec = recent();
+      var favIds = readLS(FAV, '[]');
+      var byId = {};
+      (IDX || []).forEach(function(x){ if (x.id) byId[x.id] = x; });
+      var favs = favIds.map(function(id){ return byId[id]; }).filter(Boolean).slice(0, 6);
+      rows = [];
+      if (rec.length){
+        html += section('آخر ما فتحت');
+        rec.forEach(function(x){
+          rows.push({t: x.t, u: x.u, k: x.k});
+          html += rowHTML(x, rows.length - 1);
+        });
+      }
+      if (favs.length){
+        html += section('المفضلة');
+        favs.forEach(function(x){
+          rows.push({t: x.t, u: x.u, k: x.k});
+          html += rowHTML(x, rows.length - 1);
+        });
+      }
+      if (CATS.length){
+        html += section('الأقسام');
+        html += '<div class="cmdk-cats">' + CATS.map(function(c){
+          return '<a class="cmdk-cat" href="' + ROOT + 'index.html?cat=' + c.id + '"><span>' + c.name + '</span><i>' + c.n + '</i></a>';
+        }).join('') + '</div>';
+      }
+      html += section('معلومات وإعدادات');
+      html += '<div class="cmdk-cats">' +
+        '<a class="cmdk-cat" href="' + ROOT + 'index.html"><span>كل الأدوات</span><i>' + ((IDX || []).length) + '</i></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'about.html"><span>من نحن</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'privacy.html"><span>الخصوصية</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'terms.html"><span>الشروط</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'contact.html"><span>اتصل بنا</span></a>' +
+        '</div>';
+      cur = rows.length ? 0 : -1;
+      list.innerHTML = html;
+    } else {
+      var ts = terms(q);
+      var out = (IDX || []).map(function(x){ return {x: x, sc: score(x, ts)}; })
+        .filter(function(o){ return o.sc > 0; })
+        .sort(function(a, b){ return b.sc - a.sc; })
+        .slice(0, 14)
+        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k}; });
+      rows = out; cur = out.length ? 0 : -1;
+      if (!out.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
+      list.innerHTML = out.map(rowHTML).join('');
+    }
+    Array.prototype.forEach.call(list.querySelectorAll('.cmdk-row'), function(a){
+      a.addEventListener('click', function(){ remember(rows[+a.dataset.i]); });
+    });
+    var first = list.querySelector('.cmdk-row');
+    if (first) first.classList.add('on');
+  }
+  function move(d){
+    if (!rows.length) return;
+    cur = (cur + d + rows.length) % rows.length;
+    Array.prototype.forEach.call(list.querySelectorAll('.cmdk-row'), function(a, i){
+      a.classList.toggle('on', i === cur);
+      if (i === cur && a.scrollIntoView) a.scrollIntoView({block: 'nearest'});
+    });
+  }
+  function go(r){
+    remember(r);
+    location.href = ROOT + r.u;
+  }
+  function open(){
+    if (!el) build();
+    el.classList.add('in');
+    document.documentElement.style.overflow = 'hidden';
+    input.placeholder = 'ابحث في ' + ((IDX || []).length || 285) + ' أداة…';
+    load(function(){ input.placeholder = 'ابحث في ' + IDX.length + ' أداة…'; render(); });
+    render();
+    setTimeout(function(){ input.focus(); }, 30);
+  }
+  function close(){
+    if (!el) return;
+    el.classList.remove('in');
+    document.documentElement.style.overflow = '';
+    input.value = '';
+  }
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'k'){ e.preventDefault(); el && el.classList.contains('in') ? close() : open(); }
+    else if (k === 'escape' && el && el.classList.contains('in')) close();
+  });
+  window.adhkarCmdK = open;
+})();

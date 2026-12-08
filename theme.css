@@ -2040,3 +2040,33 @@ html[data-theme="light"] .brandmark,html[data-theme="paper"] .brandmark,html[dat
 .adhkar.adhkar-inline .adhkar-x{top:6px;inset-inline-end:8px}
 @media (max-width:600px){.adhkar.adhkar-inline{margin:0 0 12px;max-width:100%;pointer-events:auto;padding:11px 15px 11px 54px}
   .adhkar.adhkar-inline .adhkar-x{pointer-events:auto}}
+
+/* ===== بحث سريع Ctrl+K ===== */
+.cmdk{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(6,4,14,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12vh 16px 16px}
+.cmdk.in{display:flex}
+.cmdk-box{width:min(640px,100%);background:var(--surface,#151517);border:1px solid rgba(198,242,78,.28);
+  border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;color:var(--ink,#f2eeff)}
+.cmdk-q{width:100%;border:0;outline:0;background:transparent;color:inherit;font:600 16px/1.6 Cairo,system-ui,sans-serif;
+  padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.cmdk-list{max-height:min(52vh,420px);overflow:auto;padding:6px}
+.cmdk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;
+  text-decoration:none;color:inherit}
+.cmdk-row b{font-weight:600;font-size:14.5px}
+.cmdk-row span{font-size:11px;color:rgba(242,238,255,.5);white-space:nowrap}
+.cmdk-row.on,.cmdk-row:hover{background:rgba(198,242,78,.14)}
+.cmdk-empty{margin:0;padding:18px;font-size:13.5px;color:rgba(242,238,255,.6);text-align:center}
+.cmdk-foot{display:flex;gap:14px;align-items:center;padding:9px 16px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:11px;color:rgba(242,238,255,.5)}
+.cmdk-k{margin-inline-start:auto;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:2px 7px;font-size:10.5px}
+@media (max-width:600px){.cmdk{padding:8vh 10px 10px}.cmdk-q{padding:14px 14px;font-size:15px}.cmdk-foot{display:none}}
+
+.cmdk-top{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-inline-end:14px}
+.cmdk-top .cmdk-q{border-bottom:0;flex:1}
+.cmdk-sec{margin:10px 6px 4px;font-size:11px;font-weight:700;letter-spacing:.02em;color:rgba(242,238,255,.45)}
+.cmdk-cats{display:flex;flex-wrap:wrap;gap:7px;padding:0 6px 6px}
+.cmdk-cat{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:11px;text-decoration:none;
+  color:inherit;font-size:12.5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.cmdk-cat:hover{background:rgba(198,242,78,.15);border-color:rgba(198,242,78,.4)}
+.cmdk-cat i{font-style:normal;font-size:10.5px;color:rgba(242,238,255,.5)}
+.cmdk-cat:hover i{color:#eafbb9}
