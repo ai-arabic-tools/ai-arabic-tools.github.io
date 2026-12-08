@@ -26,11 +26,6 @@
     current = t;
     if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
     if (persist) { try { localStorage.setItem(KEY, t); } catch (e) {} }
-    try {
-      var u = new URL(location.href);
-      if (t) u.searchParams.set('theme', t); else u.searchParams.delete('theme');
-      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
-    } catch (e) {}
     var hero = document.querySelector('.hero');
     if (hero) { hero.style.backgroundColor = 'var(--surface)'; hero.style.backgroundImage = 'none'; }
     var btn = document.querySelector('.themebtn .tlabel');
@@ -93,8 +88,7 @@
     apply(current, false);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
+  /* مبدّل الثيم اتشال: الجيلي هو الثيم الوحيد */
 
   /* إظهار تدريجي للكروت */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
