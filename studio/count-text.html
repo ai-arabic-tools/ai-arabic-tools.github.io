@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عداد كلمات وحروف وأسطر + زمن القراءة</title>
+<meta name="description" content="احسب كلمات وحروف وأسطر وجمل النص، وزمن القراءة والإلقاء، جوه المتصفح بدون ما النص يترفع لأي سيرفر.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/count-text.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=36">
+<link rel="stylesheet" href="studio.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>عداد كلمات وحروف</h1>
+  <p class="studio-sub">الصق النص وهتشوف الكلمات والحروف والأسطر وزمن القراءة على طول، وهو بتكتب.</p>
+  <div class="privacy"><b>🔒</b><span>النص بيفضل جوه المتصفح. مفيش إرسال ولا تخزين.</span></div>
+
+  <section class="pane">
+    <div class="ctl">
+      <label for="txt">النص</label>
+      <textarea id="txt" placeholder="اكتب أو الصق النص هنا…"></textarea>
+    </div>
+
+    <div class="stats3" id="stats">
+      <div class="st"><b id="words">0</b><span>كلمة</span></div>
+      <div class="st"><b id="chars">0</b><span>حرف</span></div>
+      <div class="st"><b id="charsns">0</b><span>حرف بدون مسافات</span></div>
+      <div class="st"><b id="lines">0</b><span>سطر</span></div>
+      <div class="st"><b id="paras">0</b><span>فقرة</span></div>
+      <div class="st"><b id="sents">0</b><span>جملة</span></div>
+      <div class="st"><b id="read">0 د</b><span>زمن القراءة</span></div>
+      <div class="st"><b id="speak">0 د</b><span>زمن الإلقاء</span></div>
+    </div>
+
+    <h3>أكتر الكلمات تكرارًا</h3>
+    <div class="chips2" id="topwords"><span class="note" style="margin:0">لسه مفيش نص</span></div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" id="clear">مسح النص</button>
+      <button class="btn btn-ghost" id="copy">نسخ النص</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">زمن القراءة محسوب على ٢٠٠ كلمة في الدقيقة، والإلقاء على ١٣٠ كلمة في الدقيقة.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=1"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var txt = document.getElementById('txt');
+  var msg = document.getElementById('msg');
+
+  function words(text) {
+    return text.trim().split(/\s+/).filter(function (w) { return w.length > 0; });
+  }
+
+  function minutes(n, wpm) {
+    if (!n) return '0 د';
+    var m = n / wpm;
+    if (m < 1) return Math.max(1, Math.round(m * 60)) + ' ث';
+    return (m < 10 ? m.toFixed(1) : Math.round(m)) + ' د';
+  }
+
+  function update() {
+    var text = txt.value;
+    var w = words(text);
+    var chars = text.length;
+    var charsns = text.replace(/\s/g, '').length;
+    var lines = text ? text.split(/\r?\n/).length : 0;
+    var paras = text.trim() ? text.trim().split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length : 0;
+    var sents = text.trim() ? text.split(/[.!?؟…۔]+|\n+/).filter(function (s) { return s.trim().length > 0; }).length : 0;
+
+    document.getElementById('words').textContent = w.length;
+    document.getElementById('chars').textContent = chars;
+    document.getElementById('charsns').textContent = charsns;
+    document.getElementById('lines').textContent = lines;
+    document.getElementById('paras').textContent = paras;
+    document.getElementById('sents').textContent = sents;
+    document.getElementById('read').textContent = minutes(w.length, 200);
+    document.getElementById('speak').textContent = minutes(w.length, 130);
+
+    var counts = {};
+    w.forEach(function (raw) {
+      var k = raw.replace(/[«»"'()\[\]{}،؛؟.,!?…:—–\-]/g, '').trim();
+      if (k.length < 3) return;
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    var top = Object.keys(counts).map(function (k) { return [k, counts[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 12);
+
+    var box = document.getElementById('topwords');
+    box.innerHTML = '';
+    if (!top.length) {
+      box.appendChild(S.el('span', 'note', 'لسه مفيش نص'));
+      return;
+    }
+    top.forEach(function (t) {
+      var chip = S.el('span', 'chip2', t[0] + ' · ' + t[1]);
+      chip.style.cursor = 'default';
+      box.appendChild(chip);
+    });
+  }
+
+  txt.addEventListener('input', update);
+  document.getElementById('clear').addEventListener('click', function () { txt.value = ''; update(); txt.focus(); S.say(msg, ''); });
+  document.getElementById('copy').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(txt.value);
+      S.say(msg, 'اتنسخ.', true);
+    } catch (e) {
+      txt.select();
+      S.say(msg, 'اختار النص وانسخه بـCtrl+C.');
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

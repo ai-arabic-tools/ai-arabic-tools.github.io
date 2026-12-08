@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل صيغة الصور — PNG وJPG وWebP بدون رفع</title>
+<meta name="description" content="حوّل صورك بين PNG وJPG وWebP جوه المتصفح، وشوف حجم الملف قبل وبعد. بدون رفع أي ملف على سيرفر.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/convert-image.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=36">
+<link rel="stylesheet" href="studio.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>تحويل صيغة صورة</h1>
+  <p class="studio-sub">PNG ↔ JPG ↔ WebP بضغطة واحدة. التحويل بيحصل على جهازك، ومفيش رفع.</p>
+  <div class="privacy"><b>🔒</b><span>الملفات بتتحول جوه المتصفح. مفيش نسخة بتتبعت لأي مكان.</span></div>
+
+  <section class="pane">
+    <div class="drop" id="drop">
+      <p class="big">اسحب الصور هنا أو اضغط للاختيار</p>
+      <p class="hint2">JPG · PNG · WebP — أكتر من صورة في نفس الوقت</p>
+    </div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+
+    <div class="controls">
+      <div class="ctl">
+        <label>الصيغة اللي عايزها</label>
+        <div class="chips2" id="fmts">
+          <button type="button" class="chip2 on" data-fmt="webp">WebP</button>
+          <button type="button" class="chip2" data-fmt="png">PNG</button>
+          <button type="button" class="chip2" data-fmt="jpeg">JPG</button>
+        </div>
+      </div>
+      <div class="ctl" id="qWrap">
+        <label for="q">جودة الضغط: <span class="val" id="qv">85</span></label>
+        <input type="range" id="q" min="40" max="100" step="5" value="85">
+      </div>
+    </div>
+
+    <div class="rows" id="rows"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="all" disabled>تحميل الكل (ZIP)</button>
+      <button class="btn btn-ghost" id="clear" disabled>مسح القائمة</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">JPG مش بيدعم الشفافية: لو حوّلت صورة شفافة لـJPG، الخلفية تطلع بيضا. لو محتاج الشفافية، استخدم PNG أو WebP.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=1"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var items = [];
+  var target = 'webp';
+  var rowsEl = document.getElementById('rows');
+  var msg = document.getElementById('msg');
+  var qEl = document.getElementById('q'), qv = document.getElementById('qv');
+  var allBtn = document.getElementById('all'), clearBtn = document.getElementById('clear');
+
+  document.querySelectorAll('#fmts .chip2').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#fmts .chip2').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      target = b.dataset.fmt;
+      document.getElementById('qWrap').hidden = target === 'png';
+      items.forEach(function (i) { i.done = false; });
+      processAll();
+    });
+  });
+
+  function extFor(mime) { return mime === 'image/jpeg' ? 'jpg' : (mime === 'image/webp' ? 'webp' : 'png'); }
+
+  function rowFor(item) {
+    var row = S.el('div', 'row');
+    var thumb = S.el('img', 'thumb'); thumb.alt = ''; thumb.src = URL.createObjectURL(item.file);
+    var mid = S.el('div');
+    mid.appendChild(S.el('div', 'name', item.file.name));
+    item.metaEl = S.el('div', 'meta', 'جاري التحويل…');
+    mid.appendChild(item.metaEl);
+    var btn = S.el('button', 'btn btn-ghost btn-sm rowbtn', 'تحميل');
+    btn.disabled = true;
+    btn.addEventListener('click', function () { if (item.out) S.download(item.out, item.outName); });
+    item.btn = btn;
+    row.appendChild(thumb); row.appendChild(mid); row.appendChild(btn);
+    return row;
+  }
+
+  async function processAll() {
+    S.say(msg, '');
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (item.done && item.key === keyOf()) continue;
+      try {
+        var img = await S.loadImage(item.file);
+        var mime = 'image/' + target;
+        var bg = target === 'jpeg' ? '#ffffff' : null;
+        var canvas = S.draw(img, img.naturalWidth, img.naturalHeight, bg);
+        var blob = await S.toBlob(canvas, mime, parseInt(qEl.value, 10) / 100);
+        if (!blob) throw new Error('المتصفح مش قادر يطلع صيغة ' + extFor(mime).toUpperCase());
+        item.out = blob;
+        item.outName = S.baseName(item.file.name) + '.' + extFor(mime);
+        var from = (S.ext(item.file.name) || 'img').toUpperCase();
+        var diff = S.saved(item.file.size, blob.size);
+        item.metaEl.textContent = from + ' ← ' + extFor(mime).toUpperCase() + ' · ' + img.naturalWidth + '×' + img.naturalHeight + ' · ' + S.fmt(item.file.size) + ' ← ' + S.fmt(blob.size);
+        item.metaEl.appendChild(S.el('span', diff > 0 ? 'save' : 'grow', diff > 0 ? ' (−' + diff + '%)' : ' (+' + Math.abs(diff) + '%)'));
+        item.btn.disabled = false;
+        item.done = true;
+        item.key = keyOf();
+      } catch (err) {
+        item.metaEl.textContent = err.message || 'فشل التحويل';
+        item.btn.disabled = true;
+        item.out = null;
+      }
+    }
+    refreshButtons();
+  }
+
+  function keyOf() { return target + '|' + qEl.value; }
+
+  function refreshButtons() {
+    var ready = items.filter(function (i) { return i.out; }).length;
+    allBtn.disabled = ready === 0;
+    clearBtn.disabled = items.length === 0;
+    allBtn.textContent = ready > 1 ? 'تحميل الكل (' + ready + ') ZIP' : 'تحميل';
+  }
+
+  function add(files) {
+    var imgs = files.filter(S.isImage);
+    if (!imgs.length) { S.say(msg, 'اختار صور بس (JPG أو PNG أو WebP).'); return; }
+    imgs.forEach(function (f) {
+      var item = { file: f, out: null, done: false };
+      items.push(item);
+      rowsEl.appendChild(rowFor(item));
+    });
+    refreshButtons();
+    processAll();
+  }
+
+  S.drop(document.getElementById('drop'), { input: document.getElementById('file'), onFiles: add });
+  qEl.addEventListener('input', function () { qv.textContent = qEl.value; items.forEach(function (i) { i.done = false; }); processAll(); });
+  clearBtn.addEventListener('click', function () { items = []; rowsEl.innerHTML = ''; refreshButtons(); S.say(msg, ''); });
+  allBtn.addEventListener('click', async function () {
+    var ready = items.filter(function (i) { return i.out; });
+    if (ready.length === 1) { S.download(ready[0].out, ready[0].outName); return; }
+    if (!window.JSZip) { S.say(msg, 'مكتبة ZIP مش متحمّلة. حمّل الصور واحدة واحدة.'); return; }
+    var zip = new JSZip();
+    ready.forEach(function (i) { zip.file(i.outName, i.out); });
+    S.say(msg, 'بنجهّز الـZIP…', true);
+    S.download(await zip.generateAsync({ type: 'blob' }), 'converted-images.zip');
+    S.say(msg, 'تم: ' + ready.length + ' صور.', true);
+  });
+  refreshUI();
+  function refreshUI() { document.getElementById('qWrap').hidden = target === 'png'; }
+  refreshButtons();
+})();
+</script>
+</body>
+</html>

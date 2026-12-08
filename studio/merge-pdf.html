@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دمج ملفات PDF أونلاين بدون رفع — ترتيب بالسحب</title>
+<meta name="description" content="اجمع كذا ملف PDF في ملف واحد، وراتّب الملفات بالسحب. الدمج بيحصل جوه متصفحك، ومفيش ملف بيترفع على سيرفر.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/studio/merge-pdf.html">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css?v=36">
+<link rel="stylesheet" href="studio.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a href="../index.html">← كل الأدوات</a>
+    <a href="index.html">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>دمج ملفات PDF</h1>
+  <p class="studio-sub">اختار الملفات، رتّبها بالسحب (أو بالأسهم)، واطلع ملف PDF واحد. الدمج بيحصل على جهازك.</p>
+  <div class="privacy"><b>🔒</b><span>ملفاتك بتتقرا وتتدمج جوه المتصفح بس. مفيش رفع ولا تخزين على أي سيرفر.</span></div>
+
+  <section class="pane">
+    <div class="drop" id="drop">
+      <p class="big">اسحب ملفات PDF هنا أو اضغط للاختيار</p>
+      <p class="hint2">ملفين أو أكتر — الترتيب اللي تحت هو ترتيب الصفحات</p>
+    </div>
+    <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+
+    <div class="rows" id="rows"></div>
+    <div class="stats3" id="stats" hidden>
+      <div class="st"><b id="nFiles">0</b><span>ملفات</span></div>
+      <div class="st"><b id="nPages">0</b><span>صفحات</span></div>
+      <div class="st"><b id="nSize">0</b><span>حجم المدخلات</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="go" disabled>ادمج و نزّل PDF</button>
+      <button class="btn btn-ghost" id="clear" disabled>مسح القائمة</button>
+    </div>
+    <p class="note" id="msg"></p>
+    <p class="note">لو الملف محمي بكلمة سر، الأداة مش هتقدر تفتحه. شيل الحماية الأول وارجع تاني.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="index.html">باقي أدوات المتصفح</a> · مفيش رفع ملفات، مفيش تسجيل
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="../theme.js?v=36" defer></script>
+<script src="studio.js?v=1"></script>
+<script>
+(function () {
+  var S = window.Studio;
+  var items = [];
+  var rowsEl = document.getElementById('rows');
+  var msg = document.getElementById('msg');
+  var goBtn = document.getElementById('go'), clearBtn = document.getElementById('clear');
+  var dragFrom = -1;
+
+  function stats() {
+    var pages = items.reduce(function (a, i) { return a + (i.pages || 0); }, 0);
+    var size = items.reduce(function (a, i) { return a + i.file.size; }, 0);
+    document.getElementById('stats').hidden = items.length === 0;
+    document.getElementById('nFiles').textContent = items.length;
+    document.getElementById('nPages').textContent = pages;
+    document.getElementById('nSize').textContent = S.fmt(size);
+    goBtn.disabled = items.length < 2 || items.some(function (i) { return i.error; });
+    clearBtn.disabled = items.length === 0;
+  }
+
+  function render() {
+    rowsEl.innerHTML = '';
+    items.forEach(function (item, idx) {
+      var row = S.el('div', 'row');
+      row.draggable = true;
+      row.dataset.idx = idx;
+
+      var handle = S.el('div', 'handle', '⋮⋮');
+      handle.setAttribute('aria-hidden', 'true');
+
+      var mid = S.el('div');
+      mid.appendChild(S.el('div', 'name', (idx + 1) + '. ' + item.file.name));
+      var meta = S.el('div', 'meta', item.error ? item.error : (item.pages + ' صفحات · ' + S.fmt(item.file.size)));
+      if (item.error) meta.className = 'meta err';
+      mid.appendChild(meta);
+
+      var ctr = S.el('div');
+      ctr.style.display = 'flex';
+      ctr.style.gap = '4px';
+      var up = S.el('button', 'btn btn-ghost btn-sm', '↑');
+      up.title = 'لأعلى'; up.setAttribute('aria-label', 'حرّك الملف لأعلى');
+      up.disabled = idx === 0;
+      up.addEventListener('click', function () { move(idx, idx - 1); });
+      var down = S.el('button', 'btn btn-ghost btn-sm', '↓');
+      down.title = 'لأسفل'; down.setAttribute('aria-label', 'حرّك الملف لأسفل');
+      down.disabled = idx === items.length - 1;
+      down.addEventListener('click', function () { move(idx, idx + 1); });
+      var del = S.el('button', 'btn btn-ghost btn-sm', '×');
+      del.title = 'شيل'; del.setAttribute('aria-label', 'شيل الملف');
+      del.addEventListener('click', function () { items.splice(idx, 1); render(); });
+      ctr.appendChild(up); ctr.appendChild(down); ctr.appendChild(del);
+
+      row.appendChild(handle); row.appendChild(mid); row.appendChild(ctr);
+
+      row.addEventListener('dragstart', function (e) {
+        dragFrom = idx;
+        row.classList.add('dragging');
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(idx)); }
+      });
+      row.addEventListener('dragend', function () { row.classList.remove('dragging'); dragFrom = -1; });
+      row.addEventListener('dragover', function (e) { e.preventDefault(); });
+      row.addEventListener('drop', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (dragFrom < 0 || dragFrom === idx) return;
+        move(dragFrom, idx);
+      });
+
+      rowsEl.appendChild(row);
+    });
+    stats();
+  }
+
+  function move(from, to) {
+    if (to < 0 || to >= items.length) return;
+    var it = items.splice(from, 1)[0];
+    items.splice(to, 0, it);
+    render();
+  }
+
+  async function add(files) {
+    var pdfs = files.filter(function (f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); });
+    if (!pdfs.length) { S.say(msg, 'اختار ملفات PDF بس.'); return; }
+    S.say(msg, '');
+    for (var i = 0; i < pdfs.length; i++) {
+      var f = pdfs[i];
+      var item = { file: f, pages: 0, bytes: null, error: null };
+      try {
+        var buf = await f.arrayBuffer();
+        item.bytes = buf;
+        var doc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        item.pages = doc.getPageCount();
+        if (!item.pages) item.error = 'الملف مفيهوش صفحات';
+      } catch (err) {
+        item.error = 'مش قادر أفتح الملف (يمكن محمي بكلمة سر)';
+      }
+      items.push(item);
+      render();
+    }
+  }
+
+  S.drop(document.getElementById('drop'), { input: document.getElementById('file'), onFiles: add });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); S.say(msg, ''); });
+
+  goBtn.addEventListener('click', async function () {
+    goBtn.disabled = true;
+    S.say(msg, 'بندمج الملفات…', true);
+    try {
+      var out = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < items.length; i++) {
+        var src = await PDFLib.PDFDocument.load(items[i].bytes, { ignoreEncryption: true });
+        var pages = await out.copyPages(src, src.getPageIndices());
+        pages.forEach(function (p) { out.addPage(p); });
+      }
+      var bytes = await out.save();
+      S.download(new Blob([bytes], { type: 'application/pdf' }), 'merged.pdf');
+      S.say(msg, 'تم: ملف واحد فيه ' + out.getPageCount() + ' صفحة.', true);
+    } catch (err) {
+      S.say(msg, 'الدمج فشل: ' + (err.message || 'خطأ غير متوقع'));
+    }
+    goBtn.disabled = items.length < 2;
+  });
+
+  stats();
+})();
+</script>
+</body>
+</html>
