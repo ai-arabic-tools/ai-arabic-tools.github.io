@@ -67,7 +67,7 @@ try:
     tb = json.load(io.open('data/telegram-bots.json', encoding='utf-8'))
     for b in tb.get('bots', []):
         items.append({'t': b['name'], 'u': 'bots.html#' + b['id'], 'k': 'بوت تيليجرام', 'c': 'bots', 'd': b['desc'],
-                      'id': b['id'], 's': b['name'] + ' ' + (b.get('name_en') or '') + ' ' + b['desc'] + ' ' + b['group']})
+                      'id': 'bot-' + b['id'], 's': b['name'] + ' ' + (b.get('name_en') or '') + ' ' + b['desc'] + ' ' + b['group']})
 except Exception as e:
     print('warn: telegram-bots', e)
 
@@ -108,11 +108,27 @@ try:
 except Exception:
     pass
 
+def _alive(u):
+    """الرابط الداخلي لازم يبقى له ملف فعلًا وقت البناء — صفر 404 في البحث."""
+    if not u or u.startswith('http') or u.startswith('mailto:'):
+        return True
+    return os.path.exists(u.split('#')[0])
+
 seen, out = set(), []
+_ids = set()
 for it in items:
     key = dedupe_key(it)
     if not it['t'] or key in seen:
         continue
+    if not _alive(it.get('u')):
+        continue
+    _i = it.get('id') or ''
+    if _i:
+        _base, _n = _i, 2
+        while _i in _ids:
+            _i = '%s-%d' % (_base, _n); _n += 1
+        it['id'] = _i
+        _ids.add(_i)
     seen.add(key)
     u = it.get('u') or ''
     mm = re.search(r'(?:tools/|tools/library/|studio/)([a-z0-9-]+?)(?:[.]html)?$', u)

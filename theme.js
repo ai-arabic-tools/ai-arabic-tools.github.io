@@ -379,8 +379,23 @@ document.documentElement.classList.add('js');
       else if (e.key === 'Escape'){ e.preventDefault(); close(); }
     });
   }
+  var ENGINE = null, ENGP = null, BYU = {};
+  function engine(){
+    if (ENGINE) return Promise.resolve(ENGINE);
+    if (ENGP) return ENGP;
+    ENGP = Promise.all([
+      fetch(ROOT + 'data/search-normalize.json').then(function(r){ return r.json(); }),
+      fetch(ROOT + 'data/search-intents.json').then(function(r){ return r.json(); }),
+      import(ROOT + 'assets/js/search-match.js')
+    ]).then(function(a){
+      ENGINE = a[2].createSearch({items: IDX}, a[0], a[1], {inPageBonus: 0.25});
+      (IDX || []).forEach(function(x){ BYU[x.u] = x; });
+      return ENGINE;
+    }).catch(function(){ ENGP = null; return null; });
+    return ENGP;
+  }
   function load(cb){
-    if (IDX) return cb();
+    if (IDX && ENGINE) return cb();
     if (loading) return;
     loading = true;
     fetch(ROOT + 'data/search-index.json', {cache: 'force-cache'})
@@ -391,7 +406,8 @@ document.documentElement.classList.add('js');
           return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });
-        loading = false; cb();
+        loading = false;
+        engine().then(function(){ cb(); });
       })
       .catch(function(){ loading = false; IDX = []; cb(); });
   }
@@ -457,13 +473,15 @@ document.documentElement.classList.add('js');
         '</div>';
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;
+    } else if (!ENGINE){
+      engine().then(render);
+      list.innerHTML = '<p class="cmdk-empty">بيجهّز البحث…</p>';
+      return;
     } else {
-      var ts = terms(q);
-      var out = (IDX || []).map(function(x){ return {x: x, sc: score(x, ts)}; })
-        .filter(function(o){ return o.sc > 0; })
-        .sort(function(a, b){ return b.sc - a.sc; })
-        .slice(0, 14)
-        .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g, ic: o.x.ic}; });
+      var out = ENGINE.search(q, 14).map(function(r){
+        var x = BYU[r.url] || {};
+        return {t: r.title, u: r.url, k: r.kind, c: r.cat, d: r.desc, g: x.g, ic: x.ic};
+      });
       rows = out; cur = out.length ? 0 : -1;
       if (!out.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
       list.innerHTML = out.map(rowHTML).join('');

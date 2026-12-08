@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v68-58-1510';
+const VERSION = 'v68-59-1510';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -17,7 +17,7 @@ const PRECACHE = [
  "/assets/logo/apple-touch-icon-180.png",
  "/assets/logo/maskable-512.png",
  "/theme.css?v=68",
- "/theme.js?v=58",
+ "/theme.js?v=59",
  "/studio/studio.css?v=8",
  "/tools/library/library.css?v=1",
  "/tools/library/lib.js?v=1",

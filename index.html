@@ -445,7 +445,16 @@ footer p{margin:0 0 6px;font-size:13px}
   });
 })();
 </script>
-<script src="theme.js?v=58" defer></script>
+<script src="theme.js?v=59" defer></script>
+<script type="module">
+Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json'),fetch('data/search-index.json')])
+  .then(function(rs){ return Promise.all(rs.map(function(r){ return r.ok ? r.json() : null; })); })
+  .then(function(a){ if(!a[2]) return; return import('./assets/js/search-match.js').then(function(m){
+      window.__SEARCH = m.createSearch(a[2], a[0], a[1], {inPageBonus: 0.25});
+      document.dispatchEvent(new Event('searchready'));
+    }); })
+  .catch(function(){});
+</script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -648,9 +657,11 @@ footer p{margin:0 0 6px;font-size:13px}
   }
   function renderExtras(){
     const toks = QT;
-    if (!state.q || !toks.length || !EXTRA.length){ extras.hidden = true; extras.innerHTML = ''; return; }
-    const hits = EXTRA.map(x => ({x: x, s: scoreExtra(x, toks, QB)})).filter(o => o.s)
-      .sort((a, b) => b.s - a.s).slice(0, 6);
+    if (!state.q || !EXTRA.length || (!RANK && !toks.length)){ extras.hidden = true; extras.innerHTML = ''; return; }
+    const hits = (RANK
+        ? EXTRA.filter(x => RANK.urls.has(x.url)).map(x => ({x: x, s: -RANK.urls.get(x.url)})).sort((a, b) => a.s - b.s)
+        : EXTRA.map(x => ({x: x, s: scoreExtra(x, toks, QB)})).filter(o => o.s).sort((a, b) => b.s - a.s))
+      .slice(0, 6);
     if (!hits.length){ extras.hidden = true; extras.innerHTML = ''; return; }
     extras.hidden = false;
     extras.innerHTML = '<h3 class="xtitle">كمان في الموقع</h3>' + hits.map(o =>
@@ -679,13 +690,28 @@ footer p{margin:0 0 6px;font-size:13px}
     });
   }
 
+  /* ---- المحرك الجديد: ترتيب النتائج من search-match.js ---- */
+  let RANK = null;
+  function rankMap(){
+    const S = window.__SEARCH;
+    if (!S || !state.q) return null;
+    const res = S.search(state.q, 300);
+    const m = { ids: new Map(), urls: new Map() };
+    res.forEach((r, i) => { if (r.id) m.ids.set(r.id, i); m.urls.set(r.url, i); });
+    return m;
+  }
+  document.addEventListener('searchready', () => { if (state.q) render(); });
+
   function matches(c){
     const d = c.dataset;
     if (state.cat !== 'all' && d.cats.split(',').indexOf(state.cat) === -1) return false;
     if (state.free !== 'all' && d.free !== state.free) return false;
     if (state.ar === 'full' && d.ar !== 'full') return false;
     if (state.ar === 'en' && d.ar === 'full') return false;
-    if (state.q){ if (QOR ? !scoreAny(c, QB) : (!QT.length || !scoreCard(c, QT, QB))) return false; }
+    if (state.q){
+      if (RANK){ if (!RANK.ids.has(d.id)) return false; }
+      else if (QOR ? !scoreAny(c, QB) : (!QT.length || !scoreCard(c, QT, QB))) return false;
+    }
     if (state.fav && !isFav(d.id)) return false;
     return true;
   }
@@ -706,6 +732,7 @@ footer p{margin:0 0 6px;font-size:13px}
 
   function render(){
     refreshQ();
+    RANK = rankMap();
     paintFilterBtns();
     const list = cards.filter(matches);
     countEl.textContent = list.length === total
@@ -736,7 +763,7 @@ footer p{margin:0 0 6px;font-size:13px}
       grid.hidden = true; flat.hidden = false;
       cards.forEach(c => { c.hidden = true; });
       const order = state.q
-        ? list.slice().sort((a, b) => (scoreCard(b, QT, QB) - scoreCard(a, QT, QB)) || collator.compare(a.dataset.name, b.dataset.name))
+        ? list.slice().sort((a, b) => ((RANK ? (RANK.ids.get(a.dataset.id) - RANK.ids.get(b.dataset.id)) : (scoreCard(b, QT, QB) - scoreCard(a, QT, QB))) || collator.compare(a.dataset.name, b.dataset.name)))
         : list.slice().sort(cmp);
       order.forEach(c => { c.hidden = false; flat.appendChild(c); });
     }
