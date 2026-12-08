@@ -41,7 +41,7 @@ h1{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}
 <main class="wrap">
   <div class="top">
     <a class="brandlink" href="index.html" aria-label="الرئيسية"><img src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
-    <a href="index.html">← الرئيسية</a><a href="start.html">ابدأ من هنا</a><a href="tools/">فهرس الأدوات</a><a href="studio/index.html">أدوات المتصفح</a><a href="vs/jellykit.html">مقارنة الأرقام</a>
+    <a href="index.html">← الرئيسية</a><a href="start.html">ابدأ من هنا</a><a href="tools/">فهرس الأدوات</a><a href="studio/index.html">أدوات المتصفح</a><a href="vs/other-sites.html">الفرق بينّا وبين المواقع التانية</a>
   </div>
 
   <h1>ابدأ من هنا</h1>
@@ -129,13 +129,10 @@ h1{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}
       res.innerHTML = '<div class="card"><p style="margin:0 0 10px">مش لاقي مهمة مطابقة لسه. جرّب صيغة زي «أشيل خلفية صورة» أو «أحوّل صور لـPDF»، أو استعمل البحث في الموقع.</p><a class="btn" href="index.html">ابحث في كل الأدوات</a></div>';
       return;
     }
-    var out = [], seen = {};
-    scored.slice(0,2).forEach(function(x){
-      x.t.tools.forEach(function(tl){
-        if(out.length>=5 || seen[tl.u]) return;
-        seen[tl.u] = 1;
-        out.push({tl:tl, why:x.t.title});
-      });
+    var out = [];
+    scored[0].t.tools.forEach(function(tl){
+      if(out.length>=5) return;
+      out.push({tl:tl, why:scored[0].t.title});
     });
     var h = '<h2 style="font-size:18px;margin:22px 0 10px">أنسب ' + out.length + ' أدوات لمهمتك</h2><div style="display:grid;gap:10px">';
     out.forEach(function(o){

@@ -91,7 +91,7 @@ h1{{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}}
 <main class="wrap">
   <div class="top">
     <a class="brandlink" href="{rel}index.html" aria-label="الرئيسية"><img src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
-    <a href="{rel}index.html">← الرئيسية</a><a href="{rel}start.html">ابدأ من هنا</a><a href="{rel}tools/">فهرس الأدوات</a><a href="{rel}studio/index.html">أدوات المتصفح</a><a href="{rel}vs/jellykit.html">مقارنة الأرقام</a>
+    <a href="{rel}index.html">← الرئيسية</a><a href="{rel}start.html">ابدأ من هنا</a><a href="{rel}tools/">فهرس الأدوات</a><a href="{rel}studio/index.html">أدوات المتصفح</a><a href="{rel}vs/other-sites.html">الفرق بينّا وبين المواقع التانية</a>
   </div>
 '''
 
@@ -205,13 +205,10 @@ router_js = '''
       res.innerHTML = '<div class="card"><p style="margin:0 0 10px">مش لاقي مهمة مطابقة لسه. جرّب صيغة زي «أشيل خلفية صورة» أو «أحوّل صور لـPDF»، أو استعمل البحث في الموقع.</p><a class="btn" href="index.html">ابحث في كل الأدوات</a></div>';
       return;
     }
-    var out = [], seen = {};
-    scored.slice(0,2).forEach(function(x){
-      x.t.tools.forEach(function(tl){
-        if(out.length>=5 || seen[tl.u]) return;
-        seen[tl.u] = 1;
-        out.push({tl:tl, why:x.t.title});
-      });
+    var out = [];
+    scored[0].t.tools.forEach(function(tl){
+      if(out.length>=5) return;
+      out.push({tl:tl, why:scored[0].t.title});
     });
     var h = '<h2 style="font-size:18px;margin:22px 0 10px">أنسب ' + out.length + ' أدوات لمهمتك</h2><div style="display:grid;gap:10px">';
     out.forEach(function(o){
@@ -236,48 +233,48 @@ router_js = '''
 '''
 wr('start.html', start + router_js)
 
-# ---------- vs/jellykit ----------
+# ---------- vs/other-sites ----------
 rows = [
-    ('عدد الأدوات في الدليل', TOOLS, 'أداة خارجية مشروحة بالعربي، كل واحدة بصفحة حدود خطة مجانية'),
-    ('أدوات بتشتغل جوه الصفحة', INPAGE, 'مكتبة %d + استوديو %d، الملف بيتعالج في المتصفح' % (LIB, STUDIO)),
+    ('عدد الأدوات في الدليل', TOOLS, 'أداة خارجية مشروحة بالعربي، كل واحدة بصفحة فيها حدود الخطة المجانية'),
+    ('أدوات بتشتغل جوه المتصفح', INPAGE, 'مكتبة %d + استوديو %d، الملف بيتعالج في المتصفح ومش بيترفع لأي سيرفر' % (LIB, STUDIO)),
     ('إجمالي الأدوات المتاحة', ALL, 'الدليل + المكتبة + الاستوديو'),
-    ('عدد المجالات', CATS, 'تصنيفات واضحة في الفلتر'),
-    ('واجهة عربية كاملة', None, 'RTL بالكامل + بحث عربي + صفحات مشروحة بالعربي'),
+    ('عدد المجالات', CATS, 'تصنيفات في الفلتر، وكل قسم بصفحة'),
+    ('واجهة عربية كاملة', None, 'RTL في كل الصفحات + بحث عربي + شرح عربي لكل أداة'),
     ('طلبات خارجية وقت التشغيل', 0, 'الخطوط والمكتبات مستضافة على الموقع نفسه'),
-    ('شغل بدون إنترنت', None, 'الأدوات اللي جوه الصفحة بتشتغل أوفلاين بعد أول زيارة'),
-    ('تسجيل مطلوب', None, 'مفيش حساب ولا تسجيل'),
+    ('شغل بدون إنترنت', None, 'أدوات المتصفح بتشتغل أوفلاين بعد أول زيارة'),
+    ('تسجيل مطلوب', None, 'مفيش حساب ولا تسجيل ولا كود تفعيل'),
     ('فلوس', None, 'مفيش أسعار ولا اشتراكات على الموقع'),
 ]
-def cell(v, note):
+def cell(v):
     if v is None:
         return '<span style="color:var(--accent);font-weight:700">أيوه</span>'
-    return '<b class="num">%s</b>' % ('0' if v == 0 else v)
+    return '<b class="num">%s</b>' % v
 
-trs = ''.join(
-    '<tr><th scope="row">%s<div class="note">%s</div></th><td>%s</td><td class="unk">غير متحقق</td></tr>' % (
-        html.escape(label), html.escape(note), cell(v, note))
-    for label, v, note in rows)
+trs = ''.join('<tr><th scope="row">%s<div class="note">%s</div></th><td>%s</td></tr>' % (
+    html.escape(label), html.escape(note), cell(v)) for label, v, note in rows)
 
-vs = HEAD.format(title='مقارنة الأرقام: موقعنا وJellyKit',
-                 desc='جدول حقائق بأرقام موقعنا المحسوبة من بياناته نفسها، مقابل JellyKit بأرقام غير متحققة.',
-                 canon='vs/jellykit.html', rel='../') + '''
-  <h1>مقارنة الأرقام: موقعنا وJellyKit</h1>
-  <p class="sub">الجدول ده فيه أرقام موقعنا بس، وكل رقم محسوب من بيانات الموقع وقت البناء. عمود JellyKit سايبينه «غير متحقق» عن قصد: مابنكتبش أرقام عن حد تاني من غير مصدر نتحقق منه.</p>
+page = HEAD.format(title='الفرق بينّا وبين المواقع التانية — أرقام موقعنا',
+                   desc='أرقام موقعنا كاملة ومولّدة من بياناته: %d أداة، %d بتشتغل جوه المتصفح، صفر طلبات خارجية.' % (TOOLS, INPAGE),
+                   canon='vs/other-sites.html', rel='../') + """
+  <h1>الفرق بينّا وبين المواقع التانية</h1>
+  <p class="sub">مش بنقارن بأسماء ولا بأرقام حد تاني. دي أرقام موقعنا كلها، محسوبة من بيانات الموقع نفسها وقت البناء، وبتقول الفرق في طريقة الشغل.</p>
   <style>
     table.facts{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
     table.facts th,table.facts td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:14.5px}
     table.facts thead th{background:rgba(255,255,255,.03);font-size:13px;color:var(--muted)}
     table.facts tr:last-child th,table.facts tr:last-child td{border-bottom:0}
     table.facts .note{color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px}
-    table.facts .unk{color:var(--muted)}
   </style>
   <table class="facts">
-    <thead><tr><th>البند</th><th>موقعنا</th><th>JellyKit</th></tr></thead>
-    <tbody>''' + trs + '''</tbody>
+    <thead><tr><th>البند</th><th>عندنا</th></tr></thead>
+    <tbody>""" + trs + """</tbody>
   </table>
-  <div class="card" style="margin-top:16px"><h2 style="font-size:15px;margin:0 0 8px">ليه عمود JellyKit فاضي</h2>
-  <p style="margin:0">عشان نقارن بأرقام، لازم الأرقام تكون من مصدر موثّق. أرقام موقعنا كلها متولّدة من بيانات الموقع نفسه، ومحدش يقدر يزوّد رقم بإيده. لو ظهر مصدر رسمي بأرقام JellyKit هنحدّث الجدول ونكتب المصدر.</p></div>
+  <div class="card" style="margin-top:16px"><h2 style="font-size:15px;margin:0 0 8px">إيه اللي بيفرق فعلاً</h2>
+  <p style="margin:0 0 8px">معظم المواقع اللي بتجمع أدوات AI بتوديك لموقع تاني وتطلب منك تسجّل. عندنا جزء كبير من الشغل بيحصل جوه الصفحة نفسها: صور، PDF، OCR، تحويل كلام، وحسابات. الملف مش بيترفع لأي سيرفر، والشغل بيكمل لو النت قطع بعد ما الصفحة تفتح.</p>
+  <p style="margin:0">والأرقام فوق مش مكتوبة بالإيد: كل عدّاد بيتولد وقت البناء من عدد الأدوات الفعلي في الموقع.</p></div>
   <p style="margin-top:18px"><a class="btn" href="../start.html">ابدأ من هنا</a></p>
-''' + FOOT.format(tools=TOOLS, cats=CATS, rel='../')
-wr('vs/jellykit.html', vs)
-print('start.html + vs/jellykit.html | tools=%d cats=%d lib=%d studio=%d all=%d inpage=%d' % (TOOLS, CATS, LIB, STUDIO, ALL, INPAGE))
+""" + FOOT.format(tools=TOOLS, cats=CATS, rel='../')
+wr('vs/other-sites.html', page)
+if os.path.exists('vs/jellykit.html'):
+    os.remove('vs/jellykit.html')
+print('start.html + vs/other-sites.html | tools=%d cats=%d lib=%d studio=%d all=%d inpage=%d' % (TOOLS, CATS, LIB, STUDIO, ALL, INPAGE))
