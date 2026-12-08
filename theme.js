@@ -218,10 +218,10 @@ document.documentElement.classList.add('js');
     setTimeout(function () { if (box === shown) hide(); }, 7200);
   }
   function next() {
-    var wait = (15 + Math.random() * 5) * 60000;
+    var wait = 10 * 60000;
     setTimeout(function () { show(); next(); }, wait);
   }
-  setTimeout(show, 10000);
+  setTimeout(show, 5000);
   next();
   var navE = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   var origURL = (navE && navE.name) || location.href;
