@@ -80,7 +80,7 @@
     var label = el('label', null, f.label); label.setAttribute('for', id);
     wrap.appendChild(label);
     var input;
-    if (f.type === 'textarea') { input = el('textarea'); input.rows = f.rows || 8; }
+    if (f.type === 'textarea') { input = el('textarea'); input.rows = f.rows || 8; input.value = f.value != null ? String(f.value) : ''; }
     else if (f.type === 'select') {
       input = el('select');
       (f.options || []).forEach(function (o) {

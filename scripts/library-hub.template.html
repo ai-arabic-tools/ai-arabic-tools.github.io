@@ -151,7 +151,7 @@ window.LIB_CATS = /*__LIB_CATS__*/;
   buildCats(); render();
 
   /* الأكثر استخدامًا: من فتحات المستخدم الحقيقية (lib-opens)، وبقايمة بداية معقولة لو لسه مفيش بيانات */
-  var POP_DEFAULT = ['image-compress', 'image-resize', 'pdf-merge', 'base64', 'character-counter', 'json-sort-keys', 'uuid-generator', 'hash-generator', 'image-convert', 'pdf-extract-pages', 'json-minifier', 'line-counter'];
+  var POP_DEFAULT = ['image-compress', 'image-resize', 'pdf-merge', 'qr-generator', 'password-generator', 'base64', 'character-counter', 'json-sort-keys', 'uuid-generator', 'hash-generator', 'image-convert', 'pdf-extract-pages'];
   function opensMap() { try { return JSON.parse(localStorage.getItem('lib-opens') || '{}'); } catch (e) { return {}; } }
   function buildPopular() {
     var m = opensMap(), out = [], seen = {};

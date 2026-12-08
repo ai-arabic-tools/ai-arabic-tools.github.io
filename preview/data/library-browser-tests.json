@@ -112,5 +112,11 @@
   "ok": true,
   "errs": [],
   "kind": "pdf-browser"
+ },
+ {
+  "slug": "qr-generator",
+  "ok": true,
+  "errs": [],
+  "kind": "image"
  }
 ]

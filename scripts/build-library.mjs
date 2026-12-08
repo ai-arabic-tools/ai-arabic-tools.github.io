@@ -71,6 +71,15 @@ for (const t of tools) {
     let r;
     try { r = await t.run(tc.in || {}); } catch (e) { errs.push('رمى خطأ: ' + e.message); continue; }
     if (!r || r.error) { errs.push('رجّع خطأ: ' + (r && r.error)); continue; }
+    if (tc.check === 'password') {
+      const lines = String(r.out || '').split('\n').filter(Boolean);
+      const bad = lines.filter(l => l.length !== tc.in.len || !/^[\x21-\x7e]+$/.test(l));
+      if (lines.length !== tc.in.count) errs.push('عدد الكلمات ' + lines.length + ' بدل ' + tc.in.count);
+      else if (bad.length) errs.push('كلمة بطول أو حروف غلط: ' + bad[0]);
+      else if (tc.in.symbols && !lines.some(l => /[!@#$%^&*()]/.test(l))) errs.push('مفيش رموز');
+      else ok++;
+      continue;
+    }
     const got = r.out === undefined ? (r.html === undefined ? '' : r.html) : r.out;
     if (tc.out !== undefined && norm(got) !== norm(tc.out)) errs.push('متوقع ' + JSON.stringify(tc.out) + ' وطلع ' + JSON.stringify(norm(got)).slice(0, 120));
     else if (tc.has !== undefined && String(got).indexOf(tc.has) < 0) errs.push('المخرَج مش فيه ' + JSON.stringify(tc.has));
@@ -145,7 +154,7 @@ function page(t) {
 </main>
 <script src="${rel}theme.js?v=52" defer></script>
 <script src="lib.js?v=${LIBV}"></script>
-${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
+${t.engine.indexOf('/pdf.js') >= 0 ? `<script src="${rel}vendor/pdf-lib.min.js"></script>\n` : ''}${t.engine.indexOf('/popular.js') >= 0 ? `<script src="${rel}vendor/qrcode.min.js"></script>\n` : ''}<script src="${t.engine}?v=1"></script>
 <script>LIB.mount(${JSON.stringify(t.slug)});</script>
 </body>
 </html>
@@ -168,7 +177,7 @@ const shells = ['/', '/index.html', '/tools/library/', '/tools/library/index.htm
   '/manifest.json', '/privacy.html', '/terms.html', '/about.html', '/contact.html', '/tools/index.html'];
 const pageUrls = passed.map(t => '/tools/library/' + t.slug + '.html');
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
-const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js']);
+const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
 const version = 'v' + registry.generated.replace(/-/g, '') + '-' + passed.length;
 const sw = fs.readFileSync(path.join(ROOT, 'scripts/sw.template.js'), 'utf8')
   .replace('__SW_VERSION__', version)

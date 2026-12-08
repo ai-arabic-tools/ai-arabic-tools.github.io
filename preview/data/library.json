@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-08",
- "total": 215,
+ "total": 217,
  "categories": [
   {
    "slug": "developer",
@@ -20,7 +20,7 @@
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 46
+   "n": 48
   },
   {
    "slug": "images",
@@ -2303,6 +2303,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "password-generator",
+   "name_ar": "مولّد كلمات سر",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "كلمات سر عشوائية قوية بطول تحدده، بحروف وأرقام ورموز، من غير أي اتصال.",
+   "kw": "كلمة سر باسورد توليد عشوائي password",
+   "page": "tools/library/password-generator.html",
+   "engine": "engines/popular.js",
+   "tests": 1,
+   "name": "مولّد كلمات سر",
+   "url": "tools/library/password-generator.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "percentage-calculator",
    "name_ar": "حاسبة النسبة المئوية",
    "cat": "utilities",
@@ -2356,6 +2370,20 @@
    "tests": 1,
    "name": "حاسبة التناسب",
    "url": "tools/library/proportion-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "qr-generator",
+   "name_ar": "مولّد QR",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل أي نص أو لينك لكود QR قابل للتحميل، بيشتغل أوفلاين.",
+   "kw": "qr كود باركود لينك",
+   "page": "tools/library/qr-generator.html",
+   "engine": "engines/popular.js",
+   "tests": 1,
+   "name": "مولّد QR",
+   "url": "tools/library/qr-generator.html",
    "cats": "utilities"
   },
   {

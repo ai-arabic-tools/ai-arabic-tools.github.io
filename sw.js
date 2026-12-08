@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-215';
+const VERSION = 'v20261208-217';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -137,6 +137,8 @@ const PRECACHE = [
  "/tools/library/pdf-fit-a4.html",
  "/tools/library/pdf-header-footer.html",
  "/tools/library/pdf-validate.html",
+ "/tools/library/password-generator.html",
+ "/tools/library/qr-generator.html",
  "/tools/library/camel-case.html",
  "/tools/library/pascal-case.html",
  "/tools/library/snake-case.html",
@@ -246,6 +248,7 @@ const PRECACHE = [
  "/tools/library/engines/dev2.js",
  "/tools/library/engines/image.js",
  "/tools/library/engines/pdf.js",
+ "/tools/library/engines/popular.js",
  "/tools/library/engines/text-case.js",
  "/tools/library/engines/text-extra.js",
  "/tools/library/engines/text-extract.js",
@@ -253,7 +256,8 @@ const PRECACHE = [
  "/tools/library/engines/text2.js",
  "/tools/library/engines/util2.js",
  "/tools/library/engines/utilities.js",
- "/vendor/pdf-lib.min.js"
+ "/vendor/pdf-lib.min.js",
+ "/vendor/qrcode.min.js"
 ];
 
 self.addEventListener('install', function (event) {
