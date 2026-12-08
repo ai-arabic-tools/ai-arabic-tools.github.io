@@ -270,7 +270,6 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/box-volume-liters.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/bp-category.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/bracket-check.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/brackets-stripper.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/bread-hydration.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/break-even.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/bubble-text.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -334,6 +333,7 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-center-flex.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-clamp.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-container-query.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/css-dark-mode-vars.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-dark-vars.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-flex-code.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-focus-ring.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -355,7 +355,6 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-sr-only.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-text-shadow.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-transition-code.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/css-truncate-lines.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-truncate-text.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-underline-anim.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/css-vars-extract.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -392,7 +391,6 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-find-replace.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-first-rows.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-formatter.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/csv-head-rows.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-header-case.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-header-normalize.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-header-only.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -410,13 +408,13 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-reverse-rows.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-row-filter.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-row-number.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/csv-rows-with-empty.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-sort-numeric.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-sort.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-split-by-value.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-split-column.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-sum-column.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-swap-columns.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/csv-tail-rows.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-to-html-list.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-to-html-table.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-to-json-arrays.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -432,12 +430,10 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-trim-cells.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-validator.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/csv-value-count.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/csv-value-frequency.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/curl-generator.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/curl-to-fetch.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/currency-convert-rate.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/cursive-text-generator.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/daily-water-liters.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/date-add-months.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/date-difference.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/date-format.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -517,6 +513,7 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/htaccess-redirect.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/html-attributes.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/html-boilerplate.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/html-breadcrumb.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/html-decode.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/html-details-faq.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/html-entities.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -692,6 +689,7 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/lines-to-json.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/lines-to-sql-values.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/loan-calculator.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/loan-extra-payment.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/loan-interest-total.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/logarithm-calculator.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/longest-line.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -714,6 +712,7 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/markup-from-margin.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/markup-margin.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/mask-email.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/mask-emails.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/mask-phone.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/meeting-cost.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/merge-wrapped-lines.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -847,7 +846,6 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/rent-affordability.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/rent-per-sqm.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/repeat-lines.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/repeat-text.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/repeated-phrase-finder.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/replace-char.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/resolution-calculator.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -913,6 +911,7 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/sql-update-builder.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/sql-update-statement.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/sql-where-builder.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/stairs-steps.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/statistics-calculator.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/steps-to-distance.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/strikethrough-text.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -998,9 +997,10 @@
 <url><loc>https://ai-arabic-tools.github.io/tools/library/vat-calculator.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/vat-extract.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/vigenere-cipher.html</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://ai-arabic-tools.github.io/tools/library/vowels-counter.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/vowels-remover.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/wallpaper-rolls.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/water-intake.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://ai-arabic-tools.github.io/tools/library/water-tank-fill.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/week-number.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/weekday-of-date.html</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://ai-arabic-tools.github.io/tools/library/weeks-between.html</loc><lastmod>2026-12-08</lastmod></url>

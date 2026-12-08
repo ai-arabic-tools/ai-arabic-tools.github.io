@@ -5,22 +5,22 @@
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 183
+   "n": 184
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 216
+   "n": 214
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 159
+   "n": 157
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 182
+   "n": 185
   },
   {
    "slug": "security",
@@ -418,6 +418,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-dark-mode-vars",
+   "name_ar": "متغيرات الوضع الليلي",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد متغيرات CSS لوضع ليلي يتبع إعداد الجهاز.",
+   "kw": "css وضع ليلي dark mode متغيرات",
+   "page": "tools/library/css-dark-mode-vars.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "متغيرات الوضع الليلي",
+   "url": "tools/library/css-dark-mode-vars.html",
+   "cats": "developer"
+  },
+  {
    "slug": "css-dark-vars",
    "name_ar": "متغيّرات الوضع الليلي",
    "cat": "developer",
@@ -709,20 +723,6 @@
    "tests": 1,
    "name": "مولّد Transition",
    "url": "tools/library/css-transition-code.html",
-   "cats": "developer"
-  },
-  {
-   "slug": "css-truncate-lines",
-   "name_ar": "قص النص بعدد سطور",
-   "cat": "developer",
-   "cat_label": "أدوات المطوّرين",
-   "desc": "يولّد CSS لقص النص بعدد سطور مع نقط.",
-   "kw": "css قص نص سطور ellipsis",
-   "page": "tools/library/css-truncate-lines.html",
-   "engine": "engines/batch25.js",
-   "tests": 1,
-   "name": "قص النص بعدد سطور",
-   "url": "tools/library/css-truncate-lines.html",
    "cats": "developer"
   },
   {
@@ -1073,6 +1073,20 @@
    "tests": 1,
    "name": "هيكل صفحة HTML",
    "url": "tools/library/html-boilerplate.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-breadcrumb",
+   "name_ar": "مسار تنقّل (Breadcrumb)",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد مسار تنقّل HTML مع بيانات schema للمحركات.",
+   "kw": "html breadcrumb مسار تنقل فتات",
+   "page": "tools/library/html-breadcrumb.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "مسار تنقّل (Breadcrumb)",
+   "url": "tools/library/html-breadcrumb.html",
    "cats": "developer"
   },
   {
@@ -2812,20 +2826,6 @@
    "cats": "text"
   },
   {
-   "slug": "brackets-stripper",
-   "name_ar": "شيل الأقواس",
-   "cat": "text",
-   "cat_label": "نصوص وكتابة",
-   "desc": "يشيل الأقواس بكل أنواعها ويسيب اللي جواها.",
-   "kw": "اقواس حذف نص",
-   "page": "tools/library/brackets-stripper.html",
-   "engine": "engines/batch26.js",
-   "tests": 1,
-   "name": "شيل الأقواس",
-   "url": "tools/library/brackets-stripper.html",
-   "cats": "text"
-  },
-  {
    "slug": "bubble-text",
    "name_ar": "نص دواير ومربعات",
    "cat": "text",
@@ -3848,6 +3848,20 @@
    "cats": "text"
   },
   {
+   "slug": "mask-emails",
+   "name_ar": "حجب عناوين الإيميل",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يستبدل عناوين الإيميل في النص بحجب جزئي (a***@domain).",
+   "kw": "ايميل حجب اخفاء خصوصية",
+   "page": "tools/library/mask-emails.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "حجب عناوين الإيميل",
+   "url": "tools/library/mask-emails.html",
+   "cats": "text"
+  },
+  {
    "slug": "merge-wrapped-lines",
    "name_ar": "لمّ السطور المقطوعة",
    "cat": "text",
@@ -4391,20 +4405,6 @@
    "tests": 1,
    "name": "تكرار السطور",
    "url": "tools/library/repeat-lines.html",
-   "cats": "text"
-  },
-  {
-   "slug": "repeat-text",
-   "name_ar": "تكرار النص",
-   "cat": "text",
-   "cat_label": "نصوص وكتابة",
-   "desc": "يكرر النص عدد مرات، بفاصل أو من غيره.",
-   "kw": "تكرار نص مرات",
-   "page": "tools/library/repeat-text.html",
-   "engine": "engines/batch25.js",
-   "tests": 1,
-   "name": "تكرار النص",
-   "url": "tools/library/repeat-text.html",
    "cats": "text"
   },
   {
@@ -5011,7 +5011,7 @@
   },
   {
    "slug": "text-diff",
-   "name_ar": "مقارنة نصين",
+   "name_ar": "فرق موحّد (Unified diff)",
    "cat": "text",
    "cat_label": "نصوص وكتابة",
    "desc": "يقارن نصين ويوضّح السطور اللي اتغيرت.",
@@ -5019,7 +5019,7 @@
    "page": "tools/library/text-diff.html",
    "engine": "engines/text2.js",
    "tests": 1,
-   "name": "مقارنة نصين",
+   "name": "فرق موحّد (Unified diff)",
    "url": "tools/library/text-diff.html",
    "cats": "text"
   },
@@ -5347,7 +5347,7 @@
   },
   {
    "slug": "trim-whitespace",
-   "name_ar": "قص المسافات",
+   "name_ar": "قص المسافات من الأطراف",
    "cat": "text",
    "cat_label": "نصوص وكتابة",
    "desc": "يشيل المسافات من أول وآخر كل سطر.",
@@ -5355,7 +5355,7 @@
    "page": "tools/library/trim-whitespace.html",
    "engine": "engines/text-lines.js",
    "tests": 1,
-   "name": "قص المسافات",
+   "name": "قص المسافات من الأطراف",
    "url": "tools/library/trim-whitespace.html",
    "cats": "text"
   },
@@ -5455,20 +5455,6 @@
    "tests": 1,
    "name": "نص مقلوب",
    "url": "tools/library/upside-down-text.html",
-   "cats": "text"
-  },
-  {
-   "slug": "vowels-counter",
-   "name_ar": "عدّ حروف العلة",
-   "cat": "text",
-   "cat_label": "نصوص وكتابة",
-   "desc": "يعد حروف العلة الإنجليزية (a e i o u) في النص.",
-   "kw": "حروف علة عد vowels",
-   "page": "tools/library/vowels-counter.html",
-   "engine": "engines/batch26.js",
-   "tests": 1,
-   "name": "عدّ حروف العلة",
-   "url": "tools/library/vowels-counter.html",
    "cats": "text"
   },
   {
@@ -6088,20 +6074,6 @@
    "cats": "data"
   },
   {
-   "slug": "csv-head-rows",
-   "name_ar": "أول صفوف CSV",
-   "cat": "data",
-   "cat_label": "بيانات وجداول",
-   "desc": "يطلع أول عدد صفوف من CSV مع العناوين.",
-   "kw": "csv اول صفوف head",
-   "page": "tools/library/csv-head-rows.html",
-   "engine": "engines/batch26.js",
-   "tests": 1,
-   "name": "أول صفوف CSV",
-   "url": "tools/library/csv-head-rows.html",
-   "cats": "data"
-  },
-  {
    "slug": "csv-header-case",
    "name_ar": "حالة حروف العناوين",
    "cat": "data",
@@ -6340,6 +6312,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-rows-with-empty",
+   "name_ar": "صفوف فيها خانات فاضية",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يطلع أرقام الصفوف اللي فيها خانة فاضية في CSV.",
+   "kw": "csv خانات فاضية صفوف ناقصة",
+   "page": "tools/library/csv-rows-with-empty.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "صفوف فيها خانات فاضية",
+   "url": "tools/library/csv-rows-with-empty.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-sort",
    "name_ar": "ترتيب CSV",
    "cat": "data",
@@ -6421,20 +6407,6 @@
    "tests": 1,
    "name": "تبديل عمودين",
    "url": "tools/library/csv-swap-columns.html",
-   "cats": "data"
-  },
-  {
-   "slug": "csv-tail-rows",
-   "name_ar": "آخر صفوف CSV",
-   "cat": "data",
-   "cat_label": "بيانات وجداول",
-   "desc": "يطلع آخر عدد صفوف من CSV مع العناوين.",
-   "kw": "csv اخر صفوف tail",
-   "page": "tools/library/csv-tail-rows.html",
-   "engine": "engines/batch26.js",
-   "tests": 1,
-   "name": "آخر صفوف CSV",
-   "url": "tools/library/csv-tail-rows.html",
    "cats": "data"
   },
   {
@@ -6631,20 +6603,6 @@
    "tests": 1,
    "name": "تكرار القيم في عمود",
    "url": "tools/library/csv-value-count.html",
-   "cats": "data"
-  },
-  {
-   "slug": "csv-value-frequency",
-   "name_ar": "تكرار القيم في عمود",
-   "cat": "data",
-   "cat_label": "بيانات وجداول",
-   "desc": "يطلع كل قيمة في عمود وكام مرة اتكررت.",
-   "kw": "csv تكرار قيم عدد frequency",
-   "page": "tools/library/csv-value-frequency.html",
-   "engine": "engines/batch26.js",
-   "tests": 1,
-   "name": "تكرار القيم في عمود",
-   "url": "tools/library/csv-value-frequency.html",
    "cats": "data"
   },
   {
@@ -6845,7 +6803,7 @@
   },
   {
    "slug": "json-array-split",
-   "name_ar": "تقسيم مصفوفة JSON",
+   "name_ar": "تقسيم مصفوفة لعدد مجموعات",
    "cat": "data",
    "cat_label": "بيانات وجداول",
    "desc": "يقسّم مصفوفة كبيرة لمجموعات بحجم محدد.",
@@ -6853,7 +6811,7 @@
    "page": "tools/library/json-array-split.html",
    "engine": "engines/batch8.js",
    "tests": 1,
-   "name": "تقسيم مصفوفة JSON",
+   "name": "تقسيم مصفوفة لعدد مجموعات",
    "url": "tools/library/json-array-split.html",
    "cats": "data"
   },
@@ -7167,7 +7125,7 @@
   },
   {
    "slug": "json-merge-arrays",
-   "name_ar": "دمج مصفوفتين",
+   "name_ar": "ضم مصفوفتين",
    "cat": "data",
    "cat_label": "بيانات وجداول",
    "desc": "يدمج مصفوفتين JSON في مصفوفة واحدة.",
@@ -7175,7 +7133,7 @@
    "page": "tools/library/json-merge-arrays.html",
    "engine": "engines/batch26.js",
    "tests": 1,
-   "name": "دمج مصفوفتين",
+   "name": "ضم مصفوفتين",
    "url": "tools/library/json-merge-arrays.html",
    "cats": "data"
   },
@@ -7478,7 +7436,7 @@
    "name_ar": "JSON ← جدول Markdown",
    "cat": "data",
    "cat_label": "بيانات وجداول",
-   "desc": "يحوّل مصفوفة كائنات JSON لجدول Markdown.",
+   "desc": "يحوّل مصفوفة كائنات JSON لجدول Markdown جاهز.",
    "kw": "json markdown جدول تحويل",
    "page": "tools/library/json-to-markdown-table.html",
    "engine": "engines/batch9.js",
@@ -8405,7 +8363,7 @@
    "desc": "يحسب حجم الخرسانة وعدد شكاير الأسمنت.",
    "kw": "خرسانة اسمنت صبة حجم",
    "page": "tools/library/concrete-volume.html",
-   "engine": "engines/batch13.js",
+   "engine": "engines/batch29.js",
    "tests": 1,
    "name": "حجم الخرسانة",
    "url": "tools/library/concrete-volume.html",
@@ -8451,20 +8409,6 @@
    "tests": 1,
    "name": "تحويل بعملة بسعر",
    "url": "tools/library/currency-convert-rate.html",
-   "cats": "utilities"
-  },
-  {
-   "slug": "daily-water-liters",
-   "name_ar": "احتياج الماء اليومي",
-   "cat": "utilities",
-   "cat_label": "حسابات وأدوات مساعدة",
-   "desc": "يقدّر لترات الماء اليومية من الوزن والنشاط.",
-   "kw": "ماء شرب لترات وزن يومي",
-   "page": "tools/library/daily-water-liters.html",
-   "engine": "engines/batch25.js",
-   "tests": 1,
-   "name": "احتياج الماء اليومي",
-   "url": "tools/library/daily-water-liters.html",
    "cats": "utilities"
   },
   {
@@ -9039,6 +8983,20 @@
    "tests": 1,
    "name": "حاسبة القرض",
    "url": "tools/library/loan-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "loan-extra-payment",
+   "name_ar": "توفير من سداد إضافي",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الفلوس والوقت اللي توفرها لو زوّدت على القسط.",
+   "kw": "قرض سداد اضافي توفير فوايد",
+   "page": "tools/library/loan-extra-payment.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "توفير من سداد إضافي",
+   "url": "tools/library/loan-extra-payment.html",
    "cats": "utilities"
   },
   {
@@ -10022,6 +9980,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "stairs-steps",
+   "name_ar": "حساب درجات السلم",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب عدد الدرجات وارتفاع القائمة وعمق النائمة لسلم بارتفاع معيّن.",
+   "kw": "سلم درج درجات قائمة نائمة",
+   "page": "tools/library/stairs-steps.html",
+   "engine": "engines/batch30.js",
+   "tests": 1,
+   "name": "حساب درجات السلم",
+   "url": "tools/library/stairs-steps.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "steps-to-distance",
    "name_ar": "خطوات ← مسافة",
    "cat": "utilities",
@@ -10260,6 +10232,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "wallpaper-rolls",
+   "name_ar": "لفات ورق الحائط",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب عدد لفات ورق الحائط من مساحة الحوائط ومقاس اللفة.",
+   "kw": "ورق حائط لفات ديكور حاسبة",
+   "page": "tools/library/wallpaper-rolls.html",
+   "engine": "engines/batch29.js",
+   "tests": 1,
+   "name": "لفات ورق الحائط",
+   "url": "tools/library/wallpaper-rolls.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "water-intake",
    "name_ar": "احتياج الماء اليومي",
    "cat": "utilities",
@@ -10271,6 +10257,20 @@
    "tests": 1,
    "name": "احتياج الماء اليومي",
    "url": "tools/library/water-intake.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "water-tank-fill",
+   "name_ar": "وقت ملء التانك",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب وقت ملء تانك من سعته ومعدل ضخ المضخة.",
+   "kw": "تانك ملء وقت مضخة لتر",
+   "page": "tools/library/water-tank-fill.html",
+   "engine": "engines/batch30.js",
+   "tests": 1,
+   "name": "وقت ملء التانك",
+   "url": "tools/library/water-tank-fill.html",
    "cats": "utilities"
   },
   {
