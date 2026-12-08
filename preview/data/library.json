@@ -1,26 +1,26 @@
 {
  "generated": "2026-12-08",
- "total": 702,
+ "total": 714,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 163
+   "n": 165
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 186
+   "n": 189
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 135
+   "n": 138
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 153
+   "n": 157
   },
   {
    "slug": "security",
@@ -572,6 +572,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-scrollbar-style",
+   "name_ar": "تنسيق شريط التمرير",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود CSS لتنسيق شريط التمرير.",
+   "kw": "css scrollbar شريط تمرير تنسيق",
+   "page": "tools/library/css-scrollbar-style.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "تنسيق شريط التمرير",
+   "url": "tools/library/css-scrollbar-style.html",
+   "cats": "developer"
+  },
+  {
    "slug": "css-specificity",
    "name_ar": "حاسبة أولوية CSS",
    "cat": "developer",
@@ -975,6 +989,20 @@
    "tests": 2,
    "name": "فك ترميز HTML",
    "url": "tools/library/html-decode.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "html-details-faq",
+   "name_ar": "أسئلة قابلة للفتح",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد أكورديون أسئلة شائعة بـdetails/summary من غير JS.",
+   "kw": "html faq details accordion اسئلة",
+   "page": "tools/library/html-details-faq.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "أسئلة قابلة للفتح",
+   "url": "tools/library/html-details-faq.html",
    "cats": "developer"
   },
   {
@@ -2378,6 +2406,20 @@
    "cats": "text"
   },
   {
+   "slug": "arabic-digits-normalize",
+   "name_ar": "أرقام عربية ← لاتينية",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يحوّل الأرقام العربية الهندية (٠١٢) لأرقام لاتينية والعكس.",
+   "kw": "ارقام عربية تحويل هندية",
+   "page": "tools/library/arabic-digits-normalize.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "أرقام عربية ← لاتينية",
+   "url": "tools/library/arabic-digits-normalize.html",
+   "cats": "text"
+  },
+  {
    "slug": "arabic-normalize",
    "name_ar": "توحيد الحروف العربية",
    "cat": "text",
@@ -3428,6 +3470,20 @@
    "cats": "text"
   },
   {
+   "slug": "normalize-ellipsis",
+   "name_ar": "توحيد النقط",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يوحّد النقط المتتالية والشرطات الطويلة لعلامات موحدة.",
+   "kw": "نقط شرطة توحيد نص",
+   "page": "tools/library/normalize-ellipsis.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "توحيد النقط",
+   "url": "tools/library/normalize-ellipsis.html",
+   "cats": "text"
+  },
+  {
    "slug": "normalize-newlines",
    "name_ar": "توحيد نهايات السطور",
    "cat": "text",
@@ -4251,6 +4307,20 @@
    "tests": 1,
    "name": "شيل تنسيق Markdown",
    "url": "tools/library/strip-markdown.html",
+   "cats": "text"
+  },
+  {
+   "slug": "strip-trailing-punct",
+   "name_ar": "شيل ترقيم آخر السطر",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل علامات الترقيم من آخر كل سطر.",
+   "kw": "ترقيم اخر سطر حذف",
+   "page": "tools/library/strip-trailing-punct.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "شيل ترقيم آخر السطر",
+   "url": "tools/library/strip-trailing-punct.html",
    "cats": "text"
   },
   {
@@ -5654,6 +5724,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-to-json-arrays",
+   "name_ar": "CSV ← مصفوفات",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل CSV لمصفوفة JSON من مصفوفات (من غير مفاتيح).",
+   "kw": "csv json مصفوفات تحويل",
+   "page": "tools/library/csv-to-json-arrays.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "CSV ← مصفوفات",
+   "url": "tools/library/csv-to-json-arrays.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-to-json-map",
    "name_ar": "CSV ← كائن مفاتيح",
    "cat": "data",
@@ -6088,6 +6172,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-depth",
+   "name_ar": "عمق JSON",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحسب أقصى عمق تداخل في JSON.",
+   "kw": "json عمق تداخل nested",
+   "page": "tools/library/json-depth.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "عمق JSON",
+   "url": "tools/library/json-depth.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-diff",
    "name_ar": "مقارنة JSON",
    "cat": "data",
@@ -6407,6 +6505,20 @@
    "tests": 1,
    "name": "JSON ← متغيّرات بيئة",
    "url": "tools/library/json-to-env.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-to-html-dl",
+   "name_ar": "JSON ← قائمة تعريف",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل كائن JSON لقائمة تعريف HTML (dl/dt/dd).",
+   "kw": "json html dl تعريف تحويل",
+   "page": "tools/library/json-to-html-dl.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "JSON ← قائمة تعريف",
+   "url": "tools/library/json-to-html-dl.html",
    "cats": "data"
   },
   {
@@ -7460,6 +7572,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "discount-from-prices",
+   "name_ar": "نسبة الخصم من سعرين",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب نسبة الخصم من السعر الأصلي وسعر البيع.",
+   "kw": "خصم نسبة سعر اصلي",
+   "page": "tools/library/discount-from-prices.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "نسبة الخصم من سعرين",
+   "url": "tools/library/discount-from-prices.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "discount-stack",
    "name_ar": "خصمين متتاليين",
    "cat": "utilities",
@@ -7866,6 +7992,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "markup-from-margin",
+   "name_ar": "السعر من الهامش",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب سعر البيع من التكلفة ونسبة الهامش المطلوبة.",
+   "kw": "تسعير هامش سعر تكلفة",
+   "page": "tools/library/markup-from-margin.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "السعر من الهامش",
+   "url": "tools/library/markup-from-margin.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "markup-margin",
    "name_ar": "هامش وربح",
    "cat": "utilities",
@@ -8031,6 +8171,20 @@
    "tests": 1,
    "name": "سرعة الجري",
    "url": "tools/library/pace-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "pace-convert",
+   "name_ar": "تحويل الإيقاع والسرعة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل بين دقايق/كم وكم/ساعة.",
+   "kw": "ايقاع سرعة جري تحويل",
+   "page": "tools/library/pace-convert.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "تحويل الإيقاع والسرعة",
+   "url": "tools/library/pace-convert.html",
    "cats": "utilities"
   },
   {
@@ -8507,6 +8661,20 @@
    "tests": 1,
    "name": "هدف التوفير",
    "url": "tools/library/savings-goal.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "savings-months",
+   "name_ar": "مدة الوصول للهدف",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب كام شهر محتاج للوصول لمبلغ توفير.",
+   "kw": "توفير مدة هدف شهور",
+   "page": "tools/library/savings-months.html",
+   "engine": "engines/batch23.js",
+   "tests": 1,
+   "name": "مدة الوصول للهدف",
+   "url": "tools/library/savings-months.html",
    "cats": "utilities"
   },
   {

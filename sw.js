@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-702';
+const VERSION = 'v20261208-714';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -327,6 +327,18 @@ const PRECACHE = [
  "/tools/library/word-positions.html",
  "/tools/library/css-button-reset.html",
  "/tools/library/css-container-query.html",
+ "/tools/library/arabic-digits-normalize.html",
+ "/tools/library/normalize-ellipsis.html",
+ "/tools/library/strip-trailing-punct.html",
+ "/tools/library/json-to-html-dl.html",
+ "/tools/library/csv-to-json-arrays.html",
+ "/tools/library/json-depth.html",
+ "/tools/library/pace-convert.html",
+ "/tools/library/discount-from-prices.html",
+ "/tools/library/markup-from-margin.html",
+ "/tools/library/savings-months.html",
+ "/tools/library/html-details-faq.html",
+ "/tools/library/css-scrollbar-style.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -737,6 +749,7 @@ const PRECACHE = [
  "/tools/library/engines/batch19.js",
  "/tools/library/engines/batch20.js",
  "/tools/library/engines/batch21.js",
+ "/tools/library/engines/batch23.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",
