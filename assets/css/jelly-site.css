@@ -286,3 +286,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     margin: 10px 0 4px !important;
   }
 }
+
+/* ---------- فهرس الأدوات ---------- */
+.jidx { max-width: 1120px; }
+.jidx .top { background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 8px 14px; }
+.jidx h1 { font-family: 'Alexandria', sans-serif; font-size: clamp(24px, 3.6vw, 38px); letter-spacing: -.4px; }
+.jidx .studioidx-h { font-family: 'Alexandria', sans-serif; color: var(--lime); }
+.jidx .toolindex { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.jidx .toolindex li {
+  background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 12px 14px; transition: transform .26s, border-color .26s, background .26s;
+}
+.jidx .toolindex li:hover { border-color: rgba(203, 255, 63, .4); background: var(--glass-2); transform: translateY(-2px); }
+.jidx .toolindex a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.jidx .toolindex a:hover { color: var(--lime); }
+.jidx .toolindex small { color: var(--muted); font-size: 11.5px; }
+@media (max-width: 760px) { .jidx .toolindex { grid-template-columns: 1fr; } }
