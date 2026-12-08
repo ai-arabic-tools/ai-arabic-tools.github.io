@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-734';
+const VERSION = 'v20261208-756';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -359,6 +359,28 @@ const PRECACHE = [
  "/tools/library/css-badge-style.html",
  "/tools/library/sql-grant-builder.html",
  "/tools/library/html-meta-refresh.html",
+ "/tools/library/remove-last-char-line.html",
+ "/tools/library/quote-each-line.html",
+ "/tools/library/merge-wrapped-lines.html",
+ "/tools/library/split-at-char.html",
+ "/tools/library/repeat-text.html",
+ "/tools/library/count-char-occurrences.html",
+ "/tools/library/csv-column-to-json.html",
+ "/tools/library/csv-sum-column.html",
+ "/tools/library/csv-max-row.html",
+ "/tools/library/json-invert-map.html",
+ "/tools/library/json-find-index.html",
+ "/tools/library/csv-rename-column.html",
+ "/tools/library/net-to-gross.html",
+ "/tools/library/fuel-trip-cost.html",
+ "/tools/library/split-tip.html",
+ "/tools/library/paint-liters.html",
+ "/tools/library/tile-count.html",
+ "/tools/library/daily-water-liters.html",
+ "/tools/library/html-striped-table.html",
+ "/tools/library/css-truncate-lines.html",
+ "/tools/library/sql-insert-select.html",
+ "/tools/library/html-video-embed.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -771,6 +793,7 @@ const PRECACHE = [
  "/tools/library/engines/batch21.js",
  "/tools/library/engines/batch23.js",
  "/tools/library/engines/batch24.js",
+ "/tools/library/engines/batch25.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",
