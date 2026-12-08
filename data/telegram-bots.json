@@ -1,5 +1,5 @@
 {
- "count": 24,
+ "count": 19,
  "groups": [
   "ذكاء اصطناعي",
   "صور",
@@ -29,7 +29,8 @@
    "tme": "https://t.me/PerplexityBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "copilot",
@@ -48,7 +49,8 @@
    "tme": "https://t.me/CopilotOfficialBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "imagebot",
@@ -67,7 +69,8 @@
    "tme": "https://t.me/ImageBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "bing",
@@ -85,7 +88,8 @@
    "tme": "https://t.me/bing",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "vid",
@@ -103,7 +107,8 @@
    "tme": "https://t.me/vid",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "tldrbot",
@@ -121,7 +126,8 @@
    "tme": "https://t.me/TLDRBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "summarybot",
@@ -139,7 +145,8 @@
    "tme": "https://t.me/SummaryBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "imdb",
@@ -158,7 +165,8 @@
    "tme": "https://t.me/imdb",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "translatebot",
@@ -177,7 +185,8 @@
    "tme": "https://t.me/TranslateBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "lingvanex",
@@ -196,7 +205,8 @@
    "tme": "https://t.me/LingvanexBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "pdfbot",
@@ -217,7 +227,8 @@
    "tme": "https://t.me/pdf_bot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "fileconverterbot",
@@ -236,7 +247,8 @@
    "tme": "https://t.me/newfileconverterbot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "ttsbot",
@@ -254,7 +266,8 @@
    "tme": "https://t.me/ttsbot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "telegraph",
@@ -273,7 +286,8 @@
    "tme": "https://t.me/telegraph",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "controllerbot",
@@ -292,7 +306,8 @@
    "tme": "https://t.me/ControllerBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "quizbot",
@@ -311,7 +326,8 @@
    "tme": "https://t.me/QuizBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "gmailbot",
@@ -330,7 +346,8 @@
    "tme": "https://t.me/GmailBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "vge",
@@ -350,7 +367,8 @@
    "tme": "https://t.me/VGEBot",
    "lang": "ar",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "hisnalmuslim",
@@ -368,7 +386,8 @@
    "tme": "https://t.me/HisnAlmuslimBot",
    "lang": "ar",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "quranbot",
@@ -387,7 +406,8 @@
    "tme": "https://t.me/QuranBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "almaktaba",
@@ -406,7 +426,8 @@
    "tme": "https://t.me/AlmaktabaBot",
    "lang": "ar",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
   },
   {
    "id": "allvideo",
@@ -424,7 +445,8 @@
    "tme": "https://t.me/AllVideoDownloaderBot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "utubebot",
@@ -443,7 +465,8 @@
    "tme": "https://t.me/utubebot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": true
   },
   {
    "id": "instasave",
@@ -462,7 +485,50 @@
    "tme": "https://t.me/instasave_bot",
    "lang": "en",
    "cats": "bots",
-   "in_page": "no"
+   "in_page": "no",
+   "hidden": false
+  },
+  {
+   "id": "askplex",
+   "name": "أسك بلكس",
+   "name_en": "AskPlex",
+   "group": "بحث وتلخيص",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت بيجاوب على أسئلتك جوه تيليجرام بإجابات مدعومة بمصادر من الويب.",
+   "limits": "الاستخدام مجاني، ومفيش حد يومي معلن. الإجابة بتظهر في الشات على طول.",
+   "tasks": [
+    "سؤال وجواب",
+    "إجابات بمصادر"
+   ],
+   "tme": "https://t.me/askplexbot",
+   "lang": "en",
+   "cats": [
+    "بحث وتلخيص"
+   ],
+   "in_page": "no",
+   "hidden": false
+  },
+  {
+   "id": "islamicquran",
+   "name": "إسلاميك قرآن",
+   "name_en": "IslamicQuranBot",
+   "group": "دين",
+   "free": "free",
+   "free_label": "مجاني",
+   "desc": "بوت للقرآن الكريم على تيليجرام.",
+   "limits": "مجاني. أوامر البوت بتظهر لك أول ما تفتحه في تيليجرام.",
+   "tasks": [
+    "القرآن الكريم"
+   ],
+   "tme": "https://t.me/IslamicQuranBot",
+   "lang": "en",
+   "cats": [
+    "دين"
+   ],
+   "in_page": "no",
+   "hidden": false
   }
- ]
+ ],
+ "total": 26
 }

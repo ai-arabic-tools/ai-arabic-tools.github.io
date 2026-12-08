@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوتات تيليجرام — ٢٤ بوت</title>
-<meta name="description" content="بوتات تيليجرام مفيدة مقسومة بتسع أقسام: ذكاء اصطناعي، بحث وتلخيص، ترجمة، ملفات، صوت، إنتاجية، دين، تحميل وصور. كل بوت ليه وصف قصير وسبب استخدامه.">
+<title>بوتات تيليجرام — ١٩ بوت تم اختبارها فعلًا</title>
+<meta name="description" content="بوتات تيليجرام مفيدة اتجربت فعلًا في تيليجرام وردّت (١٩ بوت) مقسومة بتسع أقسام: ذكاء اصطناعي، بحث وتلخيص، ترجمة، ملفات، صوت، إنتاجية، دين، تحميل وصور. كل بوت ليه وصف قصير وسبب استخدامه.">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/bots">
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="theme.css?v=68">
@@ -58,7 +58,7 @@
 
   <header class="bhead">
     <h1>بوتات تيليجرام</h1>
-    <p>بوتات على تيليجرام، مقسومة بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.</p>
+    <p><b id="btested">١٩</b> بوت اختبرناهم فعلًا في تيليجرام وردّوا، مقسومين بأقسام. كل بوت بيفتح في تيليجرام في تاب جديد.</p>
   </header>
 
   <div class="bfilters" id="filters" role="tablist" aria-label="أقسام البوتات"></div>
@@ -82,7 +82,8 @@
   function esc(s){ return String(s == null ? '' : s).replace(/</g, '&lt;'); }
   function render(){
     if (!ALL) return;
-    var list = state === 'all' ? ALL.bots : ALL.bots.filter(function(b){ return b.group === state; });
+    var VIS = ALL.bots.filter(function(b){ return !b.hidden; });
+    var list = state === 'all' ? VIS : VIS.filter(function(b){ return b.group === state; });
     count.textContent = list.length + ' بوت' + (state === 'all' ? '' : ' في «' + state + '»');
     grid.innerHTML = list.map(function(b){
       var id = b.id;
@@ -98,8 +99,9 @@
   }
   function buildFilters(){
     var counts = {};
-    ALL.bots.forEach(function(b){ counts[b.group] = (counts[b.group] || 0) + 1; });
-    var html = '<button class="bchip on" data-g="all">الكل <i>' + ALL.bots.length + '</i></button>';
+    var VIS = ALL.bots.filter(function(b){ return !b.hidden; });
+    VIS.forEach(function(b){ counts[b.group] = (counts[b.group] || 0) + 1; });
+    var html = '<button class="bchip on" data-g="all">الكل <i>' + VIS.length + '</i></button>';
     ALL.groups.forEach(function(g){
       html += '<button class="bchip" data-g="' + esc(g) + '">' + esc(g) + ' <i>' + counts[g] + '</i></button>';
     });
