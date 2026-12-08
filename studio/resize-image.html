@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-arabic-tools.github.io/studio/resize-image.html">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css?v=36">
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -174,7 +174,15 @@
         if (!blob) throw new Error('المتصفح مش قادر يطلع صيغة ' + extFor(mime).toUpperCase());
         item.out = blob;
         item.outName = S.baseName(item.file.name) + '-' + t.w + 'x' + t.h + '.' + extFor(mime);
-        item.metaEl.textContent = item.w + '×' + item.h + ' ← ' + t.w + '×' + t.h + ' · ' + S.fmt(item.file.size) + ' ← ' + S.fmt(blob.size);
+        item.metaEl.textContent = '';
+        item.metaEl.appendChild(document.createTextNode('من '));
+        item.metaEl.appendChild(S.el('span', 'num', item.w + '×' + item.h));
+        item.metaEl.appendChild(document.createTextNode(' إلى '));
+        item.metaEl.appendChild(S.el('span', 'num', t.w + '×' + t.h));
+        item.metaEl.appendChild(document.createTextNode(' · من '));
+        item.metaEl.appendChild(S.el('span', 'num', S.fmt(item.file.size)));
+        item.metaEl.appendChild(document.createTextNode(' إلى '));
+        item.metaEl.appendChild(S.el('span', 'num', S.fmt(blob.size)));
         item.btn.disabled = false;
         item.done = true;
         item.key = keyOf();
