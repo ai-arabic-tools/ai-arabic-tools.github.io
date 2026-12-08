@@ -23,19 +23,14 @@
     xscale: 1,
     baseName: 'edited-image',
     drag: null,
-<<<<<<< HEAD
-=======
     pan: { x: 0, y: 0 },
     pin: false,
     fs: false,
->>>>>>> wb2
     history: [],
     future: [],
     ready: false
   };
 
-<<<<<<< HEAD
-=======
   var ICON = {
     eye: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeoff: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.2A11 11 0 0 1 12 5.5c6.3 0 10 6.5 10 6.5a18 18 0 0 1-3.5 4.3"/><path d="M6.4 8A17.7 17.7 0 0 0 2 12s3.7 6.5 10 6.5a11 11 0 0 0 4.2-.8"/></svg>',
@@ -43,7 +38,6 @@
     unlock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 7.5-1.9"/></svg>'
   };
 
->>>>>>> wb2
   /* ---------------- أدوات مساعدة ---------------- */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
@@ -154,22 +148,17 @@
   function drawTextLayer(c, l) {
     var t = l.text;
     if (!t.value) return;
-    c.font = t.weight + ' ' + t.size + 'px ' + t.font;
-    c.textBaseline = 'top';
-    c.direction = 'rtl';
-    c.textAlign = t.align === 'left' ? 'left' : t.align === 'right' ? 'right' : 'center';
     var lines = String(t.value).split('\n');
     var lh = t.size * t.lineH;
     var y0 = -(lines.length * lh) / 2 + (lh - t.size) / 2;
+    var al = t.align === 'left' ? 'left' : t.align === 'right' ? 'right' : 'center';
     var ax = t.align === 'right' ? l.w / 2 : t.align === 'left' ? -l.w / 2 : 0;
+    var st = Math.min(t.stroke || 0, t.size * 0.08);
     for (var i = 0; i < lines.length; i++) {
-      var y = y0 + i * lh;
-      if (t.stroke > 0) {
-        c.lineWidth = t.stroke; c.strokeStyle = 'rgba(0,0,0,.82)';
-        c.lineJoin = 'round'; c.strokeText(lines[i], ax, y);
-      }
-      c.fillStyle = t.color;
-      c.fillText(lines[i], ax, y);
+      window.WBText.drawArabicText(c, lines[i], {
+        x: ax, y: y0 + i * lh, size: t.size, weight: t.weight, color: t.color,
+        font: t.font, align: al, stroke: st, dir: 'auto'
+      });
     }
   }
 
@@ -194,11 +183,7 @@
     var l = selLayer();
     if (!l || S.cropOn) return;
     ctx.save();
-<<<<<<< HEAD
-    ctx.strokeStyle = 'rgba(198,242,78,.95)';
-=======
     ctx.strokeStyle = l.locked ? 'rgba(255,255,255,.6)' : 'rgba(198,242,78,.95)';
->>>>>>> wb2
     ctx.lineWidth = 1.5 / S.view;
     ctx.setLineDash([6 / S.view, 4 / S.view]);
     ctx.translate(l.x + l.w / 2, l.y + l.h / 2);
@@ -209,20 +194,19 @@
 
   function render() {
     if (!S.w || !S.h) return;
-    canvas.width = Math.max(1, Math.round(S.w * S.view));
-    canvas.height = Math.max(1, Math.round(S.h * S.view));
-    canvas.style.width = canvas.width + 'px';
-    canvas.style.height = canvas.height + 'px';
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var cssW = S.w * S.view, cssH = S.h * S.view;
+    while (cssW * dpr * cssH * dpr > 36e6 && dpr > 1) dpr -= 0.5;
+    canvas.width = Math.max(1, Math.round(cssW * dpr));
+    canvas.height = Math.max(1, Math.round(cssH * dpr));
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(S.view, S.view);
+    ctx.scale(S.view * dpr, S.view * dpr);
     for (var i = 0; i < S.layers.length; i++) drawLayer(ctx, S.layers[i], false);
     drawSelection();
     $('wbDims').textContent = S.w + ' × ' + S.h;
-<<<<<<< HEAD
-    $('wbZoomInfo').textContent = Math.round(S.view * 100) + '% من المقاس الأصلي';
-    emptyEl.hidden = S.layers.length > 0;
-=======
     emptyEl.hidden = S.layers.length > 0;
     clampPan();
     applyView();
@@ -262,18 +246,10 @@
     S.view = v;
     render();
     if (S.cropOn) drawCropBox();
->>>>>>> wb2
   }
 
   function fit() {
     if (!S.w || !S.h) return;
-<<<<<<< HEAD
-    var availW = Math.max(80, stage.clientWidth - 24);
-    var availH = Math.max(80, stage.clientHeight - 24);
-    var v = Math.min(availW / S.w, availH / S.h);
-    v = Math.min(v, 2400 / Math.max(S.w, S.h));
-    S.view = Math.max(0.02, v);
-=======
     var sw = stage.clientWidth, sh = stage.clientHeight;
     var availW = Math.max(80, sw - 24);
     var availH = Math.max(80, sh - 24);
@@ -290,7 +266,6 @@
     S.view = clamp((sw - 24) / S.w, 0.02, maxView());
     S.pan.x = (sw - S.w * S.view) / 2;
     S.pan.y = (sh - S.h * S.view) / 2;
->>>>>>> wb2
     render();
     if (S.cropOn) drawCropBox();
   }
@@ -348,7 +323,7 @@
       opacity: 1, visible: true,
       text: {
         value: value || 'نص جديد',
-        font: 'Cairo',
+        font: 'LibArabic',
         size: size,
         weight: '800',
         color: '#ffffff',
@@ -377,11 +352,7 @@
     for (var i = S.layers.length - 1; i >= 0; i--) {
       (function (l) {
         var row = document.createElement('div');
-<<<<<<< HEAD
-        row.className = 'wb-layer' + (l.id === S.sel ? ' on' : '');
-=======
         row.className = 'wb-layer' + (l.id === S.sel ? ' on' : '') + (l.locked ? ' locked' : '');
->>>>>>> wb2
         row.tabIndex = 0;
         row.setAttribute('role', 'button');
         row.setAttribute('aria-label', 'طبقة ' + l.name);
@@ -414,12 +385,6 @@
 
         var tools = document.createElement('div');
         tools.className = 'wb-layer-tools';
-<<<<<<< HEAD
-        var eye = document.createElement('button');
-        eye.type = 'button';
-        eye.className = 'wb-mini' + (l.visible ? '' : ' off');
-        eye.textContent = l.visible ? '👁' : '🚫';
-=======
         var lk = document.createElement('button');
         lk.type = 'button';
         lk.className = 'wb-mini' + (l.locked ? ' on' : '');
@@ -438,7 +403,6 @@
         eye.type = 'button';
         eye.className = 'wb-mini' + (l.visible ? '' : ' off');
         eye.innerHTML = l.visible ? ICON.eye : ICON.eyeoff;
->>>>>>> wb2
         eye.title = l.visible ? 'اخفِ الطبقة' : 'اظهر الطبقة';
         eye.setAttribute('aria-label', eye.title);
         eye.addEventListener('click', function (ev) {
@@ -454,11 +418,7 @@
         del.title = 'امسح الطبقة';
         del.setAttribute('aria-label', 'امسح الطبقة');
         del.addEventListener('click', function (ev) { ev.stopPropagation(); removeLayer(l); });
-<<<<<<< HEAD
-        tools.appendChild(eye); tools.appendChild(del);
-=======
         tools.appendChild(lk); tools.appendChild(eye); tools.appendChild(del);
->>>>>>> wb2
 
         row.appendChild(th); row.appendChild(mid); row.appendChild(tools);
         row.addEventListener('click', function () { select(l.id); });
@@ -489,15 +449,11 @@
     $('wbUndo').disabled = !S.history.length;
     $('wbRedo').disabled = !S.future.length;
     if (S.w) { $('wbDocW').value = S.w; $('wbDocH').value = S.h; }
-<<<<<<< HEAD
-    $('wbSelInfo').textContent = !has ? 'مفيش' : (l.type === 'text' ? 'نص' : l.name);
-=======
     $('wbSelInfo').textContent = !has ? 'مفيش'
       : (l.type === 'text' ? 'نص' : l.name) + (l.locked ? ' (مقفولة)' : '');
 
     var nd = document.querySelectorAll('#wbNudge [data-nudge]');
     Array.prototype.forEach.call(nd, function (b) { b.disabled = !has || !!(has && l.locked); });
->>>>>>> wb2
 
     if (!has) return;
     $('wbOpacity').value = Math.round(l.opacity * 100);
@@ -765,16 +721,6 @@
     }, fmt, S.quality);
   }
 
-<<<<<<< HEAD
-  /* ---------------- تفاعل الماوس على الصورة ---------------- */
-  function toDoc(ev) {
-    var r = canvas.getBoundingClientRect();
-    var x = (ev.clientX - r.left) * (canvas.width / r.width) / S.view;
-    var y = (ev.clientY - r.top) * (canvas.height / r.height) / S.view;
-    return { x: x, y: y };
-  }
-
-=======
   /* ---------------- تفاعل الإصبع/الماوس على الصورة ---------------- */
   function toDoc(ev) {
     var r = stage.getBoundingClientRect();
@@ -786,7 +732,6 @@
 
   function hint(t) { var el = $('wbStageHint'); if (el) el.textContent = t || ''; }
 
->>>>>>> wb2
   function hitTest(pt) {
     for (var i = S.layers.length - 1; i >= 0; i--) {
       var l = S.layers[i];
@@ -801,40 +746,6 @@
     return null;
   }
 
-<<<<<<< HEAD
-  canvas.addEventListener('pointerdown', function (ev) {
-    if (!S.w || S.cropOn) return;
-    var pt = toDoc(ev);
-    var l = hitTest(pt);
-    if (!l) { S.sel = null; renderLayers(); render(); return; }
-    select(l.id);
-    S.drag = { id: l.id, dx: pt.x - l.x, dy: pt.y - l.y, moved: false };
-    pushHistory();
-    canvas.setPointerCapture(ev.pointerId);
-    ev.preventDefault();
-  });
-
-  canvas.addEventListener('pointermove', function (ev) {
-    if (!S.drag) return;
-    var l = selLayer();
-    if (!l || l.id !== S.drag.id) return;
-    var pt = toDoc(ev);
-    l.x = pt.x - S.drag.dx;
-    l.y = pt.y - S.drag.dy;
-    S.drag.moved = true;
-    render();
-  });
-
-  function endDrag(ev) {
-    if (!S.drag) return;
-    if (!S.drag.moved && S.history.length) S.history.pop();
-    S.drag = null;
-    try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
-    render();
-  }
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
-=======
   /* إصبع واحد = تحريك الطبقة (لو مفتوحة ومختارة) أو تحريك الكانفس.
      إصبعين = زووم + تحريك الكانفس. لما العرض يبقى مثبّت مفيش أي حركة من الكانفس. */
   var ptrs = {}, gesture = null;
@@ -994,7 +905,6 @@
     l.x += dx * step; l.y += dy * step;
     render(); syncControls();
   }
->>>>>>> wb2
 
   /* ---------------- القص: سحب المربع والأركان ---------------- */
   var cropDrag = null;
@@ -1213,11 +1123,7 @@
       var l = selLayer(); if (!l || l.type !== 'text') return;
       pushHistory();
       l.text.font = this.value;
-<<<<<<< HEAD
-      document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
-=======
       fontReady(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
->>>>>>> wb2
         measureText(l); render(); renderLayers();
       });
     });
@@ -1245,11 +1151,7 @@
       pushHistory();
       l.text.weight = b.getAttribute('data-w');
       segOn('wbTextWeight', 'data-w', l.text.weight);
-<<<<<<< HEAD
-      document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
-=======
       fontReady(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
->>>>>>> wb2
         measureText(l); render(); renderLayers();
       });
     });
@@ -1296,8 +1198,6 @@
   });
   $('wbExportBtn').addEventListener('click', exportImage);
 
-<<<<<<< HEAD
-=======
   /* العرض: زووم، تثبيت، ملء الشاشة، أقفال، تحريك بالأسهم */
   $('wbZoomIn').addEventListener('click', function () { setZoom(S.view * 1.25); });
   $('wbZoomOut').addEventListener('click', function () { setZoom(S.view / 1.25); });
@@ -1319,7 +1219,6 @@
     if (ev.key === 'Escape' && S.fs) setFull(false);
   });
 
->>>>>>> wb2
   /* سحب وإفلات على المساحة */
   ['dragenter', 'dragover'].forEach(function (t) {
     stage.addEventListener(t, function (e) { e.preventDefault(); stage.style.outline = '2px dashed var(--accent)'; });
@@ -1344,26 +1243,14 @@
   window.addEventListener('resize', function () { if (S.w) fit(); });
 
   /* ---------------- التشغيل ---------------- */
-<<<<<<< HEAD
-  document.fonts.ready.then(function () {
-    if (S.layers.length) { render(); }
-  });
-  renderLayers();
-  syncControls();
-  S.ready = true;
-  try { window.__wb = S; } catch (e) {}
-=======
   function fontReady(spec) {
     var t = new Promise(function (res) { setTimeout(res, 800); });
     var f = (document.fonts && document.fonts.load) ? document.fonts.load(spec) : Promise.resolve();
     return Promise.race([f, t]);
   }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { if (S.layers.length) render(); });
-  }
+  window.WBText.ensureFonts().then(function () { if (S.layers.length) { S.layers.forEach(function (l) { if (l.type === 'text') measureText(l); }); render(); } });
   renderLayers();
   syncControls();
   S.ready = true;
   try { window.__wb = S; window.__wbReady = true; } catch (e) {}
->>>>>>> wb2
 })();

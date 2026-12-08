@@ -6,14 +6,6 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
-<<<<<<< HEAD
-  if (!window.pdfjsLib || !window.PDFLib) {
-    var box = $('wbPages');
-    if (box) box.innerHTML = '<p class="wb-empty">مكتبات الـPDF ماحمّلتش. اتأكد إن النت شغال وجرّب تحديث الصفحة.</p>';
-    return;
-  }
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../../vendor/pdf.worker.min.js';
-=======
   function fatal(msg) {
     var el = $('wbBootErr');
     if (!el) return;
@@ -59,7 +51,6 @@
     el.textContent = text;
     el.classList.toggle('on', !!on);
   }
->>>>>>> wb2
 
   var PDFLib = window.PDFLib;
   var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -160,14 +151,6 @@
     var list = Array.prototype.slice.call(files || []);
     var pdfs = list.filter(function (f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); });
     if (!pdfs.length) { say($('wbPagesMsg'), 'اختار ملفات PDF بس.', 'err'); return; }
-<<<<<<< HEAD
-    var added = 0, failed = [];
-    for (var i = 0; i < pdfs.length; i++) {
-      var f = pdfs[i];
-      try {
-        var buf = new Uint8Array(await f.arrayBuffer());
-        var doc = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
-=======
     if (!workerOk) {
       status('ملف معالجة الـPDF مش موجود جوه الموقع — مش هقدر أفتح الملف.', false);
       return;
@@ -183,7 +166,6 @@
           30000,
           'فتح الملف خد أكتر من ٣٠ ثانية'
         );
->>>>>>> wb2
         var id = 'D' + (++S.seq);
         S.docs[id] = { id: id, name: f.name, bytes: buf, pdf: doc, size: f.size, lib: null };
         var first = S.pages.length;
@@ -198,15 +180,10 @@
         }
       } catch (err) {
         failed.push(f.name);
-<<<<<<< HEAD
-      }
-    }
-=======
         lastErr = err;
       }
     }
     status('');
->>>>>>> wb2
     if (added) {
       $('wbFileTag').hidden = false;
       $('wbFileName').textContent = pdfs.length > 1 ? (pdfs.length + ' ملفات') : pdfs[0].name;
@@ -218,9 +195,6 @@
       renderPage();
       say($('wbPagesMsg'), 'تم فتح ' + added + ' صفحة.', 'ok');
     }
-<<<<<<< HEAD
-    if (failed.length) say($('wbPagesMsg'), 'مش قادر أفتح: ' + failed.join('، ') + ' (يمكن محمي بكلمة سر).', 'err');
-=======
     if (failed.length) {
       var why = lastErr && /password/i.test((lastErr.name || '') + (lastErr.message || ''))
         ? ' (محمي بكلمة سر)'
@@ -229,7 +203,6 @@
       say($('wbPagesMsg'), m, 'err');
       status(m, false);
     }
->>>>>>> wb2
   }
 
   /* ---------------- الصور المصغرة ---------------- */
@@ -401,11 +374,7 @@
     var d = S.docs[p.docId];
     if (!d) return;
     try {
-<<<<<<< HEAD
-      var page = await d.pdf.getPage(p.index + 1);
-=======
       var page = await withTimeout(d.pdf.getPage(p.index + 1), 20000, 'عرض الصفحة خد وقت طويل');
->>>>>>> wb2
       if (token !== S.renderToken) return;
       var rot = (page.rotate + p.rot) % 360;
       var vp1 = page.getViewport({ scale: 1, rotation: rot });
@@ -436,13 +405,9 @@
       $('wbPageView').hidden = false;
       drawOverlay();
     } catch (err) {
-<<<<<<< HEAD
-      say($('wbExportMsg'), 'مش قادر أعرض الصفحة دي.', 'err');
-=======
       var m2 = 'مش قادر أعرض الصفحة دي: ' + (err && err.message ? err.message : 'خطأ');
       say($('wbExportMsg'), m2, 'err');
       status(m2, false);
->>>>>>> wb2
     }
   }
 
@@ -836,21 +801,14 @@
 
   var measureCtx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   function numberStrip(text, sizePt) {
-    var dpr = 4;
-    var font = '700 ' + (sizePt * dpr) + 'px Cairo, Tahoma, sans-serif';
-    measureCtx.font = font;
+    var dpr = 4, px = sizePt * dpr;
+    measureCtx.font = '700 ' + px + 'px LibArabic, sans-serif';
     var tw = Math.ceil(measureCtx.measureText(text).width);
-    var w = tw + Math.round(sizePt * dpr * 0.9);
-    var h = Math.ceil(sizePt * dpr * 1.7);
     var cv = document.createElement('canvas');
-    cv.width = Math.max(8, w); cv.height = Math.max(8, h);
+    cv.width = Math.max(8, tw + Math.round(px * 0.9)); cv.height = Math.max(8, Math.ceil(px * 1.7));
     var c = cv.getContext('2d');
-    c.font = font;
-    c.fillStyle = '#111111';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.direction = 'rtl';
-    c.fillText(text, cv.width / 2, cv.height / 2);
+    window.WBText.drawArabicText(c, text, { x: cv.width / 2, y: cv.height / 2, size: px, weight: 700,
+      color: '#111111', align: 'center', baseline: 'middle', dir: 'auto' });
     return { canvas: cv, w: cv.width / dpr, h: cv.height / dpr };
   }
 
@@ -924,10 +882,7 @@
   }
 
   function busy(on, msg) {
-<<<<<<< HEAD
-=======
     if (!on) status('');
->>>>>>> wb2
     $('wbExportBtn').disabled = on || !S.pages.length;
     $('wbExtract').disabled = on || !S.pages.length;
     $('wbSplitAll').disabled = on || !S.pages.length;
@@ -938,23 +893,15 @@
     if (!S.pages.length) return;
     busy(true, 'بنجهّز الملف… استنى شوية.');
     try {
-<<<<<<< HEAD
-      var bytes = await buildPdf(S.pages);
-=======
       var bytes = await withTimeout(buildPdf(S.pages), 180000, 'التصدير خد أكتر من ٣ دقايق');
->>>>>>> wb2
       var name = ($('wbName').value || 'edited-document').replace(/[\\/:*?"<>|]+/g, '-');
       download(new Blob([bytes], { type: 'application/pdf' }), name + '.pdf');
       say($('wbExportMsg'), 'تم: ' + name + '.pdf — ' + S.pages.length + ' صفحة · ' + fmtSize(bytes.length), 'ok');
       showStats(bytes.length);
     } catch (err) {
-<<<<<<< HEAD
-      say($('wbExportMsg'), 'التصدير فشل: ' + (err && err.message ? err.message : 'خطأ غير متوقع'), 'err');
-=======
       var em = 'التصدير فشل: ' + (err && err.message ? err.message : 'خطأ غير متوقع');
       say($('wbExportMsg'), em, 'err');
       status(em, false);
->>>>>>> wb2
     }
     busy(false);
   }
@@ -978,11 +925,7 @@
     if (from > to) { var t = from; from = to; to = t; }
     busy(true, 'بنستخرج الصفحات…');
     try {
-<<<<<<< HEAD
-      var bytes = await buildPdf(S.pages.slice(from - 1, to));
-=======
       var bytes = await withTimeout(buildPdf(S.pages.slice(from - 1, to)), 180000, 'الاستخراج خد أكتر من ٣ دقايق');
->>>>>>> wb2
       var name = ($('wbName').value || 'document').replace(/[\\/:*?"<>|]+/g, '-');
       download(new Blob([bytes], { type: 'application/pdf' }), name + '-pages-' + from + '-' + to + '.pdf');
       say($('wbPagesMsg'), 'تم: ' + (to - from + 1) + ' صفحة · ' + fmtSize(bytes.length), 'ok');
@@ -1000,11 +943,7 @@
       var zip = new window.JSZip();
       var name = ($('wbName').value || 'document').replace(/[\\/:*?"<>|]+/g, '-');
       for (var i = 0; i < S.pages.length; i++) {
-<<<<<<< HEAD
-        var bytes = await buildPdf([S.pages[i]]);
-=======
         var bytes = await withTimeout(buildPdf([S.pages[i]]), 180000, 'الفصل خد أكتر من ٣ دقايق');
->>>>>>> wb2
         zip.file(name + '-page-' + (i + 1) + '.pdf', bytes);
       }
       var blob = await zip.generateAsync({ type: 'blob' });
@@ -1201,9 +1140,5 @@
   syncBtns();
   $('wbEmpty').hidden = S.pages.length > 0;
   $('wbPageView').hidden = S.pages.length === 0;
-<<<<<<< HEAD
-  try { window.__wb = S; } catch (e) {}
-=======
   try { window.__wb = S; window.__wbReady = true; } catch (e) {}
->>>>>>> wb2
 })();
