@@ -3,7 +3,7 @@
 
 وقت البناء بس — صفحة المصحف بتقرأ من data/quran/NNN.json ومابتدعيش أي API وقت الفتح.
 
-    python3 .scripts/fetch-quran-text.py
+    python3 _scripts/fetch-quran-text.py
 """
 
 import json

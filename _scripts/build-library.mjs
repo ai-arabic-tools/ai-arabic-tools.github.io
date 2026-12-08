@@ -1,5 +1,5 @@
 /* يبني مكتبة الأدوات: يختبر كل أداة، ويكتب الـregistry وصفحات الأدوات وصفحة المكتبة.
-   التشغيل: node .scripts/build-library.mjs */
+   التشغيل: node _scripts/build-library.mjs */
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
@@ -243,7 +243,7 @@ ${engineDeps(t).map(d => `<script src="${d}?v=1"></script>\n`).join('')}<script 
 
 for (const t of passed) fs.writeFileSync(path.join(OUT_DIR, t.slug + '.html'), page(t));
 
-const hub = fs.readFileSync(path.join(ROOT, '.scripts/library-hub.template.html'), 'utf8')
+const hub = fs.readFileSync(path.join(ROOT, '_scripts/library-hub.template.html'), 'utf8')
   .replace('/*__LIB_DATA__*/', JSON.stringify(registry.tools.map(t => ({ s: t.slug, n: t.name_ar, c: t.cat, d: t.desc, k: t.kw }))))
   .replaceAll('__LIB_TOTAL__', String(registry.total))
   .replace('/*__LIB_CATS__*/', JSON.stringify(registry.categories))
@@ -269,7 +269,7 @@ const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf
 let commit = '';
 try { commit = execSync('git rev-parse --short=8 HEAD', { cwd: ROOT }).toString().trim(); } catch { /* مش ريبو git */ }
 const version = 'v' + (commit || registry.generated.replace(/-/g, '')) + '-' + passed.length;
-const sw = fs.readFileSync(path.join(ROOT, '.scripts/sw.template.js'), 'utf8')
+const sw = fs.readFileSync(path.join(ROOT, '_scripts/sw.template.js'), 'utf8')
   .replace('__SW_VERSION__', version)
   .replace('__SW_PRECACHE__', JSON.stringify(precache, null, 1));
 fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
