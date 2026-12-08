@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرر PDF — دمج وترتيب وتوقيع وحجب | ورشة المتصفح</title>
+<meta name="description" content="محرر PDF عربي جوه المتصفح: دمج ملفات، ترتيب الصفحات بالسحب، فصل واستخراج نطاق، توقيع بالرسم بالإيد، حجب محتوى، وأرقام صفحات — من غير رفع لأي سيرفر.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/workbench/pdf.html">
+<meta property="og:title" content="محرر PDF — دمج وترتيب وتوقيع وحجب">
+<meta property="og:description" content="دمج، فصل، ترتيب بالسحب، توقيع بالإيد، حجب محتوى، وأرقام صفحات — كله في المتصفح.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../theme.css?v=57">
+<link rel="stylesheet" href="workbench.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap wb-wrap" data-tool-busy="1">
+  <nav class="sitenav wb-nav">
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../../index.html">كل الأدوات</a>
+    <a href="index.html">الورشة</a>
+    <a href="photo.html">محرر الصور</a>
+    <a href="pdf.html" aria-current="page">محرر PDF</a>
+    <a href="../">فهرس الأدوات</a>
+  </nav>
+
+  <header class="wb-head">
+    <span class="wb-kicker">📄 ورشة المتصفح</span>
+    <h1>محرر PDF</h1>
+    <p>افتح ملف أو دمج كذا ملف، رتّب الصفحات بالسحب، وقّع بإيدك، احجب اللي مش عايزه يبان، ضيف أرقام صفحات، وصدّر.</p>
+  </header>
+
+  <p class="wb-privacy"><b>خصوصية:</b> الملفات بتتفتح وتتعدّل جوه المتصفح بس. مفيش أي رفع لأي سيرفر، واقفال الصفحة بيمسح كل حاجة.</p>
+
+  <div class="wb-toolbar">
+    <label class="wb-btn wb-btn-accent" for="wbFile">＋ فتح PDF</label>
+    <input type="file" id="wbFile" class="wb-srfile" accept="application/pdf,.pdf" multiple aria-label="اختيار ملفات PDF">
+    <label class="wb-btn" for="wbFile2">دمج ملف تاني</label>
+    <input type="file" id="wbFile2" class="wb-srfile" accept="application/pdf,.pdf" multiple aria-label="إضافة ملف PDF للدمج">
+    <button type="button" class="wb-btn wb-btn-icon" id="wbUndo" title="تراجع" aria-label="تراجع" disabled>↶</button>
+    <button type="button" class="wb-btn wb-btn-icon" id="wbRedo" title="إعادة" aria-label="إعادة" disabled>↷</button>
+    <span class="wb-spacer"></span>
+    <span class="wb-filetag" id="wbFileTag" hidden><b id="wbFileName"></b><span id="wbFilePages"></span></span>
+    <button type="button" class="wb-btn" id="wbExportTop" disabled>تصدير</button>
+  </div>
+
+  <div class="wb-pdfwrap" id="wbEditor">
+    <section class="wb-stage-wrap">
+      <div class="wb-pages" id="wbPages" aria-label="صفحات الملف"></div>
+      <div class="wb-stage-pdf" id="wbStagePdf">
+        <div class="wb-pageview" id="wbPageView">
+          <canvas id="wbPageCanvas" width="10" height="10" aria-label="معاينة الصفحة"></canvas>
+          <div class="wb-overlay" id="wbOverlay"></div>
+        </div>
+        <div class="wb-stage-empty" id="wbEmpty">
+          <b>لسه مفيش ملف</b>
+          <span>اضغط «فتح PDF» أو اسحب ملف وأفلته هنا. كل حاجة بتشتغل على جهازك.</span>
+        </div>
+      </div>
+      <div class="wb-stagebar">
+        <span>الصفحة <span class="wb-num" id="wbPageInfo">—</span></span>
+        <span>المقاس: <span class="wb-num" id="wbPageDims">—</span></span>
+        <span class="wb-spacer"></span>
+        <span id="wbZoomInfo"></span>
+      </div>
+    </section>
+
+    <aside class="wb-panel">
+      <div class="wb-tabs" role="tablist" aria-label="أدوات المحرر">
+        <button type="button" class="wb-tab on" role="tab" aria-selected="true" data-tab="pages">صفحات</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="sign">توقيع</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="redact">حجب</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="nums">أرقام</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="export">تصدير</button>
+      </div>
+
+      <!-- صفحات -->
+      <div class="wb-pane on" data-pane="pages" role="tabpanel">
+        <div class="wb-field">
+          <span class="wb-label">الصفحة الحالية</span>
+          <div class="wb-row2">
+            <button type="button" class="wb-btn wb-btn-sm" id="wbPageUp" disabled>↑ حرّكها فوق</button>
+            <button type="button" class="wb-btn wb-btn-sm" id="wbPageDown" disabled>↓ حرّكها تحت</button>
+            <button type="button" class="wb-btn wb-btn-sm" id="wbPageRot">↻ لف الصفحة</button>
+            <button type="button" class="wb-btn wb-btn-sm" id="wbPageDup" disabled>نسخة من الصفحة</button>
+          </div>
+        </div>
+        <button type="button" class="wb-btn wb-btn-sm wb-btn-danger" id="wbPageDel" disabled style="width:100%">امسح الصفحة</button>
+        <p class="wb-note">اسحب أي صفحة من الشريط اللي فوق عشان تغيّر ترتيبها، أو استخدم أزرار فوق وتحت.</p>
+
+        <div class="wb-field" style="margin-top:16px">
+          <span class="wb-label">فصل: استخراج نطاق</span>
+          <div class="wb-row2">
+            <input class="wb-input" id="wbFrom" type="number" min="1" value="1" inputmode="numeric" aria-label="من صفحة">
+            <input class="wb-input" id="wbTo" type="number" min="1" value="1" inputmode="numeric" aria-label="لصفحة">
+          </div>
+        </div>
+        <button type="button" class="wb-btn wb-btn-sm" id="wbExtract" disabled style="width:100%">نزّل النطاق ده PDF</button>
+        <button type="button" class="wb-btn wb-btn-sm" id="wbSplitAll" disabled style="width:100%;margin-top:8px">كل صفحة في ملف (ZIP)</button>
+        <p class="wb-msg" id="wbPagesMsg"></p>
+      </div>
+
+      <!-- توقيع -->
+      <div class="wb-pane" data-pane="sign" role="tabpanel">
+        <div class="wb-field">
+          <span class="wb-label">ارسم توقيعك هنا</span>
+          <canvas class="wb-pad" id="wbPad" width="600" height="300" aria-label="مساحة رسم التوقيع"></canvas>
+        </div>
+        <div class="wb-field">
+          <span class="wb-label">سُمك القلم <span class="wb-num" id="wbPenVal">3</span></span>
+          <input type="range" class="wb-range" id="wbPen" min="1" max="10" value="3">
+        </div>
+        <div class="wb-field">
+          <span class="wb-label">اللون</span>
+          <div class="wb-seg" id="wbPenColor">
+            <button type="button" data-c="#111111" class="on">أسود</button>
+            <button type="button" data-c="#1d4ed8">أزرق</button>
+            <button type="button" data-c="#b91c1c">أحمر</button>
+          </div>
+        </div>
+        <div class="wb-row2">
+          <button type="button" class="wb-btn wb-btn-sm" id="wbPadClear">امسح اللوحة</button>
+          <button type="button" class="wb-btn wb-btn-sm" id="wbPadSave">احفظ التوقيع</button>
+        </div>
+        <div class="wb-siglist" id="wbSigList"></div>
+        <button type="button" class="wb-btn wb-btn-accent wb-btn-sm" id="wbSigPlace" style="width:100%;margin-top:10px" disabled>حطّه على الصفحة</button>
+        <button type="button" class="wb-btn wb-btn-sm" id="wbSigPlaceAll" style="width:100%;margin-top:8px" disabled>حطّه على كل الصفحات</button>
+        <p class="wb-msg" id="wbSignMsg"></p>
+        <p class="wb-note">بعد ما تحط التوقيع على الصفحة، اسحبه بإيدك مكان ما تحب، وكبّره من المربع اللي في ركنه.</p>
+      </div>
+
+      <!-- حجب -->
+      <div class="wb-pane" data-pane="redact" role="tabpanel">
+        <button type="button" class="wb-btn wb-btn-sm" id="wbRedactDraw" style="width:100%">ارسم مستطيل حجب</button>
+        <p class="wb-msg" id="wbRedactMsg"></p>
+        <div class="wb-field" style="margin-top:12px">
+          <label class="wb-label" for="wbSecure">حجب نهائي</label>
+          <select class="wb-select" id="wbSecure">
+            <option value="1">نهائي — النص بيتشال من الملف</option>
+            <option value="0">تغطية بس — النص بيفضل تحت المستطيل</option>
+          </select>
+        </div>
+        <p class="wb-note" id="wbRedactCount">مفيش مستطيلات على الصفحة دي.</p>
+        <p class="wb-note">الحجب النهائي بيحوّل الصفحة لصورة الأول وبيشيل النص اللي تحتها، فمفيش حد يقدر ينسخه أو يلاقيه. التغطية أسرع بس النص بيفضل موجود جوه الملف.</p>
+      </div>
+
+      <!-- أرقام صفحات -->
+      <div class="wb-pane" data-pane="nums" role="tabpanel">
+        <div class="wb-field">
+          <span class="wb-label">أرقام الصفحات</span>
+          <div class="wb-seg" id="wbNumOn">
+            <button type="button" data-on="0" class="on">مقفولة</button>
+            <button type="button" data-on="1">شغالة</button>
+          </div>
+        </div>
+        <div class="wb-field">
+          <label class="wb-label" for="wbNumPos">المكان</label>
+          <select class="wb-select" id="wbNumPos">
+            <option value="bottom-center">أسفل — في النص</option>
+            <option value="bottom-right">أسفل — يمين</option>
+            <option value="bottom-left">أسفل — شمال</option>
+            <option value="top-center">أعلى — في النص</option>
+            <option value="top-right">أعلى — يمين</option>
+            <option value="top-left">أعلى — شمال</option>
+          </select>
+        </div>
+        <div class="wb-field">
+          <label class="wb-label" for="wbNumFmt">الشكل</label>
+          <select class="wb-select" id="wbNumFmt">
+            <option value="{n} / {N}">1 / 12</option>
+            <option value="{n}">1</option>
+            <option value="صفحة {n} من {N}">صفحة 1 من 12</option>
+            <option value="— {n} —">— 1 —</option>
+          </select>
+        </div>
+        <div class="wb-row2">
+          <div class="wb-field">
+            <label class="wb-label" for="wbNumStart">تبدأ من</label>
+            <input class="wb-input" id="wbNumStart" type="number" min="0" value="1" inputmode="numeric">
+          </div>
+          <div class="wb-field">
+            <label class="wb-label" for="wbNumSize">الحجم</label>
+            <input class="wb-input" id="wbNumSize" type="number" min="6" max="36" value="11" inputmode="numeric">
+          </div>
+        </div>
+        <div class="wb-field">
+          <span class="wb-label">أرقام عربية</span>
+          <div class="wb-seg" id="wbNumArabic">
+            <button type="button" data-ar="0" class="on">1 2 3</button>
+            <button type="button" data-ar="1">١ ٢ ٣</button>
+          </div>
+        </div>
+        <div class="wb-field">
+          <label class="wb-label" for="wbNumSkip">تخطي أول صفحة</label>
+          <div class="wb-seg" id="wbNumSkip">
+            <button type="button" data-skip="0" class="on">لأ</button>
+            <button type="button" data-skip="1">آه</button>
+          </div>
+        </div>
+        <p class="wb-note">الأرقام بتتضاف وقت التصدير، وبتشوفها على الصفحة زي ما هتطلع.</p>
+      </div>
+
+      <!-- تصدير -->
+      <div class="wb-pane" data-pane="export" role="tabpanel">
+        <div class="wb-field">
+          <label class="wb-label" for="wbName">اسم الملف</label>
+          <input class="wb-input" id="wbName" type="text" value="edited-document" dir="ltr" style="text-align:left">
+        </div>
+        <button type="button" class="wb-btn wb-btn-accent" id="wbExportBtn" disabled style="width:100%">نزّل PDF</button>
+        <p class="wb-msg" id="wbExportMsg"></p>
+        <div class="wb-stats" id="wbStats" hidden></div>
+        <p class="wb-note">الصفحات بتتصدّر بترتيبها الحالي، بكل التوقيعات والحجب والأرقام اللي ضفتها.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot" style="padding:22px 0 30px;border-top:1px solid var(--line);margin-top:10px">
+    <a href="index.html">باقي الورشة</a>
+    <nav class="fnav" aria-label="روابط الموقع" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px">
+      <a href="../../about.html">من نحن</a>
+      <a href="../../privacy.html">الخصوصية</a>
+      <a href="../../terms.html">الشروط</a>
+      <a href="../../contact.html">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="../../theme.js?v=52" defer></script>
+<script src="wb-pdf.js?v=1"></script>
+</body>
+</html>
