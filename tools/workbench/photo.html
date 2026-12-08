@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محرر صور — طبقات وفلاتر ونص عربي | ورشة المتصفح</title>
 <meta name="description" content="محرر صور عربي جوه المتصفح: طبقات، فلاتر سطوع وتباين وتشبع وحدة، قص وتدوير، كتابة نص عربي على الصورة، وتصدير PNG أو JPG بجودة تختارها. الصورة مش بتطلع من جهازك.">
+<<<<<<< HEAD
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/tools/workbench/photo.html">
 <meta property="og:title" content="محرر صور — طبقات وفلاتر ونص عربي">
 <meta property="og:description" content="طبقات، فلاتر، قص وتدوير، ونص عربي على الصورة — كله في المتصفح بدون رفع.">
@@ -16,17 +17,43 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="workbench.css?v=1">
+=======
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/workbench/photo.html">
+<meta property="og:title" content="محرر صور — طبقات وفلاتر ونص عربي">
+<meta property="og:description" content="طبقات، فلاتر، قص وتدوير، ونص عربي على الصورة — كله في المتصفح بدون رفع.">
+<meta property="og:type" content="website">
+<!-- الخطوط اختيارية: بتحمّل في الخلفية ومش بتحجب رسم الصفحة لو النت واقف -->
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="../../theme.css?v=57">
+<link rel="stylesheet" href="workbench.css?v=2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+>>>>>>> wb2
 </head>
 <body>
 <main class="wrap wb-wrap" data-tool-busy="1">
   <nav class="sitenav wb-nav">
+<<<<<<< HEAD
     <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+=======
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+>>>>>>> wb2
     <a href="../../index.html">كل الأدوات</a>
     <a href="index.html">الورشة</a>
     <a href="photo.html" aria-current="page">محرر الصور</a>
     <a href="pdf.html">محرر PDF</a>
+<<<<<<< HEAD
     <a href="../">فهرس الأدوات</a>
   </nav>
+=======
+    <a href="mute.html">كتم صوت الفيديو</a>
+    <a href="../">فهرس الأدوات</a>
+  </nav>
+  <div class="wb-loaderr" id="wbBootErr" hidden>
+    <b>الصفحة واقفة في التحميل.</b>
+    <span>ملفات المكتبات اللي جوه الموقع (<code dir="ltr">tools/workbench/vendor/</code>) مش بتحمّل. حدّث الصفحة، ولو المشكلة كمّلت قولنا.</span>
+  </div>
+>>>>>>> wb2
 
   <header class="wb-head">
     <span class="wb-kicker"><span class="wb-kick-dot"></span>ورشة المتصفح</span>
@@ -51,6 +78,17 @@
     <section class="wb-stage-wrap">
       <div class="wb-stage" id="wbStage">
         <canvas class="wb-canvas" id="wbCanvas" width="10" height="10" aria-label="مساحة تحرير الصورة"></canvas>
+<<<<<<< HEAD
+=======
+        <div class="wb-stage-tools">
+          <button type="button" class="wb-mini" id="wbPin" title="تثبيت العرض — الكانفس مايتحركش" aria-pressed="false" aria-label="تثبيت العرض">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6Z"/></svg>
+          </button>
+          <button type="button" class="wb-mini" id="wbFull" title="ملء الشاشة" aria-pressed="false" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>
+          </button>
+        </div>
+>>>>>>> wb2
         <div class="wb-stage-empty" id="wbEmpty">
           <b>لسه مفيش صورة</b>
           <span>اضغط «فتح صورة» أو اسحب صورة وأفلتها هنا. PNG و JPG و WebP و GIF.</span>
@@ -68,7 +106,21 @@
       <div class="wb-stagebar">
         <span>المقاس: <span class="wb-num" id="wbDims">—</span></span>
         <span>الطبقة المختارة: <span id="wbSelInfo">مفيش</span></span>
+<<<<<<< HEAD
         <span class="wb-spacer"></span>
+=======
+        <span class="wb-hint" id="wbStageHint"></span>
+        <span class="wb-spacer"></span>
+        <span class="wb-zoombar" aria-label="زوم العرض">
+          <button type="button" class="wb-btn" id="wbZoomOut" aria-label="تصغير">−</button>
+          <span class="wb-zoomval" id="wbZoomVal">100%</span>
+          <button type="button" class="wb-btn" id="wbZoomIn" aria-label="تكبير">＋</button>
+          <button type="button" class="wb-btn" id="wbZoomFitW">ملء العرض</button>
+          <button type="button" class="wb-btn" id="wbZoomFitAll">الكادر كله</button>
+          <button type="button" class="wb-btn" id="wbZoom50">50%</button>
+          <button type="button" class="wb-btn" id="wbZoom100">100%</button>
+        </span>
+>>>>>>> wb2
         <span id="wbZoomInfo"></span>
       </div>
     </section>
@@ -90,6 +142,13 @@
           <input type="file" id="wbFile2" class="wb-srfile" accept="image/*" multiple aria-label="إضافة صورة كطبقة">
           <button type="button" class="wb-btn wb-btn-sm" id="wbAddText2">＋ نص</button>
         </div>
+<<<<<<< HEAD
+=======
+        <div class="wb-row2" style="margin-top:8px">
+          <button type="button" class="wb-btn wb-btn-sm" id="wbLockAll">قفل الكل</button>
+          <button type="button" class="wb-btn wb-btn-sm" id="wbUnlockAll">فتح كل الأقفال</button>
+        </div>
+>>>>>>> wb2
         <div id="wbLayerCtrl" hidden>
           <div class="wb-field" style="margin-top:12px">
             <label class="wb-label" for="wbOpacity">شفافية الطبقة <span class="wb-num" id="wbOpacityVal">100%</span></label>
@@ -109,8 +168,24 @@
             <button type="button" class="wb-btn wb-btn-sm" id="wbLayerDup">نسخة</button>
             <button type="button" class="wb-btn wb-btn-sm wb-btn-danger" id="wbLayerDel">مسح الطبقة</button>
           </div>
+<<<<<<< HEAD
         </div>
         <p class="wb-note">اسحب الطبقة بإيدك على الصورة عشان تحركها. الطبقة اللي فوق في القايمة هي اللي باينة فوق.</p>
+=======
+          <div class="wb-nudge" id="wbNudge" aria-label="تحريك الطبقة بالأسهم">
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="0,-1" aria-label="فوق">↑</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="-1,0" aria-label="شمال">←</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="1,0" aria-label="يمين">→</button>
+            <span class="wb-btn sp"></span>
+            <button type="button" class="wb-btn" data-nudge="0,1" aria-label="تحت">↓</button>
+            <span class="wb-btn sp"></span>
+          </div>
+        </div>
+        <p class="wb-note">إصبع واحد على الصورة بيحرّك الطبقة المختارة لو مش مقفولة. إصبعين بيزوّموا ويتنقّلوا في الصورة. الطبقة المقفولة مش بتتحرك بالسحب، وحرّكها من الأسهم في اللوحة. الطبقة اللي فوق في القايمة هي اللي باينة فوق.</p>
+>>>>>>> wb2
       </div>
 
       <!-- الفلاتر -->
@@ -274,7 +349,13 @@
     </nav>
   </footer>
 </main>
+<<<<<<< HEAD
 <script src="../../theme.js?v=59" defer></script>
 <script src="wb-photo.js?v=1"></script>
+=======
+<script>setTimeout(function(){if(!window.__wbReady){var e=document.getElementById("wbBootErr");if(e)e.hidden=false;}},9000);</script>
+<script src="../../theme.js?v=52" defer></script>
+<script src="wb-photo.js?v=2"></script>
+>>>>>>> wb2
 </body>
 </html>

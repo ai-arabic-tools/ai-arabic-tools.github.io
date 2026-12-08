@@ -6,12 +6,60 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+<<<<<<< HEAD
   if (!window.pdfjsLib || !window.PDFLib) {
     var box = $('wbPages');
     if (box) box.innerHTML = '<p class="wb-empty">مكتبات الـPDF ماحمّلتش. اتأكد إن النت شغال وجرّب تحديث الصفحة.</p>';
     return;
   }
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../../vendor/pdf.worker.min.js';
+=======
+  function fatal(msg) {
+    var el = $('wbBootErr');
+    if (!el) return;
+    el.hidden = false;
+    var sp = el.querySelector('span');
+    if (sp) sp.textContent = msg;
+  }
+
+  if (!window.pdfjsLib || !window.PDFLib) {
+    fatal('مكتبة عرض أو تعديل PDF ماحمّلتش من ملفات الموقع (vendor). حدّث الصفحة، ولو المشكلة كمّلت قولنا.');
+    return;
+  }
+
+  /* مكتبات الموقع نفسه: مفيش أي CDN. الـworker من نفس الأصل. */
+  var WORKER_SRC = new URL('vendor/pdf.worker.min.js', document.baseURI).href;
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_SRC;
+  var workerOk = true;
+  try {
+    fetch(WORKER_SRC, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) {
+        workerOk = false;
+        fatal('ملف معالجة الـPDF (pdf.worker) مش موجود جوه الموقع، فالصفحة مش هتقدر تعرض الملفات. حدّث الصفحة أو كلّمنا.');
+      }
+    }).catch(function () {
+      workerOk = false;
+      fatal('مش قادر أوصل لملف معالجة الـPDF (pdf.worker) جوه الموقع. حدّث الصفحة أو كلّمنا.');
+    });
+  } catch (e) {}
+
+  /* كل عملية ليها سقف زمني: مفيش انتظار أبدي من غير رسالة */
+  function withTimeout(p, ms, msg) {
+    return new Promise(function (res, rej) {
+      var t = setTimeout(function () { rej(new Error(msg)); }, ms);
+      p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+    });
+  }
+
+  function status(text, on) {
+    var el = $('wbStatus');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; el.classList.remove('on'); return; }
+    el.hidden = false;
+    el.textContent = text;
+    el.classList.toggle('on', !!on);
+  }
+>>>>>>> wb2
 
   var PDFLib = window.PDFLib;
   var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -112,12 +160,30 @@
     var list = Array.prototype.slice.call(files || []);
     var pdfs = list.filter(function (f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); });
     if (!pdfs.length) { say($('wbPagesMsg'), 'اختار ملفات PDF بس.', 'err'); return; }
+<<<<<<< HEAD
     var added = 0, failed = [];
     for (var i = 0; i < pdfs.length; i++) {
       var f = pdfs[i];
       try {
         var buf = new Uint8Array(await f.arrayBuffer());
         var doc = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+=======
+    if (!workerOk) {
+      status('ملف معالجة الـPDF مش موجود جوه الموقع — مش هقدر أفتح الملف.', false);
+      return;
+    }
+    var added = 0, failed = [], lastErr = null;
+    for (var i = 0; i < pdfs.length; i++) {
+      var f = pdfs[i];
+      try {
+        status('بنفتح ' + f.name + ' (' + fmtSize(f.size) + ')…', true);
+        var buf = new Uint8Array(await withTimeout(f.arrayBuffer(), 20000, 'قراءة الملف خدت وقت طويل'));
+        var doc = await withTimeout(
+          window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise,
+          30000,
+          'فتح الملف خد أكتر من ٣٠ ثانية'
+        );
+>>>>>>> wb2
         var id = 'D' + (++S.seq);
         S.docs[id] = { id: id, name: f.name, bytes: buf, pdf: doc, size: f.size, lib: null };
         var first = S.pages.length;
@@ -132,8 +198,15 @@
         }
       } catch (err) {
         failed.push(f.name);
+<<<<<<< HEAD
       }
     }
+=======
+        lastErr = err;
+      }
+    }
+    status('');
+>>>>>>> wb2
     if (added) {
       $('wbFileTag').hidden = false;
       $('wbFileName').textContent = pdfs.length > 1 ? (pdfs.length + ' ملفات') : pdfs[0].name;
@@ -145,7 +218,18 @@
       renderPage();
       say($('wbPagesMsg'), 'تم فتح ' + added + ' صفحة.', 'ok');
     }
+<<<<<<< HEAD
     if (failed.length) say($('wbPagesMsg'), 'مش قادر أفتح: ' + failed.join('، ') + ' (يمكن محمي بكلمة سر).', 'err');
+=======
+    if (failed.length) {
+      var why = lastErr && /password/i.test((lastErr.name || '') + (lastErr.message || ''))
+        ? ' (محمي بكلمة سر)'
+        : (lastErr && lastErr.message ? ' (' + lastErr.message + ')' : ' (الملف تالف أو مش PDF سليم)');
+      var m = 'مش قادر أفتح: ' + failed.join('، ') + why;
+      say($('wbPagesMsg'), m, 'err');
+      status(m, false);
+    }
+>>>>>>> wb2
   }
 
   /* ---------------- الصور المصغرة ---------------- */
@@ -317,7 +401,11 @@
     var d = S.docs[p.docId];
     if (!d) return;
     try {
+<<<<<<< HEAD
       var page = await d.pdf.getPage(p.index + 1);
+=======
+      var page = await withTimeout(d.pdf.getPage(p.index + 1), 20000, 'عرض الصفحة خد وقت طويل');
+>>>>>>> wb2
       if (token !== S.renderToken) return;
       var rot = (page.rotate + p.rot) % 360;
       var vp1 = page.getViewport({ scale: 1, rotation: rot });
@@ -348,7 +436,13 @@
       $('wbPageView').hidden = false;
       drawOverlay();
     } catch (err) {
+<<<<<<< HEAD
       say($('wbExportMsg'), 'مش قادر أعرض الصفحة دي.', 'err');
+=======
+      var m2 = 'مش قادر أعرض الصفحة دي: ' + (err && err.message ? err.message : 'خطأ');
+      say($('wbExportMsg'), m2, 'err');
+      status(m2, false);
+>>>>>>> wb2
     }
   }
 
@@ -830,6 +924,10 @@
   }
 
   function busy(on, msg) {
+<<<<<<< HEAD
+=======
+    if (!on) status('');
+>>>>>>> wb2
     $('wbExportBtn').disabled = on || !S.pages.length;
     $('wbExtract').disabled = on || !S.pages.length;
     $('wbSplitAll').disabled = on || !S.pages.length;
@@ -840,13 +938,23 @@
     if (!S.pages.length) return;
     busy(true, 'بنجهّز الملف… استنى شوية.');
     try {
+<<<<<<< HEAD
       var bytes = await buildPdf(S.pages);
+=======
+      var bytes = await withTimeout(buildPdf(S.pages), 180000, 'التصدير خد أكتر من ٣ دقايق');
+>>>>>>> wb2
       var name = ($('wbName').value || 'edited-document').replace(/[\\/:*?"<>|]+/g, '-');
       download(new Blob([bytes], { type: 'application/pdf' }), name + '.pdf');
       say($('wbExportMsg'), 'تم: ' + name + '.pdf — ' + S.pages.length + ' صفحة · ' + fmtSize(bytes.length), 'ok');
       showStats(bytes.length);
     } catch (err) {
+<<<<<<< HEAD
       say($('wbExportMsg'), 'التصدير فشل: ' + (err && err.message ? err.message : 'خطأ غير متوقع'), 'err');
+=======
+      var em = 'التصدير فشل: ' + (err && err.message ? err.message : 'خطأ غير متوقع');
+      say($('wbExportMsg'), em, 'err');
+      status(em, false);
+>>>>>>> wb2
     }
     busy(false);
   }
@@ -870,7 +978,11 @@
     if (from > to) { var t = from; from = to; to = t; }
     busy(true, 'بنستخرج الصفحات…');
     try {
+<<<<<<< HEAD
       var bytes = await buildPdf(S.pages.slice(from - 1, to));
+=======
+      var bytes = await withTimeout(buildPdf(S.pages.slice(from - 1, to)), 180000, 'الاستخراج خد أكتر من ٣ دقايق');
+>>>>>>> wb2
       var name = ($('wbName').value || 'document').replace(/[\\/:*?"<>|]+/g, '-');
       download(new Blob([bytes], { type: 'application/pdf' }), name + '-pages-' + from + '-' + to + '.pdf');
       say($('wbPagesMsg'), 'تم: ' + (to - from + 1) + ' صفحة · ' + fmtSize(bytes.length), 'ok');
@@ -888,7 +1000,11 @@
       var zip = new window.JSZip();
       var name = ($('wbName').value || 'document').replace(/[\\/:*?"<>|]+/g, '-');
       for (var i = 0; i < S.pages.length; i++) {
+<<<<<<< HEAD
         var bytes = await buildPdf([S.pages[i]]);
+=======
+        var bytes = await withTimeout(buildPdf([S.pages[i]]), 180000, 'الفصل خد أكتر من ٣ دقايق');
+>>>>>>> wb2
         zip.file(name + '-page-' + (i + 1) + '.pdf', bytes);
       }
       var blob = await zip.generateAsync({ type: 'blob' });
@@ -1085,5 +1201,9 @@
   syncBtns();
   $('wbEmpty').hidden = S.pages.length > 0;
   $('wbPageView').hidden = S.pages.length === 0;
+<<<<<<< HEAD
   try { window.__wb = S; } catch (e) {}
+=======
+  try { window.__wb = S; window.__wbReady = true; } catch (e) {}
+>>>>>>> wb2
 })();

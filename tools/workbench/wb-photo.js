@@ -23,11 +23,27 @@
     xscale: 1,
     baseName: 'edited-image',
     drag: null,
+<<<<<<< HEAD
+=======
+    pan: { x: 0, y: 0 },
+    pin: false,
+    fs: false,
+>>>>>>> wb2
     history: [],
     future: [],
     ready: false
   };
 
+<<<<<<< HEAD
+=======
+  var ICON = {
+    eye: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeoff: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.2A11 11 0 0 1 12 5.5c6.3 0 10 6.5 10 6.5a18 18 0 0 1-3.5 4.3"/><path d="M6.4 8A17.7 17.7 0 0 0 2 12s3.7 6.5 10 6.5a11 11 0 0 0 4.2-.8"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>',
+    unlock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 7.5-1.9"/></svg>'
+  };
+
+>>>>>>> wb2
   /* ---------------- أدوات مساعدة ---------------- */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
@@ -178,7 +194,11 @@
     var l = selLayer();
     if (!l || S.cropOn) return;
     ctx.save();
+<<<<<<< HEAD
     ctx.strokeStyle = 'rgba(198,242,78,.95)';
+=======
+    ctx.strokeStyle = l.locked ? 'rgba(255,255,255,.6)' : 'rgba(198,242,78,.95)';
+>>>>>>> wb2
     ctx.lineWidth = 1.5 / S.view;
     ctx.setLineDash([6 / S.view, 4 / S.view]);
     ctx.translate(l.x + l.w / 2, l.y + l.h / 2);
@@ -199,17 +219,78 @@
     for (var i = 0; i < S.layers.length; i++) drawLayer(ctx, S.layers[i], false);
     drawSelection();
     $('wbDims').textContent = S.w + ' × ' + S.h;
+<<<<<<< HEAD
     $('wbZoomInfo').textContent = Math.round(S.view * 100) + '% من المقاس الأصلي';
     emptyEl.hidden = S.layers.length > 0;
+=======
+    emptyEl.hidden = S.layers.length > 0;
+    clampPan();
+    applyView();
+  }
+
+  function maxView() {
+    return Math.min(6, 8192 / Math.max(1, S.w, S.h));
+  }
+
+  function applyView() {
+    canvas.style.transform = 'translate3d(' + Math.round(S.pan.x) + 'px,' + Math.round(S.pan.y) + 'px,0)';
+    var pct = Math.round(S.view * 100);
+    $('wbZoomInfo').textContent = pct + '% من المقاس الأصلي';
+    var zv = $('wbZoomVal');
+    if (zv) zv.textContent = pct + '%';
+  }
+
+  function clampPan() {
+    if (!S.w || !S.h) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var cw = S.w * S.view, ch = S.h * S.view;
+    if (cw <= sw) S.pan.x = (sw - cw) / 2;
+    else S.pan.x = clamp(S.pan.x, sw - cw, 0);
+    if (ch <= sh) S.pan.y = (sh - ch) / 2;
+    else S.pan.y = clamp(S.pan.y, sh - ch, 0);
+  }
+
+  /* زووم حوالين نقطة معيّنة (مركز الإصبعين أو الماوس) */
+  function setZoom(v, ax, ay) {
+    if (!S.w || !S.h) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if (ax === undefined) { ax = sw / 2; ay = sh / 2; }
+    v = clamp(v, 0.02, maxView());
+    var k = v / S.view;
+    S.pan.x = ax - (ax - S.pan.x) * k;
+    S.pan.y = ay - (ay - S.pan.y) * k;
+    S.view = v;
+    render();
+    if (S.cropOn) drawCropBox();
+>>>>>>> wb2
   }
 
   function fit() {
     if (!S.w || !S.h) return;
+<<<<<<< HEAD
     var availW = Math.max(80, stage.clientWidth - 24);
     var availH = Math.max(80, stage.clientHeight - 24);
     var v = Math.min(availW / S.w, availH / S.h);
     v = Math.min(v, 2400 / Math.max(S.w, S.h));
     S.view = Math.max(0.02, v);
+=======
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var availW = Math.max(80, sw - 24);
+    var availH = Math.max(80, sh - 24);
+    S.view = clamp(Math.min(availW / S.w, availH / S.h), 0.02, maxView());
+    S.pan.x = (sw - S.w * S.view) / 2;
+    S.pan.y = (sh - S.h * S.view) / 2;
+    render();
+    if (S.cropOn) drawCropBox();
+  }
+
+  function fitWidth() {
+    if (!S.w || !S.h) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    S.view = clamp((sw - 24) / S.w, 0.02, maxView());
+    S.pan.x = (sw - S.w * S.view) / 2;
+    S.pan.y = (sh - S.h * S.view) / 2;
+>>>>>>> wb2
     render();
     if (S.cropOn) drawCropBox();
   }
@@ -296,7 +377,11 @@
     for (var i = S.layers.length - 1; i >= 0; i--) {
       (function (l) {
         var row = document.createElement('div');
+<<<<<<< HEAD
         row.className = 'wb-layer' + (l.id === S.sel ? ' on' : '');
+=======
+        row.className = 'wb-layer' + (l.id === S.sel ? ' on' : '') + (l.locked ? ' locked' : '');
+>>>>>>> wb2
         row.tabIndex = 0;
         row.setAttribute('role', 'button');
         row.setAttribute('aria-label', 'طبقة ' + l.name);
@@ -329,10 +414,31 @@
 
         var tools = document.createElement('div');
         tools.className = 'wb-layer-tools';
+<<<<<<< HEAD
         var eye = document.createElement('button');
         eye.type = 'button';
         eye.className = 'wb-mini' + (l.visible ? '' : ' off');
         eye.textContent = l.visible ? '👁' : '🚫';
+=======
+        var lk = document.createElement('button');
+        lk.type = 'button';
+        lk.className = 'wb-mini' + (l.locked ? ' on' : '');
+        lk.innerHTML = l.locked ? ICON.lock : ICON.unlock;
+        lk.title = l.locked ? 'افتح القفل' : 'اقفل الطبقة (متتحركش بالسحب)';
+        lk.setAttribute('aria-label', lk.title);
+        lk.setAttribute('aria-pressed', l.locked ? 'true' : 'false');
+        lk.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          pushHistory();
+          l.locked = !l.locked;
+          render(); renderLayers(); syncControls();
+          hint(l.locked ? 'اتقفلت — مش هتتحرك بالسحب' : 'اتفتحت — تقدر تحرّكها');
+        });
+        var eye = document.createElement('button');
+        eye.type = 'button';
+        eye.className = 'wb-mini' + (l.visible ? '' : ' off');
+        eye.innerHTML = l.visible ? ICON.eye : ICON.eyeoff;
+>>>>>>> wb2
         eye.title = l.visible ? 'اخفِ الطبقة' : 'اظهر الطبقة';
         eye.setAttribute('aria-label', eye.title);
         eye.addEventListener('click', function (ev) {
@@ -348,7 +454,11 @@
         del.title = 'امسح الطبقة';
         del.setAttribute('aria-label', 'امسح الطبقة');
         del.addEventListener('click', function (ev) { ev.stopPropagation(); removeLayer(l); });
+<<<<<<< HEAD
         tools.appendChild(eye); tools.appendChild(del);
+=======
+        tools.appendChild(lk); tools.appendChild(eye); tools.appendChild(del);
+>>>>>>> wb2
 
         row.appendChild(th); row.appendChild(mid); row.appendChild(tools);
         row.addEventListener('click', function () { select(l.id); });
@@ -379,7 +489,15 @@
     $('wbUndo').disabled = !S.history.length;
     $('wbRedo').disabled = !S.future.length;
     if (S.w) { $('wbDocW').value = S.w; $('wbDocH').value = S.h; }
+<<<<<<< HEAD
     $('wbSelInfo').textContent = !has ? 'مفيش' : (l.type === 'text' ? 'نص' : l.name);
+=======
+    $('wbSelInfo').textContent = !has ? 'مفيش'
+      : (l.type === 'text' ? 'نص' : l.name) + (l.locked ? ' (مقفولة)' : '');
+
+    var nd = document.querySelectorAll('#wbNudge [data-nudge]');
+    Array.prototype.forEach.call(nd, function (b) { b.disabled = !has || !!(has && l.locked); });
+>>>>>>> wb2
 
     if (!has) return;
     $('wbOpacity').value = Math.round(l.opacity * 100);
@@ -647,6 +765,7 @@
     }, fmt, S.quality);
   }
 
+<<<<<<< HEAD
   /* ---------------- تفاعل الماوس على الصورة ---------------- */
   function toDoc(ev) {
     var r = canvas.getBoundingClientRect();
@@ -655,6 +774,19 @@
     return { x: x, y: y };
   }
 
+=======
+  /* ---------------- تفاعل الإصبع/الماوس على الصورة ---------------- */
+  function toDoc(ev) {
+    var r = stage.getBoundingClientRect();
+    return {
+      x: (ev.clientX - r.left - S.pan.x) / S.view,
+      y: (ev.clientY - r.top - S.pan.y) / S.view
+    };
+  }
+
+  function hint(t) { var el = $('wbStageHint'); if (el) el.textContent = t || ''; }
+
+>>>>>>> wb2
   function hitTest(pt) {
     for (var i = S.layers.length - 1; i >= 0; i--) {
       var l = S.layers[i];
@@ -669,6 +801,7 @@
     return null;
   }
 
+<<<<<<< HEAD
   canvas.addEventListener('pointerdown', function (ev) {
     if (!S.w || S.cropOn) return;
     var pt = toDoc(ev);
@@ -701,6 +834,167 @@
   }
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+=======
+  /* إصبع واحد = تحريك الطبقة (لو مفتوحة ومختارة) أو تحريك الكانفس.
+     إصبعين = زووم + تحريك الكانفس. لما العرض يبقى مثبّت مفيش أي حركة من الكانفس. */
+  var ptrs = {}, gesture = null;
+
+  function ptrArr() { var a = []; for (var k in ptrs) if (ptrs.hasOwnProperty(k)) a.push(ptrs[k]); return a; }
+
+  stage.addEventListener('pointerdown', function (ev) {
+    if (!S.w || S.cropOn) return;
+    if (ev.target && ev.target.closest && ev.target.closest('.wb-stage-tools')) return;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var n = ptrArr().length;
+    if (S.pin) { hint('العرض مثبّت — فكّ التثبيت عشان تحرّك أو تزوّم'); return; }
+    if (n === 2) {
+      var a = ptrArr();
+      gesture = {
+        mode: 'pinch',
+        d0: Math.max(1, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y)),
+        v0: S.view, px0: S.pan.x, py0: S.pan.y,
+        mx0: (a[0].x + a[1].x) / 2, my0: (a[0].y + a[1].y) / 2
+      };
+      S.drag = null;
+      hint('');
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
+      return;
+    }
+    if (n === 1) {
+      var pt = toDoc(ev);
+      var l = hitTest(pt);
+      if (l) {
+        /* الطبقة بتتحرك بإصبع واحد بس لما تكون مختارة قبل اللمس ومفتوحة.
+           أول لمسة بتختار بس، والكانفس هو اللي بيتحرك — عشان مفيش حركة بالغلط. */
+        var wasSel = (l.id === S.sel);
+        var mouse = ev.pointerType === 'mouse';
+        select(l.id);
+        if (l.locked) {
+          gesture = { mode: 'pan', x0: ev.clientX, y0: ev.clientY, px0: S.pan.x, py0: S.pan.y };
+          hint('الطبقة «' + (l.type === 'text' ? 'نص' : l.name) + '» مقفولة — افتح القفل من اللوحة عشان تحرّكها');
+        } else if (!wasSel && !mouse) {
+          gesture = { mode: 'pan', x0: ev.clientX, y0: ev.clientY, px0: S.pan.x, py0: S.pan.y };
+          hint('اتختارت — اسحب تاني عشان تحرّكها، أو استخدم الأسهم في اللوحة');
+        } else {
+          S.drag = { id: l.id, dx: pt.x - l.x, dy: pt.y - l.y, moved: false };
+          pushHistory();
+          gesture = { mode: 'layer' };
+          hint('');
+        }
+      } else {
+        S.sel = null; renderLayers(); render();
+        gesture = { mode: 'pan', x0: ev.clientX, y0: ev.clientY, px0: S.pan.x, py0: S.pan.y };
+        hint('');
+      }
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
+    }
+  });
+
+  stage.addEventListener('pointermove', function (ev) {
+    if (!ptrs[ev.pointerId]) return;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    if (!gesture || S.pin) return;
+    if (gesture.mode === 'pinch') {
+      var a = ptrArr();
+      if (a.length < 2) return;
+      var d = Math.max(1, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y));
+      var sr = stage.getBoundingClientRect();
+      var mx = (a[0].x + a[1].x) / 2 - sr.left, my = (a[0].y + a[1].y) / 2 - sr.top;
+      var v = clamp(gesture.v0 * (d / gesture.d0), 0.02, maxView());
+      var kk = v / gesture.v0;
+      S.pan.x = mx - (gesture.mx0 - sr.left - gesture.px0) * kk;
+      S.pan.y = my - (gesture.my0 - sr.top - gesture.py0) * kk;
+      S.view = v;
+      render();
+      if (S.cropOn) drawCropBox();
+      ev.preventDefault();
+      return;
+    }
+    if (gesture.mode === 'pan') {
+      S.pan.x = gesture.px0 + (ev.clientX - gesture.x0);
+      S.pan.y = gesture.py0 + (ev.clientY - gesture.y0);
+      clampPan(); applyView();
+      if (S.cropOn) drawCropBox();
+      ev.preventDefault();
+      return;
+    }
+    if (gesture.mode === 'layer' && S.drag) {
+      var l = selLayer();
+      if (!l || l.id !== S.drag.id || l.locked) return;
+      var pt = toDoc(ev);
+      l.x = pt.x - S.drag.dx;
+      l.y = pt.y - S.drag.dy;
+      S.drag.moved = true;
+      render();
+    }
+  });
+
+  function endDrag(ev) {
+    if (ptrs[ev.pointerId]) delete ptrs[ev.pointerId];
+    try { stage.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (S.drag) {
+      if (!S.drag.moved && S.history.length) S.history.pop();
+      S.drag = null;
+      render();
+      syncControls();
+    }
+    if (ptrArr().length === 0) { gesture = null; return; }
+    /* لو فضل إصبع واحد بعد الزووم، يبقى بيسحب الكانفس */
+    var a = ptrArr();
+    if (a.length === 1) gesture = { mode: 'pan', x0: a[0].x, y0: a[0].y, px0: S.pan.x, py0: S.pan.y };
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* عجلة الماوس = زووم على نقطة المؤشر */
+  stage.addEventListener('wheel', function (ev) {
+    if (!S.w || S.cropOn || S.pin) return;
+    ev.preventDefault();
+    var r = stage.getBoundingClientRect();
+    setZoom(S.view * (ev.deltaY < 0 ? 1.12 : 1 / 1.12), ev.clientX - r.left, ev.clientY - r.top);
+  }, { passive: false });
+
+  /* ---------------- التثبيت وملء الشاشة والأقفال ---------------- */
+  function setPin(on) {
+    S.pin = !!on;
+    var b = $('wbPin');
+    b.classList.toggle('on', S.pin);
+    b.setAttribute('aria-pressed', S.pin ? 'true' : 'false');
+    stage.classList.toggle('is-pinned', S.pin);
+    hint(S.pin ? 'العرض مثبّت — حرّك الطبقة من أسهم اللوحة' : '');
+  }
+
+  function setFull(on) {
+    S.fs = !!on;
+    var wrap = document.querySelector('.wb-stage-wrap');
+    wrap.classList.toggle('fs', S.fs);
+    document.body.classList.toggle('wb-fs', S.fs);
+    var b = $('wbFull');
+    b.classList.toggle('on', S.fs);
+    b.setAttribute('aria-pressed', S.fs ? 'true' : 'false');
+    setTimeout(function () { if (S.w) fit(); }, 60);
+  }
+
+  function lockAll(on) {
+    if (!S.layers.length) { hint('مفيش طبقات لسه'); return; }
+    pushHistory();
+    for (var i = 0; i < S.layers.length; i++) S.layers[i].locked = !!on;
+    render(); renderLayers(); syncControls();
+    hint(on ? 'كل الطبقات مقفولة — مفيش حاجة بتتحرك بالسحب' : '');
+  }
+
+  function nudge(dx, dy) {
+    var l = selLayer();
+    if (!l) { hint('اختار طبقة الأول'); return; }
+    if (l.locked) { hint('الطبقة مقفولة — افتح القفل عشان تحرّكها'); return; }
+    pushHistory();
+    var step = Math.max(1, Math.round(Math.max(S.w, S.h) * 0.01));
+    l.x += dx * step; l.y += dy * step;
+    render(); syncControls();
+  }
+>>>>>>> wb2
 
   /* ---------------- القص: سحب المربع والأركان ---------------- */
   var cropDrag = null;
@@ -919,7 +1213,11 @@
       var l = selLayer(); if (!l || l.type !== 'text') return;
       pushHistory();
       l.text.font = this.value;
+<<<<<<< HEAD
       document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
+=======
+      fontReady(l.text.weight + ' ' + l.text.size + 'px ' + this.value).then(function () {
+>>>>>>> wb2
         measureText(l); render(); renderLayers();
       });
     });
@@ -947,7 +1245,11 @@
       pushHistory();
       l.text.weight = b.getAttribute('data-w');
       segOn('wbTextWeight', 'data-w', l.text.weight);
+<<<<<<< HEAD
       document.fonts.load(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
+=======
+      fontReady(l.text.weight + ' ' + l.text.size + 'px ' + l.text.font).then(function () {
+>>>>>>> wb2
         measureText(l); render(); renderLayers();
       });
     });
@@ -994,6 +1296,30 @@
   });
   $('wbExportBtn').addEventListener('click', exportImage);
 
+<<<<<<< HEAD
+=======
+  /* العرض: زووم، تثبيت، ملء الشاشة، أقفال، تحريك بالأسهم */
+  $('wbZoomIn').addEventListener('click', function () { setZoom(S.view * 1.25); });
+  $('wbZoomOut').addEventListener('click', function () { setZoom(S.view / 1.25); });
+  $('wbZoomFitW').addEventListener('click', fitWidth);
+  $('wbZoomFitAll').addEventListener('click', fit);
+  $('wbZoom50').addEventListener('click', function () { setZoom(0.5); });
+  $('wbZoom100').addEventListener('click', function () { setZoom(1); });
+  $('wbPin').addEventListener('click', function () { setPin(!S.pin); });
+  $('wbFull').addEventListener('click', function () { setFull(!S.fs); });
+  $('wbLockAll').addEventListener('click', function () { lockAll(true); });
+  $('wbUnlockAll').addEventListener('click', function () { lockAll(false); });
+  $('wbNudge').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-nudge]') : null;
+    if (!b || b.disabled) return;
+    var v = String(b.getAttribute('data-nudge')).split(',');
+    nudge(num(v[0]), num(v[1]));
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && S.fs) setFull(false);
+  });
+
+>>>>>>> wb2
   /* سحب وإفلات على المساحة */
   ['dragenter', 'dragover'].forEach(function (t) {
     stage.addEventListener(t, function (e) { e.preventDefault(); stage.style.outline = '2px dashed var(--accent)'; });
@@ -1018,6 +1344,7 @@
   window.addEventListener('resize', function () { if (S.w) fit(); });
 
   /* ---------------- التشغيل ---------------- */
+<<<<<<< HEAD
   document.fonts.ready.then(function () {
     if (S.layers.length) { render(); }
   });
@@ -1025,4 +1352,18 @@
   syncControls();
   S.ready = true;
   try { window.__wb = S; } catch (e) {}
+=======
+  function fontReady(spec) {
+    var t = new Promise(function (res) { setTimeout(res, 800); });
+    var f = (document.fonts && document.fonts.load) ? document.fonts.load(spec) : Promise.resolve();
+    return Promise.race([f, t]);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (S.layers.length) render(); });
+  }
+  renderLayers();
+  syncControls();
+  S.ready = true;
+  try { window.__wb = S; window.__wbReady = true; } catch (e) {}
+>>>>>>> wb2
 })();

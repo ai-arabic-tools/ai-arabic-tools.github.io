@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتم صوت الفيديو — شيل الصوت من الفيديو أونلاين | ورشة المتصفح</title>
+<meta name="description" content="شيل الصوت من الفيديو من غير رفع لأي سيرفر: نفس الجودة ونفس الصيغة، بيشتغل جوه المتصفح على جهازك، وينزّل الفيديو صامت في ثواني.">
+<link rel="canonical" href="https://ai-arabic-tools.github.io/tools/workbench/mute.html">
+<meta property="og:title" content="كتم صوت الفيديو — شيل الصوت من الفيديو">
+<meta property="og:description" content="الفيديو بيتنزّل صامت بنفس الجودة، من غير رفع ولا حساب.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="../../theme.css?v=57">
+<link rel="stylesheet" href="workbench.css?v=2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+</head>
+<body>
+<main class="wrap wb-wrap" data-tool-busy="1">
+  <nav class="sitenav wb-nav">
+    <a class="brandlink" href="../../index.html" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+    <a href="../../index.html">كل الأدوات</a>
+    <a href="index.html">الورشة</a>
+    <a href="photo.html">محرر الصور</a>
+    <a href="pdf.html">محرر PDF</a>
+    <a href="mute.html" aria-current="page">كتم صوت الفيديو</a>
+    <a href="../">فهرس الأدوات</a>
+  </nav>
+
+  <div class="wb-loaderr" id="wbBootErr" hidden>
+    <b>الصفحة واقفة في التحميل.</b>
+    <span>ملف الأداة (<code dir="ltr">tools/workbench/wb-mute.js</code>) مش بتحمّل. حدّث الصفحة، ولو المشكلة كمّلت قولنا.</span>
+  </div>
+
+  <header class="wb-head">
+    <span class="wb-kicker"><span class="wb-kick-dot"></span>ورشة المتصفح</span>
+    <h1>كتم صوت الفيديو</h1>
+    <p>اختار فيديو من جهازك، والأداة تشيل مسار الصوت وتنزّله صامت — نفس الصيغة ونفس الجودة، من غير ما الملف يطلع من جهازك.</p>
+  </header>
+
+  <p class="wb-privacy"><b>خصوصية:</b> الفيديو بيتقرا ويتعدّل في ذاكرة المتصفح بس. مفيش أي رفع لأي سيرفر، واقفال الصفحة بيمسح كل حاجة.</p>
+
+  <div class="wb-mute-grid">
+    <section class="wb-stage-wrap">
+      <div class="wb-stage wb-drop" id="wbDrop">
+        <video class="wb-video" id="wbPreview" playsinline controls hidden></video>
+        <div class="wb-stage-empty" id="wbEmpty">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8l5 3.5L13 6v12l-5-5.5L3 16Z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>
+          <b>اسحب الفيديو هنا</b>
+          <span>MP4 أو MOV من الموبايل أو الكمبيوتر — بيفضل على جهازك.</span>
+        </div>
+      </div>
+      <div class="wb-stagebar">
+        <span>الملف: <b id="wbVidName">—</b></span>
+        <span class="wb-spacer"></span>
+        <span id="wbVidMeta"></span>
+      </div>
+    </section>
+
+    <aside class="wb-panel">
+      <div class="wb-pane on" data-pane="main">
+        <div class="wb-row2">
+          <label class="wb-btn wb-btn-accent" for="wbFile">＋ اختار فيديو</label>
+          <input type="file" id="wbFile" class="wb-srfile" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" aria-label="اختيار فيديو">
+        </div>
+
+        <div class="wb-vidinfo" id="wbInfo" hidden>
+          <div class="wb-vidrow"><span>المقاس</span><b class="wb-ltr" id="wbInfoDims">—</b></div>
+          <div class="wb-vidrow"><span>المدة</span><b class="wb-ltr" id="wbInfoDur">—</b></div>
+          <div class="wb-vidrow"><span>كوديك الفيديو</span><b class="wb-ltr" id="wbInfoCodec">—</b></div>
+          <div class="wb-vidrow"><span>الصوت</span><b id="wbInfoAudio">—</b></div>
+          <div class="wb-vidrow"><span>حجم الملف</span><b class="wb-ltr" id="wbInfoSize">—</b></div>
+        </div>
+
+        <button type="button" class="wb-btn wb-btn-accent" id="wbGo" style="width:100%;margin-top:12px" disabled>شيل الصوت ونزّل</button>
+        <span class="wb-status" id="wbStatus" hidden></span>
+        <p class="wb-msg" id="wbMsg"></p>
+
+        <div class="wb-stats" id="wbResult" hidden>
+          <div class="wb-vidrow"><span>قبل</span><b class="wb-ltr" id="wbBefore">—</b></div>
+          <div class="wb-vidrow"><span>بعد</span><b class="wb-ltr" id="wbAfter">—</b></div>
+          <div class="wb-vidrow"><span>اتشال</span><b class="wb-ltr" id="wbSaved">—</b></div>
+          <button type="button" class="wb-btn wb-btn-sm" id="wbAgain" style="width:100%;margin-top:10px">نزّل تاني</button>
+        </div>
+
+        <p class="wb-note">بيتشال مسار الصوت بالكامل من الملف، والفيديو بينسخ زي ما هو من غير إعادة ترميز — يعني مفيش خسارة في الجودة، والملف بيبقى أصغر بمقدار الصوت.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="mp4mute.js?v=1"></script>
+<script src="wb-mute.js?v=1"></script>
+<script>setTimeout(function(){if(!window.__wbReady){var e=document.getElementById("wbBootErr");if(e)e.hidden=false;}},9000);</script>
+<script src="../../theme.js?v=52" defer></script>
+</body>
+</html>
