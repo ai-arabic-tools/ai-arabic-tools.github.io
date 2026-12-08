@@ -997,8 +997,8 @@
    ]
   },
   {
-   "key": "Google Gemini · مساعد جوجل: بحث وصور وفيديو وتكامل مع Docs و Gmail.",
-   "ar": "Google Gemini · مساعد جوجل: بحث وصور وفيديو وتكامل مع Docs و Gmail.",
+   "key": "Google Gemini · مساعد جوجل: بحث وصور وفيديو وتكامل مع Docs ومع Gmail.",
+   "ar": "Google Gemini · مساعد جوجل: بحث وصور وفيديو وتكامل مع Docs ومع Gmail.",
    "where": "header|tool",
    "pages": 27,
    "missing_in": [
@@ -1192,8 +1192,8 @@
    ]
   },
   {
-   "key": "GitHub Copilot · مساعد برمجة داخل VS Code و GitHub.",
-   "ar": "GitHub Copilot · مساعد برمجة داخل VS Code و GitHub.",
+   "key": "GitHub Copilot · مساعد برمجة داخل VS Code وجيت هاب.",
+   "ar": "GitHub Copilot · مساعد برمجة داخل VS Code وجيت هاب.",
    "where": "header|tool",
    "pages": 21,
    "missing_in": [
@@ -2816,8 +2816,8 @@
    ]
   },
   {
-   "key": "Composio · بتربط وكلاء الـAI بأدواتك (Gmail و Slack و GitHub وغيرهم) وتخليهم ينفّذوا إجراءات.",
-   "ar": "Composio · بتربط وكلاء الـAI بأدواتك (Gmail و Slack و GitHub وغيرهم) وتخليهم ينفّذوا إجراءات.",
+   "key": "Composio · بتربط وكلاء الـAI بأدواتك (Gmail، Slack، GitHub وغيرهم) وتخليهم ينفّذوا إجراءات.",
+   "ar": "Composio · بتربط وكلاء الـAI بأدواتك (Gmail، Slack، GitHub وغيرهم) وتخليهم ينفّذوا إجراءات.",
    "where": "header|tool",
    "pages": 10,
    "missing_in": []
@@ -3008,8 +3008,8 @@
    ]
   },
   {
-   "key": "Kaggle · مسابقات بيانات ودفاتر تحليل و GPU مجاني.",
-   "ar": "Kaggle · مسابقات بيانات ودفاتر تحليل و GPU مجاني.",
+   "key": "Kaggle · مسابقات بيانات ودفاتر تحليل، مع GPU مجاني.",
+   "ar": "Kaggle · مسابقات بيانات ودفاتر تحليل، مع GPU مجاني.",
    "where": "header|tool",
    "pages": 9,
    "missing_in": [
@@ -3367,8 +3367,8 @@
    "missing_in": []
   },
   {
-   "key": "Google Docs · مستندات وجداول وعروض مع تعاون لحظي و Gemini.",
-   "ar": "Google Docs · مستندات وجداول وعروض مع تعاون لحظي و Gemini.",
+   "key": "Google Docs · مستندات وجداول وعروض مع تعاون لحظي وجيميناي.",
+   "ar": "Google Docs · مستندات وجداول وعروض مع تعاون لحظي وجيميناي.",
    "where": "header|tool",
    "pages": 8,
    "missing_in": [
@@ -8973,8 +8973,8 @@
    "missing_in": []
   },
   {
-   "key": "PixAI · مولّد صور أنمي بمكتبة موديلات و LoRA من المجتمع، مع أدوات تحكم في التفاصيل.",
-   "ar": "PixAI · مولّد صور أنمي بمكتبة موديلات و LoRA من المجتمع، مع أدوات تحكم في التفاصيل.",
+   "key": "PixAI · مولّد صور أنمي بمكتبة موديلات LoRA من المجتمع، مع أدوات تحكم في التفاصيل.",
+   "ar": "PixAI · مولّد صور أنمي بمكتبة موديلات LoRA من المجتمع، مع أدوات تحكم في التفاصيل.",
    "where": "header|tool",
    "pages": 4,
    "missing_in": []
@@ -13736,8 +13736,8 @@
    ]
   },
   {
-   "key": "Duck.ai · شات خاص من داك داك جو، بيشغّل موديلات مشهورة زي GPT و Claude من غير حساب ولا تسجيل.",
-   "ar": "Duck.ai · شات خاص من داك داك جو، بيشغّل موديلات مشهورة زي GPT و Claude من غير حساب ولا تسجيل.",
+   "key": "Duck.ai · شات خاص من داك داك جو، بيشغّل موديلات مشهورة زي GPT وكلود من غير حساب ولا تسجيل.",
+   "ar": "Duck.ai · شات خاص من داك داك جو، بيشغّل موديلات مشهورة زي GPT وكلود من غير حساب ولا تسجيل.",
    "where": "header|tool",
    "pages": 3,
    "missing_in": []
@@ -13940,8 +13940,8 @@
    "missing_in": []
   },
   {
-   "key": "Relume · بيبني خريطة موقع ووايرفريم كامل من وصف المشروع، وينفع يتصدّر لـFigma و Webflow.",
-   "ar": "Relume · بيبني خريطة موقع ووايرفريم كامل من وصف المشروع، وينفع يتصدّر لـFigma و Webflow.",
+   "key": "Relume · بيبني خريطة موقع ووايرفريم كامل من وصف المشروع، وينفع يتصدّر لـFigma أو Webflow.",
+   "ar": "Relume · بيبني خريطة موقع ووايرفريم كامل من وصف المشروع، وينفع يتصدّر لـFigma أو Webflow.",
    "where": "header|tool",
    "pages": 3,
    "missing_in": []
@@ -17304,8 +17304,8 @@
    "missing_in": []
   },
   {
-   "key": "Reactive Resume · بنّاء سيرة ذاتية مفتوح المصدر بتصميمات كتير وتحميل PDF و Word.",
-   "ar": "Reactive Resume · بنّاء سيرة ذاتية مفتوح المصدر بتصميمات كتير وتحميل PDF و Word.",
+   "key": "Reactive Resume · بنّاء سيرة ذاتية مفتوح المصدر بتصميمات كتير وتحميل PDF ووورد.",
+   "ar": "Reactive Resume · بنّاء سيرة ذاتية مفتوح المصدر بتصميمات كتير وتحميل PDF ووورد.",
    "where": "header|tool",
    "pages": 2,
    "missing_in": []
