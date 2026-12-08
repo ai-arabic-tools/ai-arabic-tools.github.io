@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v20261208-601';
+const VERSION = 'v20261208-626';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -226,6 +226,31 @@ const PRECACHE = [
  "/tools/library/mask-phone.html",
  "/tools/library/css-underline-anim.html",
  "/tools/library/js-shuffle-snippet.html",
+ "/tools/library/truncate-words.html",
+ "/tools/library/split-every-chars.html",
+ "/tools/library/sum-numbers-in-text.html",
+ "/tools/library/extract-dates.html",
+ "/tools/library/extract-times.html",
+ "/tools/library/regex-replace-text.html",
+ "/tools/library/remove-lines-matching.html",
+ "/tools/library/keep-lines-matching.html",
+ "/tools/library/csv-find-replace.html",
+ "/tools/library/csv-column-prefix.html",
+ "/tools/library/json-add-field.html",
+ "/tools/library/json-remove-null.html",
+ "/tools/library/csv-dedupe-by-column.html",
+ "/tools/library/json-array-map-key.html",
+ "/tools/library/sleep-debt.html",
+ "/tools/library/nap-plan.html",
+ "/tools/library/pregnancy-week.html",
+ "/tools/library/hours-to-days.html",
+ "/tools/library/age-in-months.html",
+ "/tools/library/salary-raise.html",
+ "/tools/library/html-meta-viewport.html",
+ "/tools/library/css-text-shadow.html",
+ "/tools/library/css-border-radius.html",
+ "/tools/library/js-date-format-snippet.html",
+ "/tools/library/sql-index-builder.html",
  "/tools/library/text-reverse.html",
  "/tools/library/word-frequency.html",
  "/tools/library/char-frequency.html",
@@ -631,6 +656,7 @@ const PRECACHE = [
  "/tools/library/engines/batch14.js",
  "/tools/library/engines/batch15.js",
  "/tools/library/engines/batch16.js",
+ "/tools/library/engines/batch17.js",
  "/tools/library/engines/batch3.js",
  "/tools/library/engines/batch4.js",
  "/tools/library/engines/batch5.js",

@@ -1,26 +1,26 @@
 {
  "generated": "2026-12-08",
- "total": 601,
+ "total": 626,
  "categories": [
   {
    "slug": "developer",
    "label": "أدوات المطوّرين",
-   "n": 149
+   "n": 154
   },
   {
    "slug": "text",
    "label": "نصوص وكتابة",
-   "n": 156
+   "n": 164
   },
   {
    "slug": "data",
    "label": "بيانات وجداول",
-   "n": 106
+   "n": 112
   },
   {
    "slug": "utilities",
    "label": "حسابات وأدوات مساعدة",
-   "n": 125
+   "n": 131
   },
   {
    "slug": "security",
@@ -320,6 +320,20 @@
    "cats": "developer"
   },
   {
+   "slug": "css-border-radius",
+   "name_ar": "استدارة الحواف",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد border-radius لكل الزوايا أو زوايا مختلفة.",
+   "kw": "css استدارة حواف radius",
+   "page": "tools/library/css-border-radius.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "استدارة الحواف",
+   "url": "tools/library/css-border-radius.html",
+   "cats": "developer"
+  },
+  {
    "slug": "css-clamp",
    "name_ar": "مولّد خط متجاوب clamp",
    "cat": "developer",
@@ -499,6 +513,20 @@
    "tests": 1,
    "name": "حاسبة أولوية CSS",
    "url": "tools/library/css-specificity.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "css-text-shadow",
+   "name_ar": "ظل النص",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود text-shadow مع معاينة القيم.",
+   "kw": "css ظل نص shadow",
+   "page": "tools/library/css-text-shadow.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "ظل النص",
+   "url": "tools/library/css-text-shadow.html",
    "cats": "developer"
   },
   {
@@ -936,6 +964,20 @@
    "cats": "developer"
   },
   {
+   "slug": "html-meta-viewport",
+   "name_ar": "وسم viewport",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد وسم viewport مع خيارات الجوال.",
+   "kw": "html viewport موبايل متجاوب",
+   "page": "tools/library/html-meta-viewport.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "وسم viewport",
+   "url": "tools/library/html-meta-viewport.html",
+   "cats": "developer"
+  },
+  {
    "slug": "html-minifier",
    "name_ar": "ضغط HTML",
    "cat": "developer",
@@ -1087,6 +1129,20 @@
    "tests": 1,
    "name": "كود نسخ للحافظة",
    "url": "tools/library/js-clipboard-snippet.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "js-date-format-snippet",
+   "name_ar": "كود تنسيق التاريخ",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يولّد كود JS لتنسيق التاريخ بالعربي.",
+   "kw": "js تاريخ تنسيق كود عربي",
+   "page": "tools/library/js-date-format-snippet.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "كود تنسيق التاريخ",
+   "url": "tools/library/js-date-format-snippet.html",
    "cats": "developer"
   },
   {
@@ -1829,6 +1885,20 @@
    "tests": 1,
    "name": "قايمة SQL IN",
    "url": "tools/library/sql-in-clause.html",
+   "cats": "developer"
+  },
+  {
+   "slug": "sql-index-builder",
+   "name_ar": "بناء CREATE INDEX",
+   "cat": "developer",
+   "cat_label": "أدوات المطوّرين",
+   "desc": "يبني فهرس SQL بأعمدة متعددة وخيارات.",
+   "kw": "sql index فهرس اداء",
+   "page": "tools/library/sql-index-builder.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "بناء CREATE INDEX",
+   "url": "tools/library/sql-index-builder.html",
    "cats": "developer"
   },
   {
@@ -2616,6 +2686,20 @@
    "cats": "text"
   },
   {
+   "slug": "extract-dates",
+   "name_ar": "استخراج التواريخ",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع كل التواريخ في النص بأشكالها الشائعة.",
+   "kw": "تواريخ استخراج نص",
+   "page": "tools/library/extract-dates.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "استخراج التواريخ",
+   "url": "tools/library/extract-dates.html",
+   "cats": "text"
+  },
+  {
    "slug": "extract-emails",
    "name_ar": "استخراج الإيميلات",
    "cat": "text",
@@ -2683,6 +2767,20 @@
    "tests": 1,
    "name": "استخراج أرقام التليفون",
    "url": "tools/library/extract-phone-numbers.html",
+   "cats": "text"
+  },
+  {
+   "slug": "extract-times",
+   "name_ar": "استخراج الأوقات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يطلع أوقات اليوم من النص.",
+   "kw": "اوقات استخراج ساعة نص",
+   "page": "tools/library/extract-times.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "استخراج الأوقات",
+   "url": "tools/library/extract-times.html",
    "cats": "text"
   },
   {
@@ -2851,6 +2949,20 @@
    "tests": 1,
    "name": "حروف بس",
    "url": "tools/library/keep-letters-only.html",
+   "cats": "text"
+  },
+  {
+   "slug": "keep-lines-matching",
+   "name_ar": "سيب سطور مطابقة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يسيب السطور اللي فيها كلمة أو نمط معيّن بس.",
+   "kw": "فلترة سطور اختيار نمط",
+   "page": "tools/library/keep-lines-matching.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "سيب سطور مطابقة",
+   "url": "tools/library/keep-lines-matching.html",
    "cats": "text"
   },
   {
@@ -3232,6 +3344,20 @@
    "cats": "text"
   },
   {
+   "slug": "regex-replace-text",
+   "name_ar": "استبدال بتعبير نمطي",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يستبدل النص بتعبير نمطي مع رايات.",
+   "kw": "regex استبدال تعبير نمطي",
+   "page": "tools/library/regex-replace-text.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "استبدال بتعبير نمطي",
+   "url": "tools/library/regex-replace-text.html",
+   "cats": "text"
+  },
+  {
    "slug": "remove-accents",
    "name_ar": "شيل علامات اللاتيني",
    "cat": "text",
@@ -3313,6 +3439,20 @@
    "tests": 1,
    "name": "شيل المسافات الزيادة",
    "url": "tools/library/remove-extra-spaces.html",
+   "cats": "text"
+  },
+  {
+   "slug": "remove-lines-matching",
+   "name_ar": "شيل سطور مطابقة",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يشيل السطور اللي فيها كلمة أو نمط معيّن.",
+   "kw": "حذف سطور فلترة نمط",
+   "page": "tools/library/remove-lines-matching.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "شيل سطور مطابقة",
+   "url": "tools/library/remove-lines-matching.html",
    "cats": "text"
   },
   {
@@ -3680,6 +3820,20 @@
    "cats": "text"
   },
   {
+   "slug": "split-every-chars",
+   "name_ar": "تقسيم كل N حرف",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقسّم النص لقطع بطول ثابت من الحروف.",
+   "kw": "تقسيم حروف قطع طول",
+   "page": "tools/library/split-every-chars.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "تقسيم كل N حرف",
+   "url": "tools/library/split-every-chars.html",
+   "cats": "text"
+  },
+  {
    "slug": "split-half",
    "name_ar": "تقسيم نص نصفين",
    "cat": "text",
@@ -3761,6 +3915,20 @@
    "tests": 1,
    "name": "شيل اللينكات",
    "url": "tools/library/strip-urls.html",
+   "cats": "text"
+  },
+  {
+   "slug": "sum-numbers-in-text",
+   "name_ar": "جمع أرقام في نص",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يستخرج كل الأرقام من النص ويجمعها.",
+   "kw": "جمع ارقام نص حساب",
+   "page": "tools/library/sum-numbers-in-text.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "جمع أرقام في نص",
+   "url": "tools/library/sum-numbers-in-text.html",
    "cats": "text"
   },
   {
@@ -4156,6 +4324,20 @@
    "cats": "text"
   },
   {
+   "slug": "truncate-words",
+   "name_ar": "اقتطاع بعدد كلمات",
+   "cat": "text",
+   "cat_label": "نصوص وكتابة",
+   "desc": "يقتطع النص عند عدد كلمات محدد ويضيف نقط.",
+   "kw": "اقتطاع كلمات نص قص",
+   "page": "tools/library/truncate-words.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "اقتطاع بعدد كلمات",
+   "url": "tools/library/truncate-words.html",
+   "cats": "text"
+  },
+  {
    "slug": "unique-chars",
    "name_ar": "الحروف الفريدة",
    "cat": "text",
@@ -4408,6 +4590,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-column-prefix",
+   "name_ar": "إضافة بادئة لقيم عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضيف بادئة أو لاحقة لكل قيم عمود.",
+   "kw": "csv بادئة عمود اضافة",
+   "page": "tools/library/csv-column-prefix.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "إضافة بادئة لقيم عمود",
+   "url": "tools/library/csv-column-prefix.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-column-ratio",
    "name_ar": "نسبة عمودين",
    "cat": "data",
@@ -4492,6 +4688,20 @@
    "cats": "data"
   },
   {
+   "slug": "csv-dedupe-by-column",
+   "name_ar": "شيل تكرار عمود",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يشيل الصفوف المكررة حسب عمود واحد ويسيب أول صف.",
+   "kw": "csv تكرار عمود ازالة",
+   "page": "tools/library/csv-dedupe-by-column.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "شيل تكرار عمود",
+   "url": "tools/library/csv-dedupe-by-column.html",
+   "cats": "data"
+  },
+  {
    "slug": "csv-delimiter-converter",
    "name_ar": "تغيير فاصل CSV",
    "cat": "data",
@@ -4545,6 +4755,20 @@
    "tests": 1,
    "name": "تعبئة الخلايا الفاضية",
    "url": "tools/library/csv-fill-empty.html",
+   "cats": "data"
+  },
+  {
+   "slug": "csv-find-replace",
+   "name_ar": "بحث واستبدال في CSV",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يبحث ويستبدل في كل خلايا CSV.",
+   "kw": "csv استبدال بحث خلايا",
+   "page": "tools/library/csv-find-replace.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "بحث واستبدال في CSV",
+   "url": "tools/library/csv-find-replace.html",
    "cats": "data"
   },
   {
@@ -4996,6 +5220,20 @@
    "cats": "data"
   },
   {
+   "slug": "json-add-field",
+   "name_ar": "إضافة حقل ثابت",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يضيف حقل بقيمة ثابتة لكل كائنات مصفوفة.",
+   "kw": "json اضافة حقل ثابت",
+   "page": "tools/library/json-add-field.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "إضافة حقل ثابت",
+   "url": "tools/library/json-add-field.html",
+   "cats": "data"
+  },
+  {
    "slug": "json-array-add-index",
    "name_ar": "إضافة رقم صف",
    "cat": "data",
@@ -5049,6 +5287,20 @@
    "tests": 1,
    "name": "فلترة مصفوفة بمفتاح",
    "url": "tools/library/json-array-filter-key.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-array-map-key",
+   "name_ar": "تسطيح حقل مصفوفة",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يحوّل حقل فيه مصفوفة لعدة حقول مفصولة بفاصلة.",
+   "kw": "json مصفوفة حقل دمج",
+   "page": "tools/library/json-array-map-key.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "تسطيح حقل مصفوفة",
+   "url": "tools/library/json-array-map-key.html",
    "cats": "data"
   },
   {
@@ -5329,6 +5581,20 @@
    "tests": 1,
    "name": "قيم مفتاح واحد",
    "url": "tools/library/json-pick-values.html",
+   "cats": "data"
+  },
+  {
+   "slug": "json-remove-null",
+   "name_ar": "شيل الحقول الفاضية",
+   "cat": "data",
+   "cat_label": "بيانات وجداول",
+   "desc": "يشيل الحقول اللي قيمتها null أو نص فاضي.",
+   "kw": "json null فاضي حذف حقول",
+   "page": "tools/library/json-remove-null.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "شيل الحقول الفاضية",
+   "url": "tools/library/json-remove-null.html",
    "cats": "data"
   },
   {
@@ -5819,6 +6085,20 @@
    "tests": 1,
    "name": "حاسبة العمر",
    "url": "tools/library/age-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "age-in-months",
+   "name_ar": "العمر بالأشهر",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل تاريخ الميلاد لعمر بالأشهر والأسابيع.",
+   "kw": "عمر اشهر اسابيع ميلاد",
+   "page": "tools/library/age-in-months.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "العمر بالأشهر",
+   "url": "tools/library/age-in-months.html",
    "cats": "utilities"
   },
   {
@@ -6564,6 +6844,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "hours-to-days",
+   "name_ar": "ساعات ← أيام",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحوّل عدد ساعات لأيام وساعات ودقايق.",
+   "kw": "ساعات ايام تحويل وقت",
+   "page": "tools/library/hours-to-days.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "ساعات ← أيام",
+   "url": "tools/library/hours-to-days.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "ideal-weight",
    "name_ar": "الوزن المثالي",
    "cat": "utilities",
@@ -6701,6 +6995,20 @@
    "tests": 1,
    "name": "حاسبة باقي القسمة",
    "url": "tools/library/modulo-calculator.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "nap-plan",
+   "name_ar": "خطة القيلولة",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب أفضل مدة قيلولة وميعاد الاستيقاظ.",
+   "kw": "قيلولة نوم مدة راحة",
+   "page": "tools/library/nap-plan.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "خطة القيلولة",
+   "url": "tools/library/nap-plan.html",
    "cats": "utilities"
   },
   {
@@ -6925,6 +7233,20 @@
    "tests": 1,
    "name": "موعد الولادة",
    "url": "tools/library/pregnancy-due-date.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "pregnancy-week",
+   "name_ar": "أسبوع الحمل",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب أسبوع الحمل الحالي من أول يوم آخر دورة.",
+   "kw": "حمل اسابيع ثلاث trimester",
+   "page": "tools/library/pregnancy-week.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "أسبوع الحمل",
+   "url": "tools/library/pregnancy-week.html",
    "cats": "utilities"
   },
   {
@@ -7194,6 +7516,20 @@
    "cats": "utilities"
   },
   {
+   "slug": "salary-raise",
+   "name_ar": "زيادة الراتب",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب الراتب الجديد بعد نسبة زيادة أو مبلغ.",
+   "kw": "زيادة راتب نسبة تفاوض",
+   "page": "tools/library/salary-raise.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "زيادة الراتب",
+   "url": "tools/library/salary-raise.html",
+   "cats": "utilities"
+  },
+  {
    "slug": "savings-goal",
    "name_ar": "هدف التوفير",
    "cat": "utilities",
@@ -7275,6 +7611,20 @@
    "tests": 1,
    "name": "حاسبة دورات النوم",
    "url": "tools/library/sleep-cycle.html",
+   "cats": "utilities"
+  },
+  {
+   "slug": "sleep-debt",
+   "name_ar": "دين النوم",
+   "cat": "utilities",
+   "cat_label": "حسابات وأدوات مساعدة",
+   "desc": "يحسب فرق النوم بين اللي محتاجه واللي بتاخده.",
+   "kw": "نوم ساعات دين تعب",
+   "page": "tools/library/sleep-debt.html",
+   "engine": "engines/batch17.js",
+   "tests": 1,
+   "name": "دين النوم",
+   "url": "tools/library/sleep-debt.html",
    "cats": "utilities"
   },
   {
