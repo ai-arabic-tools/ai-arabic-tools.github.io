@@ -16,6 +16,8 @@
   };
 
   S.download = function (blob, name) {
+    S.lastBlob = blob;      /* آخر ملف اتنزّل — مفيد للمعاينة والتشخيص */
+    S.lastName = name;
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
