@@ -14,6 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="theme.css?v=68">
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=16">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <style>
@@ -35,6 +36,17 @@ h1{font-size:clamp(24px,4.4vw,34px);margin:6px 0 6px;line-height:1.35}
 .tools{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
 .tools a{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
 .num{font-variant-numeric:tabular-nums}
+</style>
+<style id="jelly-extra">
+.wrap,.pg{max-width:1040px}
+.card,.pane,.idx a,.altlist li{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important}
+.cmp{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.cmp th,.cmp td{border-color:var(--line)!important}
+.top,.fnav,.topnav{border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
+.go,.num{color:var(--lime)}
+.badge.free{background:var(--ok-soft);color:var(--ok)}
+.badge.limited{background:var(--warn-soft);color:var(--warn)}
 </style>
 </head>
 <body>
