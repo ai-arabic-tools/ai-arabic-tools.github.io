@@ -11,7 +11,15 @@ window.I18N_UI = {
 };
 (function(){
   var L = "ar";
-  try { var q = new URLSearchParams(location.search).get("lang"); L = q || localStorage.getItem("ai_tools_lang") || "ar"; } catch (e) {}
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var sv = localStorage.getItem("ai_tools_lang");
+    var nv = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    nv = String(nv).toLowerCase();
+    /* any Arabic variant stays Arabic; otherwise the browser picks the language */
+    if (nv.indexOf("ar") === 0) nv = ""; else nv = nv.split("-")[0];
+    L = q || sv || nv || "ar";
+  } catch (e) {}
   if (!window.I18N_UI[L]) L = "ar";
   window.I18N = window.I18N || {};
   window.I18N.uiLang = L;
