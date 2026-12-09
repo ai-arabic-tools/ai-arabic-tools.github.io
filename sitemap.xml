@@ -1602,4 +1602,7 @@
   <url><loc>https://ai-arabic-tools.pages.dev/studio/hide-text</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ai-arabic-tools.pages.dev/studio/reveal-text</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ai-arabic-tools.pages.dev/studio/password-leak</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.pages.dev/studio/qr-reader</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.pages.dev/studio/crossword</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ai-arabic-tools.pages.dev/studio/class-schedule</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
