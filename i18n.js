@@ -181,7 +181,7 @@
       .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
       .replace(/\u066C/g, ',').replace(/\u066B/g, '.');
   }
-  var DATTR = ['placeholder', 'title', 'aria-label', 'alt'];
+  var DATTR = ['placeholder', 'title', 'aria-label', 'alt', 'value'];
   var dyn = { dict: null, obs: null, timer: 0, seen: [], busy: false };
 
   /* result text built by a script: "label: value" lines. Whole string first,
@@ -279,7 +279,7 @@
         var out = AR_RE.test(core) ? dataLookup(core) : latinDigits(core);
         if (out !== null && out !== core) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
       }
-      var els = (root || document.body).querySelectorAll('[placeholder],[title],[aria-label],[alt]');
+      var els = (root || document.body).querySelectorAll('[placeholder],[title],[aria-label],[alt],[value]');
       for (var e = 0; e < els.length; e++) {
         for (var a = 0; a < DATTR.length; a++) {
           var val = els[e].getAttribute(DATTR[a]);

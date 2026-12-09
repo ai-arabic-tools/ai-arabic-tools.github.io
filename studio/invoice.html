@@ -58,8 +58,8 @@
   <p data-i18n="k.b99a348a32" class="studio-sub">املأ بيانات الفاتورة والبنود، شوف المعاينة، ونزّل PDF جاهز للطباعة.</p>
   <section class="pane">
     <div class="two">
-      <div class="ctl"><label data-i18n="k.cd735af069" for="seller">اسم النشاط / البائع</label><input type="text" id="seller" value="مؤسسة النيل للتوريدات"></div>
-      <div class="ctl"><label data-i18n="k.9de8ce86e6" for="client">اسم العميل</label><input type="text" id="client" value="شركة القاهرة للتصميم"></div>
+      <div class="ctl"><label data-i18n="k.cd735af069" for="seller">اسم النشاط / البائع</label><input type="text" id="seller" value="مؤسسة النيل للتوريدات" data-i18n-attr="value:k.5b335b4aec"></div>
+      <div class="ctl"><label data-i18n="k.9de8ce86e6" for="client">اسم العميل</label><input type="text" id="client" value="شركة القاهرة للتصميم" data-i18n-attr="value:k.09d46eccd1"></div>
     </div>
     <div class="two">
       <div class="ctl"><label data-i18n="k.58935da43b" for="num">رقم الفاتورة</label><input type="text" id="num" value="INV-2026-001"></div>
@@ -74,7 +74,7 @@
       </div>
       <div class="ctl"><label data-i18n="k.4683843b92" for="tax">الضريبة %</label><input type="number" id="tax" value="14" min="0" max="100" step="0.5"></div>
     </div>
-    <div class="ctl"><label data-i18n="k.46e5ed9801" for="notes">ملاحظات (اختياري)</label><input type="text" id="notes" value="الدفع خلال ١٤ يوم من تاريخ الفاتورة."></div>
+    <div class="ctl"><label data-i18n="k.46e5ed9801" for="notes">ملاحظات (اختياري)</label><input type="text" id="notes" value="الدفع خلال ١٤ يوم من تاريخ الفاتورة." data-i18n-attr="value:k.0c69340255"></div>
     <div class="actions">
       <button data-i18n="k.506c155879" class="btn btn-primary" id="dl">تحميل PDF</button>
       <button data-i18n="k.ee6bcbebbb" class="btn btn-ghost" id="prev">تحديث المعاينة</button>
@@ -133,7 +133,7 @@
   var S = window.Studio;
   var msg = document.getElementById('msg');
   var itemsBox = document.getElementById('items');
-  var rows = [{ d: 'تصميم هوية بصرية', q: 1, p: 4500 }, { d: 'إدارة سوشيال ميديا — شهر', q: 2, p: 1200 }];
+  var rows = [{ d: U('ui.sample_brand') || 'تصميم هوية بصرية', q: 1, p: 4500 }, { d: U('ui.sample_social') || 'إدارة سوشيال ميديا — شهر', q: 2, p: 1200 }];
 
   function drawRows() {
     itemsBox.innerHTML = '';

@@ -109,11 +109,19 @@
 'use strict';
 function $(i){return document.getElementById(i)}
 function n(i){var e=$(i);var x=e?parseFloat(e.value):NaN;return isFinite(x)?x:NaN}
-function money(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:(d||0),maximumFractionDigits:(d===0?0:2)})}
+function money(x,d)
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }{if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:(d||0),maximumFractionDigits:(d===0?0:2)})}
 function say(t){var s=$('say');if(s)s.textContent=t||''}
 function card(k,val,cls){return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}
 function res(h){$('res').innerHTML=h}
-var ROWS=[['تكييف',1500,1],['لمبات LED',12,10],['ثلاجة',200,1]];
+var ROWS=[[U('ui.sample_ac')||'تكييف',1500,1],[U('ui.sample_led')||'لمبات LED',12,10],[U('ui.sample_fridge')||'ثلاجة',200,1]];
 function draw(){
   var h='';
   ROWS.forEach(function(r,i){

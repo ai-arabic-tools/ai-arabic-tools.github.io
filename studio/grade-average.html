@@ -93,11 +93,19 @@
   
 function $(i){return document.getElementById(i)}
 var mode=1;
-function r2(x){return Math.round(x*100)/100}
+function r2(x)
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }{return Math.round(x*100)/100}
 function num(v){var x=parseFloat(v);return isFinite(x)?x:NaN}
 function addSub(n,a,b){var r=document.createElement('div');r.className='ga-s';r.innerHTML='<input type="text" class="sn" placeholder="اسم المادة" aria-label="اسم المادة"><input type="number" class="sa" min="0" step="any" placeholder="درجتك" aria-label="درجتك"><input type="number" class="sb" min="0.01" step="any" placeholder="النهاية الكبرى" aria-label="النهاية الكبرى"><button type="button" class="btn btn-ghost btn-sm">حذف</button>';
  r.querySelector('.sn').value=n||'';r.querySelector('.sa').value=a;r.querySelector('.sb').value=b;r.querySelector('button').onclick=function(){r.remove();calc();};r.oninput=calc;$('subs').appendChild(r);}
-addSub('اللغة العربية',75,80);addSub('الرياضيات',55,60);addSub('اللغة الإنجليزية',38,40);
+addSub(U('ui.sample_arabic')||'اللغة العربية',75,80);addSub(U('ui.sample_math')||'الرياضيات',55,60);addSub(U('ui.sample_english')||'اللغة الإنجليزية',38,40);
 $('add').onclick=function(){addSub('','','');};
 function setMode(m){mode=m;[1,2,3].forEach(function(i){$('p'+i).hidden=i!==m;$('m'+i).classList.toggle('on',i===m);});calc();}
 $('m1').onclick=function(){setMode(1)};$('m2').onclick=function(){setMode(2)};$('m3').onclick=function(){setMode(3)};

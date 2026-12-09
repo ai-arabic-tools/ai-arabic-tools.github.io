@@ -121,11 +121,19 @@ function dl(blob,name){var a=document.createElement('a');a.href=(blob instanceof
 function loadImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){cb(im)};im.src=r.result};r.readAsDataURL(file)}
 function canvasOf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function build(){
-  var me=$('me').value||'اسمك', job=$('job').value||'الوظيفة', co=$('co').value||'الشركة';
+  var me=$('me').value
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }||'اسمك', job=$('job').value||'الوظيفة', co=$('co').value||'الشركة';
   var yrs=$('yrs').value||'0';
   var sk=($('sk').value||'').split(/[،,]/).map(function(s){return s.trim()}).filter(Boolean);
   var win=$('win').value||'', formal=$('tone').value==='formal';
-  var hi=formal?'تحية طيبة،':'أهلاً بيكم،';
+  var hi=formal?(U('ui.sample_greeting_formal')||'تحية طيبة،'):(U('ui.sample_greeting')||'أهلاً بيكم،');
   var l1=formal?('أكتب لكم للتقدم لوظيفة '+job+' المعلنة في '+co+'.'):('شدني إعلان وظيفة '+job+' في '+co+' وحبيت أقدم.');
   var l2='عندي '+(+yrs>0?yrs+' سنين خبرة':'خبرة عملية')+(sk.length?' في '+sk.join(' و '):'')+'.';
   var l3=win?('من أهم اللي عملته: '+win+'.'):'';
