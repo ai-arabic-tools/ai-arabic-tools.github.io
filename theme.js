@@ -576,8 +576,20 @@ document.documentElement.classList.add('js');
   window.adhkarCmdK = open;
 
   /* بار البحث الظاهر في كل صفحة */
+  function pageHasOwnSearch(){
+    if (document.querySelector('#tsearch, #q, #pq')) return true;
+    var ins = document.querySelectorAll('main input[type=text], main input[type=search], main input:not([type])');
+    for (var i = 0; i < ins.length; i++){
+      var el = ins[i];
+      if (el.closest && el.closest('#tool, .pane, .studio')) continue;
+      var ph = el.getAttribute('placeholder') || '';
+      if (/ابحث|search/i.test(ph)) return true;
+    }
+    return false;
+  }
   function injectBar(){
     if (document.querySelector('.qbar')) return;
+    if (pageHasOwnSearch()) return;
     var bar = document.createElement('button');
     bar.type = 'button';
     bar.className = 'qbar';
