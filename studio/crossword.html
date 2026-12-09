@@ -183,16 +183,16 @@ function run(){
       num++; starts[r+','+c]=num;
     }
   }
-  var h='<div style="overflow:auto;margin:14px 0"><table style="border-collapse:collapse;direction:rtl">';
+  var h='<div style="overflow:auto;margin:14px 0;display:flex;justify-content:center"><table style="border-collapse:collapse;direction:rtl">';
   for(var r2=res1.r0;r2<=res1.r1;r2++){
     h+='<tr>';
     for(var c2=res1.c0;c2<=res1.c1;c2++){
       var ch=res1.grid[r2+','+c2];
       var n=starts[r2+','+c2];
       if(!ch){ h+='<td style="width:34px;height:34px"></td>'; continue }
-      h+='<td style="width:34px;height:34px;border:1px solid var(--line-strong);text-align:center;position:relative;font-weight:700;background:var(--surface-2)">'+
-         '<span class="cw-n" style="position:absolute;top:0;right:2px;font-size:9px;color:var(--muted)">'+(n||'')+'</span>'+
-         '<span class="cw-l" style="visibility:hidden">'+ch+'</span></td>';
+      h+='<td style="width:38px;height:38px;border:1px solid #2a2140;text-align:center;position:relative;font-weight:700;color:#14101f;background:#fff">'+
+         '<span class="cw-n" style="position:absolute;top:1px;right:3px;font-size:9px;color:#7b7694;font-weight:400">'+(n||'')+'</span>'+
+         '<span class="cw-l" style="visibility:hidden;font-size:18px">'+ch+'</span></td>';
     }
     h+='</tr>';
   }
@@ -211,7 +211,7 @@ function run(){
     say('ده الحل.');
   };
   $('pr').onclick=function(){ window.print() };
-  res(card('الكلمات', String(res1.placed.length))+'/'+card('المقاس', cols+'×'+rows));
+  res(card('الكلمات', String(res1.placed.length))+card('المقاس', cols+'×'+rows));
   say('الشبكة جاهزة — '+(res1.skipped.length?res1.skipped.length+' كلمة بره الشبكة.':'كل الكلمات دخلت.'));
 }
 function resetExtra(){}
