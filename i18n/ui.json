@@ -37,5 +37,18 @@
  "cmdk.cat_library": {"ar":"مكتبة","en":"Library","de":"Bibliothek","es":"Biblioteca","fr":"Bibliothèque","ru":"Библиотека","tr":"Kütüphane","nl":"Bibliotheek"},
  "cmdk.cat_bots": {"ar":"بوتات","en":"Bots","de":"Bots","es":"Bots","fr":"Bots","ru":"Боты","tr":"Botlar","nl":"Bots"},
  "cmdk.preparing": {"ar":"بيجهّز البحث…","en":"Preparing search…","de":"Suche wird vorbereitet…","es":"Preparando la búsqueda…","fr":"Préparation de la recherche…","ru":"Готовим поиск…","tr":"Arama hazırlanıyor…","nl":"Zoeken wordt voorbereid…"},
- "cmdk.empty": {"ar":"مفيش نتيجة. جرّب كلمة تانية.","en":"No results. Try another word.","de":"Keine Treffer. Versuch ein anderes Wort.","es":"Sin resultados. Prueba otra palabra.","fr":"Aucun résultat. Essayez un autre mot.","ru":"Ничего не найдено. Попробуйте другое слово.","tr":"Sonuç yok. Başka bir kelime deneyin.","nl":"Geen resultaten. Probeer een ander woord."}
+ "cmdk.empty": {"ar":"مفيش نتيجة. جرّب كلمة تانية.","en":"No results. Try another word.","de":"Keine Treffer. Versuch ein anderes Wort.","es":"Sin resultados. Prueba otra palabra.","fr":"Aucun résultat. Essayez un autre mot.","ru":"Ничего не найдено. Попробуйте другое слово.","tr":"Sonuç yok. Başka bir kelime deneyin.","nl":"Geen resultaten. Probeer een ander woord."},
+ "ui.copy_result": {"ar":"نسخ النتيجة","en":"Copy result"},
+ "ui.copied": {"ar":"اتنسخ ✓","en":"Copied ✓"},
+ "ui.byte_units": {"ar":"بايت,ك.ب,م.ب,ج.ب","en":"B,KB,MB,GB"},
+ "ui.totp_left": {"ar":"الكود صالح لمدة {n} ثانية","en":"Code valid for {n} seconds"},
+ "ui.prayer_left": {"ar":"باقي على {k}: {h} ساعة و{m} دقيقة — ({t})","en":"Time left until {k}: {h}h {m}m — ({t})"},
+ "ui.prayer_left_s": {"ar":"باقي على {k}: {h} ساعة و{m} دقيقة و{s} ثانية — ({t})","en":"Time left until {k}: {h}h {m}m {s}s — ({t})"},
+ "ui.prayer_done": {"ar":"خلصت مواقيت اليوم — اضغط «احسب المواقيت» لبكرة.","en":"Today's times are over. Press \"Calculate\" for tomorrow."},
+ "ui.prayer_today": {"ar":"اليوم: {d} — المنطقة الزمنية بتاعة جهازك (UTC{tz})","en":"Today: {d} — your device timezone (UTC{tz})"},
+ "ui.meta_desc_sample": {"ar":"وسوم وصف ومشاركة جاهزة لأي صفحة، مع عدّاد حروف ونسخ بضغطة.","en":"Ready-made description and share tags for any page, with a character counter and one-click copy."},
+ "ui.prayer_geo_fail": {"ar":"مقدرتش أجيب الموقع — اكتب الإحداثيات بإيدك.","en":"Couldn't get your location. Type the coordinates yourself."},
+ "ui.am": {"ar":"ص","en":"AM"},
+ "ui.pm": {"ar":"م","en":"PM"},
+ "ui.prayer_names": {"ar":"الفجر,الشروق,الظهر,العصر,المغرب,العشاء","en":"Fajr,Sunrise,Dhuhr,Asr,Maghrib,Isha"}
 }

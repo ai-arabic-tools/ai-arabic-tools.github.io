@@ -1,5 +1,15 @@
 (function () {
-  var LABEL = 'نسخ النتيجة', DONE = 'اتنسخ ✓', busy = false;
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }
+  function label() { return U('ui.copy_result') || 'نسخ النتيجة'; }
+  function copiedLabel() { return U('ui.copied') || 'اتنسخ ✓'; }
+  var busy = false;
   function looksResult(el) {
     if (el.dataset && el.dataset.shellCopy) return false;
     if (el.tagName === 'TEXTAREA') return el.readOnly || /out|result|res/i.test(el.id || '');
@@ -17,14 +27,14 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'shell-copy';
-        b.textContent = LABEL;
+        b.textContent = label();
         b.addEventListener('click', function () {
           var v = (el.value !== undefined ? el.value : el.textContent) || '';
           if (!v.trim()) return;
           var done = function () {
-            b.textContent = DONE;
+            b.textContent = copiedLabel();
             b.classList.add('ok');
-            setTimeout(function () { b.textContent = LABEL; b.classList.remove('ok'); }, 1400);
+            setTimeout(function () { b.textContent = label(); b.classList.remove('ok'); }, 1400);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(v).then(done, done);
@@ -42,6 +52,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
   else enhance();
+  document.addEventListener('i18n:lang', function () {
+    var bs = document.querySelectorAll('.shell-copy');
+    for (var i = 0; i < bs.length; i++) if (!bs[i].classList.contains('ok')) bs[i].textContent = label();
+  });
   new MutationObserver(function () { setTimeout(enhance, 60); })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();

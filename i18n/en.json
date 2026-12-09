@@ -14469,5 +14469,18 @@
  "ui.search_tools": "Search the tools",
  "ui.skip_search": "Skip to search",
  "ui.switch_label": "Choose language",
- "ui.switch_open": "Change language"
+ "ui.switch_open": "Change language",
+ "ui.copy_result": "Copy result",
+ "ui.copied": "Copied ✓",
+ "ui.byte_units": "B,KB,MB,GB",
+ "ui.totp_left": "Code valid for {n} seconds",
+ "ui.prayer_left": "Time left until {k}: {h}h {m}m — ({t})",
+ "ui.prayer_left_s": "Time left until {k}: {h}h {m}m {s}s — ({t})",
+ "ui.prayer_done": "Today's times are over. Press \"Calculate\" for tomorrow.",
+ "ui.prayer_today": "Today: {d} — your device timezone (UTC{tz})",
+ "ui.meta_desc_sample": "Ready-made description and share tags for any page, with a character counter and one-click copy.",
+ "ui.prayer_geo_fail": "Couldn't get your location. Type the coordinates yourself.",
+ "ui.am": "AM",
+ "ui.pm": "PM",
+ "ui.prayer_names": "Fajr,Sunrise,Dhuhr,Asr,Maghrib,Isha"
 }

@@ -1,6 +1,14 @@
 /* دفعة ٦: مطوّرين + أمان (JWT/TOTP) + نصوص + بيانات + حسابات */
 (function (g) {
   var T = [];
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }
   function t(o) { T.push(o); }
   var TXT = function (k, label, val, rows) { return rows ? { k: k, type: 'textarea', label: label, value: val || '', rows: rows } : { k: k, type: 'text', label: label, value: val || '' }; };
   var NUM = function (k, label, val, min, max) { return { k: k, type: 'number', label: label, value: val, min: min, max: max }; };
@@ -196,7 +204,7 @@
           var code = ((h[off] & 0x7f) << 24) | ((h[off + 1] & 255) << 16) | ((h[off + 2] & 255) << 8) | (h[off + 3] & 255);
           var otp = String(code % Math.pow(10, digits)).padStart(digits, '0');
           var left = period - (Math.floor(Date.now() / 1000) % period);
-          return { out: otp, msg: 'الكود صالح لمدة ' + left + ' ثانية' };
+          return { out: otp, msg: U('ui.totp_left', { n: left }) || ('الكود صالح لمدة ' + left + ' ثانية') };
         });
     },
     tests: [{ kind: 'async', check: 'totp', in: { secret: 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ' } }]

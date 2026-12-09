@@ -170,14 +170,28 @@
     if(!isFinite(h)) return '—';
     var t=h*60, hh=Math.floor(t/60)%24, mm=Math.round(t%60);
     if(mm===60){mm=0;hh=(hh+1)%24;}
-    var ap=hh<12?'ص':'م', h12=hh%12; if(h12===0)h12=12;
+    var ap=hh<12?(U('ui.am')||'ص'):(U('ui.pm')||'م'), h12=hh%12; if(h12===0)h12=12;
     return h12+':'+(mm<10?'0':'')+mm+' '+ap;
+  }
+
+  function nname(k){
+    var arr=(U('ui.prayer_names')||'').split(',');
+    for(var i=0;i<NAMES.length;i++) if(NAMES[i][0]===k) return (arr[i]||'').trim()||NAMES[i][1];
+    return k;
   }
 
   var cards=document.getElementById('cards'), note=document.getElementById('note'), say=document.getElementById('say');
   var latEl=document.getElementById('lat'), lonEl=document.getElementById('lon'), cityEl=document.getElementById('city'), methodEl=document.getElementById('method'), dateEl=document.getElementById('date');
   var T=null;
 
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }
   function calc(){
     var lat=parseFloat(latEl.value), lon=parseFloat(lonEl.value);
     if(!isFinite(lat)||!isFinite(lon)){ say.textContent='اكتب إحداثيات صحيحة.'; return; }
@@ -187,9 +201,10 @@
     var r=times(lat,lon,tz,d,m[0],m[1],m[2]);
     T={r:r, date:d};
     cards.innerHTML=NAMES.map(function(n){
-      return '<div class="tp-card"><b>'+n[1]+'</b><span>'+fmt(r[n[0]])+'</span></div>';
+      return '<div class="tp-card"><b>'+nname(n[0])+'</b><span>'+fmt(r[n[0]])+'</span></div>';
     }).join('');
-    note.textContent='اليوم: '+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — المنطقة الزمنية بتاعة جهازك (UTC'+(tz>=0?'+':'')+tz+').';
+    var LG=(document.documentElement.lang||'ar');
+    note.textContent=U('ui.prayer_today',{d:d.toLocaleDateString(LG.indexOf('ar')===0?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),tz:(tz>=0?'+':'')+tz})||('اليوم: '+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — المنطقة الزمنية بتاعة جهازك (UTC'+(tz>=0?'+':'')+tz+').');
     say.textContent='';
     tick();
   }
@@ -197,14 +212,14 @@
   function tick(){
     if(!T) return;
     var now=new Date(), r=T.r, today = now.toDateString()===T.date.toDateString();
-    var mins=NAMES.map(function(n){ return {k:n[1], h:r[n[0]]}; }).filter(function(x){ return isFinite(x.h); });
+    var mins=NAMES.map(function(n){ return {k:nname(n[0]), h:r[n[0]]}; }).filter(function(x){ return isFinite(x.h); });
     var next=null;
     var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
     if(today){ for(var i=0;i<mins.length;i++){ if(mins[i].h>nowH){ next=mins[i]; break; } } }
-    if(!next){ say.textContent='خلصت مواقيت اليوم — اضغط «احسب المواقيت» لبكرة.'; return; }
+    if(!next){ say.textContent=U('ui.prayer_done')||'خلصت مواقيت اليوم — اضغط «احسب المواقيت» لبكرة.'; return; }
     var diff=(next.h-nowH)*3600;
     var hh=Math.floor(diff/3600), mm=Math.floor((diff%3600)/60), ss=Math.floor(diff%60);
-    say.textContent='باقي على '+next.k+': '+hh+' ساعة و'+mm+' دقيقة'+(ss?' و'+ss+' ثانية':'')+' — ('+fmt(next.h)+')';
+    say.textContent=(ss?U('ui.prayer_left_s',{k:next.k,h:hh,m:mm,s:ss,t:fmt(next.h)}):U('ui.prayer_left',{k:next.k,h:hh,m:mm,t:fmt(next.h)}))||('باقي على '+next.k+': '+hh+' ساعة و'+mm+' دقيقة'+(ss?' و'+ss+' ثانية':'')+' — ('+fmt(next.h)+')');
   }
   setInterval(tick,1000);
 
@@ -223,16 +238,17 @@
     navigator.geolocation.getCurrentPosition(function(pos){
       latEl.value=pos.coords.latitude.toFixed(4); lonEl.value=pos.coords.longitude.toFixed(4);
       cityEl.value='manual'; calc();
-    },function(){ say.textContent='مقدرتش أجيب الموقع — اكتب الإحداثيات بإيدك.'; },{timeout:8000});
+    },function(){ say.textContent=U('ui.prayer_geo_fail')||'مقدرتش أجيب الموقع — اكتب الإحداثيات بإيدك.'; },{timeout:8000});
   });
 
   var t=new Date(); dateEl.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  document.addEventListener('i18n:lang',function(){ try{calc();}catch(e){} });
   calc();
 })();
 </script>
 <script src="/i18n.js?v=28" defer></script>
 <script src="/assets/js/tool-shell.js?v=1" defer></script>
-<script src="/i18n/ui.js?v=6"></script>
+<script src="/i18n/ui.js?v=7"></script>
 <script src="../theme.js?v=85" defer></script>
 <script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
 <div data-i18n-attr="aria-label:k.53a0a67254" class="sharebar" aria-label="شارك الصفحة"><a data-i18n="k.f60359794a" class="shbtn" href="https://wa.me/?text=%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%E2%80%94%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AF%D9%82%D9%8A%D9%82%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B5%D9%81%D8%AD%20%D9%85%D8%B9%20%D8%B9%D8%AF%D9%91%D8%A7%D8%AF%20%D9%84%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D9%8A%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fprayer-times" target="_blank" rel="noopener">شارك على واتساب</a><a data-i18n="k.10e3403efb" class="shbtn" href="https://t.me/share/url?url=https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fprayer-times&amp;text=%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%E2%80%94%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AF%D9%82%D9%8A%D9%82%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B5%D9%81%D8%AD%20%D9%85%D8%B9%20%D8%B9%D8%AF%D9%91%D8%A7%D8%AF%20%D9%84%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D9%8A%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fprayer-times" target="_blank" rel="noopener">شارك على تيليجرام</a></div>

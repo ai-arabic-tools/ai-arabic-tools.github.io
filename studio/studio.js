@@ -1,10 +1,18 @@
 /* أدوات المتصفح — مساعدات مشتركة. كل الحساب جوه المتصفح، مفيش أي رفع لأي سيرفر. */
 (function () {
   var S = {};
+  function U(k, vars) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+    var v = d[k];
+    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+    return v;
+  }
 
   S.fmt = function (n) {
     if (n === null || n === undefined || !isFinite(n)) return '—';
-    var u = ['بايت', 'ك.ب', 'م.ب', 'ج.ب'];
+    var u = (U('ui.byte_units') || 'بايت,ك.ب,م.ب,ج.ب').split(',');
     var i = 0;
     while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
     return (i === 0 ? Math.round(n) : n.toFixed(n < 10 ? 2 : 1)) + ' ' + u[i];
