@@ -2,3 +2,5 @@
 /scripts/*  /404.html  302
 /tools/llamaindex.html  /tools/llamaindex  301
 /index.html  /  301
+/exams  /  301
+/exams.html  /  301
