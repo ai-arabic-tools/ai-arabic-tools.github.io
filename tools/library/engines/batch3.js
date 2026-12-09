@@ -232,7 +232,7 @@
 
   t({
     slug: 'lines-to-json', cat: 'data',name: 'تحويل سطور لـJSON', action: 'حوّل',
-    desc: 'يحوّل كل سطر لعنصر في مصفوفة JSON.',
+    desc: 'يحوّل كل سطر لعنصر نصي في مصفوفة JSON، مع خيار تجاهل السطور الفاضية وشيل الفراغات.',
     kw: 'json مصفوفة سطور تحويل',
     fields: [TXT('text', 'السطور', 'تفاح\nموز\nعنب', 6), { k: 'trim', type: 'checkbox', label: 'شيل الفراغات', value: true }, { k: 'dropEmpty', type: 'checkbox', label: 'استبعد السطور الفاضية', value: true }],
     run: function (v) {

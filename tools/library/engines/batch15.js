@@ -10,7 +10,7 @@
   var R = function (s) { return L(s).filter(function (x) { return x.trim(); }).map(function (x) { return x.split(','); }); };
   var rd = function (x, n) { var p = Math.pow(10, n == null ? 2 : n); return Math.round(x * p) / p; };
 
-  t({ slug: 'lines-to-json-array', cat: 'data',name: 'تحويل سطور لمصفوفة JSON', action: 'حوّل', desc: 'يحوّل كل سطر لعنصر في مصفوفة JSON.', kw: 'سطور json مصفوفة تحويل',
+  t({ slug: 'lines-to-json-array', cat: 'data',name: 'سطور ← مصفوفة JSON', action: 'حوّل', desc: 'نسخة مختصرة: كل سطر يبقى عنصر في المصفوفة، والتطبيق يقولك عدد العناصر.', kw: 'سطور json مصفوفة تحويل',
     fields: [A('text', 'السطور', 'أول\nتاني', 6), C('trim', 'شيل المسافات', true)],
     run: function (v) { var a = L(v.text).filter(function (x) { return x.trim(); }).map(function (x) { return v.trim ? x.trim() : x; }); return { out: JSON.stringify(a, null, 2), msg: a.length + ' عنصر' }; },
     tests: [{ in: { text: 'a\nb', trim: true }, out: '[\n  "a",\n  "b"\n]' }] });
