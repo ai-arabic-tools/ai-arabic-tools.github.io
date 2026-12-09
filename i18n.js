@@ -3,16 +3,10 @@
   'use strict';
   var LANGS = [
     { code: 'ar', name: 'العربية', dir: 'rtl' },
-    { code: 'en', name: 'English', dir: 'ltr' },
-    { code: 'es', name: 'Español', dir: 'ltr' },
-    { code: 'ru', name: 'Русский', dir: 'ltr' },
-    { code: 'tr', name: 'Türkçe', dir: 'ltr' },
-    { code: 'fr', name: 'Français', dir: 'ltr' },
-    { code: 'nl', name: 'Nederlands', dir: 'ltr' },
-    { code: 'de', name: 'Deutsch', dir: 'ltr' }
+    { code: 'en', name: 'English', dir: 'ltr' }
   ];
   /* المبدّل مقفول لحد ما التغطية توصل ٩٥٪+ لكل لغة (قرار المستخدم). فعّله بتغيير القيمة لـ true. */
-  var SWITCH_ON = true;
+  var SWITCH_ON = true; /* لغات de/es/fr/ru/tr/nl متشالة مؤقتًا: ترجمتها الآلية مكسورة (قرار المستخدم 9 ديسمبر) */
   var BLOCKS_ON = false; /* استبدال محتوى عنصر كامل بيمسح التنسيق جواه وبيخلط نصين؛ النصوص لوحدها أأمن */
   var MODAL_ON = false; /* نافذة أول زيارة: مقفولة، المبدّل في الهيدر كفاية */
   var STORE = 'ai_tools_lang', SEEN = 'ai_tools_lang_seen';
