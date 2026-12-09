@@ -2472,3 +2472,8 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .sitenav>*{flex:0 0 auto !important;white-space:nowrap !important}
   .sitenav::-webkit-scrollbar{display:none !important}
 }
+
+@media (max-width:760px){
+  /* مبدّل اللغة ما ياخدش سطر لوحده — يفضل جنب زرار الثيم */
+  .jhero .langswitch,.langswitch{display:inline-flex !important;width:auto !important;margin:0 !important;justify-content:flex-start !important}
+}
