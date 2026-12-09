@@ -479,6 +479,16 @@
       }
       var s = localStorage.getItem(STORE);
       if (s && langByCode(s) && enabled(s)) return s;
+      /* first visit: follow the browser; any Arabic variant stays Arabic */
+      var n = '';
+      try { n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+      if (n) {
+        var low = String(n).toLowerCase();
+        if (low.indexOf('ar') === 0) return DEFAULT;
+        var base = low.split('-')[0];
+        if (langByCode(low) && enabled(low)) return low;
+        if (langByCode(base) && enabled(base)) return base;
+      }
     } catch (e) {}
     return DEFAULT;
   }

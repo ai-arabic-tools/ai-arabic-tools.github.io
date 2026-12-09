@@ -13,7 +13,7 @@
    "name": "English",
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
-   "enabled": false,
+   "enabled": true,
    "coverage": 100.0
   },
   {
