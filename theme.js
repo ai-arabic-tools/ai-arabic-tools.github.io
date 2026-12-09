@@ -403,9 +403,9 @@ document.documentElement.classList.add('js');
     if (ENGINE) return Promise.resolve(ENGINE);
     if (ENGP) return ENGP;
     ENGP = Promise.all([
-      fetch(ROOT + 'data/search-normalize.json').then(function(r){ return r.json(); }),
-      fetch(ROOT + 'data/search-intents.json').then(function(r){ return r.json(); }),
-      import(ROOT + 'assets/js/search-match.js')
+      fetch(ROOT + 'data/search-normalize.json?v=12').then(function(r){ return r.json(); }),
+      fetch(ROOT + 'data/search-intents.json?v=12').then(function(r){ return r.json(); }),
+      import(ROOT + 'assets/js/search-match.js?v=12')
     ]).then(function(a){
       ENGINE = a[2].createSearch({items: IDX}, a[0], a[1], {inPageBonus: 0.25});
       (IDX || []).forEach(function(x){ BYU[x.u] = x; });
@@ -421,7 +421,7 @@ document.documentElement.classList.add('js');
     var src;
     if (window.__IDX) src = Promise.resolve(window.__IDX);
     else if (window.__IDX_P) src = window.__IDX_P.then(function(){ return window.__IDX || null; });
-    else src = fetch(ROOT + 'data/search-index.json', {cache: 'force-cache'})
+    else src = fetch(ROOT + 'data/search-index.json?v=12', {cache: 'force-cache'})
       .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; });
     src
       .then(function(j){

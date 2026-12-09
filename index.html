@@ -497,10 +497,10 @@ footer p{margin:0 0 6px;font-size:13px}
 <script src="theme.js?v=68" defer></script>
 <script type="module">
 /* الفهرس بيتحمّل مرة واحدة هنا، وبحث الهيدر (theme.js) بيستعمل نفس التحميل بدل ما يكرّره */
-window.__IDX_P = Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json'),fetch('data/search-index.json')])
+window.__IDX_P = Promise.all([fetch('data/search-normalize.json?v=12'),fetch('data/search-intents.json?v=12'),fetch('data/search-index.json?v=12')])
   .then(function(rs){ return Promise.all(rs.map(function(r){ return r.ok ? r.json() : null; })); })
   .then(function(a){ if(!a[2]) return null; window.__IDX = a[2];
-    return import('./assets/js/search-match.js').then(function(m){
+    return import('./assets/js/search-match.js?v=12').then(function(m){
       window.__SEARCH = m.createSearch(a[2], a[0], a[1], {inPageBonus: 0.25});
       document.dispatchEvent(new Event('searchready'));
       return window.__IDX;
@@ -719,13 +719,15 @@ window.__IDX_P = Promise.all([fetch('data/search-normalize.json'),fetch('data/se
     const byUrl = new Map(EXTRA.map(x => [x.url, x]));
     const hits = (RANK
         ? RANK.res.filter(r => !cardUrls.has(r.url))
-            .map(r => ({x: byUrl.get(r.url) || {url: r.url, title: r.title, desc: r.desc || '', kind: r.kind || ''}, s: RANK.urls.get(r.url)}))
+            .map(r => ({x: byUrl.get(r.url) || {url: r.url, title: r.title, desc: r.desc || '', kind: r.kind || ''}, s: RANK.urls.get(r.url), i: r.intent || 0}))
             .sort((a, b) => a.s - b.s)
         : EXTRA.map(x => ({x: x, s: scoreExtra(x, toks, QB)})).filter(o => o.s).sort((a, b) => b.s - a.s))
       .slice(0, 12);
-    if (!hits.length){ extras.hidden = true; extras.innerHTML = ''; return 0; }
+    if (!hits.length){ extras.hidden = true; extras.innerHTML = ''; extraTop = null; return 0; }
+    extraTop = RANK ? hits[0].s : null;
+    extraIntent = RANK ? (hits[0].i || 0) : 0;
     extras.hidden = false;
-    extras.innerHTML = '<h3 class="xtitle">كمان في الموقع</h3>' + hits.map(o =>
+    extras.innerHTML = '<h3 class="xtitle">' + (extraFirst ? 'أقرب نتيجة لطلبك' : 'كمان في الموقع') + '</h3>' + hits.map(o =>
       '<a class="xcard" href="' + o.x.url + '"><span class="xkind">' + o.x.kind + '</span><b>' + o.x.title +
       '</b><span class="xdesc">' + o.x.desc + '</span></a>').join('');
     return hits.length;
@@ -753,7 +755,7 @@ window.__IDX_P = Promise.all([fetch('data/search-normalize.json'),fetch('data/se
   }
 
   /* ---- المحرك الجديد: ترتيب النتائج من search-match.js ---- */
-  let RANK = null;
+  let RANK = null, extraTop = null, extraIntent = 0, extraFirst = false;
   function rankMap(){
     const S = window.__SEARCH;
     if (!S || !state.q) return null;
@@ -798,6 +800,15 @@ window.__IDX_P = Promise.all([fetch('data/search-normalize.json'),fetch('data/se
     paintFilterBtns();
     const list = cards.filter(matches);
     const extraN = renderExtras();
+    let firstCardRank = null;
+    if (RANK) list.forEach(c => { const r = RANK.ids.get(c.dataset.id); if (r != null && (firstCardRank === null || r < firstCardRank)) firstCardRank = r; });
+    /* بنطلّع المكتبة فوق الكروت بس لما الاستعلام يطابق نية معروفة (دفعة النية >= 0.5)،
+       عشان البحث الحرفي القديم يفضل بنفس ترتيبه. */
+    extraFirst = !!(RANK && extraTop != null && extraIntent >= 0.5 && (firstCardRank === null || extraTop < firstCardRank));
+    /* لو أقرب نتيجة للمستخدم في المكتبة/الاستوديو وسبقت أول أداة في الدليل،
+       بنطلّعها فوق النتائج بدل ما تتدفن تحت كل الكروت. */
+    if (extraFirst && flat.nextSibling === extras) flat.parentNode.insertBefore(extras, flat);
+    else if (!extraFirst && extras.nextSibling === flat) flat.parentNode.insertBefore(extras, flat.nextSibling);
     if (state.q && !RANK && !window.__SEARCH){ countEl.textContent = 'بندوّر…'; }
     else if (list.length === total && !extraN) countEl.textContent = total + ' أداة في ' + catTotal + ' مجال';
     else countEl.textContent = (list.length + extraN) + ' نتيجة مطابقة' +

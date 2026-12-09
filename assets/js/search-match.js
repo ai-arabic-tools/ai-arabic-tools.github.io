@@ -336,6 +336,18 @@ export function createSearch(index, normCfg, intentsCfg, opts = {}) {
     return { score: total * coverage, hits, coverage };
   }
 
+  /* الهدف في search-intents.json بيتكتب بأكتر من شكل: id المجرّد أو مسار الموقع
+     (tools/x.html، /tools/x، https://…/tools/x.html). بنوحّد الشكلين قبل المطابقة
+     عشان الدفعة توصل للأداة الصح مهما كان شكل الهدف. */
+  function canonTarget(v) {
+    return String(v == null ? '' : v).trim().toLowerCase()
+      .replace(/^https?:\/\/[^/]+\//, '')
+      .replace(/^\.?\//, '')
+      .replace(/^tools\//, '')
+      .replace(/\.html?$/, '')
+      .replace(/\/+$/, '');
+  }
+
   function search(query, limit = 10) {
     const qStr = normalize(query);
     const qTok = tokenize.analyze(qStr);
@@ -360,7 +372,8 @@ export function createSearch(index, normCfg, intentsCfg, opts = {}) {
       const factor = a.score * (a.intent.weight || 1) * decay;
       (a.intent.targets || []).forEach((id, i) => {
         const base = TARGET_BOOST[i] != null ? TARGET_BOOST[i] : 3;
-        boostRaw.set(id, (boostRaw.get(id) || 0) + base * factor);
+        const k = canonTarget(id);
+        boostRaw.set(k, (boostRaw.get(k) || 0) + base * factor);
       });
       if (a.intent.category) catBoost.set(a.intent.category, Math.max(catBoost.get(a.intent.category) || 0, 0.10 * factor));
     });
@@ -370,7 +383,7 @@ export function createSearch(index, normCfg, intentsCfg, opts = {}) {
     for (const it of items) {
       const lex = lexical(it, qTok);
       let intentNorm = 0;
-      const b = boostRaw.get(it.raw.id);
+      const b = boostRaw.get(it.cid || (it.cid = canonTarget(it.raw.id)));
       if (b) intentNorm = Math.min(1, b / denom);
       else if (it.raw.c && catBoost.has(it.raw.c)) intentNorm = catBoost.get(it.raw.c);
 

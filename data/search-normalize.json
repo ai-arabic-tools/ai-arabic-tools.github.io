@@ -49,7 +49,7 @@
     {
       "id": "lowercase_latin",
       "op": "lower",
-      "note": "PDF و Pdf و pdf كلهم واحد."
+      "note": "PDF وPdf وpdf كلهم واحد."
     },
     {
       "id": "digits_to_latin",
