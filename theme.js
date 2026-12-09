@@ -38,6 +38,11 @@
     if (t === 'auto') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     current = t;
     if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    /* تبديل فوري: نوقف الانتقالات لحظة التغيير عشان مفيش عنصر يفضل بلون الثيم القديم */
+    root.classList.add('theme-swap');
+    void root.offsetWidth;
+    clearTimeout(window.__themeSwapT);
+    window.__themeSwapT = setTimeout(function () { root.classList.remove('theme-swap'); }, 240);
     if (persist) { try { localStorage.setItem(KEY, t); } catch (e) {} }
     var hero = document.querySelector('.hero');
     if (hero) { hero.style.backgroundColor = 'var(--surface)'; hero.style.backgroundImage = 'none'; }

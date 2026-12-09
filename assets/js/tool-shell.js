@@ -50,7 +50,7 @@
 (function () {
   if (document.querySelector('script[src*="theme.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/theme.js?v=67';
+  s.src = '/theme.js?v=68';
   s.defer = true;
   document.head.appendChild(s);
 })();

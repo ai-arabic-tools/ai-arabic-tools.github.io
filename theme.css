@@ -2398,3 +2398,12 @@ html[data-theme="light"] .wb-stage,
 html[data-theme="light"] .wb-stage-pdf{color:#f4efff!important}
 html[data-theme="light"] .wb-stage b,html[data-theme="light"] .wb-stage span,html[data-theme="light"] .wb-stage p,html[data-theme="light"] .wb-stage small,
 html[data-theme="light"] .wb-stage-pdf b,html[data-theme="light"] .wb-stage-pdf span,html[data-theme="light"] .wb-stage-pdf p,html[data-theme="light"] .wb-stage-pdf small{color:#f4efff!important}
+/* شريط الأدوات في الثيم الفاتح: خلفية فاتحة ونص غامق (مش غامق بنص فاتح) */
+html[data-theme="light"] .toolbar{background:var(--surface)!important;border-color:var(--line)!important;box-shadow:var(--sh-1)}
+html[data-theme="light"] .toolbar input[type=search],
+html[data-theme="light"] .toolbar input[type=text],
+html[data-theme="light"] .toolbar select{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .toolbar .count{color:var(--ink)!important}
+html[data-theme="light"] .toolbar .hint{color:var(--muted)!important}
+/* تبديل الثيم من غير reload: أوقف الانتقالات لحظة التغيير */
+html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important}
