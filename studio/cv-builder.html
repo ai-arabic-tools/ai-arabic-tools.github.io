@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="اكتب بياناتك وخبراتك، وهتطلعلك سيرة ذاتية منسّقة جاهزة للطباعة أو الحفظ PDF — كلها على جهازك.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.jpg">
 <link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="../theme.css?v=88">
+<link rel="stylesheet" href="../theme.css?v=89">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="studio.css?v=8">
@@ -113,6 +113,7 @@
   </section>
 
   <p class="tp-note">كل الحساب جوّه المتصفح — مفيش أي بيانات بتطلع من جهازك، ومفيش تسجيل ولا رفع ملفات.</p>
+<div class="sharebar" aria-label="شارك الصفحة"><a class="shbtn" href="https://wa.me/?text=%D8%AF%D9%85%D8%AC%20%D8%B5%D9%88%D8%B1%20%D9%81%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%E2%80%94%20%D8%AC%D9%86%D8%A8%20%D8%A8%D8%B9%D8%B6%20%D8%A3%D9%88%20%D8%B4%D8%A8%D9%83%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder" target="_blank" rel="noopener">شارك على واتساب</a><a class="shbtn" href="https://t.me/share/url?url=https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder&amp;text=%D8%AF%D9%85%D8%AC%20%D8%B5%D9%88%D8%B1%20%D9%81%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%E2%80%94%20%D8%AC%D9%86%D8%A8%20%D8%A8%D8%B9%D8%B6%20%D8%A3%D9%88%20%D8%B4%D8%A8%D9%83%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder" target="_blank" rel="noopener">شارك على تيليجرام</a></div>
 </main>
 <script>
 /* cv-builder — أداة جوّه المتصفح. ممنوع أي طلب خارجي. */
@@ -153,9 +154,7 @@ function run(){
   $('extra').innerHTML='<div style="margin:14px 0">'+build()+'</div><div class="tp-acts"><button type="button" id="pr">اطبع / احفظ PDF</button></div>';
   $('pr').onclick=function(){
     var w=window.open('','_blank');
-    w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>CV</title><link rel="stylesheet" href="/fonts/cairo.css"><style>@page{margin:14mm}body{font-family:Cairo,Tahoma,sans-serif}</style></head><body>'+build()+'<script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
-<div class="sharebar" aria-label="شارك الصفحة"><a class="shbtn" href="https://wa.me/?text=%D9%85%D9%86%D8%B4%D8%A6%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%7C%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A8%D8%AA%D8%B4%D8%AA%D8%BA%D9%84%20%D8%AC%D9%88%D9%91%D9%87%20%D8%A7%D9%84%D9%85%D8%AA%D8%B5%D9%81%D8%AD%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder" target="_blank" rel="noopener">شارك على واتساب</a><a class="shbtn" href="https://t.me/share/url?url=https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder&amp;text=%D9%85%D9%86%D8%B4%D8%A6%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%7C%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A8%D8%AA%D8%B4%D8%AA%D8%BA%D9%84%20%D8%AC%D9%88%D9%91%D9%87%20%D8%A7%D9%84%D9%85%D8%AA%D8%B5%D9%81%D8%AD%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fcv-builder" target="_blank" rel="noopener">شارك على تيليجرام</a></div>
-</body></html>');
+    w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>CV</title><link rel="stylesheet" href="/fonts/cairo.css"><style>@page{margin:14mm}body{font-family:Cairo,Tahoma,sans-serif}</style></head><body>'+build()+'\n</body></html>');
     w.document.close();setTimeout(function(){w.print()},600);
   };
   res(card('حالة السيرة',($('name').value?'جاهزة':'املا الاسم الأول'),'tp-next')+card('الخبرات',String(($('exp').value||'').split('\n').filter(function(s){return s.trim()}).length))+'');
