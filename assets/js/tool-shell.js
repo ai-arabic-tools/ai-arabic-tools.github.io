@@ -45,3 +45,12 @@
   new MutationObserver(function () { setTimeout(enhance, 60); })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* قالب tool-shell القديم: يحمّل theme.js لو الصفحة مش حاملاه، عشان مبدّل الثيم يشتغل */
+(function () {
+  if (document.querySelector('script[src*="theme.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/theme.js?v=67';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

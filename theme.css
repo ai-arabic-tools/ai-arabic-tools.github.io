@@ -1558,7 +1558,7 @@ body{
   transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast),transform var(--t-fast);
 }
 .sitenav a:hover,.top a:hover,.nav a:hover{background:rgba(198,242,78,.16)!important;border-color:rgba(198,242,78,.5)!important;transform:translateY(-1px)}
-.sitenav a[aria-current="page"],.nav a.on{background:var(--accent)!important;color:#12071f!important;border-color:transparent!important}
+.sitenav a[aria-current="page"],.nav a.on{background:var(--accent)!important;color:var(--on-accent)!important;border-color:transparent!important}
 .sitenav span{opacity:.35}
 .themebtn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:var(--r-full)!important;color:var(--ink)!important;padding:8px 14px!important}
 .themepanel{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--sh-3)!important}
@@ -1573,7 +1573,7 @@ body{
 .jnav{display:flex;gap:8px;flex-wrap:wrap}
 .jnav a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:var(--r-full);padding:9px 18px;color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;transition:var(--t-fast)}
 .jnav a:hover{background:rgba(198,242,78,.16);border-color:rgba(198,242,78,.45);color:#fff}
-.jnav a.on{background:var(--accent);color:#12071f;border-color:transparent;box-shadow:0 0 24px rgba(198,242,78,.35)}
+.jnav a.on{background:var(--accent);color:var(--on-accent);border-color:transparent;box-shadow:0 0 24px rgba(198,242,78,.35)}
 .jhero h1{font-size:clamp(30px,5.2vw,58px)!important;line-height:1.18!important;margin:6px 0 14px!important;font-weight:800!important;letter-spacing:-.5px}
 .jhero h1 .jlime{color:var(--accent);text-shadow:0 0 34px rgba(198,242,78,.55)}
 .jhero .sub{color:var(--muted)!important;font-size:clamp(14px,1.6vw,16px)!important;max-width:62ch;margin:0 auto 22px!important;line-height:1.8}
@@ -1589,7 +1589,7 @@ body{
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#e8e2ff!important;
   font-size:13.5px;font-weight:700;text-decoration:none!important;white-space:nowrap;transition:var(--t-fast)}
 .jpill:hover{border-color:rgba(198,242,78,.5);background:rgba(198,242,78,.14);color:#fff!important}
-.jpill.on{background:var(--accent);border-color:transparent;color:#12071f!important;box-shadow:0 0 26px rgba(198,242,78,.4)}
+.jpill.on{background:var(--accent);border-color:transparent;color:var(--on-accent)!important;box-shadow:0 0 26px rgba(198,242,78,.4)}
 .jpill .jd{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
 .jpill.on .jd{background:#12071f}
 
@@ -1605,7 +1605,7 @@ body{
 .jq{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
   border-radius:var(--r-full);padding:8px 14px;font-size:13px;color:#e8e2ff}
 .jq input[type=range]{width:110px;accent-color:var(--accent)}
-.jbtn{border:0;border-radius:var(--r-full);padding:12px 26px;background:var(--accent);color:#12071f;
+.jbtn{border:0;border-radius:var(--r-full);padding:12px 26px;background:var(--accent);color:var(--on-accent);
   font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(198,242,78,.35);transition:var(--t-fast)}
 .jbtn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .jbtn:disabled{opacity:.55;cursor:not-allowed}
@@ -1663,14 +1663,14 @@ body{
   border-radius:var(--r-full)!important;color:#fff!important;padding:11px 18px!important}
 .toolbar input::placeholder{color:#9d92bf!important}
 .seg-btn,.chip,.chip2{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:var(--r-full)!important;color:#e6dfff!important}
-.seg-btn.active,.chip.on,.chip2.on{background:var(--accent)!important;color:#12071f!important;border-color:transparent!important;box-shadow:0 0 20px rgba(198,242,78,.3)}
+.seg-btn.active,.chip.on,.chip2.on{background:var(--accent)!important;color:var(--on-accent)!important;border-color:transparent!important;box-shadow:0 0 20px rgba(198,242,78,.3)}
 .group h2{font-size:19px!important;color:#fff!important}
 .group h2 .n{background:rgba(198,242,78,.14)!important;color:var(--accent-ink)!important;border-radius:var(--r-full)!important;padding:2px 10px!important;font-size:12.5px!important}
 .results,.sub{color:var(--muted)!important}
 
 /* ---------- أزرار عامة ---------- */
 .btn{border-radius:var(--r-full)!important;font-weight:800!important}
-.btn-primary{background:var(--accent)!important;color:#12071f!important;border-color:transparent!important;box-shadow:0 10px 26px rgba(198,242,78,.28)}
+.btn-primary{background:var(--accent)!important;color:var(--on-accent)!important;border-color:transparent!important;box-shadow:0 10px 26px rgba(198,242,78,.28)}
 .btn-ghost{background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border-color:rgba(255,255,255,.14)!important}
 a{color:var(--accent)}
 
@@ -1739,7 +1739,7 @@ body{background-size:170% 170%!important;animation:jbgshift 28s ease-in-out infi
   border:1px solid rgba(198,242,78,.35)!important;border-radius:999px!important;padding:5px 13px!important;
   display:inline-flex!important;align-items:center;gap:6px;font-size:12px!important;font-weight:800!important;
   box-shadow:none!important;text-decoration:none!important}
-.card .go:hover,.card-foot a:hover{background:var(--accent)!important;color:#12071f!important}
+.card .go:hover,.card-foot a:hover{background:var(--accent)!important;color:var(--on-accent)!important}
 html.js .card{opacity:0;transform:translateY(16px) scale(.99)}
 html.js .card.in{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
 
@@ -1803,7 +1803,7 @@ a{text-decoration-color:rgba(198,242,78,.45)}
   gap:6px!important;background:transparent!important;border:0!important;padding:0!important}
 #searchbar .seg-btn{width:auto!important;flex:0 0 auto!important;padding:9px 16px!important;border-radius:999px!important;
   background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:#e6dfff!important;font-size:13px!important}
-#searchbar .seg-btn.active{background:var(--accent)!important;color:#12071f!important;border-color:transparent!important;box-shadow:0 0 22px rgba(198,242,78,.35)!important}
+#searchbar .seg-btn.active{background:var(--accent)!important;color:var(--on-accent)!important;border-color:transparent!important;box-shadow:0 0 22px rgba(198,242,78,.35)!important}
 #searchbar .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important;flex:1 1 100%!important;
   justify-content:flex-start!important;margin:0!important;max-height:none!important;overflow:visible!important}
 #searchbar .chip{width:auto!important;padding:7px 14px!important;font-size:12.5px!important;border-radius:999px!important;
@@ -2375,3 +2375,26 @@ html[data-theme="light"] .jdockwrap{background:transparent!important;box-shadow:
   .jhero .jnav a{padding:9px 15px!important;font-size:13px!important}
   .jhero .hero-art{top:322px!important;width:340px!important;max-width:26%!important}
 }
+
+/* ============ متغيرات الجيلي الناقصة في الثيم الفاتح (assets/css/jelly-site.css :root غامق) ============ */
+html[data-theme="light"]{
+  --ink-2:#3a4250; --lime:#1f5fd6; --lime-ink:#ffffff; --lime-soft:rgba(31,95,214,.10);
+  --glass:rgba(255,255,255,.8); --glass-2:#ffffff; --line-2:#cfcabf; --brand-soft:rgba(31,95,214,.12);
+}
+html[data-theme="light"] .idx-b i{background:#eef7d9!important;border-color:#c9e39a!important;color:#3f6b00!important}
+html[data-theme="light"] .qhint{color:var(--muted)!important}
+html[data-theme="light"] .bcard{background:var(--surface)!important;border-color:var(--line)!important}
+html[data-theme="light"] .bchip{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .bcard p,
+html[data-theme="light"] .btasks{color:var(--ink)!important}
+html[data-theme="light"] .blim{color:var(--muted)!important;border-top-color:var(--line)!important}
+html[data-theme="light"] .bbot{background:#e6f6c9!important;color:#2b5c00!important}
+html[data-theme="light"] .bfree.ok{background:#e6f6c9!important;color:#2b5c00!important;border-color:#a9d97a!important}
+html[data-theme="light"] .bfree.lim{background:#fdf3e3!important;color:#8a4b06!important;border-color:#e8c48a!important}
+html[data-theme="light"] .blang.ar{background:#e8effc!important;color:#12408f!important;border-color:#b9cdf3!important}
+html[data-theme="light"] .blang.en{background:#f1f0ec!important;color:var(--ink)!important;border-color:var(--line-strong)!important}
+/* لوحة معاينة الورشة غامقة بالتصميم — نصّها يفضل فاتح في الثيمين */
+html[data-theme="light"] .wb-stage,
+html[data-theme="light"] .wb-stage-pdf{color:#f4efff!important}
+html[data-theme="light"] .wb-stage b,html[data-theme="light"] .wb-stage span,html[data-theme="light"] .wb-stage p,html[data-theme="light"] .wb-stage small,
+html[data-theme="light"] .wb-stage-pdf b,html[data-theme="light"] .wb-stage-pdf span,html[data-theme="light"] .wb-stage-pdf p,html[data-theme="light"] .wb-stage-pdf small{color:#f4efff!important}
