@@ -72,7 +72,12 @@
       '<span class="sw" style="background:linear-gradient(135deg,#f6f5f2 50%,#0d1015 50%)"></span><span>تلقائي (حسب النظام)</span></button>' +
       '</div>';
     var top = document.querySelector('.top') || document.querySelector('.sitenav') || document.querySelector('.jtop');
-    if (top) {
+    var mob = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
+    var headHost = document.querySelector('header .wrap') || document.querySelector('.qhead .wrap');
+    if (mob && headHost) {
+      toggle.classList.add('inhead');
+      headHost.appendChild(toggle);
+    } else if (top) {
       toggle.style.marginInlineStart = 'auto';
       top.appendChild(toggle);
     } else {

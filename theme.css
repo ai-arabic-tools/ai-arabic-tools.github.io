@@ -2458,3 +2458,15 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .themebtn .tlabel,.themebtn [aria-hidden="true"]{display:none !important}
   .themebtn .dot{width:16px !important;height:16px !important}
 }
+
+/* على الموبايل: مفيش زرار عايم — التبديل جوه الهيدر جنب زرار اللغة */
+@media (max-width:760px){
+  header .wrap{display:flex !important;align-items:center !important;gap:8px !important;flex-wrap:nowrap !important}
+  .themetoggle.inhead{position:relative !important;inset:auto !important;margin:0 !important;display:inline-flex !important;flex:0 0 auto !important;order:-1}
+  .themetoggle.inhead .themebtn{position:static !important;width:34px !important;height:34px !important;min-height:34px !important;padding:0 !important;justify-content:center !important;border-radius:50% !important;gap:0 !important;box-shadow:none !important}
+  .themetoggle.inhead .themebtn .tlabel,.themetoggle.inhead .themebtn [aria-hidden="true"]{display:none !important}
+  .themetoggle.inhead .themebtn .dot{width:14px !important;height:14px !important}
+  .themetoggle.inhead .themepanel{inset-inline-start:0 !important;inset-inline-end:auto !important;top:calc(100% + 6px) !important}
+  .langswitch{margin-inline-start:auto !important}
+  .themebtn{position:static !important;inset:auto !important}
+}
