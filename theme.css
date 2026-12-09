@@ -2468,9 +2468,9 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .themetoggle.inhead .themepanel{inset-inline-start:auto !important;inset-inline-end:0 !important;top:calc(100% + 6px) !important}
   .themebtn{position:static !important;inset:auto !important}
   /* قايمة الموقع صف واحد بيتسحب أفقيًا على الموبايل */
-  .sitenav{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important}
-  .sitenav>*{flex:0 0 auto !important;white-space:nowrap !important}
-  .sitenav::-webkit-scrollbar{display:none !important}
+  .sitenav,.jnav{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important}
+  .sitenav>*,.jnav>*{flex:0 0 auto !important;white-space:nowrap !important}
+  .sitenav::-webkit-scrollbar,.jnav::-webkit-scrollbar{display:none !important}
 }
 
 @media (max-width:760px){
