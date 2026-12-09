@@ -145,6 +145,16 @@ try:
     tp = 'tools/index.html'
     ts = io.open(tp, encoding='utf-8').read()
     tcards = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>", ts))
+    # cross-check against the data file the site indexes from: library, studio and
+    # prompt entries are not tools in this directory, everything else is
+    try:
+        _d = json.load(io.open('data/search-index.json', encoding='utf-8'))
+        _tools = [x for x in _d.get('items', []) if str(x.get('c', '')) not in ('library', 'studio', 'prompt', 'bots', 'extra')]
+        print('tools page: %d cards on the page, %d tool entries in data/search-index.json' % (tcards, len(_tools)))
+        if len(_tools) != tcards:
+            print('WARN: the page and the data file disagree by %d tools' % abs(len(_tools) - tcards))
+    except Exception as e:
+        print('warn: data cross-check', e)
     if tcards:
         ts2 = re.sub(r'<h1>كل الأدوات \([\d٠-٩,]+ أداة\)', '<h1>كل الأدوات (%d أداة)' % tcards, ts)
         ts2 = re.sub(r'(<span class="num">)[\d٠-٩,]+(</span> أداة في )', '\\g<1>%d\\g<2>' % tcards, ts2, count=1)
@@ -163,5 +173,23 @@ try:
         print('tools page cards:', tcards)
 except Exception as e:
     print('warn: tools page', e)
+
+
+# قاعدة أخيرة: رقم صفحة دليل الأدوات لازم يساوي عدد الكروت المعروضة فيها بالظبط
+# (580 أداة خارجية + كروت الاستوديو اللي بتظهر جوه نفس الصفحة)، مش رقم الريجستري.
+try:
+    tp = 'tools/index.html'
+    ts = io.open(tp, encoding='utf-8').read()
+    cards = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>", ts))
+    if cards:
+        ts2 = re.sub(r'(<h1[^>]*>)كل الأدوات \([\d٠-٩,]+ أداة\)', r'\g<1>كل الأدوات (%d أداة)' % cards, ts)
+        ts2 = re.sub(r'"name": "كل الأدوات \(\d+ أداة\)"', '"name": "كل الأدوات (%d أداة)"' % cards, ts2)
+        if ts2 != ts:
+            io.open(tp, 'w', encoding='utf-8').write(ts2)
+            if tp not in changed:
+                changed.append(tp)
+        print('tools page final: %d cards -> h1 and JSON-LD' % cards)
+except Exception as e:
+    print('warn: tools page final', e)
 
 print('files updated:', len(changed))
