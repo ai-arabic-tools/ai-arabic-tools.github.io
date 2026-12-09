@@ -2477,3 +2477,13 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   /* مبدّل اللغة ما ياخدش سطر لوحده — يفضل جنب زرار الثيم */
   .jhero .langswitch,.langswitch{display:inline-flex !important;width:auto !important;margin:0 !important;justify-content:flex-start !important}
 }
+
+/* بانل الثيم: سطر عنوان + زر إغلاق، ومايتفتحش برّه الشاشة على الموبايل */
+.themepanel .tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.themepanel .tp-head b{font-size:var(--f-sm);font-weight:800;color:var(--ink-2)}
+.themepanel .tp-close{background:transparent;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:2px 8px;border-radius:var(--r-sm);cursor:pointer;min-width:32px;min-height:32px}
+.themepanel .tp-close:hover{background:var(--accent-soft);color:var(--ink)}
+@media (max-width:760px){
+  .themepanel{min-width:0 !important;max-width:calc(100vw - 32px) !important}
+  .themepanel .titem{min-height:44px !important}
+}

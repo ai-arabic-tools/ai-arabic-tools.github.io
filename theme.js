@@ -64,6 +64,7 @@
       '<button type="button" class="themebtn" aria-haspopup="true" aria-expanded="false">' +
       '<span class="dot"></span><span class="tlabel">الثيم</span><span aria-hidden="true">▾</span></button>' +
       '<div class="themepanel" role="menu" hidden>' +
+      '<div class="tp-head"><b>الثيم</b><button type="button" class="tp-close" aria-label="إغلاق">×</button></div>' +
       THEMES.map(function (t) {
         return '<button type="button" class="titem" role="menuitemradio" data-theme="' + t[0] + '" aria-checked="false">' +
           '<span class="sw ' + t[0] + '"></span><span>' + t[1] + '</span></button>';
@@ -95,11 +96,33 @@
     }
     var btn = toggle.querySelector('.themebtn');
     var panel = toggle.querySelector('.themepanel');
+    function placePanel(){
+      if (!mob) { panel.style.position=''; panel.style.insetInlineStart=''; panel.style.insetInlineEnd=''; panel.style.top=''; panel.style.maxHeight=''; panel.style.width=''; panel.style.minWidth=''; return; }
+      var r = btn.getBoundingClientRect();
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      panel.style.position = 'fixed';
+      panel.style.insetInlineStart = '16px';
+      panel.style.insetInlineEnd = '16px';
+      panel.style.top = Math.max(8, Math.round(r.bottom) + 8) + 'px';
+      panel.style.width = 'auto';
+      panel.style.minWidth = '0';
+      panel.style.maxWidth = 'calc(100vw - 32px)';
+      panel.style.maxHeight = Math.max(180, Math.round((window.innerHeight || 640) - r.bottom - 24)) + 'px';
+      panel.style.overflowY = 'auto';
+    }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = panel.hidden;
+      if (open) placePanel();
       panel.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var closeBtn = panel.querySelector('.tp-close');
+    if (closeBtn) closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      try { btn.focus(); } catch (err) {}
     });
     panel.addEventListener('click', function (e) {
       var b = e.target.closest('.titem');
