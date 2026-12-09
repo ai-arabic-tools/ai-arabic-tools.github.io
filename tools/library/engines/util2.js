@@ -198,15 +198,18 @@
     run: function (v) {
       var d = new Date(String(v.date).length <= 10 ? v.date + 'T00:00:00' : v.date);
       if (isNaN(d)) return { error: 'مش قادر أقرا التاريخ.' };
+      var en = document.documentElement.lang === 'en';
       var diff = (d - new Date()) / 1000, future = diff > 0, a = Math.abs(diff);
-      var units = [[60, 'ثانية'], [60, 'دقيقة'], [24, 'ساعة'], [7, 'يوم'], [4.345, 'أسبوع'], [12, 'شهر'], [Infinity, 'سنة']];
-      var val = a, label = 'ثانية';
+      var units = [[60, 'ثانية', 'second'], [60, 'دقيقة', 'minute'], [24, 'ساعة', 'hour'], [7, 'يوم', 'day'], [4.345, 'أسبوع', 'week'], [12, 'شهر', 'month'], [Infinity, 'سنة', 'year']];
+      var val = a, label = 'ثانية', unit = 'second';
       for (var i = 0; i < units.length; i++) {
-        if (val < units[i][0]) { label = units[i][1]; break; }
+        if (val < units[i][0]) { label = units[i][1]; unit = units[i][2]; break; }
         val = val / units[i][0];
         label = units[i + 1] ? units[i + 1][1] : 'سنة';
+        unit = units[i + 1] ? units[i + 1][2] : 'year';
       }
       var n = Math.round(val);
+      if (en) return { out: (future ? 'in ' : '') + n + ' ' + unit + (n === 1 ? '' : 's') + (future ? '' : ' ago'), msg: d.toLocaleString('en-US') };
       return { out: (future ? 'بعد ' : 'من ') + n + ' ' + label, msg: d.toLocaleString('ar-EG') };
     },
     tests: [{ in: { date: '2026-12-01' }, has: 'من' }]

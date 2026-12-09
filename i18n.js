@@ -391,11 +391,12 @@
   /* a hidden language can be previewed with ?preview=1&lang=xx. The flag is kept
      in sessionStorage so it survives moving between pages; ?preview=0 clears it. */
   var PREVIEW_KEY = 'ai_tools_preview';
+  var LANG_KEY = 'ai_tools_preview_lang';
   function PREVIEW() {
     var on = /[?&]preview=1(&|$)/.test(location.search);
     var off = /[?&]preview=0(&|$)/.test(location.search);
     try {
-      if (off) { sessionStorage.removeItem(PREVIEW_KEY); return false; }
+      if (off) { sessionStorage.removeItem(PREVIEW_KEY); sessionStorage.removeItem(LANG_KEY); return false; }
       if (on) { sessionStorage.setItem(PREVIEW_KEY, '1'); return true; }
       return sessionStorage.getItem(PREVIEW_KEY) === '1';
     } catch (e) { return on; }
@@ -404,7 +405,14 @@
   function readLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
-      if (q && langByCode(q) && (enabled(q) || PREVIEW())) return q;
+      if (q && langByCode(q) && (enabled(q) || PREVIEW())) {
+        try { if (!enabled(q)) sessionStorage.setItem(LANG_KEY, q); } catch (e) {}
+        return q;
+      }
+      if (PREVIEW()) {
+        var p = sessionStorage.getItem(LANG_KEY);
+        if (p && langByCode(p) && !enabled(p)) return p;
+      }
       var s = localStorage.getItem(STORE);
       if (s && langByCode(s) && enabled(s)) return s;
     } catch (e) {}
