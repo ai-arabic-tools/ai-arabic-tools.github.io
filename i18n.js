@@ -92,7 +92,13 @@
     var nums = raw.split(/\s+/).filter(function (w) { return NUMTOK.test(w); }), holes = v.split('#').length - 1;
     if (!nums.length) return v;
     if (holes > nums.length) return null;
-    var i = 0, out = v.replace(/#/g, function () { return String(nums[i++]).replace(/\u066A/g, '%'); });
+    /* numbers lifted from an Arabic page arrive as Arabic-Indic digits; an
+       English page shows Latin ones */
+    var i = 0, out = v.replace(/#/g, function () {
+      return String(nums[i++]).replace(/\u066A/g, '%').replace(/\u066C/g, ',').replace(/\u066B/g, '.')
+        .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+        .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+    });
     if (!/[\u0600-\u065F\u066E-\u06FF]/.test(out)) out = out.replace(/[\u0660-\u0669]/g, function (ch) {
       return String(ch.charCodeAt(0) - 0x0660);
     });
