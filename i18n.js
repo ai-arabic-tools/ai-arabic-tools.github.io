@@ -279,9 +279,20 @@
         var out = AR_RE.test(core) ? dataLookup(core) : latinDigits(core);
         if (out !== null && out !== core) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
       }
+      /* a textarea's text is its value, not an attribute: translate the live
+         value of the field, which is what the visitor actually reads */
+      var flds = (root || document.body).querySelectorAll('textarea,input');
+      for (var q = 0; q < flds.length; q++) {
+        var cur = flds[q].value;
+        if (cur && AR_RE.test(cur)) {
+          var o3 = dataLookup(cur.trim());
+          if (o3 !== null && o3 !== cur) flds[q].value = o3;
+        }
+      }
       var els = (root || document.body).querySelectorAll('[placeholder],[title],[aria-label],[alt],[value]');
       for (var e = 0; e < els.length; e++) {
         for (var a = 0; a < DATTR.length; a++) {
+          if (DATTR[a] === 'value') continue;
           var val = els[e].getAttribute(DATTR[a]);
           if (val && AR_RE.test(val)) {
             var o2 = dataLookup(val.trim());
@@ -298,6 +309,10 @@
   function dynStart(dict) {
     dyn.dict = dict;
     dynScan();
+    /* a tool fills its result after the page loads without touching the DOM,
+       so the first pass can miss it: look again shortly after */
+    setTimeout(function () { try { dynScan(); } catch (e) {} }, 600);
+    setTimeout(function () { try { dynScan(); } catch (e) {} }, 1500);
     if (!dyn.obs && window.MutationObserver) {
       dyn.obs = new MutationObserver(function () { if (!dyn.busy) dynSchedule(); });
       dyn.obs.observe(document.body, { childList: true, subtree: true, characterData: true,
