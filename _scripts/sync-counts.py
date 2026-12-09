@@ -156,10 +156,10 @@ try:
     except Exception as e:
         print('warn: data cross-check', e)
     if tcards:
-        ts2 = re.sub(r'<h1>كل الأدوات \([\d٠-٩,]+ أداة\)', '<h1>كل الأدوات (%d أداة)' % tcards, ts)
+        ts2 = re.sub(r'<h1[^>]*>أدوات الدليل \([\d٠-٩,]+\)', '<h1 data-i18n="k.84a8e28510">أدوات الدليل (%d)' % tcards + '</h1>', ts)
         ts2 = re.sub(r'(<span class="num">)[\d٠-٩,]+(</span> أداة في )', '\\g<1>%d\\g<2>' % tcards, ts2, count=1)
         # نفس الرقم في JSON-LD breadcrumb عشان جوجل ماياخدش رقمين
-        ts2 = re.sub(r'"name": "كل الأدوات \(\d+ أداة\)"', '"name": "كل الأدوات (%d أداة)"' % tcards, ts2)
+        ts2 = re.sub(r'"name": "أدوات الدليل \(\d+ أداة\)"', '"name": "أدوات الدليل (%d أداة)"' % tcards, ts2)
         # عنوان قسم الاستوديو جوه الصفحة يعدّ كروته المعروضة
         msec = re.search(r'(<h2 class="studioidx-h">أدوات جاهزة \\()(\\d+)(\\))', ts2)
         if msec:
@@ -182,8 +182,8 @@ try:
     ts = io.open(tp, encoding='utf-8').read()
     cards = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>", ts))
     if cards:
-        ts2 = re.sub(r'(<h1[^>]*>)كل الأدوات \([\d٠-٩,]+ أداة\)', r'\g<1>كل الأدوات (%d أداة)' % cards, ts)
-        ts2 = re.sub(r'"name": "كل الأدوات \(\d+ أداة\)"', '"name": "كل الأدوات (%d أداة)"' % cards, ts2)
+        ts2 = re.sub(r'(<h1[^>]*>)أدوات الدليل \([\d٠-٩,]+\)', r'\g<1>أدوات الدليل (%d)' % cards, ts)
+        ts2 = re.sub(r'"name": "أدوات الدليل \(\d+ أداة\)"', '"name": "أدوات الدليل (%d أداة)"' % cards, ts2)
         if ts2 != ts:
             io.open(tp, 'w', encoding='utf-8').write(ts2)
             if tp not in changed:
