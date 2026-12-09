@@ -184,11 +184,17 @@ try:
     if cards:
         ts2 = re.sub(r'(<h1[^>]*>)أدوات الدليل \([\d٠-٩,]+\)', r'\g<1>أدوات الدليل (%d)' % cards, ts)
         ts2 = re.sub(r'"name": "أدوات الدليل \(\d+ أداة\)"', '"name": "أدوات الدليل (%d أداة)"' % cards, ts2)
+        # سطر الوصف: الأرقام كلها مولّدة (كروت الصفحة، الخارجية، كروت الاستوديو المعروضة، المكتبة، الاستوديو، الإجمالي)
+        shown = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>\s*<a href=['\"]\.\./studio/", ts2))
+        total = tools + LIB + studio
+        desc = ('دليل أدوات الذكاء الاصطناعي المجانية — %d أداة في الدليل (%d خارجية و%d من الاستوديو)، '
+                'و%d أداة في المكتبة و%d في الاستوديو — الإجمالي %d أداة.' % (cards, tools, shown, LIB, studio, total))
+        ts2 = re.sub(r'(<p data-i18n="k\.ff67b7da37">)[^<]*(</p>)', lambda m: m.group(1) + desc + m.group(2), ts2)
         if ts2 != ts:
             io.open(tp, 'w', encoding='utf-8').write(ts2)
             if tp not in changed:
                 changed.append(tp)
-        print('tools page final: %d cards -> h1 and JSON-LD' % cards)
+        print('tools page final: %d cards -> h1, JSON-LD and the description line' % cards)
 except Exception as e:
     print('warn: tools page final', e)
 
