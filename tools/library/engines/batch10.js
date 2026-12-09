@@ -17,7 +17,7 @@
     slug: 'css-flex-code', cat: 'developer', name: 'مولّد Flexbox', action: 'ولّد',
     desc: 'يولّد كود flexbox جاهز للنسخ.',
     kw: 'css flexbox كود تخطيط',
-    fields: [SEL('dir', 'الاتجاه', [['row', 'صف'], ['column', 'عمود']], 'row'), SEL('justify', 'التوزيع الأفقي', [['flex-start', 'البداية'], ['center', 'النص'], ['space-between', 'بينهم'], ['space-around', 'حواليهم'], ['flex-end', 'النهاية']], 'space-between'), SEL('align', 'التوزيع الرأسي', [['stretch', 'تمدد'], ['center', 'نص'], ['flex-start', 'بداية'], ['flex-end', 'نهاية']], 'center'), TXT('gap', 'المسافة', '16px'), CHK('wrap', 'يسمح بالالتفاف', true)],
+    fields: [SEL('dir', 'الاتجاه', [['row', 'صف'], ['column', 'عمود']], 'row'), SEL('justify', 'التوزيع الأفقي', [['flex-start', 'البداية'], ['center', 'الوسط'], ['space-between', 'بينهم'], ['space-around', 'حواليهم'], ['flex-end', 'النهاية']], 'space-between'), SEL('align', 'التوزيع الرأسي', [['stretch', 'تمدد'], ['center', 'وسط'], ['flex-start', 'بداية'], ['flex-end', 'نهاية']], 'center'), TXT('gap', 'المسافة', '16px'), CHK('wrap', 'يسمح بالالتفاف', true)],
     run: function (v) {
       var out = ['.flex {', '  display: flex;', '  flex-direction: ' + v.dir + ';', '  justify-content: ' + v.justify + ';', '  align-items: ' + v.align + ';'];
       if (v.gap) out.push('  gap: ' + v.gap + ';');
