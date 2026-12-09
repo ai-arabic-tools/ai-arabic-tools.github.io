@@ -324,3 +324,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .jidx .tsearch input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
 .jidx .tcount{color:var(--muted);font-size:13.5px;white-space:nowrap}
 @media(max-width:620px){.jidx .tsearch{flex-direction:column;align-items:stretch}.jidx .tcount{text-align:center}}
+
+.jidx .tchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.jidx .tchip{padding:7px 13px;border-radius:var(--r-pill);background:var(--glass);border:1px solid var(--line);
+  color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.jidx .tchip:hover{border-color:var(--lime);color:var(--lime)}
+.jidx .tchip.on{background:var(--lime);color:var(--lime-ink);border-color:transparent}
