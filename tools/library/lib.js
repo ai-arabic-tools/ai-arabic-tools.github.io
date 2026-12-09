@@ -140,6 +140,9 @@
     var tool = bySlug[slug];
     var root = document.getElementById('tool');
     if (!root) return;
+    /* المحتوى الاستاتيكي (للزوار ومحركات البحث) بيتشال لما التطبيق يشتغل */
+    var pre = document.getElementById('prerender');
+    if (pre) pre.remove();
     if (!tool) { root.appendChild(el('p', 'err', 'الأداة مش موجودة في المكتبة.')); return; }
 
     var pane = el('section', 'pane');
