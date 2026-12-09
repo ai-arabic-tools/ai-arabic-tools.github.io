@@ -27,6 +27,15 @@
 <link rel="stylesheet" href="prompts.css">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
+<style id="page-shell">
+/* ── قشرة موحّدة: عرض واحد لكل الموقع + فوتر ملزوق تحت المحتوى ── */
+html{min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column}
+body>.top{flex:0 0 auto}
+main.wrap{max-width:1280px!important;margin-inline:auto!important;padding:24px 24px 40px!important;width:100%;flex:1 1 auto}
+footer.sitefoot{margin-top:auto;width:100%}
+footer.sitefoot .wrap{max-width:1280px!important;margin-inline:auto!important;padding-inline:24px!important}
+</style>
 </head>
 <body>
 <main class="wrap studio">
@@ -1517,6 +1526,18 @@
     </ul>
   </section>
 </main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <p><a href="../">دليل أدوات الذكاء الاصطناعي المجانية</a></p>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="../about">من نحن</a>
+      <a href="../privacy">الخصوصية</a>
+      <a href="../terms">الشروط</a>
+      <a href="../contact">اتصل بنا</a>
+    </nav>
+  </div>
+</footer>
+
 <script src="prompts.js" defer></script>
 <script src="../i18n.js?v=6" defer></script>
 </body>

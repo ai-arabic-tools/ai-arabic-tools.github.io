@@ -22,6 +22,18 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="../../studio/studio.css?v=8">
 <link rel="stylesheet" href="library.css?v=__CSSV__">
+<style id="lib-sections-css">
+.library-sections{display:block}
+.library-sections.flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s3)}
+.lib-sec{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:var(--s3);overflow:hidden}
+.lib-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:var(--s4);font-weight:800;font-size:var(--f-lg);color:var(--ink)}
+.lib-sec>summary::-webkit-details-marker{display:none}
+.lib-sec>summary::after{content:'\25BE';font-size:14px;color:var(--muted);transition:transform .18s ease}
+.lib-sec[open]>summary::after{transform:rotate(180deg)}
+.lib-sec[open]>summary{border-bottom:1px solid var(--line)}
+.lib-sec-n{font-size:13px;color:var(--muted);font-weight:600}
+.lib-sec>.library-grid{padding:var(--s4)}
+</style>
 </head>
 <body>
 <main class="wrap studio">
@@ -56,7 +68,10 @@
       <span class="library-count" id="count"></span>
     </div>
     <div class="library-cats" id="cats"></div>
-    <div class="library-grid" id="grid">
+        <div class="library-sections" id="grid">
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">أدوات المطوّرين</span><span class="lib-sec-n">184 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="apache-force-https" data-s="apache-force-https"><b>إجبار HTTPS (Apache)</b><span>يولّد قواعد .htaccess لتحويل كل الزيارات لـHTTPS.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="apache-force-https">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="ascii-converter" data-s="ascii-converter"><b>نص ⇄ ASCII</b><span>يحوّل الحروف لأرقام بايت عشرية أو العكس.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="ascii-converter">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="ascii-table" data-s="ascii-table"><b>جدول ASCII</b><span>كل حروف ASCII مع العشري والهيكس والثماني والثنائي.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="ascii-table">☆ ضيف للمفضلة</button></a>
@@ -241,6 +256,11 @@
 <a class="library-card" href="xml-formatter" data-s="xml-formatter"><b>تنسيق XML</b><span>يرتّب XML بمسافات بادئة أو يضغطه، ويتحقق من سلامته.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="xml-formatter">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="xml-validator" data-s="xml-validator"><b>التحقق من XML</b><span>يتأكد إن XML سليم (كل عنصر متقفل صح) ويبيّن أول غلط.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="xml-validator">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="yaml-validate" data-s="yaml-validate"><b>فحص YAML</b><span>يفحص أخطاء YAML الشائعة: تاب بدل مسافات، تكرار مفتاح، شرطة ناقصة.</span><span class="library-badge">أدوات المطوّرين</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="yaml-validate">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">نصوص وكتابة</span><span class="lib-sec-n">214 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="acronym" data-s="acronym"><b>اختصار الأحرف الأولى</b><span>يطلع أول حرف من كل كلمة لعمل اختصار.</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="acronym">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="add-affix-lines" data-s="add-affix-lines"><b>إضافة بادئة ولاحقة</b><span>يضيف نص في أول وآخر كل سطر (زي علامات HTML أو ترقيم).</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="add-affix-lines">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="add-bullets" data-s="add-bullets"><b>إضافة نقط</b><span>يحط نقطة أو رمز قبل كل سطر.</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="add-bullets">☆ ضيف للمفضلة</button></a>
@@ -455,6 +475,11 @@
 <a class="library-card" href="word-wrap" data-s="word-wrap"><b>تقطيع النص بعرض</b><span>يقطّع النص لسطور بعرض أقصى من غير ما يقطع كلمة.</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="word-wrap">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="wrap-html-comment" data-s="wrap-html-comment"><b>تعليق HTML</b><span>يحوّل النص لتعليق HTML.</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="wrap-html-comment">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="wrap-in-brackets" data-s="wrap-in-brackets"><b>تغليف النص بقوسين</b><span>يحط النص كله بين قوسين أو علامتين تختارهم.</span><span class="library-badge">نصوص وكتابة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="wrap-in-brackets">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">بيانات وجداول</span><span class="lib-sec-n">157 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="csv-add-column" data-s="csv-add-column"><b>إضافة عمود ثابت</b><span>يضيف عمود بقيمة ثابتة لكل الصفوف.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="csv-add-column">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="csv-analyzer" data-s="csv-analyzer"><b>تحليل CSV</b><span>نوع كل عمود وإحصاءاته وأكتر القيم تكرارًا.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="csv-analyzer">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="csv-append-rows" data-s="csv-append-rows"><b>إضافة صفوف فاضية</b><span>يضيف عدد صفوف فاضية في آخر CSV.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="csv-append-rows">☆ ضيف للمفضلة</button></a>
@@ -612,6 +637,11 @@
 <a class="library-card" href="text-to-csv" data-s="text-to-csv"><b>نص ← CSV</b><span>يحوّل الأسطر لصفوف CSV بفاصل تختاره.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="text-to-csv">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="tsv-to-csv" data-s="tsv-to-csv"><b>TSV ← CSV</b><span>يحوّل الجداول المفصولة بتاب لـCSV بعلامات تنصيص صح.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="tsv-to-csv">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="yaml-to-json" data-s="yaml-to-json"><b>YAML ← JSON</b><span>يحوّل YAML بسيط (مفاتيح وقوايم) لكائن JSON.</span><span class="library-badge">بيانات وجداول</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="yaml-to-json">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">حسابات وأدوات مساعدة</span><span class="lib-sec-n">185 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="add-days" data-s="add-days"><b>إضافة أيام لتاريخ</b><span>التاريخ اللي قبل أو بعد تاريخ معيّن بعدد أيام.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="add-days">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="age-calculator" data-s="age-calculator"><b>حاسبة العمر</b><span>العمر بالسنين والشهور والأيام، والعدّاد لعيد الميلاد الجاي.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="age-calculator">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="age-difference" data-s="age-difference"><b>الفرق بين تاريخين</b><span>يحسب الفرق بين تاريخين بالسنين والشهور والأيام.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="age-difference">☆ ضيف للمفضلة</button></a>
@@ -797,6 +827,11 @@
 <a class="library-card" href="work-hours" data-s="work-hours"><b>ساعات الشغل</b><span>يحسب ساعات العمل بين وقتين بعد خصم البريك.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="work-hours">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="working-days" data-s="working-days"><b>أيام العمل</b><span>عدد أيام العمل بين تاريخين من غير الجمعة والسبت.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="working-days">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="zakat-calculator" data-s="zakat-calculator"><b>حساب الزكاة</b><span>يحسب زكاة المال ٢.٥٪ ويقارنها بالنصاب.</span><span class="library-badge">حسابات وأدوات مساعدة</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="zakat-calculator">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">أمان وتشفير</span><span class="lib-sec-n">23 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="aes-gcm" data-s="aes-gcm"><b>تشفير AES-GCM</b><span>يشفّر نص بكلمة سر أو يفك تشفيره محليًا بـWebCrypto (AES-256-GCM).</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="aes-gcm">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="atbash-cipher" data-s="atbash-cipher"><b>شفرة أتباش</b><span>شفرة تبديل أبجدية (a↔z) للفك والتشفير.</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="atbash-cipher">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="caesar-brute" data-s="caesar-brute"><b>فك شفرة قيصر</b><span>يعرض النص بكل الـ٢٦ إزاحة لفك شفرة قيصر.</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="caesar-brute">☆ ضيف للمفضلة</button></a>
@@ -820,6 +855,11 @@
 <a class="library-card" href="totp-generate" data-s="totp-generate"><b>كود TOTP</b><span>يولّد كود التحقق بخطوتين (6 أرقام) من مفتاح Base32.</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="totp-generate">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="vigenere-cipher" data-s="vigenere-cipher"><b>شيفرة فيجينير</b><span>تشفير فيجينير بمفتاح حروف، بيدعم العربي كمان.</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="vigenere-cipher">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="xor-cipher" data-s="xor-cipher"><b>تشفير XOR</b><span>تشفير وفك تشفير XOR بمفتاح نصي (نفس العملية).</span><span class="library-badge">أمان وتشفير</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="xor-cipher">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">صور</span><span class="lib-sec-n">23 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="image-adjust" data-s="image-adjust"><b>تعديل إضاءة وألوان</b><span>يظبط السطوع والتباين والتشبّع والدرجة اللونية.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-adjust">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="image-blur" data-s="image-blur"><b>تمويه صورة</b><span>يضيف تمويه (blur) بمقدار تختاره.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-blur">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="image-border" data-s="image-border"><b>إطار وحواف دائرية</b><span>يضيف إطار بلون وسمك، ويحوّل الحواف لدائرية.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-border">☆ ضيف للمفضلة</button></a>
@@ -843,6 +883,11 @@
 <a class="library-card" href="image-thumbnail" data-s="image-thumbnail"><b>صورة مصغّرة</b><span>يطلع نسخة مصغّرة أكبر ضلع فيها بمقاس تحدده.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-thumbnail">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="image-to-base64" data-s="image-to-base64"><b>صورة ← Base64</b><span>يحوّل الصورة لـdata URL جاهز للصق في CSS أو HTML.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-to-base64">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="image-watermark" data-s="image-watermark"><b>علامة مائية نصية</b><span>يكتب نص على الصورة بحجم ولون وشفافية ومكان تختارهم.</span><span class="library-badge">صور</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="image-watermark">☆ ضيف للمفضلة</button></a>
+        </div>
+      </details>
+      <details class="lib-sec">
+        <summary><span class="lib-sec-t">ملفات PDF</span><span class="lib-sec-n">19 أداة</span></summary>
+        <div class="library-grid">
 <a class="library-card" href="pdf-add-blank-pages" data-s="pdf-add-blank-pages"><b>إضافة صفحات فاضية لنهاية PDF</b><span>يضيف عدد صفحات فاضية في آخر الملف.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-add-blank-pages">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="pdf-crop" data-s="pdf-crop"><b>قص هوامش PDF</b><span>يشيل هوامش بمقاس تحدده من كل صفحة.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-crop">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="pdf-delete-pages" data-s="pdf-delete-pages"><b>حذف صفحات من PDF</b><span>يشيل صفحات محددة من الملف ويسيب الباقي.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-delete-pages">☆ ضيف للمفضلة</button></a>
@@ -862,8 +907,10 @@
 <a class="library-card" href="pdf-rotate" data-s="pdf-rotate"><b>تدوير صفحات PDF</b><span>يلف الصفحات ٩٠ أو ١٨٠ أو ٢٧٠ درجة، للكل أو لصفحات محددة.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-rotate">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="pdf-validate" data-s="pdf-validate"><b>فحص سلامة PDF</b><span>يتأكد إن ملف PDF سليم ويوريك أي مشكلة في البنية.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-validate">☆ ضيف للمفضلة</button></a>
 <a class="library-card" href="pdf-watermark" data-s="pdf-watermark"><b>علامة مائية على PDF</b><span>يكتب نص مائل على كل صفحة بشفافية تختارها.</span><span class="library-badge">ملفات PDF</span><button type="button" class="btn btn-ghost btn-sm" style="margin-top:var(--s2)" data-fav="pdf-watermark">☆ ضيف للمفضلة</button></a>
-  </div>
-    <p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+        </div>
+      </details>
+    </div>
+<p class="library-empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
   </section>
 
   <section class="pane library-share">
@@ -940,12 +987,34 @@ window.LIB_CATS = /*__LIB_CATS__*/;
     a.appendChild(star);
     return a;
   }
+  function grouped(list) {
+    var box = document.createDocumentFragment();
+    cats.forEach(function (c) {
+      var items = list.filter(function (t) { return t.c === c.slug; });
+      if (!items.length) return;
+      var d = document.createElement('details'); d.className = 'lib-sec';
+      var s = document.createElement('summary');
+      var t1 = document.createElement('span'); t1.className = 'lib-sec-t'; t1.textContent = c.label;
+      var t2 = document.createElement('span'); t2.className = 'lib-sec-n'; t2.textContent = items.length + ' أداة';
+      s.appendChild(t1); s.appendChild(t2); d.appendChild(s);
+      var g = document.createElement('div'); g.className = 'library-grid';
+      items.forEach(function (t) { g.appendChild(card(t)); });
+      d.appendChild(g); box.appendChild(d);
+    });
+    return box;
+  }
   function render(force) {
     var needle = q.value.trim();
+    var filtering = !!needle || cat !== 'all' || favOnly;
     var list = tools.filter(function (t) { return (cat === 'all' || t.c === cat) && (!favOnly || isFav(t.s)) && match(t, needle); });
-    if (force || painted || needle || cat !== 'all' || favOnly) {
+    if (filtering) {
+      grid.classList.add('flat');
       grid.innerHTML = '';
       list.forEach(function (t) { grid.appendChild(card(t)); });
+    } else if (force || grid.querySelector('.lib-sec') === null) {
+      grid.classList.remove('flat');
+      grid.innerHTML = '';
+      grid.appendChild(grouped(list));
     } else {
       [].forEach.call(grid.querySelectorAll('[data-fav]'), function (b) {
         b.textContent = isFav(b.getAttribute('data-fav')) ? '★ في المفضلة' : '☆ ضيف للمفضلة';

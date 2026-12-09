@@ -61,6 +61,13 @@ HEAD = '''<!DOCTYPE html>
 <link rel="stylesheet" href="{css}">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
+<style id="page-shell">
+html{min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column}
+main.wrap{max-width:1280px!important;margin-inline:auto!important;padding:24px 24px 40px!important;width:100%;flex:1 1 auto}
+footer.sitefoot{margin-top:auto;width:100%}
+footer.sitefoot .wrap{max-width:1280px!important;margin-inline:auto!important;padding-inline:24px!important}
+</style>
 </head>
 <body>
 <main class="wrap studio">
@@ -75,6 +82,17 @@ HEAD = '''<!DOCTYPE html>
 '''
 
 TAIL = '''</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <p><a href="{up}">دليل أدوات الذكاء الاصطناعي المجانية</a></p>
+    <nav class="fnav" aria-label="روابط الموقع">
+      <a href="{up}about">من نحن</a>
+      <a href="{up}privacy">الخصوصية</a>
+      <a href="{up}terms">الشروط</a>
+      <a href="{up}contact">اتصل بنا</a>
+    </nav>
+  </div>
+</footer>
 <script src="{js}" defer></script>
 <script src="{up}i18n.js?v=6" defer></script>
 </body>
