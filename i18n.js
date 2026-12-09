@@ -264,6 +264,24 @@
     if (typeof v !== 'string') return null;
     return fill(v, nums2.join(' '));
   }
+  /* exact-match fallback against the UI catalog: pages whose inline script runs
+     before ui.js load their default field values in Arabic, so translate those
+     live values once the language catalog is in hand */
+  var uirev = null, uirevLang = '';
+  function uiLookup(t) {
+    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+    if (lg === 'ar' || !window.I18N_UI || !window.I18N_UI.ar) return null;
+    if (!uirev || uirevLang !== lg) {
+      var src = window.I18N_UI.ar, dst = window.I18N_UI[lg] || {}, m = {};
+      for (var k in src) {
+        var a = src[k], b = dst[k];
+        if (typeof a === 'string' && typeof b === 'string' && b && a !== b) m[a] = b;
+      }
+      uirev = m; uirevLang = lg;
+    }
+    return Object.prototype.hasOwnProperty.call(uirev, t) ? uirev[t] : null;
+  }
+
   function dynScan(root) {
     if (!dyn.dict || dyn.busy) return;
     dyn.busy = true;
@@ -278,6 +296,7 @@
         var node = todo[i], raw = node.nodeValue, lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
         var core = raw.trim();
         var out = AR_RE.test(core) ? dataLookup(core) : latinDigits(core);
+        if (out === null && AR_RE.test(core)) out = uiLookup(core);
         if (out !== null && out !== core) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
       }
       /* a textarea's text is its value, not an attribute: translate the live
@@ -287,6 +306,7 @@
         var cur = flds[q].value;
         if (cur && AR_RE.test(cur)) {
           var o3 = dataLookup(cur.trim());
+          if (o3 === null) o3 = uiLookup(cur.trim());
           if (o3 !== null && o3 !== cur) flds[q].value = o3;
         }
       }
@@ -297,6 +317,7 @@
           var val = els[e].getAttribute(DATTR[a]);
           if (val && AR_RE.test(val)) {
             var o2 = dataLookup(val.trim());
+            if (o2 === null) o2 = uiLookup(val.trim());
             if (o2 !== null) { dyn.seen.push({ el: els[e], attr: DATTR[a], orig: val }); els[e].setAttribute(DATTR[a], o2); }
           }
         }
