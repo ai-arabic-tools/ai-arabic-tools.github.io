@@ -1,0 +1,69 @@
+{
+ "languages": [
+  {
+   "code": "ar",
+   "name": "العربية",
+   "dir": "rtl",
+   "font": "'Cairo','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif",
+   "enabled": true,
+   "coverage": 100.0
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 91.54
+  },
+  {
+   "code": "de",
+   "name": "Deutsch",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.73
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.73
+  },
+  {
+   "code": "fr",
+   "name": "Français",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.72
+  },
+  {
+   "code": "ru",
+   "name": "Русский",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.73
+  },
+  {
+   "code": "tr",
+   "name": "Türkçe",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.73
+  },
+  {
+   "code": "nl",
+   "name": "Nederlands",
+   "dir": "ltr",
+   "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
+   "enabled": false,
+   "coverage": 70.72
+  }
+ ],
+ "default": "ar"
+}

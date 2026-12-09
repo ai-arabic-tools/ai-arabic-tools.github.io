@@ -1,283 +1,201 @@
-/* طبقة الترجمة — العربي افتراضي، وأي مفتاح مش موجود يفضل عربي */
+/* i18n runtime — key based.
+   Pages carry keys: data-i18n="k.aaaa|k.bbbb" (one key per visible text node, in
+   order) and data-i18n-attr="placeholder:k.cccc;title:k.dddd". Translations live
+   in i18n/<code>.json. Nothing here compares page text, and no visitor-facing
+   string is written in this file: UI wording comes from the catalogs too.
+   A language is offered in the switcher only when the build marked it enabled,
+   which it does only at 100% coverage. */
 (function () {
   'use strict';
-  var LANGS = [
-    { code: 'ar', name: 'العربية', dir: 'rtl' },
-    { code: 'en', name: 'English', dir: 'ltr' }
-  ];
-  /* المبدّل مقفول لحد ما التغطية توصل ٩٥٪+ لكل لغة (قرار المستخدم). فعّله بتغيير القيمة لـ true. */
-  var SWITCH_ON = true; /* لغات de/es/fr/ru/tr/nl متشالة مؤقتًا: ترجمتها الآلية مكسورة (قرار المستخدم 9 ديسمبر) */
-  var BLOCKS_ON = false; /* استبدال محتوى عنصر كامل بيمسح التنسيق جواه وبيخلط نصين؛ النصوص لوحدها أأمن */
-  var MODAL_ON = false; /* نافذة أول زيارة: مقفولة، المبدّل في الهيدر كفاية */
-  var STORE = 'ai_tools_lang', SEEN = 'ai_tools_lang_seen';
-  var script = document.currentScript || [].slice.call(document.scripts).filter(function (s) { return /i18n\.js/.test(s.src); })[0];
-  var BASE = script ? script.src.replace(/i18n\.js.*$/, '') : '/';
-  var dict = null, current = 'ar';
-  var textRecs = null, blockRecs = null, attrRecs = null;
-  var origT = new WeakMap(), origA = new WeakMap();
+  var DEFAULT = 'ar';
+  var STORE = 'ai_tools_lang';
+  /* letters only, the same rule the build used (JS \w is ASCII, so use a Unicode
+     property escape and fall back to script ranges on engines without it) */
+  var LETTER;
+  try { LETTER = new RegExp('[\\p{L}]', 'u'); }
+  catch (e) { LETTER = /[a-zA-Z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0590-\u06ff]/; }
+  var BASE = (function () {
+    var s = document.currentScript || [].slice.call(document.scripts).filter(function (x) { return /i18n\.js/.test(x.src); })[0];
+    return s ? s.src.replace(/i18n\.js.*$/, '') : '/';
+  })();
 
-  var GLOBE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>';
-  function langByCode(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === c) return LANGS[i]; return null; }
-  function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
-  function urlLang() {
-    try { var q = new URLSearchParams(location.search).get('lang'); return (q && langByCode(q)) ? q : null; } catch (e) { return null; }
-  }
-  function readLang() {
-    var q = urlLang();
-    if (q) return q;
-    try { var s = localStorage.getItem(STORE); if (s && langByCode(s)) return s; } catch (e) {}
-    return 'ar';
-  }
-  function saveLang(c) { try { localStorage.setItem(STORE, c); } catch (e) {} }
+  var DIGITS = /[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*/g;
+  var state = { lang: DEFAULT, dir: 'rtl', dict: {}, langs: [], ready: false };
+  var origText = new WeakMap(), origAttr = new WeakMap(), nodes = null;
 
-  function loadDict(code) {
-    if (code === 'ar') return Promise.resolve({});
-    if (dict && dict.__code === code) return Promise.resolve(dict);
-    return fetch(BASE + 'data/i18n/' + code + '.json?v=2', { cache: 'force-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('dict ' + r.status); return r.json(); })
-      .then(function (j) { j.__code = code; dict = j; return j; })
-      .catch(function () { return {}; });
-  }
+  function hasLetter(s) { LETTER.lastIndex = 0; return LETTER.test(s || ''); }
+  function langByCode(c) { for (var i = 0; i < state.langs.length; i++) if (state.langs[i].code === c) return state.langs[i]; return null; }
+  function enabled(c) { var l = langByCode(c); return !!l && l.enabled !== false; }
 
-  /* ---------- تسجيل النصوص الأصلية مرة واحدة ---------- */
-  function collect() {
-    textRecs = []; blockRecs = []; attrRecs = [];
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        if (/^[\s0-9٠١٢٣٤٥٦٧٨٩.,٪%]+$/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        var p = n.parentNode;
-        if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
-        if (p.closest && p.closest('.langmodal,.langswitch,#i18n-style')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
+  /* ---------- catalogs ---------- */
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
     });
-    var n;
-    while ((n = walker.nextNode())) {
-      var o = origT.get(n);
-      if (o === undefined) { o = n.nodeValue; origT.set(n, o); }
-      textRecs.push({ node: n, orig: o });
-    }
+  }
+  function loadDict(code) {
+    if (code === DEFAULT) return Promise.resolve(null);
+    if (state.dict && state.dict.__code === code) return Promise.resolve(state.dict);
+    return getJSON(BASE + 'i18n/' + code + '.json?v=1').then(function (d) {
+      d.__code = code; state.dict = d; return d;
+    }).catch(function () { state.dict = { __code: code }; return state.dict; });
+  }
 
-    var els = document.body.querySelectorAll('p,li,h1,h2,h3,b,span,div,a,button,label,td,th,figcaption');
+  function t(key, vars) {
+    var d = state.dict || {}, v = d[key];
+    if (typeof v !== 'string') v = '';
+    if (vars) for (var k in vars) v = v.split('{' + k + '}').join(vars[k]);
+    return v;
+  }
+
+  /* ---------- collecting keyed nodes ---------- */
+  function collect() {
+    nodes = []; state.skipped = 0;
+    var els = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (el.closest && el.closest('.langmodal,.langswitch,#i18n-style')) continue;
-      if (el.children.length > 3) continue;
-      if (el.querySelector('.num')) continue;
-      /* مايستبدلش محتوى عنصر جواه لينك أو زرار أو صورة أو أي عنصر تفاعلي */
-      if (!BLOCKS_ON) continue;
-      if (!blockSafe(el)) continue;
-      var full = norm(el.textContent);
-      if (full.length < 3 || full.length > 600) continue;
-      blockRecs.push({ el: el, key: full, orig: el.innerHTML, bold: !!el.querySelector('b'), applied: false });
-    }
-
-    var attrs = ['placeholder', 'aria-label', 'title', 'alt'];
-    var tagged = document.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
-    for (var t = 0; t < tagged.length; t++) {
-      var seen = origA.get(tagged[t]) || {};
-      origA.set(tagged[t], seen);
-      for (var a = 0; a < attrs.length; a++) {
-        var v = tagged[t].getAttribute(attrs[a]);
-        if (!v) continue;
-        if (seen[attrs[a]] === undefined) seen[attrs[a]] = v;
-        attrRecs.push({ el: tagged[t], attr: attrs[a], orig: seen[attrs[a]] });
+      var el = els[i], keys = el.getAttribute('data-i18n').split('|'), kids = [];
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && hasLetter(n.nodeValue)) kids.push(n);
       }
+      /* the build wrote one key per visible text node; a mismatch means the page
+         changed under us, so leave that element alone rather than misplace text */
+      if (kids.length !== keys.length) { state.skipped++; continue; }
+      if (!origText.has(el)) {
+        var rec = [];
+        for (var j = 0; j < kids.length; j++) rec.push({ node: kids[j], orig: kids[j].nodeValue });
+        origText.set(el, rec);
+      }
+      nodes.push({ el: el, keys: keys, rec: origText.get(el) });
     }
-    var metas = document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[name="twitter:title"]');
-    for (var m = 0; m < metas.length; m++) {
-      var mv = metas[m].getAttribute('content') || '', mseen = origA.get(metas[m]) || {};
-      if (mseen.content === undefined) mseen.content = mv;
-      origA.set(metas[m], mseen);
-      attrRecs.push({ el: metas[m], attr: 'content', orig: mseen.content });
-    }
-    var titleEl = document.querySelector('title');
-    if (titleEl) {
-      var tseen = origA.get(titleEl) || {};
-      if (tseen.__text === undefined) tseen.__text = titleEl.textContent;
-      origA.set(titleEl, tseen);
-      attrRecs.push({ el: titleEl, attr: '__text', orig: tseen.__text });
+    var attrEls = document.querySelectorAll('[data-i18n-attr]');
+    for (var a = 0; a < attrEls.length; a++) {
+      var el2 = attrEls[a], pairs = el2.getAttribute('data-i18n-attr').split(';');
+      if (!origAttr.has(el2)) {
+        var store = {};
+        for (var p = 0; p < pairs.length; p++) {
+          var bits = pairs[p].split(':');
+          if (bits.length === 2) store[bits[0]] = el2.getAttribute(bits[0]);
+        }
+        origAttr.set(el2, store);
+      }
+      nodes.push({ el: el2, pairs: pairs, orig: origAttr.get(el2) });
     }
   }
 
-  var OKTAG = /^(B|STRONG|I|EM|BR|SMALL)$/;
-  function blockSafe(el) {
-    var ch = el.children;
-    for (var i = 0; i < ch.length; i++) {
-      if (!OKTAG.test(ch[i].tagName)) return false;
-      if (ch[i].className && /(^|\s)num(\s|$)/.test(ch[i].className)) return false;
-    }
-    return true;
-  }
-
-  /* الأرقام بتتغير مع البناء (عدّادات)، فبنطابق القالب اللي فيه # ونرجّع الرقم الأصلي */
-  var DRE = /[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*/g;
-  var dictT = null, dictTFor = null;
-  function templ(x) { return x.replace(DRE, '#'); }
-  function buildTempl(d) {
-    dictT = Object.create(null); dictTFor = d;
-    var amb = Object.create(null), k, t;
-    for (k in d) {
-      DRE.lastIndex = 0;
-      if (!DRE.test(k)) continue;
-      DRE.lastIndex = 0;
-      t = templ(norm(k));
-      var tv = templ(d[k]);
-      if (dictT[t] === undefined) dictT[t] = tv;
-      else if (dictT[t] !== tv) amb[t] = 1;
-    }
-    for (t in amb) delete dictT[t];
-  }
-  function lookup(k) {
-    var v = dict[k];
-    if (typeof v === 'string') return v;
-    DRE.lastIndex = 0;
-    if (!DRE.test(k)) return undefined;
-    DRE.lastIndex = 0;
-    if (dictTFor !== dict) buildTempl(dict);
-    var tv = dictT[templ(k)];
-    if (typeof tv !== 'string') return undefined;
-    var src = k.match(DRE) || [], holes = tv.split('#').length - 1;
-    if (!src.length || holes !== src.length) return undefined;
-    var i = 0;
-    /* PLACEHOLDER GUARD: عدد الأرقام لازم يطابق، وإلا منترجمش (الأصل فيه أرقام الداتا الصح) */
-    if ((tv.match(/#/g) || []).length !== src.length) return null;
-    var out = tv.replace(/#/g, function () { return src[i++]; });
-    /* لو الترجمة لاتينية، الأرقام العربية-الهندية بتتحول لاتينية */
-    if (/[A-Za-z]/.test(out)) out = out.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {
-      return String(ch.charCodeAt(0) - (ch.charCodeAt(0) >= 0x06F0 ? 0x06F0 : 0x0660));
+  /* a translation with # holes takes the numbers from the page itself, so a
+     counter that changes on the next sync keeps its translation */
+  function fill(v, raw) {
+    if (typeof v !== 'string' || !v) return null;
+    if (v.indexOf('#') < 0) return v;
+    var nums = raw.match(DIGITS) || [], holes = v.split('#').length - 1;
+    if (!nums.length || holes !== nums.length) return null;
+    var i = 0, out = v.replace(/#/g, function () { return nums[i++]; });
+    if (/[A-Za-z]/.test(out)) out = out.replace(/[\u0660-\u0669]/g, function (ch) {
+      return String(ch.charCodeAt(0) - 0x0660);
     });
     return out;
   }
 
-  function applyDict(d) {
-    dict = d || {};
-    var i, miss = 0, hit = 0, msample = [], covNum = 0, covDen = 0;
-    /* الكتل الأول: عناصر نصها كله نص. اللي مالوش ترجمة بنسيبه زي ما هو،
-       فتمر عليه مرحلة النصوص تحت وتترجم اللي جواه بدل ما ترجعه عربي تاني. */
-    for (i = 0; i < blockRecs.length; i++) {
-      var b = blockRecs[i], bv = lookup(b.key);
-      if (typeof bv !== 'string') {
-        if (b.applied) { b.el.innerHTML = b.orig; b.applied = false; }
-        miss++;
-        if (b.key.length > 2 && msample.length < 6000) msample.push(b.key);
-        continue;
+  function paint(dict) {
+    if (!nodes) collect();
+    var hit = 0, miss = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var rec = nodes[i];
+      if (rec.keys) {
+        for (var j = 0; j < rec.rec.length; j++) {
+          var item = rec.rec[j], v = dict[rec.keys[j]];
+          var raw = item.orig;
+          var lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+          var out = fill(v, raw);
+          if (out !== null) { hit++; } else { miss++; }
+          item.node.nodeValue = (out !== null) ? lead + out + tail : raw;
+        }
+      } else if (rec.pairs) {
+        for (var p = 0; p < rec.pairs.length; p++) {
+          var bits = rec.pairs[p].split(':');
+          if (bits.length !== 2) continue;
+          var orig = rec.orig[bits[0]], val = dict[bits[1]];
+          if (orig === null || orig === undefined) continue;
+          if (typeof val === 'string' && val) { hit++; } else { miss++; }
+          rec.el.setAttribute(bits[0], (typeof val === 'string' && val) ? val : orig);
+        }
       }
-      hit++;
-      covDen += b.key.length; covNum += bv.length;
-      var idx = bv.indexOf(':');
-      if (b.bold && idx > 0 && idx < 40) b.el.innerHTML = '<b>' + bv.slice(0, idx + 1) + '</b> ' + bv.slice(idx + 1).trim();
-      else b.el.textContent = bv;
-      b.applied = true;
     }
-    for (i = 0; i < textRecs.length; i++) {
-      var r = textRecs[i];
-      if (!r.node.isConnected) continue; /* جوه كتلة اتستبدلت خلاص */
-      var k = norm(r.orig), v = lookup(k);
-      covDen += k.length;
-      if (typeof v !== 'string') { r.node.nodeValue = r.orig; if (k.length > 2) { miss++; if (msample.length < 6000) msample.push(k); } continue; }
-      hit++; covNum += v.length;
-      var lead = r.orig.match(/^\s*/)[0], tail = r.orig.match(/\s*$/)[0];
-      r.node.nodeValue = lead + v + tail;
-    }
-    for (i = 0; i < attrRecs.length; i++) {
-      var ar = attrRecs[i], av = lookup(norm(ar.orig));
-      if (typeof av !== 'string' && norm(ar.orig).length > 2) miss++;
-      if (ar.attr === '__text') ar.el.textContent = (typeof av === 'string') ? av : ar.orig;
-      else ar.el.setAttribute(ar.attr, (typeof av === 'string') ? av : ar.orig);
-    }
-    window.__i18n = { code: current, changed: hit, missed: miss, keys: Object.keys(dict).length, blocks: blockRecs.length, attrs: attrRecs.length, sample: msample, covNum: covNum, covDen: covDen, cov: covDen ? Math.round(1000 * covNum / covDen) / 1000 : 1 };
-    /* شريط «ناقص X مفتاح» داخلي بس — مش بيظهر للزائر */
-  }
-
-  function showMiss(code, n) {
-    var old = document.getElementById('i18n-miss');
-    if (old) old.remove();
-    if (code === 'ar' || n <= 0) return;
-    var el = document.createElement('div');
-    el.id = 'i18n-miss';
-    el.setAttribute('dir', 'auto');
-    el.textContent = 'ناقص ' + n + ' مفتاح في الترجمة (' + (langByCode(code) || {}).name + ')';
-    el.style.cssText = 'position:fixed;inset-inline-start:12px;bottom:12px;z-index:9998;background:#3a2a12;color:#ffd9a0;border:1px solid #7a5a22;border-radius:12px;padding:8px 12px;font:600 12.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35)';
-    document.body.appendChild(el);
-  }
-
-  var NOTR = {
-    en: 'This page is not translated yet, so it is shown in Arabic.',
-    de: 'Diese Seite ist noch nicht uebersetzt, deshalb zeigen wir sie auf Arabisch.',
-    es: 'Esta pagina aun no esta traducida, por eso se muestra en arabe.',
-    fr: "Cette page n'est pas encore traduite, elle s'affiche donc en arabe.",
-    ru: 'Эта страница ещё не переведена, поэтому показываем её на арабском.',
-    tr: 'Bu sayfa henüz çevrilmedi, Arapça gösteriliyor.',
-    nl: 'Deze pagina is nog niet vertaald en wordt daarom in het Arabisch getoond.'
-  };
-  function notReadyToast(code) {
-    var el = document.getElementById('i18n-notr');
-    if (el) el.remove();
-    el = document.createElement('div');
-    el.id = 'i18n-notr';
-    el.setAttribute('dir', 'auto');
-    el.textContent = NOTR[code] || NOTR.en;
-    el.style.cssText = 'position:fixed;inset-inline:12px;bottom:12px;z-index:9998;max-width:430px;margin:0 auto;background:#241a10;color:#ffd9a0;border:1px solid #7a5a22;border-radius:12px;padding:9px 13px;font:600 12.5px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)';
-    document.body.appendChild(el);
-    setTimeout(function () { el.remove(); }, 7000);
+    state.stats = { lang: state.lang, dir: state.dir, keys: Object.keys(dict || {}).length,
+                    strings: hit + miss, translated: hit, untranslated: miss, skipped: state.skipped || 0 };
+    document.documentElement.setAttribute('data-i18n-stats', JSON.stringify(state.stats));
   }
 
   function applyDir(code) {
-    var l = langByCode(code) || LANGS[0];
+    var l = langByCode(code) || { dir: 'rtl' };
+    state.dir = l.dir || 'ltr';
     document.documentElement.setAttribute('lang', code);
-    document.documentElement.setAttribute('dir', l.dir);
+    document.documentElement.setAttribute('dir', state.dir);
   }
 
   function setUrlLang(code) {
     try {
       var u = new URL(location.href);
-      if (code === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+      if (code === DEFAULT) u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
       history.replaceState(null, '', u.toString());
     } catch (e) {}
   }
 
-  function translatePage(code) {
-    current = code;
+  function note(key) {
+    var old = document.querySelector('.langnote');
+    if (old) old.remove();
+    var txt = t(key);
+    if (!txt) return;
+    var el = document.createElement('div');
+    el.className = 'langnote';
+    el.setAttribute('role', 'status');
+    el.setAttribute('dir', 'auto');
+    el.textContent = txt;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 7000);
+  }
+
+  function translate(code) {
+    state.lang = code;
     applyDir(code);
-    if (!textRecs) collect();
-    if (code === 'ar') { applyDict({}); return Promise.resolve(); }
+    if (code === DEFAULT) {
+      paint({});
+      state.ready = true;
+      return Promise.resolve();
+    }
     return loadDict(code).then(function (d) {
-      applyDict(d);
-      /* بعض العدّادات والقوالب بتترسم بالجافاسكريبت بعد الترجمة، فبنعيد مرة تانية بعد شوية */
-      [900, 2200].forEach(function (ms) {
-        setTimeout(function () {
-          if (current !== code) return;
-          collect();
-          applyDict(d);
-        }, ms);
+      paint(d || {});
+      state.ready = true;
+      /* late-rendered blocks (counters, lazy cards) get one more pass */
+      [400, 1400].forEach(function (ms) {
+        setTimeout(function () { if (state.lang === code) { collect(); paint(d || {}); } }, ms);
       });
-      var st = window.__i18n;
-      /* صفحة نصها العربي لسه كتير: نرجّع العربي بدل صفحة عربي مقلوب لـLTR بنص لاتيني */
-      if (st && st.covDen > 300 && st.cov < 0.6) {
-        current = 'ar'; applyDir('ar');
-        applyDict({});
-        if (window.__i18n) window.__i18n.fallback = true;
-        setUrlLang('ar');
-        notReadyToast(code);
-      }
     });
   }
 
-  /* ---------- مبدّل اللغة ---------- */
+  /* ---------- switcher ---------- */
+  var GLOBE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>';
+
   function buildSwitch() {
+    var shown = state.langs.filter(function (l) { return l.enabled; });
+    if (shown.length < 2) return;
     var host = document.querySelector('header .wrap') || document.querySelector('header') ||
                document.querySelector('.qhead .wrap') || document.querySelector('.top') || document.body;
     var box = document.createElement('div');
     box.className = 'langswitch';
+    box.setAttribute('dir', 'ltr');
     box.innerHTML = '<button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false">' +
       '<span class="langico">' + GLOBE + '</span><span class="langnow"></span></button>' +
       '<div class="langmenu" role="listbox" hidden></div>';
     var btn = box.querySelector('.langbtn'), menu = box.querySelector('.langmenu');
-    menu.innerHTML = LANGS.map(function (l) {
-      return '<button type="button" role="option" data-lang="' + l.code + '">' + l.name + '</button>';
-    }).join('');
+    for (var i = 0; i < shown.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'option');
+      b.setAttribute('data-lang', shown[i].code);
+      b.textContent = shown[i].name;
+      menu.appendChild(b);
+    }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       menu.hidden = !menu.hidden;
@@ -287,89 +205,76 @@
     menu.addEventListener('click', function (e) {
       var b = e.target.closest('[data-lang]');
       if (!b) return;
-      var code = b.getAttribute('data-lang');
       menu.hidden = true;
-      saveLang(code); setUrlLang(code);
-      translatePage(code).then(paintSwitch);
+      pick(b.getAttribute('data-lang'));
     });
     if (host.firstChild) host.insertBefore(box, host.firstChild); else host.appendChild(box);
+    var l = langByCode(state.lang) || shown[0];
+    box.querySelector('.langnow').textContent = l.name;
+    btn.setAttribute('title', t('ui.switch_open'));
+    btn.setAttribute('aria-label', t('ui.switch_open'));
+    paintSwitch();
+    /* labels come from the catalogs, so repaint them after every switch */
+    state._switch = box;
   }
+
   function paintSwitch() {
-    var now = document.querySelector('.langnow'), l = langByCode(current);
+    var box = state._switch;
+    if (!box) return;
+    var btn = box.querySelector('.langbtn');
+    if (btn) { btn.setAttribute('title', t('ui.switch_open')); btn.setAttribute('aria-label', t('ui.switch_open')); }
+    var now = box.querySelector('.langnow'), l = langByCode(state.lang);
     if (now && l) now.textContent = l.name;
-    var items = document.querySelectorAll('.langmenu [data-lang]');
-    for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', items[i].getAttribute('data-lang') === current);
+    var items = box.querySelectorAll('[data-lang]');
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', items[i].getAttribute('data-lang') === state.lang);
   }
 
-  /* ---------- نافذة أول زيارة ---------- */
-  function firstVisitModal() {
-    var seen = false;
-    try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
-    if (seen) return;
-    /* يتسجّل من أول ما يظهر: يظهر مرة واحدة بس حتى لو المستخدم قفل التاب من غير ما يختار */
-    try { localStorage.setItem(SEEN, '1'); } catch (e) {}
-    var ov = document.createElement('div');
-    ov.className = 'langmodal';
-    ov.innerHTML = '<div class="langcard" role="dialog" aria-modal="true" aria-labelledby="langtitle">' +
-      '<h2 id="langtitle">اختار لغتك</h2>' +
-      '<p class="langsub">الموقع بيشتغل بعربي أولًا. تقدر تغيّر اللغة في أي وقت من الزاوية.</p>' +
-      '<div class="langgrid">' +
-      LANGS.map(function (l) { return '<button type="button" data-lang="' + l.code + '" class="' + (l.code === 'ar' ? 'on' : '') + '">' + l.name + '</button>'; }).join('') +
-      '</div><button type="button" class="langgo">المتابعة بالعربي</button></div>';
-    document.body.appendChild(ov);
-    function close() { try { localStorage.setItem(SEEN, '1'); } catch (e) {} ov.remove(); }
-    ov.querySelector('.langgo').addEventListener('click', close);
-    ov.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-lang]');
-      if (!b) { if (e.target === ov) close(); return; }
-      var code = b.getAttribute('data-lang');
-      saveLang(code); setUrlLang(code);
-      translatePage(code).then(function () { paintSwitch(); close(); });
-    });
+  function pick(code) {
+    if (!enabled(code)) {
+      loadDict(code).then(function (d) {
+        state.dict = d; note('ui.lang_not_ready');
+      });
+      return;
+    }
+    try { localStorage.setItem(STORE, code); } catch (e) {}
+    setUrlLang(code);
+    translate(code).then(paintSwitch);
   }
 
-  function injectCss() {
-    var css = '' +
-      '.langswitch{position:relative;display:inline-flex;align-items:center;margin-inline-start:8px;z-index:60}' +
-      '.langbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#333);background:var(--surface,#1b1533);color:inherit;font-family:inherit;font-size:13px;cursor:pointer}' +
-      '.langbtn:hover{border-color:var(--accent,#c6ff3d)}' +
-      '.langico{font-size:14px;line-height:1}' +
-      '.langmenu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:170px;padding:6px;border-radius:14px;border:1px solid var(--line,#333);background:var(--surface,#1b1533);box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}' +
-      '.langmenu[hidden]{display:none}' +
-      '.langmenu button{text-align:start;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:inherit;font-family:inherit;font-size:14px;cursor:pointer}' +
-      '.langmenu button:hover,.langmenu button.on{background:var(--accent-soft,rgba(198,255,61,.15));color:var(--accent,#c6ff3d)}' +
-      'html[dir="ltr"] body,html[dir="ltr"] main,html[dir="ltr"] .wrap,html[dir="ltr"] .results,html[dir="ltr"] .grid{text-align:left}' +
-      'html[dir="ltr"] .jdock,html[dir="ltr"] .jdockwrap{direction:ltr}' +
-      'html[dir="ltr"] .hero h1,html[dir="ltr"] .hero p,html[dir="ltr"] .hero{text-align:center}' +
-      'html[dir="ltr"] .card,html[dir="ltr"] .card p,html[dir="ltr"] .card h2,html[dir="ltr"] .card h3{text-align:left}' +
-      'html[dir="ltr"] .en{direction:ltr}' +
-      '.langmodal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,6,20,.72)}' +
-      '.langcard{width:min(440px,100%);padding:22px;border-radius:20px;border:1px solid var(--line,#333);background:var(--bg,#120e24);color:var(--ink,#f4f2ff);font-family:inherit;text-align:center}' +
-      '.langcard h2{margin:0 0 6px;font-size:20px}' +
-      '.langsub{margin:0 0 16px;font-size:13px;line-height:1.7;color:var(--ink-2,#b9b3d4)}' +
-      '.langgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}' +
-      '.langgrid button{padding:10px 8px;border-radius:12px;border:1px solid var(--line,#333);background:var(--surface,#1b1533);color:inherit;font-family:inherit;font-size:14px;cursor:pointer}' +
-      '.langgrid button.on,.langgrid button:hover{border-color:var(--accent,#c6ff3d);color:var(--accent,#c6ff3d)}' +
-      '.langgo{width:100%;padding:12px;border-radius:12px;border:0;background:var(--accent,#c6ff3d);color:#14101f;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}';
-    var st = document.createElement('style');
-    st.id = 'i18n-style';
-    st.textContent = css;
-    document.head.appendChild(st);
+  function readLang() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && langByCode(q)) return q;
+      var s = localStorage.getItem(STORE);
+      if (s && langByCode(s)) return s;
+    } catch (e) {}
+    return DEFAULT;
   }
 
   function start() {
-    if (!SWITCH_ON) {
-      if (urlLang()) translatePage(readLang());
-      return;
-    }
-    injectCss();
-    buildSwitch();
-    var code = readLang();
-    translatePage(code).then(paintSwitch);
-    paintSwitch();
-    if (urlLang()) { try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
-    else if (MODAL_ON && code === 'ar') firstVisitModal();
+    getJSON(BASE + 'i18n/langs.json?v=1').then(function (j) {
+      state.langs = (j && j.languages) || [];
+      return translate(readLang());
+    }).catch(function () {
+      state.langs = [{ code: 'ar', name: 'العربية', dir: 'rtl', enabled: true }];
+      return translate(DEFAULT);
+    }).then(function () {
+      buildSwitch();
+      paintSwitch();
+      var q = null;
+      try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (q && !enabled(q)) loadDict(q).then(function (d) { state.dict = d; note('ui.lang_not_ready'); paintSwitch(); });
+    });
   }
+
+  window.I18N = {
+    t: t,
+    apply: function () { collect(); paint(state.dict || {}); },
+    stats: function () { return state.stats || null; },
+    setLang: pick,
+    get lang() { return state.lang; },
+    get dir() { return state.dir; }
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
