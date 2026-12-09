@@ -741,3 +741,14 @@ document.documentElement.classList.add('js');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSkip);
   else addSkip();
 })();
+
+/* شريط البحث: النص بيتظبط بعد ما الترجمة توصل (كان بيفضل عربي في النسخة الإنجليزية) */
+(function(){
+  function sync(){
+    var s=(window.I18N && window.I18N.t) ? window.I18N.t('ui.search_bar', { n: 1512 }) : '';
+    if(!s) return;
+    var el=document.querySelector('.qbar-t');
+    if(el && el.textContent!==s) el.textContent=s;
+  }
+  [300,900,1800,3000].forEach(function(ms){ setTimeout(sync, ms); });
+})();
