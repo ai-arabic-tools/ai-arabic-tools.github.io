@@ -1,0 +1,50 @@
+/* ==========================================================================
+   TOOL SHELL — طبقة موحّدة لصفحات الأدوات (مكتبة + استوديو)
+   بتشتغل فوق studio.css + jelly-site.css، من غير ما تلمس أي وظيفة.
+   ========================================================================== */
+.studio{max-width:1120px}
+.studio h1{font-family:'Alexandria','Cairo',sans-serif;letter-spacing:-.3px;margin-top:var(--s3)}
+.studio-sub{color:var(--ink-2);max-width:66ch}
+.pane{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important;box-shadow:var(--sh-2);backdrop-filter:blur(6px)}
+.drop{background:var(--glass-2);border:1.5px dashed var(--line-2);border-radius:var(--r-md)}
+.drop:hover,.drop.hot{border-color:var(--lime);background:var(--lime-soft)}
+input[type=text],input[type=number],input[type=password],textarea,select{
+  background:var(--glass-2);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--ink)}
+input[type=text]:focus,input[type=number]:focus,input[type=password]:focus,textarea:focus,select:focus{
+  border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+textarea{min-height:170px;line-height:1.8}
+textarea[readonly]{background:var(--surface-2);border-color:var(--line)}
+.btn{border-radius:var(--r-pill);font-weight:800}
+.btn-primary{background:var(--lime)!important;color:var(--lime-ink)!important;border-color:transparent!important}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:var(--glass);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.privacy{background:var(--glass);border:1px solid var(--line);border-inline-start:3px solid var(--ok);border-radius:var(--r-sm);color:var(--ink-2)}
+.sitenav a.on,.sitenav a:hover{color:var(--lime)}
+.row{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-sm)}
+.foot,.fnav{border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .studio h1{font-size:25px}
+  .pane{padding:15px;border-radius:var(--r-md)}
+  .btn{width:100%;min-height:46px}
+  .controls{gap:12px}
+}
+
+/* منطقة النتيجة + زرار النسخ */
+textarea[readonly],pre{
+  background:var(--surface-2)!important;
+  border:1px solid var(--lime)!important;
+  box-shadow:0 0 0 3px var(--lime-soft);
+  border-radius:var(--r-sm);
+}
+.shell-copy{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0 0 8px;padding:7px 14px;min-height:34px;
+  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  background:var(--glass);color:var(--lime);
+  border:1px solid var(--lime);border-radius:var(--r-pill);
+  transition:background-color .2s,color .2s;
+}
+.shell-copy:hover{background:var(--lime-soft)}
+.shell-copy.ok{background:var(--lime);color:var(--lime-ink)}
+@media (max-width:640px){.shell-copy{width:100%;justify-content:center;min-height:40px}}

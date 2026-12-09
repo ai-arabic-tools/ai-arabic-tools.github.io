@@ -316,3 +316,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media(max-width:620px){.jidx .toolindex:has(li.tcard){grid-template-columns:1fr}}
 
 .jidx .toolindex li.tcard .tlogo.temo{font-size:19px;line-height:1}
+
+/* بحث فهرس الأدوات */
+.jidx .tsearch{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+.jidx .tsearch input{flex:1;width:100%;padding:12px 16px;border-radius:var(--r-pill);
+  background:var(--glass);border:1px solid var(--line);color:var(--ink);font-family:inherit;font-size:15px}
+.jidx .tsearch input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+.jidx .tcount{color:var(--muted);font-size:13.5px;white-space:nowrap}
+@media(max-width:620px){.jidx .tsearch{flex-direction:column;align-items:stretch}.jidx .tcount{text-align:center}}
