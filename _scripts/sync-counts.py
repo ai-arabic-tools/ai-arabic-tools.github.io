@@ -119,13 +119,20 @@ try:
     if os.path.exists('preview/data/library.json'):
         lib_total = json.load(io.open('preview/data/library.json', encoding='utf-8')).get('total') or 0
     all_tools = tools + studio + lib_total
+    pr_count = 0
+    try:
+        pr_count = len(json.load(io.open('data/prompts.json', encoding='utf-8')))
+    except Exception:
+        pass
+    # الهيرو في الرئيسية: الرقم بيتكتب من الداتا مش بالإيد
+    patch('index.html', [(r'(<h1><span class="num">)[\d٠-٩]+(</span> أداة عربية)', '\\g<1>%d\\g<2>' % all_tools)])
     tjs = io.open('theme.js', encoding='utf-8').read()
     new_tjs = re.sub(r"var TOOLS_TOTAL = \d+, BAR_TEXT = '[^']*';",
-                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d أداة…';" % (all_tools, all_tools), tjs)
+                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d أداة وقالب…';" % (all_tools, all_tools + pr_count), tjs)
     if new_tjs != tjs:
         io.open('theme.js', 'w', encoding='utf-8').write(new_tjs)
         changed.append('theme.js')
-    print('all tools:', all_tools)
+    print('all tools:', all_tools, '| + prompts:', pr_count)
 except Exception as e:
     print('warn: theme.js count', e)
 

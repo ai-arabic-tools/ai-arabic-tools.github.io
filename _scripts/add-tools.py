@@ -78,7 +78,7 @@ PAGE = u"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{ar} ({en}) — حدود الخطة المجانية</title>
+<title>{ar} ({en})</title>
 <meta name="description" content="{ar}: {desc} حدود المجاني: {limits}">
 <link rel="canonical" href="https://ai-arabic-tools.pages.dev/tools/{id}.html">
 <meta property="og:title" content="{ar} ({en}) — حدود الخطة المجانية">
