@@ -494,15 +494,15 @@ footer p{margin:0 0 6px;font-size:13px}
 })();
 </script>
 <script src="/i18n/ui.js?v=5"></script>
-<script src="theme.js?v=82" defer></script>
+<script src="theme.js?v=83" defer></script>
 <script type="module">
 /* الفهرس بيتحمّل مرة واحدة هنا، وبحث الهيدر (theme.js) بيستعمل نفس التحميل بدل ما يكرّره */
 window.__SEARCHFILES = Promise.all([
-  fetch('data/search-normalize.json?v=12').then(function(r){ return r.ok ? r.json() : null; }),
-  fetch('data/search-intents.json?v=12').then(function(r){ return r.ok ? r.json() : null; }),
-  import('./assets/js/search-match.js?v=12')
+  fetch('data/search-normalize.json?v=14').then(function(r){ return r.ok ? r.json() : null; }),
+  fetch('data/search-intents.json?v=14').then(function(r){ return r.ok ? r.json() : null; }),
+  import('./assets/js/search-match.js?v=14')
 ]);
-window.__IDX_P = Promise.all([window.__SEARCHFILES, fetch('data/search-index.json?v=12').then(function(r){ return r.ok ? r.json() : null; })])
+window.__IDX_P = Promise.all([window.__SEARCHFILES, fetch('data/search-index.json?v=14').then(function(r){ return r.ok ? r.json() : null; })])
   .then(function(a){ var f = a[0], idx = a[1]; if(!idx || !f[2]) return null; window.__IDX = idx;
     window.__SEARCH = f[2].createSearch(idx, f[0], f[1], {inPageBonus: 0.25});
     document.dispatchEvent(new Event('searchready'));
@@ -813,7 +813,7 @@ window.__IDX_P = Promise.all([window.__SEARCHFILES, fetch('data/search-index.jso
     if (xt) xt.textContent = extraFirst ? 'أقرب نتيجة لطلبك' : 'كمان في الموقع';
     if (extraFirst && flat.nextSibling === extras) flat.parentNode.insertBefore(extras, flat);
     else if (!extraFirst && extras.nextSibling === flat) flat.parentNode.insertBefore(extras, flat.nextSibling);
-    if (state.q && !RANK && !window.__SEARCH){ countEl.textContent = 'بندوّر…'; }
+    if (state.q && !RANK && !window.__SEARCH && !list.length){ countEl.textContent = 'بندوّر…'; }
     else if (list.length === total && !extraN) countEl.textContent = total + ' أداة في ' + catTotal + ' مجال';
     else countEl.textContent = (list.length + extraN) + ' نتيجة مطابقة' +
       (extraN ? ' — ' + list.length + ' في الدليل و' + extraN + ' في المكتبة والاستوديو والقوالب' : '');

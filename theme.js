@@ -441,45 +441,72 @@ document.documentElement.classList.add('js');
       else if (e.key === 'Escape'){ e.preventDefault(); close(); }
     });
   }
-  var ENGINE = null, ENGP = null, BYU = {}, EFAILED = false;
+  var ENGINE = null, ENGP = null, BYU = {}, EFAILED = false, IDXREADY = false, IDXLOADING = false;
+  var SEARCH_V = '14';
+  function searchFiles(){
+    return Promise.all([
+      fetch(ROOT + 'data/search-normalize.json?v=' + SEARCH_V).then(function(r){ return r.json(); }),
+      fetch(ROOT + 'data/search-intents.json?v=' + SEARCH_V).then(function(r){ return r.json(); }),
+      import(new URL(ROOT + 'assets/js/search-match.js?v=' + SEARCH_V, location.href).href)
+    ]);
+  }
+  /* بنشارك تحميل الصفحة الرئيسية لو موجود، وبعد 8 ثواني بنكمّل بتحميلنا
+     عشان البحث ما يفضلش واقف على «بندوّر» لو التحميل المشترك اتعلّق */
+  function shared(p, own){
+    return new Promise(function(res){
+      var done = false;
+      var t = setTimeout(function(){
+        if (done) return; done = true;
+        own().then(res, function(){ res(null); });
+      }, 8000);
+      p.then(function(v){ if (done) return; done = true; clearTimeout(t); res(v); },
+             function(){ if (done) return; done = true; clearTimeout(t); own().then(res, function(){ res(null); }); });
+    });
+  }
   function engine(){
     if (ENGINE) return Promise.resolve(ENGINE);
     if (ENGP) return ENGP;
     /* الرئيسية بتحمّل نفس الملفات — بنشارك نفس الـPromise بدل ما نكرّر التحميل */
-    ENGP = (window.__SEARCHFILES || Promise.all([
-      fetch(ROOT + 'data/search-normalize.json?v=13').then(function(r){ return r.json(); }),
-      fetch(ROOT + 'data/search-intents.json?v=13').then(function(r){ return r.json(); }),
-      import(new URL(ROOT + 'assets/js/search-match.js?v=12', location.href).href)
-    ])).then(function(a){
+    var base = window.__SEARCHFILES ? shared(window.__SEARCHFILES, searchFiles) : searchFiles();
+    ENGP = base.then(function(a){
+      if (!a || !a[2]) throw new Error('search files');
       ENGINE = a[2].createSearch(IDXFULL || {items: IDX}, a[0], a[1], {inPageBonus: 0.25});
       (IDX || []).forEach(function(x){ BYU[x.u] = x; });
       return ENGINE;
     }).catch(function(){ EFAILED = true; ENGP = null; return null; });
     return ENGP;
   }
+  /* التحميل بقى على مرحلتين: أول ما الفهرس يوصل بنعرض نتايج، ولما المحرك يخلص بنرتّبها من جديد */
   function load(cb){
+    cb = cb || function(){};
     if (IDX && ENGINE) return cb();
-    if (loading) return;
-    loading = true;
+    if (IDX) { engine().then(function(){ cb(); }); return; }
+    if (IDXLOADING) return;
+    IDXLOADING = true;
     /* الصفحة الرئيسية بتحمّل نفس الفهرس لبحثها الداخلي — بنستعمل نفس التحميل بدل ما نكرّره (776 كيلو) */
+    var own = function(){
+      return fetch(ROOT + 'data/search-index.json?v=' + SEARCH_V, {cache: 'force-cache'})
+        .then(function(r){ return r.ok ? r.json() : null; });
+    };
     var src;
     if (window.__IDX) src = Promise.resolve(window.__IDX);
-    else if (window.__IDX_P) src = window.__IDX_P.then(function(){ return window.__IDX || null; });
-    else src = fetch(ROOT + 'data/search-index.json?v=13', {cache: 'force-cache'})
-      .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; });
+    else if (window.__IDX_P) src = shared(window.__IDX_P.then(function(){ return window.__IDX || null; }), own);
+    else src = own();
     src
       .then(function(j){
-        if (!j && window.__IDX_P) { window.__IDX_P = null; loading = false; return load(cb); }
+        if (!j && window.__IDX_P) { window.__IDX_P = null; IDXLOADING = false; return load(cb); }
         CATS = (j && j.cats) || [];
         IDXFULL = j;
         IDX = ((j && j.items) || []).map(function(x){
           return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id, s: x.s,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });
-        loading = false;
+        IDXREADY = true;
+        IDXLOADING = false;
+        cb();
         engine().then(function(){ cb(); });
       })
-      .catch(function(){ loading = false; IDX = []; cb(); });
+      .catch(function(){ IDXLOADING = false; IDX = []; IDXREADY = true; cb(); });
   }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function hue(s){ var h = 0; s = String(s || 'x'); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
@@ -543,7 +570,7 @@ document.documentElement.classList.add('js');
         '</div>';
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;
-    } else if (!ENGINE && !EFAILED){
+    } else if (!ENGINE && !IDXREADY && !EFAILED){
       /* لازم نضمن إن الفهرس اتحمّل الأول — قبل كده كان المحرك بيتبني على فهرس فاضي */
       load(render);
       list.innerHTML = '<p class="cmdk-empty">' + T('cmdk.preparing') + '</p>';
@@ -631,6 +658,15 @@ document.documentElement.classList.add('js');
     setTimeout(function(){ input.value = e.key; render(); input.setSelectionRange(1, 1); }, 40);
   });
   window.adhkarCmdK = open;
+
+  /* تسخين الفهرس في وقت الفراغ: أول Ctrl+K يطلع نتايج على طول */
+  function warmSearch(){
+    var c = navigator.connection || {};
+    if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+    load();
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(warmSearch, {timeout: 4000});
+  else setTimeout(warmSearch, 2500);
 
   /* بار البحث الظاهر في كل صفحة */
   function pageHasOwnSearch(){
