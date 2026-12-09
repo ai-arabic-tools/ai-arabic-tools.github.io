@@ -11,7 +11,7 @@ window.I18N_UI = {
 };
 (function(){
   var L = "ar";
-  try { var q = new URLSearchParams(location.search).get("lang"); L = q || localStorage.getItem("ai_tools_lang") || "ar"; } catch (e) {}
+  try { var q = new URLSearchParams(location.search).get("lang"); var pv = null; try { if (sessionStorage.getItem("ai_tools_preview") === "1") pv = sessionStorage.getItem("ai_tools_preview_lang"); } catch (e2) {} L = q || pv || localStorage.getItem("ai_tools_lang") || "ar"; } catch (e) {}
   if (!window.I18N_UI[L]) L = "ar";
   window.I18N = window.I18N || {};
   window.I18N.uiLang = L;
