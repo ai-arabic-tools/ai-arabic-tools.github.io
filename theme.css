@@ -2437,7 +2437,7 @@ html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color
 .sharebar .shbtn:hover,.sharebar .shbtn:focus-visible{border-color:var(--accent,#c6f24e);color:var(--accent,#c6f24e)}
 
 /* ---------- تخطيط الهيدر: مبدّل الثيم في التدفق، والتنقل صف واحد ---------- */
-.themebtn{position:fixed !important;top:auto !important;bottom:16px !important;left:14px !important;right:auto !important;z-index:45 !important;margin:0 !important;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.top .themebtn,.jtop .themebtn,.jhero .themebtn,body>.themebtn,.themebtn{position:fixed !important;inset:auto !important;top:auto !important;bottom:16px !important;left:14px !important;right:auto !important;z-index:45 !important;margin:0 !important;max-width:none !important;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 @media (max-width:760px){
   .topnav{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden;gap:6px !important;padding:2px 4px 6px !important;margin-bottom:8px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .topnav::-webkit-scrollbar{display:none}
