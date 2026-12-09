@@ -150,6 +150,8 @@ try:
     if tcards:
         ts2 = re.sub(r'<h1>كل الأدوات \([\d٠-٩,]+ أداة\)', '<h1>كل الأدوات (%d أداة)' % tcards, ts)
         ts2 = re.sub(r'(<span class="num">)[\d٠-٩,]+(</span> أداة في )', '\\g<1>%d\\g<2>' % tcards, ts2, count=1)
+        # نفس الرقم في JSON-LD breadcrumb عشان جوجل ماياخدش رقمين
+        ts2 = re.sub(r'"name": "كل الأدوات \(\d+ أداة\)"', '"name": "كل الأدوات (%d أداة)"' % tcards, ts2)
         # عنوان قسم الاستوديو جوه الصفحة يعدّ كروته المعروضة
         msec = re.search(r'(<h2 class="studioidx-h">أدوات جاهزة \\()(\\d+)(\\))', ts2)
         if msec:
