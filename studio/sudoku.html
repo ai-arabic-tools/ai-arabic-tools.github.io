@@ -40,7 +40,7 @@
 .tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
 .tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
 .tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid{display:grid;grid-template-columns:minmax(0,240px);gap:10px;margin:10px 0 16px}
 .tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
 .tp-grid input,.tp-grid select,.rowline input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
 .tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
@@ -134,7 +134,7 @@ function draw(){
     if(r%3===0)style+=';border-top:2px solid var(--accent)';
     h+='<input id="c'+r+'_'+c+'" data-r="'+r+'" data-c="'+c+'" type="text" inputmode="numeric" maxlength="1" value="'+(v||'')+'" '+(v?'readonly':'')+' style="'+style+'">';
   }
-  $('extra').innerHTML='<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:14px 0;max-width:460px">'+h+'</div>'+
+  $('extra').innerHTML='<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:14px auto;max-width:520px">'+h+'</div>'+
     '<div class="tp-acts"><button type="button" id="chk">تحقق</button><button type="button" class="ghost" id="sol">الحل</button><button type="button" class="ghost" id="nw">لعبة جديدة</button></div>';
   $('chk').onclick=function(){
     var bad=0, empty=0;
