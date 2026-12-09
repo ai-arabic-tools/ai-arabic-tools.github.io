@@ -66,7 +66,7 @@
       '<button type="button" class="titem" role="menuitemradio" data-theme="auto" aria-checked="false">' +
       '<span class="sw" style="background:linear-gradient(135deg,#f6f5f2 50%,#0d1015 50%)"></span><span>تلقائي (حسب النظام)</span></button>' +
       '</div>';
-    var top = document.querySelector('.top') || document.querySelector('.sitenav');
+    var top = document.querySelector('.top') || document.querySelector('.sitenav') || document.querySelector('.jtop');
     if (top) {
       toggle.style.marginInlineStart = 'auto';
       top.appendChild(toggle);
