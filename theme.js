@@ -250,7 +250,9 @@ document.documentElement.classList.add('js');
         if (pd.indexOf('grid') === -1 && pd.indexOf('flex') === -1) break;
         anchor = anchor.parentElement;
       }
-      if (anchor && anchor !== host && anchor.parentNode === host) host.insertBefore(box, anchor);
+      var narrow = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
+      if (narrow) { host.appendChild(box); }
+      else if (anchor && anchor !== host && anchor.parentNode === host) host.insertBefore(box, anchor);
       else if (host.firstChild) host.insertBefore(box, host.firstChild);
       else host.appendChild(box);
     } else { document.body.appendChild(box); }
