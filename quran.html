@@ -190,15 +190,18 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
       autoBox=document.getElementById("auto");
 
   var list=[], cache={}, cur=1;
+  var EN = function(){ return document.documentElement.lang === "en"; };
+  var T = function(s){ return (window.i18nT ? window.i18nT(s) : s); };
+  var nmOf = function(r){ if(!r) return "؟"; return (EN() && r.nameEn) ? r.nameEn : (r.name || "؟"); };
 
   /* ===== القراء ===== */
   var SELECTED = [
-    {kind:"cdn", id:"ar.alafasy", name:"مشاري راشد العفاسي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
-    {kind:"cdn", id:"ar.abdulbasitmurattal", name:"عبد الباسط عبد الصمد (مرتل)", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
-    {kind:"cdn", id:"ar.husary", name:"محمود خليل الحصري", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
-    {kind:"cdn", id:"ar.minshawi", name:"محمد صديق المنشاوي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
-    {kind:"cdn", id:"ar.mahermuaiqly", name:"ماهر المعيقلي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
-    {kind:"cdn", id:"ar.abdurrahmaansudais", name:"عبد الرحمن السديس", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"}
+    {kind:"cdn", id:"ar.alafasy", name:"مشاري راشد العفاسي", nameEn:"Mishary Rashid Alafasy", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdulbasitmurattal", name:"عبد الباسط عبد الصمد (مرتل)", nameEn:"Abdul Basit Abdus Samad (Murattal)", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.husary", name:"محمود خليل الحصري", nameEn:"Mahmoud Khalil Al-Husary", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.minshawi", name:"محمد صديق المنشاوي", nameEn:"Muhammad Siddiq Al-Minshawi", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.mahermuaiqly", name:"ماهر المعيقلي", nameEn:"Maher Al Muaiqly", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdurrahmaansudais", name:"عبد الرحمن السديس", nameEn:"Abdul Rahman Al-Sudais", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"}
   ];
   var CUR = SELECTED[0];
   var ALL = [], LOADED = false, LOADING = false, VIEW = [], SHOWN = 0, CHUNK = 60;
@@ -226,17 +229,17 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
     return best;
   }
   function paintHeader(){
-    recNow.textContent = CUR.name;
+    recNow.textContent = nmOf(CUR);
     var bits = [];
-    if (CUR.kind === "cdn") bits.push("مصحف كامل");
+    if (CUR.kind === "cdn") bits.push(T("مصحف كامل"));
     else {
       var n = (CUR.surahs || []).length;
-      bits.push(n >= 114 ? "مصحف كامل" : n + " سورة متاحة");
+      bits.push(T(n >= 114 ? "مصحف كامل" : n + " سورة متاحة"));
     }
-    if (CUR.type) bits.push(CUR.type);
+    if (CUR.type) bits.push(T(CUR.type));
     bits.push(CUR.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net");
     recMeta.textContent = bits.join(" · ");
-    recAv.textContent = (CUR.name||"؟").trim().charAt(0);
+    recAv.textContent = nmOf(CUR).trim().charAt(0);
   }
   function selectRec(rec){
     CUR = rec;
@@ -256,16 +259,16 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
     if (!audio.paused) audio.play().catch(function(){});
   }
   function renderList(){
-    if (!VIEW.length){ recList.innerHTML = ""; recHint.textContent = "مفيش قارئ بالاسم ده."; return; }
+    if (!VIEW.length){ recList.innerHTML = ""; recHint.textContent = T("مفيش قارئ بالاسم ده."); return; }
     var slice = VIEW.slice(0, SHOWN);
     recList.innerHTML = slice.map(function(r,i){
       var n = r.kind === "cdn" ? 114 : surahCount(r);
-      var badge = n >= 114 ? '<span class="rbadge">مصحف كامل</span>' : '<span class="rbadge part">'+n+' سورة</span>';
-      var sub = (r.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net") + (r.type ? " · " + r.type : "");
+      var badge = n >= 114 ? '<span class="rbadge">'+T("مصحف كامل")+'</span>' : '<span class="rbadge part">'+T(n+' سورة')+'</span>';
+      var sub = (r.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net") + (r.type ? " · " + T(r.type) : "");
       var on = (r.id === CUR.id && r.kind === CUR.kind);
       return '<button type="button" class="recitem'+(on?" on":"")+'" data-i="'+i+'" role="option" aria-selected="'+(on?"true":"false")+'">'+
-        '<span class="recavatar">'+(r.name||"؟").trim().charAt(0)+'</span>'+
-        '<span class="rinfo"><b>'+r.name+'</b><small>'+sub+'</small></span>'+badge+'</button>';
+        '<span class="recavatar">'+nmOf(r).trim().charAt(0)+'</span>'+
+        '<span class="rinfo"><b>'+nmOf(r)+'</b><small>'+sub+'</small></span>'+badge+'</button>';
     }).join("");
     var uniq = {}, fullSet = {};
     VIEW.forEach(function(r){
@@ -273,8 +276,8 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
       if (r.kind === "cdn" || ((r.surahs || []).length >= 114)) fullSet[b] = 1;
     });
     var nq = Object.keys(uniq).length, fullN = Object.keys(fullSet).length;
-    recQ.placeholder = "ابحث باسم القارئ… (" + nq + " قارئ)";
-    recHint.textContent = nq + " قارئ · منهم " + fullN + " بمصحف كامل (١١٤ سورة)" + (SHOWN < VIEW.length ? " · اسحب لتحميل الباقي" : "");
+    recQ.placeholder = T("ابحث باسم القارئ… (" + nq + " قارئ)");
+    recHint.textContent = T(nq + " قارئ · منهم " + fullN + " بمصحف كامل (114 سورة)" + (SHOWN < VIEW.length ? " · اسحب لتحميل الباقي" : ""));
   }
   function applyFilter(){
     var q = norm(recQ.value);
@@ -289,7 +292,7 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
       if (!ms.length) return;
       var multi = ms.length > 1;
       ms.forEach(function(m, i){
-        ALL.push({kind:"mp3", id:r.id + "-" + i, base:r.name, name: r.name + (multi ? " — " + (m.type||"مرتل") : ""),
+        ALL.push({kind:"mp3", id:r.id + "-" + i, base:r.name, name: nmOf(r) + (multi ? " — " + T(m.type||"مرتل") : ""),
                   type:m.type || "مرتل", server:m.server, surahs:m.surahs || [], rewaya:m.rewaya || ""});
       });
     });
@@ -306,7 +309,7 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
     if (LOADED || LOADING) return;
     LOADING = true;
     recHint.textContent = "جارٍ تحميل قائمة القراء…";
-    fetch("data/reciters.json", {cache:"force-cache"}).then(function(r){
+    fetch("data/reciters.json?v=2", {cache:"force-cache"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.json();
     }).then(function(j){
@@ -375,13 +378,13 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
   }
   function surahError(){
     surahSel.disabled=true;
-    surahSel.innerHTML='<option value="">قائمة السور مش متاحة</option>';
+    surahSel.innerHTML='<option value="">'+T("قائمة السور مش متاحة")+'</option>';
     retryBtn.hidden=false;
-    setStatus("تعذر تحميل قائمة السور. اضغط «حاول تاني».");
+    setStatus(T("تعذر تحميل قائمة السور. اضغط «حاول تاني»."));
   }
   function bootSurahs(){
     retryBtn.hidden=true;
-    setStatus("جارٍ تحميل السور…");
+    setStatus(T("جارٍ تحميل السور…"));
     fetch("data/surahs.json",{cache:"force-cache"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
     }).then(function(j){
@@ -395,12 +398,12 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
 
   function load(n){
     cur=n;
-    setStatus("جارٍ تحميل السورة…");
+    setStatus(T("جارٍ تحميل السورة…"));
     ayahs.innerHTML="";
     var want=[getJSONRetry(API+pad3(n)+".json")];
     Promise.all(want).then(function(res){
       var ar=res[0].ar, en=(trBox.checked&&res[0].en)?res[0].en:null;
-      meta.innerHTML="<b>"+ar.name+"</b> · "+ar.englishNameTranslation+" · "+ar.numberOfAyahs+" آيات · "+(ar.revelationType==="Meccan"?"مكية":"مدنية");
+      meta.innerHTML="<b>"+ar.name+"</b> · "+ar.englishNameTranslation+" · "+T(ar.numberOfAyahs+" آيات")+" · "+T(ar.revelationType==="Meccan"?"مكية":"مدنية");
       var first=ar.ayahs[0].numberInSurah;
       ayahs.innerHTML=ar.ayahs.map(function(a,i){
         var t=(en&&en.ayahs[i])?en.ayahs[i].text:"";
@@ -415,7 +418,7 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
       setStatus("");
       audio.src=srcFor(n);
       if(autoBox.checked){audio.play().catch(function(){});}
-    }).catch(function(){setStatus("تعذر تحميل السورة. جرّب مرة أخرى.")});
+    }).catch(function(){setStatus(T("تعذر تحميل السورة. جرّب مرة أخرى."))});
   }
 
   surahSel.onchange=function(){load(+surahSel.value)};
@@ -423,12 +426,19 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
   trBox.onchange=function(){document.body.classList.toggle("tr-on",trBox.checked);load(cur)};
   playBtn.onclick=function(){
     if(!audio.src){audio.src=srcFor(cur);}
-    if(audio.paused){audio.play().catch(function(){setStatus("تعذر تشغيل التلاوة لهذا القارئ. جرّب قارئًا آخر.")})}
+    if(audio.paused){audio.play().catch(function(){setStatus(T("تعذر تشغيل التلاوة لهذا القارئ. جرّب قارئًا آخر."))})}
     else{audio.pause()}
   };
-  audio.onplay=function(){playBtn.textContent="إيقاف مؤقت"};
-  audio.onpause=function(){playBtn.textContent="تشغيل التلاوة"};
-  audio.onerror=function(){setStatus("التلاوة غير متاحة لهذا القارئ حاليًا. جرّب قارئًا آخر.")};
+  audio.onplay=function(){playBtn.textContent=T("إيقاف مؤقت")};
+  audio.onpause=function(){playBtn.textContent=T("تشغيل التلاوة")};
+  audio.onerror=function(){setStatus(T("التلاوة غير متاحة لهذا القارئ حاليًا. جرّب قارئًا آخر."))};
+  var lastLang = document.documentElement.lang;
+  document.addEventListener("i18n:lang", function(e){
+    var L = (e && e.detail && e.detail.lang) || "";
+    if (L === lastLang) return;
+    lastLang = L;
+    try { buildAll(); applyFilter(); paintHeader(); if (cur) load(cur); } catch (err) {}
+  });
 })();
 </script>
 
@@ -439,7 +449,7 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
 <script>(function(){var t=document.getElementById("totop");if(!t)return;var f=function(){t.classList.toggle("show",window.scrollY>500)};window.addEventListener("scroll",f,{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};f();})();</script>
 <footer class="sitefoot">
   <div class="wrap">
-    <p data-i18n="k.c8234cbdfa|k.a489403cd3|k.cc9b1409a7">دليل أدوات الذكاء الاصطناعي المجانية — <span class="num">1512</span> أداة في <span class="num">28</span> مجال.</p>
+    <p data-i18n="k.c8234cbdfa|k.a489403cd3|k.cc9b1409a7">دليل أدوات الذكاء الاصطناعي المجانية — <span class="num">580</span> أداة في <span class="num">28</span> مجال.</p>
     <nav data-i18n-attr="aria-label:k.c16b9b9307" class="fnav" aria-label="روابط الموقع">
       <a data-i18n="k.629d28fb52" href="about">من نحن</a>
       <a data-i18n="k.2014063523" href="privacy">الخصوصية</a>
@@ -449,7 +459,7 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
   </div>
 <div data-i18n-attr="aria-label:k.53a0a67254" class="sharebar" aria-label="شارك الصفحة"><a data-i18n="k.f60359794a" class="shbtn" href="https://wa.me/?text=%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%20%C2%B7%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D9%88%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fquran" target="_blank" rel="noopener">شارك على واتساب</a><a data-i18n="k.10e3403efb" class="shbtn" href="https://t.me/share/url?url=https%3A%2F%2Fai-arabic-tools.pages.dev%2Fquran&amp;text=%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%20%C2%B7%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D9%88%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fquran" target="_blank" rel="noopener">شارك على تيليجرام</a></div>
 </footer>
-<script src="/i18n.js?v=23" defer></script>
+<script src="i18n.js?v=24" defer></script>
 <script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
 </body>
 </html>

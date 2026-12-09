@@ -296,6 +296,13 @@
     }
     dyn.seen = [];
   }
+  /* script-built text (reciter rows, counters) asks for one fragment at a time;
+     a page re-renders itself when the language lands. */
+  window.i18nT = function (s) { return dyn.dict ? (dataLookup(String(s)) || s) : s; };
+  function langEvent(code) {
+    try { document.dispatchEvent(new CustomEvent('i18n:lang', { detail: { lang: code } })); } catch (e) {}
+  }
+
   function loadData(code) {
     return getJSON(BASE + 'i18n/data.' + code + '.json?v=1').catch(function () { return null; });
   }
@@ -308,6 +315,7 @@
       paint({});
       state.ready = true;
       toolRelease(false);
+      langEvent(code);
       return Promise.resolve();
     }
     return Promise.all([loadDict(code), loadData(code)]).then(function (r) {
@@ -317,6 +325,7 @@
       if (r[1]) dynStart(r[1]);
       state.ready = true;
       toolRelease(true);
+      langEvent(code);
       /* late-rendered blocks (counters, lazy cards) get one more pass */
       [400, 1400].forEach(function (ms) {
         setTimeout(function () { if (state.lang === code) { collect(); paint(d || {}); } }, ms);
