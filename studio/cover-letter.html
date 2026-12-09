@@ -120,33 +120,33 @@ function res(h){$('res').innerHTML=h}
 function dl(blob,name){var a=document.createElement('a');a.href=(blob instanceof Blob)?URL.createObjectURL(blob):blob;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){if(a.href.indexOf('blob:')===0)URL.revokeObjectURL(a.href)},3000)}
 function loadImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){cb(im)};im.src=r.result};r.readAsDataURL(file)}
 function canvasOf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function build(){
-  var me=$('me').value
-  function U(k, vars) {
+function U(k, vars) {
     var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
     var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
     var v = d[k];
     if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
     if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
     return v;
-  }||'اسمك', job=$('job').value||'الوظيفة', co=$('co').value||'الشركة';
+  }
+function build(){
+  var me=$('me').value||U('ui.f_your_name')||'اسمك', job=$('job').value||U('ui.f_job')||'الوظيفة', co=$('co').value||U('ui.f_company')||'الشركة';
   var yrs=$('yrs').value||'0';
   var sk=($('sk').value||'').split(/[،,]/).map(function(s){return s.trim()}).filter(Boolean);
   var win=$('win').value||'', formal=$('tone').value==='formal';
   var hi=formal?(U('ui.sample_greeting_formal')||'تحية طيبة،'):(U('ui.sample_greeting')||'أهلاً بيكم،');
-  var l1=formal?('أكتب لكم للتقدم لوظيفة '+job+' المعلنة في '+co+'.'):('شدني إعلان وظيفة '+job+' في '+co+' وحبيت أقدم.');
-  var l2='عندي '+(+yrs>0?yrs+' سنين خبرة':'خبرة عملية')+(sk.length?' في '+sk.join(' و '):'')+'.';
-  var l3=win?('من أهم اللي عملته: '+win+'.'):'';
-  var l4=formal?'يسعدني مناقشة التفاصيل في مقابلة. شكرًا لوقتكم.':'أتمنى نتكلم ونشوف إزاي أقدر أساعد الفريق. شكرًا!';
+  var l1=formal?((U('ui.cl_l1a')||'أكتب لكم للتقدم لوظيفة ')+job+(U('ui.cl_l1b')||' المعلنة في ')+co+'.'):((U('ui.cl_l1c')||'شدني إعلان وظيفة ')+job+(U('ui.cl_l1d')||' في ')+co+(U('ui.cl_l1e')||' وحبيت أقدم.'));
+  var l2=(U('ui.cl_l2a')||'عندي ')+(+yrs>0?(U('ui.cl_years',{n:yrs})||yrs+' سنين خبرة'):(U('ui.cl_exp')||'خبرة عملية'))+(sk.length?((U('ui.cl_l2b')||' في ')+sk.join(U('ui.cl_join')||' و ')):'')+'.';
+  var l3=win?((U('ui.cl_l3')||'من أهم اللي عملته: ')+win+'.'):'';
+  var l4=formal?(U('ui.cl_l4f')||'يسعدني مناقشة التفاصيل في مقابلة. شكرًا لوقتكم.'):(U('ui.cl_l4c')||'أتمنى نتكلم ونشوف إزاي أقدر أساعد الفريق. شكرًا!');
   return [hi,'',l1+' '+l2,l3,'',l4,'',me].filter(function(x){return x!==null&&x!==undefined}).join('\n').replace(/\n{3,}/g,'\n\n');
 }
 function run(){
   var out=build();
-  $('extra').innerHTML='<textarea class="tp-in" id="out" rows="9" readonly></textarea><div class="tp-acts"><button type="button" id="cp">انسخ الخطاب</button></div>';
+  $('extra').innerHTML='<textarea class="tp-in" id="out" rows="9" readonly></textarea><div class="tp-acts"><button type="button" id="cp">'+(U('ui.cl_copy')||'انسخ الخطاب')+'</button></div>';
   $('out').value=out;
-  $('cp').onclick=function(){var t=$('out');t.select();try{document.execCommand('copy')}catch(e){};say('اتنسخ الخطاب.')};
-  res(card('عدد الكلمات',String(out.split(/\s+/).length))+'',('')+'');
-  res(card('عدد الكلمات',String(out.split(/\s+/).length),'tp-next'));
+  $('cp').onclick=function(){var t=$('out');t.select();try{document.execCommand('copy')}catch(e){};say(U('ui.cl_copied')||'اتنسخ الخطاب.')};
+  res(card(U('ui.cl_words')||'عدد الكلمات',String(out.split(/\s+/).length))+'',('')+'');
+  res(card(U('ui.cl_words')||'عدد الكلمات',String(out.split(/\s+/).length),'tp-next'));
   say('');
 }
 function bind(){
