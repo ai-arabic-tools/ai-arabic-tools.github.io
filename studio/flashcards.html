@@ -96,7 +96,7 @@ function drawList(){var l=$('list');l.innerHTML='';$('cnt').textContent=C.length
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function show(){if(!Q.length){$('card').hidden=true;$('txt').textContent='';$('say').textContent='خلّصت المراجعة، كل البطاقات عرفتها.';$('sv').hidden=false;$('card').hidden=true;$('know').disabled=true;$('again').disabled=true;$('pos').textContent=total;$('tot').textContent=total;return;}
  $('card').hidden=false;$('know').disabled=false;$('again').disabled=false;flipped=false;draw1();$('pos').textContent=total-Q.length+1;$('tot').textContent=total;}
-function draw1(){var c=C[Q[0]];$('card').classList.toggle('back',flipped);$('side').textContent=flipped?'الظهر':'الوجه';$('txt').textContent=flipped?c.b:c.f;}
+function draw1(){var c=C[Q[0]];if(!c)return;$('card').classList.toggle('back',flipped);$('side').textContent=flipped?'الظهر':'الوجه';$('txt').textContent=flipped?c.b:c.f;}
 $('card').onclick=function(){flipped=!flipped;draw1();};
 $('card').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click();}};
 $('add').onclick=function(){var f=$('f').value.trim(),b=$('b').value.trim();if(!f||!b){$('say').textContent='اكتب الوجه والظهر الأول.';return;}C.push({f:f,b:b});save();$('f').value='';$('b').value='';$('say').textContent='اتضافت البطاقة.';drawList();$('f').focus();};
