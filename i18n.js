@@ -171,8 +171,37 @@
   /* result text built by a script: "label: value" lines. Whole string first,
      then line by line, then the label before the first colon. A piece with no
      entry stays as it is. */
+  /* "label: value" lines. The label is matched with its colon first, then
+     without it, so a catalog entry stored either way both work. A value that is
+     a known string is translated too. A trailing . ؟ ! ، is carried over, so
+     "القياس مش بديل عن رأي دكتور." matches the entry stored without the period. */
+  var TRAIL = /^([\s\S]*?)([.\u061F!\u060C]+)$/;
+  function dataLookup1p(raw) {
+    var v = dataLookup1(raw);
+    if (v !== null) return v;
+    var m = raw.match(TRAIL);
+    if (!m) return null;
+    var w = dataLookup1(m[1].trim());
+    return w === null ? null : w + m[2];
+  }
+  function dataLabel(t) {
+    var i = t.indexOf(':');
+    if (i <= 0) return null;
+    var v = dataLookup1(t.slice(0, i + 1).trim());
+    if (v === null) {
+      var bare = dataLookup1(t.slice(0, i).trim());
+      if (bare === null) return null;
+      v = bare + ':';
+    }
+    var rest = t.slice(i + 1), rs = rest.trim();
+    if (rs && AR_RE.test(rs)) {
+      var r2 = dataLookup1p(rs);
+      if (r2 !== null) return v + ' ' + r2;
+    }
+    return v + rest;
+  }
   function dataLookup(raw) {
-    var whole = dataLookup1(raw);
+    var whole = dataLookup1p(raw);
     if (whole !== null) return whole;
     var lines = raw.split('\n'), changed = false;
     if (lines.length > 1) {
@@ -180,7 +209,7 @@
         var ln = lines[i];
         if (!AR_RE.test(ln)) continue;
         var lead = ln.match(/^\s*/)[0], t = ln.trim();
-        var out = dataLookup1(t);
+        var out = dataLookup1p(t);
         if (out === null) out = dataLabel(t);
         if (out === null) out = dataUnit(t);
         if (out !== null) { lines[i] = lead + out; changed = true; }
