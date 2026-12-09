@@ -324,12 +324,15 @@
     translate(code).then(paintSwitch);
   }
 
+  /* a hidden language can be checked with ?lang=xx&preview=1; visitors never land on it */
+  function PREVIEW() { return /[?&]preview=1(&|$)/.test(location.search); }
+
   function readLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
-      if (q && langByCode(q)) return q;
+      if (q && langByCode(q) && (enabled(q) || PREVIEW())) return q;
       var s = localStorage.getItem(STORE);
-      if (s && langByCode(s)) return s;
+      if (s && langByCode(s) && enabled(s)) return s;
     } catch (e) {}
     return DEFAULT;
   }
@@ -346,7 +349,7 @@
       paintSwitch();
       var q = null;
       try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-      if (q && !enabled(q)) loadDict(q).then(function (d) { state.dict = d; note('ui.lang_not_ready'); paintSwitch(); });
+      if (q && !enabled(q) && !PREVIEW()) loadDict(q).then(function (d) { state.dict = d; note('ui.lang_not_ready'); paintSwitch(); });
     });
   }
 

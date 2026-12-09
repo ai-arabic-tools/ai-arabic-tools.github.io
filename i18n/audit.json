@@ -25,7 +25,7 @@
   "coverage_keys": 100.0,
   "coverage_occ": 100.0,
   "missing": [],
-  "enabled": true
+  "enabled": false
  },
  "de": {
   "name": "Deutsch",
