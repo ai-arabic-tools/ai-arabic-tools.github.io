@@ -52,6 +52,10 @@ class Page(HTMLParser):
         d = dict(attrs)
         cls = set((d.get('class') or '').split())
         skip = tag in SKIP_TAGS or bool(cls & SKIP_CLASS) or 'data-no-i18n' in d
+        # opt-in: a <pre> that holds a page's own body text (prompt templates) is
+        # translatable on purpose, so it is not skipped like code samples are
+        if 'data-i18n-body' in d:
+            skip = False
         idx = len(self.elements)
         self.elements.append({'tag': tag, 'attrs': attrs, 'offset': self._abs(self.getpos()),
                               'texts': [], 'skip': self._skipping() or skip})
