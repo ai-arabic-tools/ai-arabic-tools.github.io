@@ -31,6 +31,15 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
+
+def ld_script(obj):
+    return '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+
+def crumb(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+                                for i, (n, u) in enumerate(items)]}
+
 HEAD = '''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -40,6 +49,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {alt}
+{ld}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
@@ -277,7 +287,8 @@ for x in P:
 idx_url = SITE + '/prompts/'
 idx_title = 'قوالب برومبت عربية جاهزة — %d قالب في %d قسم' % (len(P), len(CATS))
 idx_desc = 'مكتبة قوالب برومبت عربية جاهزة للنسخ: شغل وCV، كتابة، دراسة، برمجة، تصميم، تسويق، إنتاجية، ترجمة، تحليل بيانات وصور. بمتغيرات واضحة [زي كده].'
-idx = HEAD.format(title=idx_title, desc=idx_desc, url=idx_url, alt=alts(idx_url), up='../', cur=' aria-current="page"', css='prompts.css')
+idx_ld = ld_script([{"@context": "https://schema.org", "@type": "CollectionPage", "name": idx_title, "description": idx_desc, "inLanguage": "ar", "url": idx_url}, crumb([('الرئيسية', SITE + '/'), ('قوالب برومبت', idx_url)])])
+idx = HEAD.format(title=idx_title, desc=idx_desc, url=idx_url, alt=alts(idx_url), ld=idx_ld, up='../', cur=' aria-current="page"', css='prompts.css')
 idx += '''  <h1>قوالب برومبت عربية</h1>
   <p class="studio-sub"><span id="pcount">%d</span> قالب برومبت جاهز للنسخ في <span class="num">%d</span> قسم. كل قالب فيه مكان واضح للمتغيرات <b>[زي كده]</b> بتغيّرها قبل ما تنسخ.</p>
   <p class="privacy"><b>خصوصية</b> كل حاجة هنا نص جاهز على جهازك — مفيش حساب، مفيش إرسال لأي سيرفر، والنسخ بيحصل في المتصفح.</p>
@@ -315,11 +326,20 @@ for x in P:
     by_cat.setdefault(x['cat'], []).append(x)
 
 for n, x in enumerate(P):
-    url = SITE + '/prompts/' + x['id']
+    url = SITE + '/prompts/' + x['id'] + '/'
     title = x['title'] + ' — قالب برومبت جاهز'
     desc = x['desc']
     up = '../../'
-    page = HEAD.format(title=esc(title), desc=esc(desc), url=url, alt=alts(url), up=up, cur=' aria-current="page"', css='../prompts.css')
+    ld = ld_script([
+        {"@context": "https://schema.org", "@type": "HowTo", "name": x['title'], "description": desc,
+         "inLanguage": "ar", "url": url, "totalTime": "PT2M",
+         "step": [
+             {"@type": "HowToStep", "name": "انسخ القالب", "text": "انسخ نص البرومبت من الصفحة."},
+             {"@type": "HowToStep", "name": "بدّل المتغيرات", "text": "بدّل كل حاجة بين قوسين [زي كده] بمعلوماتك."},
+             {"@type": "HowToStep", "name": "شغّل البرومبت", "text": "الصق البرومبت في أداة الذكاء الاصطناعي اللي بتستخدمها."}]},
+        crumb([('الرئيسية', SITE + '/'), ('قوالب برومبت', SITE + '/prompts/'),
+               (CATNAME[x['cat']], SITE + '/prompts/?cat=' + x['cat']), (x['title'], url)])])
+    page = HEAD.format(title=esc(title), desc=esc(desc), url=url, alt=alts(url), ld=ld, up=up, cur=' aria-current="page"', css='../prompts.css')
     vars_ = []
     for v in VAR.findall(x['prompt']):
         if v not in vars_:
@@ -361,7 +381,7 @@ sm = io.open('sitemap.xml', encoding='utf-8').read()
 sm = re.sub(r'\n *<url><loc>%s/prompts/[^<]*</loc></url>' % re.escape(SITE), '', sm)
 adds = ['  <url><loc>%s/prompts/</loc></url>' % SITE]
 for x in P:
-    adds.append('  <url><loc>%s/prompts/%s</loc></url>' % (SITE, x['id']))
+    adds.append('  <url><loc>%s/prompts/%s/</loc></url>' % (SITE, x['id']))
 sm = sm.replace('</urlset>', '\n'.join(adds) + '\n</urlset>')
 io.open('sitemap.xml', 'w', encoding='utf-8').write(sm)
 
@@ -372,7 +392,7 @@ si['items'].append({'t': 'قوالب برومبت عربية', 'u': 'prompts', '
                     'id': 'prompts-index', 'd': 'مكتبة قوالب برومبت عربية جاهزة للنسخ.',
                     's': 'قوالب برومبت برومبتات جاهزة نسخ مكتبة قوالب ذكاء اصطناعي عربية'})
 for x in P:
-    si['items'].append({'t': x['title'], 'u': 'prompts/' + x['id'], 'k': 'قالب برومبت', 'c': 'prompt',
+    si['items'].append({'t': x['title'], 'u': 'prompts/' + x['id'] + '/', 'k': 'قالب برومبت', 'c': 'prompt',
                         'id': 'prompt-' + x['id'], 'd': x['desc'],
                         's': x['title'] + ' ' + x['desc'] + ' ' + x['tags'] + ' قالب برومبت جاهز'})
 si['count'] = len(si['items'])

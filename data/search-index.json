@@ -15728,7 +15728,7 @@
   },
   {
    "t": "تحسين وصف خبرة في الـCV",
-   "u": "prompts/cv-experience",
+   "u": "prompts/cv-experience/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-cv-experience",
@@ -15737,7 +15737,7 @@
   },
   {
    "t": "ملخص احترافي أعلى الـCV",
-   "u": "prompts/cv-summary",
+   "u": "prompts/cv-summary/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-cv-summary",
@@ -15746,7 +15746,7 @@
   },
   {
    "t": "عنوان ووصف LinkedIn",
-   "u": "prompts/linkedin-headline",
+   "u": "prompts/linkedin-headline/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-linkedin-headline",
@@ -15755,7 +15755,7 @@
   },
   {
    "t": "إجابة «حدّثني عن نفسك»",
-   "u": "prompts/tell-me-about-yourself",
+   "u": "prompts/tell-me-about-yourself/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-tell-me-about-yourself",
@@ -15764,7 +15764,7 @@
   },
   {
    "t": "أسئلة مقابلة متوقعة وإجاباتها",
-   "u": "prompts/interview-questions",
+   "u": "prompts/interview-questions/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-interview-questions",
@@ -15773,7 +15773,7 @@
   },
   {
    "t": "إيميل متابعة بعد المقابلة",
-   "u": "prompts/follow-up-email",
+   "u": "prompts/follow-up-email/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-follow-up-email",
@@ -15782,7 +15782,7 @@
   },
   {
    "t": "تبسيط نص من غير ما يضيع المعنى",
-   "u": "prompts/simplify-text",
+   "u": "prompts/simplify-text/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-simplify-text",
@@ -15791,7 +15791,7 @@
   },
   {
    "t": "مقال SEO من كلمة مفتاحية",
-   "u": "prompts/seo-article",
+   "u": "prompts/seo-article/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-seo-article",
@@ -15800,7 +15800,7 @@
   },
   {
    "t": "منشور سوشيال من فكرة",
-   "u": "prompts/social-post",
+   "u": "prompts/social-post/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-social-post",
@@ -15809,7 +15809,7 @@
   },
   {
    "t": "تلخيص نص طويل بنقاط",
-   "u": "prompts/summarize",
+   "u": "prompts/summarize/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-summarize",
@@ -15818,7 +15818,7 @@
   },
   {
    "t": "إيميل رسمي بالعربي",
-   "u": "prompts/formal-email",
+   "u": "prompts/formal-email/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-formal-email",
@@ -15827,7 +15827,7 @@
   },
   {
    "t": "مراجعة نص وإصلاح أخطائه",
-   "u": "prompts/proofread",
+   "u": "prompts/proofread/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-proofread",
@@ -15836,7 +15836,7 @@
   },
   {
    "t": "شرح مفهوم بمستوى تحدده",
-   "u": "prompts/explain-concept",
+   "u": "prompts/explain-concept/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-explain-concept",
@@ -15845,7 +15845,7 @@
   },
   {
    "t": "خطة مذاكرة على قد وقتك",
-   "u": "prompts/study-plan",
+   "u": "prompts/study-plan/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-study-plan",
@@ -15854,7 +15854,7 @@
   },
   {
    "t": "أسئلة مراجعة من محتوى",
-   "u": "prompts/review-questions",
+   "u": "prompts/review-questions/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-review-questions",
@@ -15863,7 +15863,7 @@
   },
   {
    "t": "مقارنة بين مصدرين أو فكرتين",
-   "u": "prompts/compare-sources",
+   "u": "prompts/compare-sources/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-compare-sources",
@@ -15872,7 +15872,7 @@
   },
   {
    "t": "خطة بحث مصغّرة",
-   "u": "prompts/research-plan",
+   "u": "prompts/research-plan/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-research-plan",
@@ -15881,7 +15881,7 @@
   },
   {
    "t": "تحويل محاضرة لملخص منظم",
-   "u": "prompts/lecture-notes",
+   "u": "prompts/lecture-notes/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-lecture-notes",
@@ -15890,7 +15890,7 @@
   },
   {
    "t": "شرح كود سطر بسطر",
-   "u": "prompts/explain-code",
+   "u": "prompts/explain-code/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-explain-code",
@@ -15899,7 +15899,7 @@
   },
   {
    "t": "تشخيص خطأ في كود",
-   "u": "prompts/fix-error",
+   "u": "prompts/fix-error/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-fix-error",
@@ -15908,7 +15908,7 @@
   },
   {
    "t": "كتابة اختبارات لكود",
-   "u": "prompts/write-tests",
+   "u": "prompts/write-tests/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-write-tests",
@@ -15917,7 +15917,7 @@
   },
   {
    "t": "تحسين أداء دالة",
-   "u": "prompts/optimize-function",
+   "u": "prompts/optimize-function/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-optimize-function",
@@ -15926,7 +15926,7 @@
   },
   {
    "t": "تصميم واجهة API",
-   "u": "prompts/design-api",
+   "u": "prompts/design-api/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-design-api",
@@ -15935,7 +15935,7 @@
   },
   {
    "t": "مراجعة كود بمعايير",
-   "u": "prompts/code-review",
+   "u": "prompts/code-review/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-code-review",
@@ -15944,7 +15944,7 @@
   },
   {
    "t": "بريف تصميم واجهة",
-   "u": "prompts/ui-brief",
+   "u": "prompts/ui-brief/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-ui-brief",
@@ -15953,7 +15953,7 @@
   },
   {
    "t": "نظام ألوان لعلامة",
-   "u": "prompts/color-system",
+   "u": "prompts/color-system/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-color-system",
@@ -15962,7 +15962,7 @@
   },
   {
    "t": "نقد تصميم وإصلاحه",
-   "u": "prompts/design-critique",
+   "u": "prompts/design-critique/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-design-critique",
@@ -15971,7 +15971,7 @@
   },
   {
    "t": "رحلة مستخدم في خطوات",
-   "u": "prompts/user-journey",
+   "u": "prompts/user-journey/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-user-journey",
@@ -15980,7 +15980,7 @@
   },
   {
    "t": "نصوص واجهة قصيرة",
-   "u": "prompts/microcopy",
+   "u": "prompts/microcopy/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-microcopy",
@@ -15989,7 +15989,7 @@
   },
   {
    "t": "هوية بصرية مصغّرة",
-   "u": "prompts/brand-mini",
+   "u": "prompts/brand-mini/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-brand-mini",
@@ -15998,7 +15998,7 @@
   },
   {
    "t": "خطة محتوى شهر",
-   "u": "prompts/content-plan",
+   "u": "prompts/content-plan/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-content-plan",
@@ -16007,7 +16007,7 @@
   },
   {
    "t": "١٠ عناوين لموضوع واحد",
-   "u": "prompts/headlines",
+   "u": "prompts/headlines/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-headlines",
@@ -16016,7 +16016,7 @@
   },
   {
    "t": "وصف منتج للبيع",
-   "u": "prompts/product-desc",
+   "u": "prompts/product-desc/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-product-desc",
@@ -16025,7 +16025,7 @@
   },
   {
    "t": "هيكل حملة إعلانية",
-   "u": "prompts/ad-campaign",
+   "u": "prompts/ad-campaign/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-ad-campaign",
@@ -16034,7 +16034,7 @@
   },
   {
    "t": "إيميل تسويقي لعرض",
-   "u": "prompts/promo-email",
+   "u": "prompts/promo-email/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-promo-email",
@@ -16043,7 +16043,7 @@
   },
   {
    "t": "تحليل منافس سريع",
-   "u": "prompts/competitor-scan",
+   "u": "prompts/competitor-scan/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-competitor-scan",
@@ -16052,7 +16052,7 @@
   },
   {
    "t": "تخطيط أسبوع",
-   "u": "prompts/week-plan",
+   "u": "prompts/week-plan/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-week-plan",
@@ -16061,7 +16061,7 @@
   },
   {
    "t": "تقسيم مشروع لمهام",
-   "u": "prompts/breakdown",
+   "u": "prompts/breakdown/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-breakdown",
@@ -16070,7 +16070,7 @@
   },
   {
    "t": "ترتيب أولويات المهام",
-   "u": "prompts/prioritize",
+   "u": "prompts/prioritize/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-prioritize",
@@ -16079,7 +16079,7 @@
   },
   {
    "t": "جدول يوم بومودورو",
-   "u": "prompts/pomodoro-day",
+   "u": "prompts/pomodoro-day/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-pomodoro-day",
@@ -16088,7 +16088,7 @@
   },
   {
    "t": "أجندة اجتماع",
-   "u": "prompts/meeting-agenda",
+   "u": "prompts/meeting-agenda/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-meeting-agenda",
@@ -16097,7 +16097,7 @@
   },
   {
    "t": "مراجعة أسبوعية",
-   "u": "prompts/weekly-review",
+   "u": "prompts/weekly-review/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-weekly-review",
@@ -16106,7 +16106,7 @@
   },
   {
    "t": "ترجمة مع ضبط المصطلحات",
-   "u": "prompts/translate-terms",
+   "u": "prompts/translate-terms/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-translate-terms",
@@ -16115,7 +16115,7 @@
   },
   {
    "t": "توطين نصوص واجهة",
-   "u": "prompts/localize-ui",
+   "u": "prompts/localize-ui/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-localize-ui",
@@ -16124,7 +16124,7 @@
   },
   {
    "t": "تبسيط نص مترجم",
-   "u": "prompts/simplify-translation",
+   "u": "prompts/simplify-translation/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-simplify-translation",
@@ -16133,7 +16133,7 @@
   },
   {
    "t": "مقارنة ترجمتين",
-   "u": "prompts/compare-translations",
+   "u": "prompts/compare-translations/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-compare-translations",
@@ -16142,7 +16142,7 @@
   },
   {
    "t": "ترجمة نص تسويقي",
-   "u": "prompts/marketing-translation",
+   "u": "prompts/marketing-translation/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-marketing-translation",
@@ -16151,7 +16151,7 @@
   },
   {
    "t": "شرح فرق لغوي",
-   "u": "prompts/language-notes",
+   "u": "prompts/language-notes/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-language-notes",
@@ -16160,7 +16160,7 @@
   },
   {
    "t": "تحليل جدول بيانات",
-   "u": "prompts/analyze-table",
+   "u": "prompts/analyze-table/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-analyze-table",
@@ -16169,7 +16169,7 @@
   },
   {
    "t": "خطة تنظيف بيانات",
-   "u": "prompts/clean-data",
+   "u": "prompts/clean-data/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-clean-data",
@@ -16178,7 +16178,7 @@
   },
   {
    "t": "تفسير نتائج استبيان",
-   "u": "prompts/survey-results",
+   "u": "prompts/survey-results/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-survey-results",
@@ -16187,7 +16187,7 @@
   },
   {
    "t": "اختيار الرسم البياني",
-   "u": "prompts/chart-choice",
+   "u": "prompts/chart-choice/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-chart-choice",
@@ -16196,7 +16196,7 @@
   },
   {
    "t": "ملخص تنفيذي من أرقام",
-   "u": "prompts/exec-summary",
+   "u": "prompts/exec-summary/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-exec-summary",
@@ -16205,7 +16205,7 @@
   },
   {
    "t": "فرضيات واختبار",
-   "u": "prompts/hypotheses",
+   "u": "prompts/hypotheses/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-hypotheses",
@@ -16214,7 +16214,7 @@
   },
   {
    "t": "برومبت صورة من مشهد",
-   "u": "prompts/image-prompt",
+   "u": "prompts/image-prompt/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-image-prompt",
@@ -16223,7 +16223,7 @@
   },
   {
    "t": "تحسين برومبت صورة",
-   "u": "prompts/improve-image-prompt",
+   "u": "prompts/improve-image-prompt/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-improve-image-prompt",
@@ -16232,7 +16232,7 @@
   },
   {
    "t": "برومبت صورة منتج",
-   "u": "prompts/product-photo-prompt",
+   "u": "prompts/product-photo-prompt/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-product-photo-prompt",
@@ -16241,7 +16241,7 @@
   },
   {
    "t": "برومبت شعار",
-   "u": "prompts/logo-prompt",
+   "u": "prompts/logo-prompt/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-logo-prompt",
@@ -16250,7 +16250,7 @@
   },
   {
    "t": "برومبت تحويل أسلوب صورة",
-   "u": "prompts/style-transfer-prompt",
+   "u": "prompts/style-transfer-prompt/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-style-transfer-prompt",
@@ -16259,7 +16259,7 @@
   },
   {
    "t": "نقد صورة وتعديل البرومبت",
-   "u": "prompts/image-critique",
+   "u": "prompts/image-critique/",
    "k": "قالب برومبت",
    "c": "prompt",
    "id": "prompt-image-critique",
