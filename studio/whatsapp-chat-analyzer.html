@@ -92,13 +92,30 @@
   var STOP='في من على عن الى إلى ان أن إن كان كانت هذا هذه مع بين حتى الان الآن ما لا لم لن هو هي انا أنا انت أنت احنا إحنا كل بعد قبل يا اي أي او أو ثم قد لقد كده كدا بس مش ازاي إزاي فيه فيها اللي الذي التي'.split(' ');
 
   function parse(text){
-    var lines=text.split(/\r?\n/), msgs=[], cur=null;
-    var re=/^\[?(\d{1,2})\/(\d{1,2})\/(\d{2,4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([APap][Mm])?\]?\s*[-–]\s*([^:]{1,60}):\s?([\s\S]*)$/;
+    /* ---------- قارئ تصدير واتساب: آيفون وأندرويد، 12/24 ساعة، عربي وإنجليزي ---------- */
+    var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
+    var AR=[/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x0660+48);}];
+    function num(s){ return s?parseInt(String(s).replace(AR[0],AR[1]),10):NaN; }
+    var D='[0-9\u0660-\u0669]';
+    var re=new RegExp(
+      '^\\[?\\s*('+D+'{1,2})[\\/\\-.]('+D+'{1,2})[\\/\\-.]('+D+'{2,4})'+
+      '[,\\s]+('+D+'{1,2}):('+D+'{2})(?::('+D+'{2}))?'+
+      '\\s*([AaPp]\\.?[Mm]\\.?|\u0635|\u0645|\u0635\u0628\u0627\u062d\u0627?|\u0635\u0628\u0627\u062d\u064b\u0627|\u0645\u0633\u0627\u0621\u0627?|\u0645\u0633\u0627\u0621\u064b)?'+
+      '\\s*(?:\\]\\s*(?:[-\u2013\u2014]\\s*)?|[-\u2013\u2014]\\s*)(.{1,80}?):\\s?([\\s\\S]*)$');
+    var lines=text.replace(BIDI,'').split(/\r?\n/), msgs=[], cur=null;
     for (var i=0;i<lines.length;i++){
       var m=lines[i].match(re);
       if (m){
         if (cur) msgs.push(cur);
-        cur={d:new Date(2000+ (m[3].length===2? +m[3] : +m[3]-2000), +m[2]-1, +m[1], (+m[4])%12 + (/p/i.test(m[7]||'')?12:0), +m[5], +(m[6]||0)), who:m[8].trim(), text:m[9]||''};
+        var a=num(m[1]), b=num(m[2]), y=num(m[3]);
+        var day=a, mon=b;
+        if (a<=12 && b>12){ day=b; mon=a; }        /* 12/25 = شهر/يوم */
+        if (y<100) y+=2000;
+        var h=num(m[4]), mi=num(m[5]), se=num(m[6])||0, ap=(m[7]||'').toLowerCase();
+        var pm = /^p/.test(ap) || /^\u0645/.test(ap);   /* PM / مساء */
+        var am = /^a/.test(ap) || /^\u0635/.test(ap);   /* AM / صباح */
+        if (pm || am) h=(h%12)+(pm?12:0);
+        cur={d:new Date(y,mon-1,day,h,mi,se), who:m[8].trim(), text:m[9]||''};
       } else if (cur){ cur.text += '\n' + lines[i]; }
     }
     if (cur) msgs.push(cur);
