@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة عائد شهادات البنوك | أداة بتشتغل جوّه المتصفح</title>
+<meta name="description" content="احسب عائد شهادة أو وديعة: فايدة بسيطة أو مركبة، وصافي العائد بعد الضريبة، والإجمالي في الآخر.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield">
+<link rel="alternate" hreflang="ar" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield">
+<link rel="alternate" hreflang="en" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=en">
+<link rel="alternate" hreflang="es" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=es">
+<link rel="alternate" hreflang="ru" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=ru">
+<link rel="alternate" hreflang="tr" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=tr">
+<link rel="alternate" hreflang="fr" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=fr">
+<link rel="alternate" hreflang="nl" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=nl">
+<link rel="alternate" hreflang="de" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://ai-arabic-tools.pages.dev/studio/deposit-yield">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/deposit-yield">
+<meta property="og:title" content="حاسبة عائد شهادات البنوك">
+<meta property="og:description" content="احسب عائد شهادة أو وديعة: فايدة بسيطة أو مركبة، وصافي العائد بعد الضريبة، والإجمالي في الآخر.">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة عائد شهادات البنوك">
+<meta name="twitter:description" content="احسب عائد شهادة أو وديعة: فايدة بسيطة أو مركبة، وصافي العائد بعد الضريبة، والإجمالي في الآخر.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-in{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select,.rowline input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.rowline{display:grid;grid-template-columns:1fr 90px 70px 40px;gap:6px;margin-bottom:6px;align-items:center}
+.rowline input{width:100%;box-sizing:border-box}
+.rowline button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;cursor:pointer;font-family:inherit;height:38px}
+@media(max-width:520px){.rowline{grid-template-columns:1fr 76px 56px 34px;gap:4px}}
+</style>
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
+<link rel="stylesheet" href="/assets/css/tool-shell.css?v=1">
+<script src="../theme.js?v=63" defer></script>
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../">كل الأدوات</a>
+    <a href="./">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>حاسبة عائد شهادات البنوك</h1>
+  <p class="studio-sub">اكتب المبلغ والمعدل والمدة، واختار فايدة بسيطة أو مركبة شهرية.</p>
+
+  <section class="pane">
+    <div class="tp-grid" id="flds">
+      <label>المبلغ<input id="p" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>المعدل السنوي %<input id="r" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>المدة (سنين)<input id="y" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>نوع الفايدة<select id="kind"><option value="s">بسيطة</option><option value="c">مركبة (شهري)</option></select></label>
+      <label>ضريبة %<input id="tax" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+    </div>
+    <div class="tp-acts"><button id="go" type="button">احسب</button><button id="rs" type="button" class="ghost">تصفير</button></div>
+    <p class="tp-say" id="say"></p>
+    <div class="tp-big" id="res"></div>
+    <div id="extra"></div>
+  </section>
+
+  <section class="pane">
+    <h2>إزاي بتتحسب</h2>
+    <ul class="tips">
+      <li>البسيطة: المبلغ × المعدل × السنين.</li>
+      <li>المركبة: الفايدة بتتضاف كل شهر وبتتحسب عليها فايدة الشهر اللي بعده.</li>
+      <li>الضريبة على العائد بس — سيبلها صفر لو الشهادة معفاة.</li>
+    </ul>
+  </section>
+
+  <p class="tp-note">كل الحساب جوّه المتصفح — مفيش أي بيانات بتطلع من جهازك، ومفيش تسجيل ولا رفع ملفات.</p>
+</main>
+<script>
+/* deposit-yield — أداة جوّه المتصفح. ممنوع أي طلب خارجي. */
+(function(){
+'use strict';
+function $(i){return document.getElementById(i)}
+function n(i){var e=$(i);var x=e?parseFloat(e.value):NaN;return isFinite(x)?x:NaN}
+function money(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:(d||0),maximumFractionDigits:(d===0?0:2)})}
+function say(t){var s=$('say');if(s)s.textContent=t||''}
+function card(k,val,cls){return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}
+function res(h){$('res').innerHTML=h}
+function run(){
+  var P=n('p'), r=n('r'), y=n('y'), tax=n('tax'); if(!isFinite(tax))tax=0;
+  if(!(P>0&&r>=0&&y>0)){say('كمّل المبلغ والمعدل والمدة.');res('');return}
+  var kind=$('kind').value;
+  var gross = kind==='c' ? P*(Math.pow(1+r/100/12,12*y)-1) : P*(r/100)*y;
+  var net=gross*(1-tax/100);
+  say('');
+  res(card('العائد قبل الضريبة',money(gross,2))+card('العائد الصافي',money(net,2),'tp-next')+card('الإجمالي في الآخر',money(P+net,2)));
+}
+function bind(){
+  if(typeof NO_LIVE==='undefined' || !NO_LIVE){
+    document.addEventListener('input',run);
+    document.addEventListener('change',run);
+  }
+  var g=$('go');if(g)g.onclick=run;
+  var r=$('rs');if(r)r.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#flds input,#flds select'),function(e){if(e.type==='checkbox'){e.checked=e.defaultChecked}else{e.value=e.defaultValue}});if(typeof resetExtra==='function')resetExtra();run();};
+  run();
+}
+bind();
+})();
+</script>
+<script src="../i18n.js?v=5" defer></script>
+<script src="/assets/js/tool-shell.js?v=1" defer></script>
+</body>
+</html>
