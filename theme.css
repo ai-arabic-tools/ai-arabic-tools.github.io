@@ -2427,3 +2427,6 @@ html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color
 .salawat{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:12px 64px;max-height:80px;overflow:hidden;transition:max-height .35s,opacity .35s,padding .35s}
 .salawat.hide{max-height:0;padding-top:0;padding-bottom:0;opacity:0;pointer-events:none}
 .salawat button{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);border:0;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* skip link colour tokens: follow the banner pair in every theme */
+.skiplink{background:var(--accent,#8be04e);color:var(--on-accent,#0b0016)}
