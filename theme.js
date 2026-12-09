@@ -73,10 +73,16 @@
       '</div>';
     var top = document.querySelector('.top') || document.querySelector('.sitenav') || document.querySelector('.jtop');
     var mob = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
-    var headHost = document.querySelector('header .wrap') || document.querySelector('.qhead .wrap');
-    if (mob && headHost) {
+    function placeInHead(){
+      var ls = document.querySelector('.langswitch');
+      var host = (ls && ls.parentNode) || document.querySelector('header .wrap') || document.querySelector('header') || document.querySelector('.qhead .wrap');
+      if (!host) return false;
       toggle.classList.add('inhead');
-      headHost.appendChild(toggle);
+      if (ls && ls.parentNode === host) host.insertBefore(toggle, ls); else host.appendChild(toggle);
+      return true;
+    }
+    if (mob && placeInHead()) {
+      [600, 1800].forEach(function(ms){ setTimeout(function(){ if (document.querySelector('.langswitch')) placeInHead(); }, ms); });
     } else if (top) {
       toggle.style.marginInlineStart = 'auto';
       top.appendChild(toggle);
