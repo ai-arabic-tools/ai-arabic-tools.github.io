@@ -249,6 +249,11 @@ document.documentElement.classList.add('js');
     ['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'ذكر · متفق عليه']
   ];
   var box = null, last = 0, i = Math.floor(Math.random() * ADH.length);
+  /* switching to another language drops a card that is already on the page */
+  document.addEventListener('i18n:lang', function (ev) {
+    var c = String((ev.detail && ev.detail.lang) || '').toLowerCase();
+    if (c && c.indexOf('ar') !== 0 && box && box.parentNode) { box.parentNode.removeChild(box); box = null; }
+  });
   function busy() {
     if (document.querySelector('.studio, .grid-cards, #gridpane')) return true;
     // الكارت بقى داخل تدفّق الصفحة (مش عائم)، فمش محتاج يختبي عند عمود البحث أو الفوتر
@@ -272,6 +277,13 @@ document.documentElement.classList.add('js');
       if (box || busy()) return;
     /* the remembrance card is Arabic scripture: it is not shown on other languages */
     if (window.I18N && window.I18N.uiLang && window.I18N.uiLang !== 'ar') return;
+    if (!(window.I18N && window.I18N.uiLang)) {
+      /* pages that do not load i18n/ui.js: read the language from the page itself */
+      var lg = '';
+      try { lg = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ai_tools_lang') || ''; } catch (e) {}
+      if (!lg) { try { lg = document.documentElement.getAttribute('lang') || ''; } catch (e) {} }
+      if (lg && String(lg).toLowerCase().indexOf('ar') !== 0) return;
+    }
     if (Date.now() - last < 60000) return;
     last = Date.now();
     i = (i + 1 + Math.floor(Math.random() * (ADH.length - 1))) % ADH.length;

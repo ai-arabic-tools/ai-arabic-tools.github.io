@@ -322,5 +322,20 @@
  "# بؤونه #": "# Paona #",
  "# أبيب #": "# Epep #",
  "# مسرى #": "# Mesra #",
- "# النسئ #": "# Nasie #"
+ "# النسئ #": "# Nasie #",
+ "0–200 ك.و.س × 95 قرش": "0–200 kWh × 95 piasters",
+ "200–350 ك.و.س × 155 قرش": "200–350 kWh × 155 piasters",
+ "اكتب هنا… النص بيتكتب من اليمين للشمال تلقائي": "Type here… text is written right to left automatically",
+ "الإعفاء الشخصي ٢٠٬٠٠٠ جنيه اتخصم قبل الحساب. الحساب على دخل المرتبات؛ لو عندك مصادر دخل تانية اجمعها في الإدخال السنوي.": "The 20,000 EGP personal exemption comes off first. This uses salary income; add any other income to the yearly figure.",
+ "الاتجاه محسوب من الشمال الحقيقي، بزاوية 136.1 درجة في اتجاه عقارب الساعة.": "Measured from true north: 136.1° clockwise.",
+ "التاني بعد الأول بـ30 يوم.": "The second is 30 days after the first.",
+ "الذهب أقل من النصاب، فمفيش زكاة عليه (بس لو معاك ذهب تاني ضيفه).": "The gold is below the nisab, so no zakat is due (add any other gold you own).",
+ "لسه مفيش توقيع محفوظ.": "No saved signature yet.",
+ "مفيش طبقات لسه. افتح صورة الأول.": "No layers yet. Open an image first.",
+ "وسوم وصف ومشاركة جاهزة لأي صفحة، مع عدّاد حروف ونسخ بضغطة.": "Ready-made description and share tags for any page, with a character counter and one-click copy.",
+ "٠–٤٠٬٠٠٠ × 0%": "0–40,000 × 0%",
+ "٢٠٠٬٠٠٠–٢٢٠٬٠٠٠ × 22.5%": "200,000–220,000 × 22.5%",
+ "٤٠٬٠٠٠–٥٥٬٠٠٠ × 10%": "40,000–55,000 × 10%",
+ "٥٥٬٠٠٠–٧٠٬٠٠٠ × 15%": "55,000–70,000 × 15%",
+ "٧٠٬٠٠٠–٢٠٠٬٠٠٠ × 20%": "70,000–200,000 × 20%"
 }
