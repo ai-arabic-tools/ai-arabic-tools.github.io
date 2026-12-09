@@ -167,7 +167,7 @@ def cmd_ui():
     js.append('};')
     js.append('(function(){')
     js.append('  var L = "ar";')
-    js.append('  try { var q = new URLSearchParams(location.search).get("lang"); var pv = null; try { if (sessionStorage.getItem("ai_tools_preview") === "1") pv = sessionStorage.getItem("ai_tools_preview_lang"); } catch (e2) {} L = q || pv || localStorage.getItem("ai_tools_lang") || "ar"; } catch (e) {}')
+    js.append('  try { var q = new URLSearchParams(location.search).get("lang"); var pv = null; try { if (!/[?&]preview=0(&|$)/.test(location.search) && sessionStorage.getItem("ai_tools_preview") === "1") pv = sessionStorage.getItem("ai_tools_preview_lang"); } catch (e2) {} L = q || pv || localStorage.getItem("ai_tools_lang") || "ar"; } catch (e) {}')
     js.append('  if (!window.I18N_UI[L]) L = "ar";')
     js.append('  window.I18N = window.I18N || {};')
     js.append('  window.I18N.uiLang = L;')
