@@ -173,6 +173,270 @@ h1,h2,h3{font-family:'Alexandria','Cairo',sans-serif}
     <p>هذا الموقع لا يتبع أي جهة رسمية، والغرض تعليمي. عند وجود أي خطأ في العرض فالمصدر هو المرجع.</p>
   </section>
 </main>
+<script>
+(function(){
+  var API="data/quran/";   /* نصوص السور محليّة داخل الموقع — لا استدعاء لأي سيرفر خارجي */
+  var CDN="https://cdn.islamic.network/quran/audio-surah/128/";
+  var surahSel=document.getElementById("surah"),
+      retryBtn=document.getElementById("qretry"),
+      recBtn=document.getElementById("recbtn"),
+      recPanel=document.getElementById("recpanel"),
+      recQ=document.getElementById("recq"),
+      recList=document.getElementById("reclist"),
+      recHint=document.getElementById("rechint"),
+      recNow=document.getElementById("recnow"),
+      recMeta=document.getElementById("recmeta2"),
+      recAv=document.getElementById("recav"),
+      audio=document.getElementById("audio"),
+      ayahs=document.getElementById("ayahs"),
+      meta=document.getElementById("meta"),
+      statusEl=document.getElementById("status"),
+      playBtn=document.getElementById("play"),
+      trBox=document.getElementById("tr"),
+      autoBox=document.getElementById("auto");
+
+  var list=[], cache={}, cur=1;
+
+  /* ===== القراء ===== */
+  var SELECTED = [
+    {kind:"cdn", id:"ar.alafasy", name:"مشاري راشد العفاسي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdulbasitmurattal", name:"عبد الباسط عبد الصمد (مرتل)", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.husary", name:"محمود خليل الحصري", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.minshawi", name:"محمد صديق المنشاوي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.mahermuaiqly", name:"ماهر المعيقلي", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"},
+    {kind:"cdn", id:"ar.abdurrahmaansudais", name:"عبد الرحمن السديس", type:"مرتل", full:true, surahs:null, src:"AlQuran Cloud"}
+  ];
+  var CUR = SELECTED[0];
+  var ALL = [], LOADED = false, LOADING = false, VIEW = [], SHOWN = 0, CHUNK = 60;
+
+  function pad3(n){ return ("00"+n).slice(-3); }
+  function srcFor(n){
+    if (CUR.kind === "cdn") return CDN + CUR.id + "/" + n + ".mp3";
+    return CUR.server + pad3(n) + ".mp3";
+  }
+  function norm(t){
+    return String(t).replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function surahCount(r){
+    if (r.surahs && r.surahs.length) return r.surahs.length;
+    var best = 0;
+    (r.moshafs||[]).forEach(function(m){ if((m.surahs||[]).length > best) best = m.surahs.length; });
+    return best;
+  }
+  function pickMoshaf(r){
+    var best = null;
+    (r.moshafs||[]).forEach(function(m){
+      if(!best || (m.surahs||[]).length > (best.surahs||[]).length) best = m;
+    });
+    return best;
+  }
+  function paintHeader(){
+    recNow.textContent = CUR.name;
+    var bits = [];
+    if (CUR.kind === "cdn") bits.push("مصحف كامل");
+    else {
+      var n = (CUR.surahs || []).length;
+      bits.push(n >= 114 ? "مصحف كامل" : n + " سورة متاحة");
+    }
+    if (CUR.type) bits.push(CUR.type);
+    bits.push(CUR.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net");
+    recMeta.textContent = bits.join(" · ");
+    recAv.textContent = (CUR.name||"؟").trim().charAt(0);
+  }
+  function selectRec(rec){
+    CUR = rec;
+    paintHeader();
+    recPanel.hidden = true;
+    recBtn.setAttribute("aria-expanded","false");
+    if (rec.kind === "cdn"){
+      audio.src = srcFor(cur);
+    } else {
+      var ok = rec.surahs && rec.surahs.indexOf(cur) !== -1;
+      if (!ok && rec.surahs && rec.surahs.length){
+        load(rec.surahs[0]);
+        return;
+      }
+      audio.src = srcFor(cur);
+    }
+    if (!audio.paused) audio.play().catch(function(){});
+  }
+  function renderList(){
+    if (!VIEW.length){ recList.innerHTML = ""; recHint.textContent = "مفيش قارئ بالاسم ده."; return; }
+    var slice = VIEW.slice(0, SHOWN);
+    recList.innerHTML = slice.map(function(r,i){
+      var n = r.kind === "cdn" ? 114 : surahCount(r);
+      var badge = n >= 114 ? '<span class="rbadge">مصحف كامل</span>' : '<span class="rbadge part">'+n+' سورة</span>';
+      var sub = (r.kind === "cdn" ? "AlQuran Cloud" : "mp3quran.net") + (r.type ? " · " + r.type : "");
+      var on = (r.id === CUR.id && r.kind === CUR.kind);
+      return '<button type="button" class="recitem'+(on?" on":"")+'" data-i="'+i+'" role="option" aria-selected="'+(on?"true":"false")+'">'+
+        '<span class="recavatar">'+(r.name||"؟").trim().charAt(0)+'</span>'+
+        '<span class="rinfo"><b>'+r.name+'</b><small>'+sub+'</small></span>'+badge+'</button>';
+    }).join("");
+    var uniq = {}, fullSet = {};
+    VIEW.forEach(function(r){
+      var b = (r.base || r.name); uniq[b] = 1;
+      if (r.kind === "cdn" || ((r.surahs || []).length >= 114)) fullSet[b] = 1;
+    });
+    var nq = Object.keys(uniq).length, fullN = Object.keys(fullSet).length;
+    recQ.placeholder = "ابحث باسم القارئ… (" + nq + " قارئ)";
+    recHint.textContent = nq + " قارئ · منهم " + fullN + " بمصحف كامل (١١٤ سورة)" + (SHOWN < VIEW.length ? " · اسحب لتحميل الباقي" : "");
+  }
+  function applyFilter(){
+    var q = norm(recQ.value);
+    VIEW = ALL.filter(function(r){ return !q || norm(r.name).indexOf(q) !== -1; });
+    SHOWN = Math.min(CHUNK, VIEW.length);
+    renderList();
+  }
+  function buildAll(){
+    ALL = SELECTED.slice();
+    (window.__RQ || []).forEach(function(r){
+      var ms = (r.moshafs || []).filter(function(m){ return m && m.server && (m.surahs||[]).length; });
+      if (!ms.length) return;
+      var multi = ms.length > 1;
+      ms.forEach(function(m, i){
+        ALL.push({kind:"mp3", id:r.id + "-" + i, base:r.name, name: r.name + (multi ? " — " + (m.type||"مرتل") : ""),
+                  type:m.type || "مرتل", server:m.server, surahs:m.surahs || [], rewaya:m.rewaya || ""});
+      });
+    });
+    var byKey = {}, order = [];
+    ALL.forEach(function(r){
+      var k = (r.base || r.name) + "|" + (r.type || "");
+      var prev = byKey[k];
+      if (!prev){ byKey[k] = r; order.push(k); }
+      else if (((r.surahs || []).length) > ((prev.surahs || []).length)){ byKey[k] = r; }
+    });
+    ALL = order.map(function(k){ return byKey[k]; });
+  }
+  function loadReciters(){
+    if (LOADED || LOADING) return;
+    LOADING = true;
+    recHint.textContent = "جارٍ تحميل قائمة القراء…";
+    fetch("data/reciters.json", {cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      window.__RQ = (j.reciters||[]);
+      buildAll(); LOADED = true; LOADING = false;
+      applyFilter();
+    }).catch(function(){
+      LOADING = false;
+      buildAll(); applyFilter();
+      recHint.textContent = "تعذر تحميل القائمة الكاملة. القراء المختارون متاحين.";
+    });
+  }
+  recBtn.addEventListener("click", function(){
+    var open = recPanel.hidden;
+    recPanel.hidden = !open;
+    recBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open){ loadReciters(); applyFilter(); recQ.focus(); }
+  });
+  recQ.addEventListener("input", applyFilter);
+  recList.addEventListener("click", function(e){
+    var b = e.target.closest(".recitem");
+    if (!b) return;
+    var r = VIEW[+b.dataset.i];
+    if (r) selectRec(r);
+  });
+  recList.addEventListener("scroll", function(){
+    if (SHOWN < VIEW.length && recList.scrollTop + recList.clientHeight > recList.scrollHeight - 120){
+      SHOWN = Math.min(SHOWN + CHUNK, VIEW.length);
+      renderList();
+    }
+  });
+  document.addEventListener("click", function(e){
+    if (!recPanel.hidden && !e.target.closest(".recpick")){
+      recPanel.hidden = true; recBtn.setAttribute("aria-expanded","false");
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !recPanel.hidden){ recPanel.hidden = true; recBtn.setAttribute("aria-expanded","false"); }
+  });
+  if ("requestIdleCallback" in window){ requestIdleCallback(loadReciters, {timeout: 4000}); }
+  else { setTimeout(loadReciters, 2500); }
+  paintHeader();
+
+  function setStatus(t){statusEl.textContent=t;statusEl.style.display=t?"block":"none";}
+
+  function getJSON(u,ms){return new Promise(function(res,rej){
+    var c=(typeof AbortController!=="undefined")?new AbortController():null;
+    var t=setTimeout(function(){if(c){try{c.abort()}catch(e){}} rej(new Error("timeout"))},ms||9000);
+    fetch(u,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){
+      clearTimeout(t); if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+    }).then(function(j){clearTimeout(t);res(j)},function(e){clearTimeout(t);rej(e)});
+  });}
+  function getJSONRetry(u){return getJSON(u,9000).catch(function(){return new Promise(function(res){setTimeout(res,1200)}).then(function(){return getJSON(u,9000)})});}
+
+  /* قائمة السور محلية جوّه الموقع (data/surahs.json) — مفيش اعتماد على الشبكة */
+  function fillSurahs(arr){
+    if(!arr||arr.length!==114) throw new Error("bad surah list");
+    list=arr;
+    surahSel.innerHTML=arr.map(function(s){
+      return '<option value="'+s.number+'">'+s.number+'. '+s.name.replace(/^سُورَةُ\s*/,"")+' — '+s.englishName+'</option>';
+    }).join("");
+    surahSel.disabled=false;
+    surahSel.value="1";
+    retryBtn.hidden=true;
+    load(1);
+  }
+  function surahError(){
+    surahSel.disabled=true;
+    surahSel.innerHTML='<option value="">قائمة السور مش متاحة</option>';
+    retryBtn.hidden=false;
+    setStatus("تعذر تحميل قائمة السور. اضغط «حاول تاني».");
+  }
+  function bootSurahs(){
+    retryBtn.hidden=true;
+    setStatus("جارٍ تحميل السور…");
+    fetch("data/surahs.json",{cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+    }).then(function(j){
+      fillSurahs(j.surahs||j);
+    }).catch(function(){
+      surahError();
+    });
+  }
+  retryBtn.onclick=bootSurahs;
+  bootSurahs();
+
+  function load(n){
+    cur=n;
+    setStatus("جارٍ تحميل السورة…");
+    ayahs.innerHTML="";
+    var want=[getJSONRetry(API+pad3(n)+".json")];
+    Promise.all(want).then(function(res){
+      var ar=res[0].ar, en=(trBox.checked&&res[0].en)?res[0].en:null;
+      meta.innerHTML="<b>"+ar.name+"</b> · "+ar.englishNameTranslation+" · "+ar.numberOfAyahs+" آيات · "+(ar.revelationType==="Meccan"?"مكية":"مدنية");
+      var first=ar.ayahs[0].numberInSurah;
+      ayahs.innerHTML=ar.ayahs.map(function(a,i){
+        var t=(en&&en.ayahs[i])?en.ayahs[i].text:"";
+        var text=a.text;
+        if(i===0&&n!==1&&n!==9){
+          var w=text.split(/\s+/);
+          if(w.length>4&&w[0].replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,"")==="بسم"){text=w.slice(4).join(" ");}
+        }
+        return '<div class="ayah"><p class="txt">'+text+'<span class="num">'+a.numberInSurah+'</span></p>'+
+               (t?'<p class="tr">'+t+'</p>':'')+'</div>';
+      }).join("");
+      setStatus("");
+      audio.src=srcFor(n);
+      if(autoBox.checked){audio.play().catch(function(){});}
+    }).catch(function(){setStatus("تعذر تحميل السورة. جرّب مرة أخرى.")});
+  }
+
+  surahSel.onchange=function(){load(+surahSel.value)};
+
+  trBox.onchange=function(){document.body.classList.toggle("tr-on",trBox.checked);load(cur)};
+  playBtn.onclick=function(){
+    if(!audio.src){audio.src=srcFor(cur);}
+    if(audio.paused){audio.play().catch(function(){setStatus("تعذر تشغيل التلاوة لهذا القارئ. جرّب قارئًا آخر.")})}
+    else{audio.pause()}
+  };
+  audio.onplay=function(){playBtn.textContent="إيقاف مؤقت"};
+  audio.onpause=function(){playBtn.textContent="تشغيل التلاوة"};
+  audio.onerror=function(){setStatus("التلاوة غير متاحة لهذا القارئ حاليًا. جرّب قارئًا آخر.")};
+})();
+</script>
 
 
 <script src="theme.js?v=73" defer></script>
