@@ -333,6 +333,7 @@
       state.ready = true;
       toolRelease(false);
       langEvent(code);
+      gateOff();
       return Promise.resolve();
     }
     return Promise.all([loadDict(code), loadData(code)]).then(function (r) {
@@ -343,6 +344,7 @@
       state.ready = true;
       toolRelease(true);
       langEvent(code);
+      gateOff();
       /* late-rendered blocks (counters, lazy cards) get one more pass */
       [400, 1400].forEach(function (ms) {
         setTimeout(function () { if (state.lang === code) { collect(); paint(d || {}); } }, ms);
@@ -493,8 +495,38 @@
     return DEFAULT;
   }
 
+  /* English visitors should not see Arabic first: start the dictionary while
+     langs.json is still in flight. Other languages join this list once they are
+     enabled in i18n/langs.json. */
+  function earlyCode() {
+    var c = '';
+    try { c = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+    if (!c) { try { c = localStorage.getItem(STORE) || ''; } catch (e) {} }
+    if (!c) {
+      var n = '';
+      try { n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+      c = n;
+    }
+    c = String(c).toLowerCase();
+    if (!c || c.indexOf('ar') === 0) return '';
+    return c.split('-')[0] === 'en' ? 'en' : '';
+  }
+
+  /* a non-Arabic visitor should not see the Arabic page flash before the
+     catalog lands: hide the body until the language is painted (3s safety) */
+  var GATE = 'i18n-wait';
+  function gateOn() {
+    try { document.documentElement.classList.add(GATE); } catch (e) {}
+    setTimeout(gateOff, 3000);
+  }
+  function gateOff() {
+    try { document.documentElement.classList.remove(GATE); } catch (e) {}
+  }
+
   function start() {
     if (wantNonDefault()) toolHold();
+    var e0 = earlyCode();
+    if (e0) { gateOn(); loadDict(e0); }
     getJSON(BASE + 'i18n/langs.json?v=1').then(function (j) {
       state.langs = (j && j.languages) || [];
       return translate(readLang());
