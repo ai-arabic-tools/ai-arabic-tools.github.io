@@ -93,5 +93,8 @@
  "وزن صحي": "Healthy weight",
  "زيادة في الوزن": "Overweight",
  "نقص في الوزن": "Underweight",
- "سمنة": "Obese"
+ "سمنة": "Obese",
+ "# سنة و# شهر و# يوم": "# years, # months, # days",
+ "سنة و": "years, ",
+ "شهر و": "months, "
 }

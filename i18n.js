@@ -212,6 +212,7 @@
     var rest = t.slice(i + 1), rs = rest.trim();
     if (rs && AR_RE.test(rs)) {
       var r2 = dataLookup1p(rs);
+      if (r2 === null) r2 = dataUnit(rs);
       if (r2 !== null) return v + ' ' + r2;
     }
     return v + rest;
@@ -239,7 +240,7 @@
   /* result lines are built as a label plus a number plus a unit ("12 " + "ساعة").
      Translate a unit only when the line is just a number and one short word, so
      text a tool returns (Arabic it was asked to transform) is never rewritten. */
-  var UNIT_LINE = /^([-+]?[0-9][0-9.,\s%\u00B0\u0660-\u0669]*)?\s*([\u0600-\u06FF][\u0600-\u06FF \t]*)$/;
+  var UNIT_LINE = /^([-+]?[0-9][0-9.,\s%\u00B0\u2013\u2014\u0660-\u0669-]*)?\s*([\u0600-\u06FF][\u0600-\u06FF \t]*)$/;
   function dataUnit(t) {
     var m = t.match(UNIT_LINE);
     if (!m) return null;
