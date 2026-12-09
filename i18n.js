@@ -261,7 +261,24 @@
       nums2.push(n); return pre + '#';
     }).split(/\s+/).filter(Boolean).join(' ');
     v = dyn.dict[k2];
-    if (typeof v !== 'string') return null;
+    if (typeof v !== 'string') {
+      /* token pass: parentheticals and units inside a line ("(الخميس)",
+         "(8 ساعات)"). Only accepted when every Arabic word resolves, so a
+         line is never left half translated. */
+      var parts = raw.split(/(\s+)/), out = [], hit = 0, miss = 0;
+      for (var i3 = 0; i3 < parts.length; i3++) {
+        var w = parts[i3];
+        if (!w || /^\s+$/.test(w)) { out.push(w); continue; }
+        var core = w.replace(/^[(\[\u00AB"'\u201C\u2018]+/, '').replace(/[)\]\u00BB"'\u201D\u2019]+$/, '');
+        var pre = w.slice(0, w.indexOf(core)), post = w.slice(w.indexOf(core) + core.length);
+        var r3 = core ? dyn.dict[core] : undefined;
+        if (typeof r3 === 'string' && AR_RE.test(core)) { out.push(pre + r3 + post); hit++; }
+        else if (AR_RE.test(w)) { miss++; out.push(w); }
+        else out.push(w);
+      }
+      if (hit && !miss) return out.join('');
+      return null;
+    }
     return fill(v, nums2.join(' '));
   }
   /* exact-match fallback against the UI catalog: pages whose inline script runs
