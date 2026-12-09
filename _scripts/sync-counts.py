@@ -57,7 +57,7 @@ meta_rules = [
     (r'<b id="stat-studio">\d+</b>', '<b id="stat-studio">%d</b>' % studio),
     (r'أدوات جاهزة \(\d+\)', 'أدوات جاهزة (%d)' % studio),
     (r'دليل عربي لـ<span class="num">\d+</span> أداة ذكاء اصطناعي في <span class="num">\d+</span> مجال',
-     'دليل عربي لـ<span class="num">%d</span> أداة ذكاء اصطناعي في <span class="num">%d</span> مجال' % (tools, cats)),
+     'دليل عربي لـ<span class="num">%d</span> أداة ذكاء اصطناعي في <span class="num">%d</span> مجال' % (all_tools, cats)),
 ]
 
 for p in glob.glob('**/*.html', recursive=True):
