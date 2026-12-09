@@ -168,7 +168,41 @@
   var DATTR = ['placeholder', 'title', 'aria-label', 'alt'];
   var dyn = { dict: null, obs: null, timer: 0, seen: [], busy: false };
 
+  /* result text built by a script: "label: value" lines. Whole string first,
+     then line by line, then the label before the first colon. A piece with no
+     entry stays as it is. */
   function dataLookup(raw) {
+    var whole = dataLookup1(raw);
+    if (whole !== null) return whole;
+    var lines = raw.split('\n'), changed = false;
+    if (lines.length > 1) {
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        if (!AR_RE.test(ln)) continue;
+        var lead = ln.match(/^\s*/)[0], t = ln.trim();
+        var out = dataLookup1(t);
+        if (out === null) out = dataLabel(t);
+        if (out === null) out = dataUnit(t);
+        if (out !== null) { lines[i] = lead + out; changed = true; }
+      }
+      return changed ? lines.join('\n') : null;
+    }
+    var lab = dataLabel(raw.trim());
+    if (lab !== null) return lab;
+    return dataUnit(raw.trim());
+  }
+  /* result lines are built as a label plus a number plus a unit ("12 " + "ساعة").
+     Translate a unit only when the line is just a number and one short word, so
+     text a tool returns (Arabic it was asked to transform) is never rewritten. */
+  var UNIT_LINE = /^([-+]?[0-9][0-9.,\s%\u00B0\u0660-\u0669]*)?\s*([\u0600-\u06FF][\u0600-\u06FF \t]*)$/;
+  function dataUnit(t) {
+    var m = t.match(UNIT_LINE);
+    if (!m) return null;
+    var v = dataLookup1(m[2].trim());
+    if (v === null) return null;
+    return (m[1] || '') + (m[1] ? ' ' : '') + v;
+  }
+  function dataLookup1(raw) {
     var words = raw.split(/\s+/).filter(Boolean), key = [], nums = [];
     for (var i = 0; i < words.length; i++) {
       if (NUMTOK.test(words[i])) { key.push('#'); nums.push(words[i]); } else key.push(words[i]);
