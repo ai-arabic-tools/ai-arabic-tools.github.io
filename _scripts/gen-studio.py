@@ -60,6 +60,7 @@ HEAD = u'''<!DOCTYPE html>
 <link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
 <link rel="stylesheet" href="/assets/css/tool-shell.css?v=1">
 <script src="../theme.js?v=63" defer></script>
+{scripts}
 </head>
 <body>
 <main class="wrap studio">
@@ -101,6 +102,9 @@ function money(x,d){{if(!isFinite(x))return '—';return x.toLocaleString('en-US
 function say(t){{var s=$('say');if(s)s.textContent=t||''}}
 function card(k,val,cls){{return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}}
 function res(h){{$('res').innerHTML=h}}
+function dl(blob,name){{var a=document.createElement('a');a.href=(blob instanceof Blob)?URL.createObjectURL(blob):blob;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){{if(a.href.indexOf('blob:')===0)URL.revokeObjectURL(a.href)}},3000)}}
+function loadImg(file,cb){{var r=new FileReader();r.onload=function(){{var im=new Image();im.onload=function(){{cb(im)}};im.src=r.result}};r.readAsDataURL(file)}}
+function canvasOf(w,h){{var c=document.createElement('canvas');c.width=w;c.height=h;return c}}
 {js}
 function bind(){{
   if(typeof NO_LIVE==='undefined' || !NO_LIVE){{
@@ -136,7 +140,8 @@ def build(t):
     tips = '\n'.join('      <li>%s</li>' % x for x in t['tips'])
     html = HEAD.format(title=t['name'], desc=t['desc'], url=url, alt=alts(url), site=SITE,
                        name=t['name'], sub=t['sub'], fields=fields, tips=tips,
-                       slug=t['slug'], js=t['js'])
+                       slug=t['slug'], js=t['js'],
+                       scripts='\n'.join('<script src="%s"></script>' % s for s in t.get('scripts', [])))
     io.open('studio/%s.html' % t['slug'], 'w', encoding='utf-8').write(html)
     return url
 
