@@ -2443,3 +2443,11 @@ html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color
   .topnav::-webkit-scrollbar{display:none}
   .topnav>*{flex:0 0 auto !important;white-space:nowrap}
 }
+
+/* ============ اسم صاحب الدليل تحت العنوان: سطر لوحده، ليموني، وزن تقيل ============ */
+.owner-name{margin:10px 0 2px !important;display:flex !important;flex-wrap:wrap;align-items:baseline;gap:.5em;font-weight:800 !important;font-size:clamp(21px,5.2vw,29px) !important;line-height:1.35 !important;color:var(--lime,#c6f24e) !important;letter-spacing:0 !important}
+.owner-name .owner-ar{color:inherit !important}
+.owner-name .owner-latin{font-size:.68em;font-weight:700 !important;color:inherit !important;opacity:.85}
+html:not([lang="ar"]) .owner-name .owner-latin{display:none}
+html[data-theme="light"] .owner-name{color:#4d6a00 !important}
+@media (max-width:520px){.owner-name{font-size:21px !important}}

@@ -39,7 +39,7 @@
   function loadDict(code) {
     if (code === 'ar') return Promise.resolve({});
     if (dict && dict.__code === code) return Promise.resolve(dict);
-    return fetch(BASE + 'data/i18n/' + code + '.json', { cache: 'force-cache' })
+    return fetch(BASE + 'data/i18n/' + code + '.json?v=2', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('dict ' + r.status); return r.json(); })
       .then(function (j) { j.__code = code; dict = j; return j; })
       .catch(function () { return {}; });
