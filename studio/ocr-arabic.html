@@ -120,13 +120,13 @@
   async function getWorker(){
     if (worker) return worker;
     setSay('بنجهّز محرك التعرّف… أول مرة بس.');
-    if (!window.Tesseract) await loadScript('vendor/ocr/tesseract.min.js');
-    var BASE = new URL('vendor/ocr/', location.href).href;
+    if (!window.Tesseract) await loadScript('/vendor/ocr/tesseract.min.js');
+    var BASE = location.origin + '/vendor/ocr/';
     worker = await Tesseract.createWorker('ara', 1, {
       workerPath: BASE + 'worker.min.js',
-      corePath: BASE + 'tesseract-core-simd.wasm.js',
+      corePath: BASE + 'tesseract-core-simd-lstm.wasm.js',
       langPath: BASE + 'lang',
-      gzip: false,
+      gzip: true,
       workerBlobURL: false,
       logger: function(m){
         if (m.status === 'recognizing text') setBar(m.progress * 100);
