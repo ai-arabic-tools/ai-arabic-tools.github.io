@@ -171,6 +171,16 @@
      with whole-token numbers as #. A string with no entry is left alone, so
      Arabic content that must stay Arabic is never touched. */
   var AR_RE = /[\u0600-\u06FF]/;
+  /* a number written in Arabic-Indic digits carries no Arabic letter, so it
+     is not a translation key, but an English page should still show it in
+     Latin digits. */
+  var NUM_AR = /[\u0660-\u0669\u06F0-\u06F9]/;
+  function latinDigits(s) {
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066C/g, ',').replace(/\u066B/g, '.');
+  }
   var DATTR = ['placeholder', 'title', 'aria-label', 'alt'];
   var dyn = { dict: null, obs: null, timer: 0, seen: [], busy: false };
 
@@ -261,12 +271,13 @@
       while ((n = w.nextNode())) {
         var p = n.parentNode, tag = p && p.nodeName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') continue;
-        if (AR_RE.test(n.nodeValue)) todo.push(n);
+        if (AR_RE.test(n.nodeValue) || NUM_AR.test(n.nodeValue)) todo.push(n);
       }
       for (var i = 0; i < todo.length; i++) {
         var node = todo[i], raw = node.nodeValue, lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
-        var out = dataLookup(raw.trim());
-        if (out !== null) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
+        var core = raw.trim();
+        var out = AR_RE.test(core) ? dataLookup(core) : latinDigits(core);
+        if (out !== null && out !== core) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
       }
       var els = (root || document.body).querySelectorAll('[placeholder],[title],[aria-label],[alt]');
       for (var e = 0; e < els.length; e++) {
