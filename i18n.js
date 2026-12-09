@@ -513,11 +513,13 @@
   }
 
   /* a non-Arabic visitor should not see the Arabic page flash before the
-     catalog lands: hide the body until the language is painted (3s safety) */
+     catalog lands: hide the body until the language is painted. The safety
+     release is short (1.2s): a late catalog should show the page as-is and
+     swap the text when it arrives, not leave the visitor on a blank page. */
   var GATE = 'i18n-wait';
   function gateOn() {
     try { document.documentElement.classList.add(GATE); } catch (e) {}
-    setTimeout(gateOff, 3000);
+    setTimeout(gateOff, 1200);
   }
   function gateOff() {
     try { document.documentElement.classList.remove(GATE); } catch (e) {}
