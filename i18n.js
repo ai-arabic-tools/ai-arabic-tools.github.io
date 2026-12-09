@@ -238,7 +238,9 @@
     }
     var v = dyn.dict[key.join(' ')];
     if (typeof v === 'string') return fill(v, nums.join(' '));
-    var nums2 = [], k2 = raw.replace(/(^|[^0-9A-Za-z\u0600-\u0669\u06F0-\u06FF])([0-9\u0660-\u0669]+)(?=$|[^0-9A-Za-z\u0600-\u0669\u06F0-\u06FF])/g, function (m, pre, n) {
+    /* a number can sit inside a word ("لـ2", "و2", "×1.5"), so only ASCII
+       letters and digits block it, not the Arabic letters around it */
+    var nums2 = [], k2 = raw.replace(/(^|[^0-9A-Za-z\u0660-\u0669\u06F0-\u06F9])([0-9\u0660-\u0669\u06F0-\u06F9]+(?:[.,][0-9\u0660-\u0669\u06F0-\u06F9]+)?)(?=$|[^0-9A-Za-z\u0660-\u0669\u06F0-\u06F9])/g, function (m, pre, n) {
       nums2.push(n); return pre + '#';
     }).split(/\s+/).filter(Boolean).join(' ');
     v = dyn.dict[k2];
@@ -305,6 +307,7 @@
       dynStop();
       paint({});
       state.ready = true;
+      toolRelease(false);
       return Promise.resolve();
     }
     return Promise.all([loadDict(code), loadData(code)]).then(function (r) {
@@ -313,6 +316,7 @@
       paint(d || {});
       if (r[1]) dynStart(r[1]);
       state.ready = true;
+      toolRelease(true);
       /* late-rendered blocks (counters, lazy cards) get one more pass */
       [400, 1400].forEach(function (ms) {
         setTimeout(function () { if (state.lang === code) { collect(); paint(d || {}); } }, ms);
@@ -402,6 +406,40 @@
     } catch (e) { return on; }
   }
 
+  /* a library tool calculates its first result while the page is still
+     parsing, so that result is painted in Arabic. Hold the result area back
+     until the language is in, then run the tool once more. */
+  var toolHoldTimer = 0;
+  function wantNonDefault() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q) return q !== DEFAULT;
+      if (PREVIEW()) {
+        var p = sessionStorage.getItem(LANG_KEY);
+        if (p) return p !== DEFAULT;
+      }
+      var s = localStorage.getItem(STORE);
+      return !!s && s !== DEFAULT;
+    } catch (e) { return false; }
+  }
+  function toolHold() {
+    if (!document.getElementById('tool')) return;
+    var st = document.createElement('style');
+    st.textContent = '.i18n-wait #tool .ctl,.i18n-wait #tool #msg{visibility:hidden}';
+    document.head.appendChild(st);
+    document.documentElement.classList.add('i18n-wait');
+    toolHoldTimer = setTimeout(function () { toolRelease(false); }, 3000);
+  }
+  function toolRelease(again) {
+    if (toolHoldTimer) { clearTimeout(toolHoldTimer); toolHoldTimer = 0; }
+    document.documentElement.classList.remove('i18n-wait');
+    if (!again) return;
+    var btn = document.querySelector('#tool .pane button.btn-primary');
+    if (!btn) return;
+    try { btn.click(); } catch (e) { return; }
+    if (dyn.dict) dynScan();
+  }
+
   function readLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
@@ -420,6 +458,7 @@
   }
 
   function start() {
+    if (wantNonDefault()) toolHold();
     getJSON(BASE + 'i18n/langs.json?v=1').then(function (j) {
       state.langs = (j && j.languages) || [];
       return translate(readLang());
