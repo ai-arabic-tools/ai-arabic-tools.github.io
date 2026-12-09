@@ -2430,3 +2430,8 @@ html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color
 
 /* skip link colour tokens: follow the banner pair in every theme */
 .skiplink{background:var(--accent,#8be04e);color:var(--on-accent,#0b0016)}
+
+/* share bar: plain links, no SDK */
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 8px;padding:0 12px}
+.sharebar .shbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#333);background:transparent;color:inherit;font-size:13px;font-weight:700;text-decoration:none;min-height:38px}
+.sharebar .shbtn:hover,.sharebar .shbtn:focus-visible{border-color:var(--accent,#c6f24e);color:var(--accent,#c6f24e)}
