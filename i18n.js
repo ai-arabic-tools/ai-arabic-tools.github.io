@@ -202,6 +202,15 @@
     if (v === null) return null;
     return (m[1] || '') + (m[1] ? ' ' : '') + v;
   }
+  /* "label: value" lines: translate only the label before the first colon */
+  function dataLabel(t) {
+    var i = t.indexOf(':');
+    if (i <= 0) return null;
+    var lab = t.slice(0, i).trim();
+    if (!lab || !AR_RE.test(lab)) return null;
+    var v = dataLookup1(lab);
+    return v === null ? null : v + t.slice(i);
+  }
   function dataLookup1(raw) {
     var words = raw.split(/\s+/).filter(Boolean), key = [], nums = [];
     for (var i = 0; i < words.length; i++) {
@@ -280,9 +289,14 @@
     }
     return Promise.all([loadDict(code), loadData(code)]).then(function (r) {
       var d = r[0];
-      dynStop();
-      paint(d || {});
-      if (r[1]) dynStart(r[1]);
+      /* a failure while painting one node must not roll the whole page back to Arabic */
+      try {
+        dynStop();
+        paint(d || {});
+        if (r[1]) dynStart(r[1]);
+      } catch (e) {
+        if (window.console && console.warn) console.warn('i18n paint:', e);
+      }
       state.ready = true;
       /* late-rendered blocks (counters, lazy cards) get one more pass */
       [400, 1400].forEach(function (ms) {
