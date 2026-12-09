@@ -14,7 +14,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 94.06
+   "coverage": 100.0
   },
   {
    "code": "de",
@@ -22,7 +22,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.74
+   "coverage": 70.82
   },
   {
    "code": "es",
@@ -30,7 +30,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.74
+   "coverage": 70.82
   },
   {
    "code": "fr",
@@ -38,7 +38,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.73
+   "coverage": 70.81
   },
   {
    "code": "ru",
@@ -46,7 +46,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.74
+   "coverage": 70.82
   },
   {
    "code": "tr",
@@ -54,7 +54,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.74
+   "coverage": 70.82
   },
   {
    "code": "nl",
@@ -62,7 +62,7 @@
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
    "enabled": false,
-   "coverage": 70.73
+   "coverage": 70.81
   }
  ],
  "default": "ar"
