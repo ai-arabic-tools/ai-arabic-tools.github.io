@@ -1,0 +1,19 @@
+/* قوالب برومبت — مبني على توكنات theme.css */
+.prompt-search input[type=text]{flex:1 1 240px}
+.prompt-card{display:flex;flex-direction:column;gap:6px}
+.prompt-card .prompt-acts{margin-top:auto;padding-top:var(--s2);display:flex;gap:8px;flex-wrap:wrap}
+.prompt-box{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);font-size:var(--f-md);line-height:1.95;color:var(--ink);user-select:text;-webkit-user-select:text;margin:0 0 var(--s3);overflow-wrap:anywhere}
+.prompt-vars{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s3)}
+.prompt-var{font-size:var(--f-sm);background:var(--accent-soft);color:var(--accent-ink);border-radius:var(--r-full);padding:3px 10px;font-weight:700}
+.prompt-meta{color:var(--muted);font-size:var(--f-sm);margin:0 0 var(--s3)}
+.prompt-nav{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4)}
+.prompt-copy-row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin:0 0 var(--s3)}
+.prompt-ok{color:var(--ok);font-size:var(--f-sm)}
+.prompt-empty{color:var(--muted);padding:var(--s4) 0}
+.library-cats .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.prompt-card .prompt-acts .btn{font-size:var(--f-sm);padding:6px 12px;cursor:pointer}
+.crumb{color:var(--muted);font-size:var(--f-sm);margin:0 0 var(--s2)}
+@media(max-width:520px){
+  .prompt-box{font-size:var(--f-base);padding:var(--s3)}
+  .library-grid{grid-template-columns:1fr}
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل محاضرة لملخص منظم — قالب برومبت جاهز</title>
+<meta name="description" content="يحوّل نص المحاضرة لعناوين ونقاط ومصطلحات، ويفصل الأمثلة عن التعريفات.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes">
+<link rel="alternate" hreflang="ar" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes">
+<link rel="alternate" hreflang="en" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=en">
+<link rel="alternate" hreflang="es" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=es">
+<link rel="alternate" hreflang="ru" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=ru">
+<link rel="alternate" hreflang="tr" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=tr">
+<link rel="alternate" hreflang="fr" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=fr">
+<link rel="alternate" hreflang="nl" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=nl">
+<link rel="alternate" hreflang="de" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://ai-arabic-tools.pages.dev/prompts/lecture-notes">
+<meta property="og:title" content="تحويل محاضرة لملخص منظم — قالب برومبت جاهز">
+<meta property="og:description" content="يحوّل نص المحاضرة لعناوين ونقاط ومصطلحات، ويفصل الأمثلة عن التعريفات.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../../theme.css?v=68">
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
+<link rel="stylesheet" href="../../studio/studio.css?v=8">
+<link rel="stylesheet" href="../../tools/library/library.css">
+<link rel="stylesheet" href="../prompts.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../../">كل الأدوات</a>
+    <a href="../../tools/">فهرس الأدوات</a>
+    <a href="../../studio/">أدوات المتصفح</a>
+    <a href="../../tools/library/">المكتبة</a>
+    <a href="../../prompts/" aria-current="page">قوالب برومبت</a>
+  </nav>
+  <p class="crumb"><a href="../">قوالب برومبت</a> / <a href="../?cat=study">دراسة وبحث</a></p>
+  <h1>تحويل محاضرة لملخص منظم</h1>
+  <p class="studio-sub">يحوّل نص المحاضرة لعناوين ونقاط ومصطلحات، ويفصل الأمثلة عن التعريفات.</p>
+  <p class="prompt-meta"><span class="library-badge">دراسة وبحث</span> · <span class="prompt-var">2 متغير</span></p>
+  <section class="pane">
+    <div class="prompt-copy-row"><button type="button" class="btn btn-primary" id="copy">انسخ البرومبت</button><span class="prompt-ok" id="copied"></span></div>
+    <pre class="prompt-box" id="prompt">حوّل نص المحاضرة ده لملخص منظم:
+
+"""
+[نص المحاضرة]
+"""
+
+المطلوب:
+١. عناوين رئيسية للمحاضرة.
+٢. تحت كل عنوان: نقاط قصيرة (٥ كلمات بالكتير للنقطة).
+٣. صندوق «مصطلحات»: المصطلح + تعريفه في سطر.
+٤. صندوق «أمثلة» منفصل.
+٥. ٣ أسئلة محتملة في الامتحان من المحاضرة.
+
+لو فيه جزء مش مفهوم في النص الأصلي، علّمه بـ[غير واضح] بدل ما تكمل من عندك.</pre>
+    <p class="prompt-meta">المتغيرات اللي تغيّرها:</p>
+    <div class="prompt-vars"><span class="prompt-var">[نص المحاضرة]</span><span class="prompt-var">[غير واضح]</span></div>
+    <p class="prompt-meta">وسوم: محاضرة، ملخص، مذاكرة</p>
+  </section>
+  <section class="pane">
+    <h2>نصايح سريعة</h2>
+    <ul class="tips">
+      <li>بدّل كل [متغير] بمعلومة حقيقية — القالب بيدي هيكل، التفاصيل بتفرق.</li>
+      <li>لو النتيجة طويلة أوي، قول للموديل «قصّر» بدل ما تعيد من الأول.</li>
+      <li>محتاج تعديل؟ غيّر سطر واحد وجرب تاني — متغيّرش القالب كله.</li>
+    </ul>
+  </section>
+  <div class="prompt-nav"><a class="btn btn-ghost btn-sm" href="../research-plan/">→ خطة بحث مصغّرة</a><a class="btn btn-ghost btn-sm" href="../">كل القوالب</a></div>
+</main>
+<script src="../prompts.js" defer></script>
+<script src="../../i18n.js?v=6" defer></script>
+</body>
+</html>

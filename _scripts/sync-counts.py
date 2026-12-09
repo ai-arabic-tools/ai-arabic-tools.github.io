@@ -101,6 +101,18 @@ if os.path.exists(lib_path):
     ])
     print('library:', lib_total, 'tools /', len(reg.get('categories', [])), 'cats')
 
+# مكتبة قوالب البرومبت — العدد من data/prompts.json
+try:
+    pr = json.load(io.open('data/prompts.json', encoding='utf-8'))
+    pcats = len(set(x['cat'] for x in pr))
+    patch('index.html', [(r'(<span class="num">)[\d٠-٩]+(</span> قالب برومبت جاهز للنسخ في <span class="num">)[\d٠-٩]+(</span> قسم)',
+                          '\\g<1>%d\\g<2>%d\\g<3>' % (len(pr), pcats))])
+    patch('prompts/index.html', [(r'(<span id="pcount">)[\d٠-٩]+(</span> قالب برومبت جاهز للنسخ في <span class="num">)[\d٠-٩]+(</span> قسم)',
+                                  '\\g<1>%d\\g<2>%d\\g<3>' % (len(pr), pcats))])
+    print('prompts:', len(pr), 'in', pcats, 'cats')
+except Exception as e:
+    print('warn: prompts', e)
+
 # رقم واحد للأدوات كلها (دليل + مكتبة + استوديو) بيتكتب في theme.js (بار البحث وعدّاد النافذة)
 try:
     lib_total = 0
