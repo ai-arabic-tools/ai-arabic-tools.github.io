@@ -99,7 +99,7 @@ FOOT = '''  <footer style="margin-top:34px;color:var(--muted);font-size:13.5px">
     <p>دليل أدوات الذكاء الاصطناعي المجانية — <span class="num">{tools}</span> أداة في <span class="num">{cats}</span> مجال.</p>
   </footer>
 </main>
-<script src="{rel}theme.js?v=58" defer></script>
+<script src="{rel}theme.js?v=64" defer></script>
 </body>
 </html>
 '''

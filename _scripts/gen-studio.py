@@ -59,7 +59,7 @@ HEAD = u'''<!DOCTYPE html>
 </style>
 <link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
 <link rel="stylesheet" href="/assets/css/tool-shell.css?v=1">
-<script src="../theme.js?v=63" defer></script>
+<script src="../theme.js?v=64" defer></script>
 {scripts}
 </head>
 <body>

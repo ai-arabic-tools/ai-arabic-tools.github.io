@@ -412,11 +412,17 @@ document.documentElement.classList.add('js');
     if (IDX && ENGINE) return cb();
     if (loading) return;
     loading = true;
-    fetch(ROOT + 'data/search-index.json', {cache: 'force-cache'})
-      .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; })
+    /* الصفحة الرئيسية بتحمّل نفس الفهرس لبحثها الداخلي — بنستعمل نفس التحميل بدل ما نكرّره (776 كيلو) */
+    var src;
+    if (window.__IDX) src = Promise.resolve(window.__IDX);
+    else if (window.__IDX_P) src = window.__IDX_P.then(function(){ return window.__IDX || null; });
+    else src = fetch(ROOT + 'data/search-index.json', {cache: 'force-cache'})
+      .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; });
+    src
       .then(function(j){
-        CATS = j.cats || [];
-        IDX = (j.items || []).map(function(x){
+        if (!j && window.__IDX_P) { window.__IDX_P = null; loading = false; return load(cb); }
+        CATS = (j && j.cats) || [];
+        IDX = ((j && j.items) || []).map(function(x){
           return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });

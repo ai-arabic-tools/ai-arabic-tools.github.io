@@ -484,15 +484,18 @@ footer p{margin:0 0 6px;font-size:13px}
   });
 })();
 </script>
-<script src="theme.js?v=63" defer></script>
+<script src="theme.js?v=64" defer></script>
 <script type="module">
-Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json'),fetch('data/search-index.json')])
+/* الفهرس بيتحمّل مرة واحدة هنا، وبحث الهيدر (theme.js) بيستعمل نفس التحميل بدل ما يكرّره */
+window.__IDX_P = Promise.all([fetch('data/search-normalize.json'),fetch('data/search-intents.json'),fetch('data/search-index.json')])
   .then(function(rs){ return Promise.all(rs.map(function(r){ return r.ok ? r.json() : null; })); })
-  .then(function(a){ if(!a[2]) return; return import('./assets/js/search-match.js').then(function(m){
+  .then(function(a){ if(!a[2]) return null; window.__IDX = a[2];
+    return import('./assets/js/search-match.js').then(function(m){
       window.__SEARCH = m.createSearch(a[2], a[0], a[1], {inPageBonus: 0.25});
       document.dispatchEvent(new Event('searchready'));
+      return window.__IDX;
     }); })
-  .catch(function(){});
+  .catch(function(){ return null; });
 </script>
 <script>
 (function(){
