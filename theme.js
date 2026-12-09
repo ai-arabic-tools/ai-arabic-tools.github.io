@@ -309,7 +309,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, IDXFULL = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 1512, BAR_TEXT = 'ابحث في 1650 عنصر…';
+  var TOOLS_TOTAL = 1647, BAR_TEXT = 'ابحث في 1647 عنصر…';
 
   function N(s){
     return (s || '').toString()
@@ -404,8 +404,8 @@ document.documentElement.classList.add('js');
     if (ENGP) return ENGP;
     /* الرئيسية بتحمّل نفس الملفات — بنشارك نفس الـPromise بدل ما نكرّر التحميل */
     ENGP = (window.__SEARCHFILES || Promise.all([
-      fetch(ROOT + 'data/search-normalize.json?v=12').then(function(r){ return r.json(); }),
-      fetch(ROOT + 'data/search-intents.json?v=12').then(function(r){ return r.json(); }),
+      fetch(ROOT + 'data/search-normalize.json?v=13').then(function(r){ return r.json(); }),
+      fetch(ROOT + 'data/search-intents.json?v=13').then(function(r){ return r.json(); }),
       import(new URL(ROOT + 'assets/js/search-match.js?v=12', location.href).href)
     ])).then(function(a){
       ENGINE = a[2].createSearch(IDXFULL || {items: IDX}, a[0], a[1], {inPageBonus: 0.25});
@@ -422,7 +422,7 @@ document.documentElement.classList.add('js');
     var src;
     if (window.__IDX) src = Promise.resolve(window.__IDX);
     else if (window.__IDX_P) src = window.__IDX_P.then(function(){ return window.__IDX || null; });
-    else src = fetch(ROOT + 'data/search-index.json?v=12', {cache: 'force-cache'})
+    else src = fetch(ROOT + 'data/search-index.json?v=13', {cache: 'force-cache'})
       .then(function(r){ return r.ok ? r.json() : {items: [], cats: []}; });
     src
       .then(function(j){

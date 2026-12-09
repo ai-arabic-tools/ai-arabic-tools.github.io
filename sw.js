@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v9b1c4d-layout17';
+const VERSION = 'v9b1c4d-layout19';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -14,7 +14,7 @@ const PRECACHE_SHELL = [
  "/studio/studio.css?v=8",
  "/tools/library/library.css?v=2f9f72bb",
  "/tools/library/lib.js?v=7d2e5c1f",
- "/theme.js?v=69",
+ "/theme.js?v=71",
  "/logo-mark.svg",
  "/favicon.svg",
  "/manifest.json",

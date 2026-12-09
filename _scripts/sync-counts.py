@@ -131,13 +131,30 @@ try:
     except Exception:
         idx_n = all_tools + pr_count
     tjs = io.open('theme.js', encoding='utf-8').read()
+    # عدّاد النافذة وبار البحث لازم يقولوا نفس الرقم: عدد عناصر الفهرس
     new_tjs = re.sub(r"var TOOLS_TOTAL = \d+, BAR_TEXT = '[^']*';",
-                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d عنصر…';" % (all_tools, idx_n), tjs)
+                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d عنصر…';" % (idx_n, idx_n), tjs)
     if new_tjs != tjs:
         io.open('theme.js', 'w', encoding='utf-8').write(new_tjs)
         changed.append('theme.js')
     print('all tools:', all_tools, '| + prompts:', pr_count)
 except Exception as e:
     print('warn: theme.js count', e)
+
+
+# صفحة /tools/ بتعدّ كروتها هي، وعنوانها وفقترها بياخدوا نفس الرقم
+try:
+    tp = 'tools/index.html'
+    ts = io.open(tp, encoding='utf-8').read()
+    tcards = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>", ts))
+    if tcards:
+        ts2 = re.sub(r'<h1>كل الأدوات \([\d٠-٩,]+ أداة\)', '<h1>كل الأدوات (%d أداة)' % tcards, ts)
+        ts2 = re.sub(r'(<span class="num">)[\d٠-٩,]+(</span> أداة في )', '\\g<1>%d\\g<2>' % tcards, ts2, count=1)
+        if ts2 != ts:
+            io.open(tp, 'w', encoding='utf-8').write(ts2)
+            changed.append(tp)
+        print('tools page cards:', tcards)
+except Exception as e:
+    print('warn: tools page', e)
 
 print('files updated:', len(changed))
