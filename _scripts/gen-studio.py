@@ -77,14 +77,14 @@ HEAD = u'''<!DOCTYPE html>
     <div class="tp-grid" id="flds">
 {fields}
     </div>
-    <div class="tp-acts"><button id="go" type="button">احسب</button><button id="rs" type="button" class="ghost">تصفير</button></div>
+{acts}
     <p class="tp-say" id="say"></p>
     <div class="tp-big" id="res"></div>
     <div id="extra"></div>
   </section>
 
   <section class="pane">
-    <h2>إزاي بتتحسب</h2>
+    <h2>{how}</h2>
     <ul class="tips">
 {tips}
     </ul>
@@ -118,7 +118,7 @@ function bind(){{
 bind();
 }})();
 </script>
-<script src="../i18n.js?v=5" defer></script>
+<script src="../i18n.js?v=6" defer></script>
 <script src="/assets/js/tool-shell.js?v=1" defer></script>
 </body>
 </html>
@@ -140,7 +140,11 @@ def build(t):
     tips = '\n'.join('      <li>%s</li>' % x for x in t['tips'])
     html = HEAD.format(title=t['name'], desc=t['desc'], url=url, alt=alts(url), site=SITE,
                        name=t['name'], sub=t['sub'], fields=fields, tips=tips,
-                       slug=t['slug'], js=t['js'],
+                       slug=t['slug'], js=t['js'], how=t.get('how', 'إزاي بتتحسب'),
+                       acts=('' if t.get('acts') is False else
+                             '<div class="tp-acts"><button id="go" type="button">%s</button>'
+                             '<button id="rs" type="button" class="ghost">تصفير</button></div>'
+                             % t.get('act', 'احسب')),
                        scripts='\n'.join('<script src="%s"></script>' % s for s in t.get('scripts', [])))
     io.open('studio/%s.html' % t['slug'], 'w', encoding='utf-8').write(html)
     return url

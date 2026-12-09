@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف نص مخفي في صورة | أداة بتشتغل جوّه المتصفح</title>
+<meta name="description" content="تقرا الرسالة المخفية جوّه صورة PNG اللي اتخبّت بأداة «إخفاء نص داخل صورة» — كل ده جوّه المتصفح.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/studio/reveal-text">
+<link rel="alternate" hreflang="ar" href="https://ai-arabic-tools.pages.dev/studio/reveal-text">
+<link rel="alternate" hreflang="en" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=en">
+<link rel="alternate" hreflang="es" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=es">
+<link rel="alternate" hreflang="ru" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=ru">
+<link rel="alternate" hreflang="tr" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=tr">
+<link rel="alternate" hreflang="fr" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=fr">
+<link rel="alternate" hreflang="nl" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=nl">
+<link rel="alternate" hreflang="de" href="https://ai-arabic-tools.pages.dev/studio/reveal-text?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://ai-arabic-tools.pages.dev/studio/reveal-text">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دليل أدوات الذكاء الاصطناعي المجانية">
+<meta property="og:url" content="https://ai-arabic-tools.pages.dev/studio/reveal-text">
+<meta property="og:title" content="كشف نص مخفي في صورة">
+<meta property="og:description" content="تقرا الرسالة المخفية جوّه صورة PNG اللي اتخبّت بأداة «إخفاء نص داخل صورة» — كل ده جوّه المتصفح.">
+<meta property="og:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كشف نص مخفي في صورة">
+<meta name="twitter:description" content="تقرا الرسالة المخفية جوّه صورة PNG اللي اتخبّت بأداة «إخفاء نص داخل صورة» — كل ده جوّه المتصفح.">
+<meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.png">
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="studio.css?v=8">
+<style>
+.tp-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tp-acts button{padding:11px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#14101f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tp-acts button.ghost{background:transparent;color:inherit;border-color:var(--line-strong)}
+.tp-in{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1.9 inherit;font-family:inherit;resize:vertical}
+.tp-note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.tp-say{margin:10px 0;font-size:14px;color:var(--accent);min-height:20px}
+.tp-lbl{display:block;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.tp-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.tp-grid input,.tp-grid select,.rowline input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:15px/1 inherit;font-family:inherit}
+.tp-big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tp-card{flex:1 1 150px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tp-card b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tp-card span{font-size:20px;font-weight:800}
+.tp-next{background:var(--accent-soft);border-color:var(--accent)}
+.tips{margin:0;padding-inline-start:18px;line-height:2}
+.rowline{display:grid;grid-template-columns:1fr 90px 70px 40px;gap:6px;margin-bottom:6px;align-items:center}
+.rowline input{width:100%;box-sizing:border-box}
+.rowline button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;cursor:pointer;font-family:inherit;height:38px}
+@media(max-width:520px){.rowline{grid-template-columns:1fr 76px 56px 34px;gap:4px}}
+</style>
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
+<link rel="stylesheet" href="/assets/css/tool-shell.css?v=1">
+<script src="../theme.js?v=63" defer></script>
+
+</head>
+<body>
+<main class="wrap studio">
+  <nav class="sitenav">
+    <a class="brandlink" href="../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
+    <a href="../">كل الأدوات</a>
+    <a href="./">أدوات المتصفح</a>
+    <a href="../tools/">فهرس الأدوات</a>
+  </nav>
+  <h1>كشف نص مخفي في صورة</h1>
+  <p class="studio-sub">ارفع نفس صورة PNG اللي فيها النص المخفي.</p>
+
+  <section class="pane">
+    <div class="tp-grid" id="flds">
+      <label>صورة PNG<input id="file" type="file" accept="image/png"></label>
+    </div>
+<div class="tp-acts"><button id="go" type="button">اقرا النص</button><button id="rs" type="button" class="ghost">تصفير</button></div>
+    <p class="tp-say" id="say"></p>
+    <div class="tp-big" id="res"></div>
+    <div id="extra"></div>
+  </section>
+
+  <section class="pane">
+    <h2>إزاي بيشتغل</h2>
+    <ul class="tips">
+      <li>الأداة بتقرا آخر بِت في كل بكسل، ولو مفيش نص مخفي بتقولك.</li>
+      <li>لازم تكون PNG أصلية — أي ضغط أو تحويل JPEG بيمسح الرسالة.</li>
+      <li>كل الحساب جوّه المتصفح، الصورة مش بتترفع لأي سيرفر.</li>
+    </ul>
+  </section>
+
+  <p class="tp-note">كل الحساب جوّه المتصفح — مفيش أي بيانات بتطلع من جهازك، ومفيش تسجيل ولا رفع ملفات.</p>
+</main>
+<script>
+/* reveal-text — أداة جوّه المتصفح. ممنوع أي طلب خارجي. */
+(function(){
+'use strict';
+function $(i){return document.getElementById(i)}
+function n(i){var e=$(i);var x=e?parseFloat(e.value):NaN;return isFinite(x)?x:NaN}
+function money(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:(d||0),maximumFractionDigits:(d===0?0:2)})}
+function say(t){var s=$('say');if(s)s.textContent=t||''}
+function card(k,val,cls){return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}
+function res(h){$('res').innerHTML=h}
+function dl(blob,name){var a=document.createElement('a');a.href=(blob instanceof Blob)?URL.createObjectURL(blob):blob;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){if(a.href.indexOf('blob:')===0)URL.revokeObjectURL(a.href)},3000)}
+function loadImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){cb(im)};im.src=r.result};r.readAsDataURL(file)}
+function canvasOf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+var NO_LIVE=true;
+function dec(img){
+  var c=canvasOf(img.width,img.height), x=c.getContext('2d');
+  x.drawImage(img,0,0);
+  var d=x.getImageData(0,0,c.width,c.height), p=d.data;
+  var bits=[], i;
+  for(i=0;i<32;i++)bits.push(p[i*4]&1);
+  var len=0;
+  for(i=0;i<4;i++){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i*8+j];len|=(b<<(i*8))}
+  if(!len||len<1||len>200000) throw new Error('مفيش نص مخفي واضح في الصورة دي.');
+  var total=32+len*8;
+  if(total/8*4>p.length) throw new Error('الصورة أصغر من إنها تشيل النص المكتوب فيها.');
+  var out=new Uint8Array(len);
+  for(i=0;i<len;i++){var v=0;for(var j2=0;j2<8;j2++)v=(v<<1)|(p[(32+i*8+j2)*4]&1);out[i]=v}
+  return new TextDecoder().decode(out);
+}
+function run(){
+  var f=$('file').files&&$('file').files[0];
+  if(!f){ say('ارفع صورة PNG الأول.'); return }
+  loadImg(f,function(img){
+    try{
+      var txt=dec(img);
+      res(card('طول النص', txt.length+' حرف'));
+      $('extra').innerHTML='<div class="tp-card" style="margin:14px 0;white-space:pre-wrap;line-height:1.9">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><div class="tp-acts"><button type="button" id="cp">انسخ النص</button></div>';
+      $('cp').onclick=function(){ if(navigator.clipboard)navigator.clipboard.writeText(txt); say('اتنسخ.') };
+      say('لقيت رسالة مخفية.');
+    }catch(err){ say(err.message); res(''); $('extra').innerHTML=''; }
+  });
+}
+function resetExtra(){}
+function bind(){
+  if(typeof NO_LIVE==='undefined' || !NO_LIVE){
+    document.addEventListener('input',run);
+    document.addEventListener('change',run);
+  }
+  var g=$('go');if(g)g.onclick=run;
+  var r=$('rs');if(r)r.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#flds input,#flds select'),function(e){if(e.type==='checkbox'){e.checked=e.defaultChecked}else{e.value=e.defaultValue}});if(typeof resetExtra==='function')resetExtra();run();};
+  run();
+}
+bind();
+})();
+</script>
+<script src="../i18n.js?v=6" defer></script>
+<script src="/assets/js/tool-shell.js?v=1" defer></script>
+</body>
+</html>
