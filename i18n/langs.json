@@ -13,8 +13,8 @@
    "name": "English",
    "dir": "ltr",
    "font": "'Inter','Segoe UI',system-ui,-apple-system,sans-serif",
-   "enabled": false,
-   "coverage": 99.93
+   "enabled": true,
+   "coverage": 100.0
   },
   {
    "code": "de",
