@@ -51,6 +51,7 @@
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (/^[\s0-9٠١٢٣٤٥٦٧٨٩.,٪%]+$/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
         var p = n.parentNode;
         if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
         if (p.closest && p.closest('.langmodal,.langswitch,#i18n-style')) return NodeFilter.FILTER_REJECT;
@@ -146,6 +147,8 @@
     var src = k.match(DRE) || [], holes = tv.split('#').length - 1;
     if (!src.length || holes !== src.length) return undefined;
     var i = 0;
+    /* PLACEHOLDER GUARD: عدد الأرقام لازم يطابق، وإلا منترجمش (الأصل فيه أرقام الداتا الصح) */
+    if ((tv.match(/#/g) || []).length !== src.length) return null;
     var out = tv.replace(/#/g, function () { return src[i++]; });
     /* لو الترجمة لاتينية، الأرقام العربية-الهندية بتتحول لاتينية */
     if (/[A-Za-z]/.test(out)) out = out.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {

@@ -49,6 +49,8 @@ meta_rules = [
     (r'<span class="num">\d+</span> أداة بتشتغل <span class="jlime">جوه المتصفح</span>', '<span class="num">%d</span> أداة بتشتغل <span class="jlime">جوه المتصفح</span>' % LIB),
     (r'<span class="num">\d+</span> أداة في المكتبة', '<span class="num">%d</span> أداة في المكتبة' % LIB),
     (r'<span class="num">\d+</span> أداة في الاستوديو', '<span class="num">%d</span> أداة في الاستوديو' % studio),
+    # deck-split-count
+    (r'(<span class="num">)\d+(</span> في الاستوديو)', '\\g<1>%d\\g<2>' % studio),
     (r'<b id="stat-tools">\d+</b>', '<b id="stat-tools">%d</b>' % tools),
     (r'<b id="stat-cats">\d+</b>', '<b id="stat-cats">%d</b>' % cats),
     (r'<b id="stat-library">\d+</b>', '<b id="stat-library">%d</b>' % LIB),
