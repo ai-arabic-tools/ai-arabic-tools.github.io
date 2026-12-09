@@ -129,16 +129,21 @@ function drawInfo(){
   x.fillStyle='rgba(255,255,255,0.66)'; x.font='400 32px Cairo,Tahoma,sans-serif';
   x.fillText($('sub').value||'',W-70,200);
   var max=Math.max.apply(null,rows.map(function(r){return r.v}));
-  var top=290, bh=Math.min(150,(H-420)/rows.length-30), gap=34;
+  var labelW=330, x0=70, x1=W-70-labelW, trackW=x1-x0;
+  var top=300, gap=30, avail=H-top-150;
+  var bh=Math.max(70, Math.min(180, Math.floor(avail/rows.length)-gap));
   for(var i=0;i<rows.length;i++){
     var r=rows[i], y=top+i*(bh+gap);
-    x.fillStyle='rgba(255,255,255,0.08)'; x.fillRect(70,y,W-140,bh);
-    var w=Math.max(8,(W-140)*(r.v/(max||1)));
-    x.fillStyle=$('col').value; x.fillRect(W-70-w,y,w,bh);
-    x.fillStyle='#ffffff'; x.font='700 40px Cairo,Tahoma,sans-serif';
-    x.fillText(r.k, W-100, y+bh/2+14);
-    x.font='700 44px Cairo,Tahoma,sans-serif';
-    x.fillText(r.v.toLocaleString('en-US'), 100+w-20, y+bh/2+15);
+    x.textAlign='left';
+    x.fillStyle='rgba(255,255,255,0.08)'; x.fillRect(x0,y,trackW,bh);
+    var w=Math.max(6, trackW*(r.v/(max||1)));
+    x.fillStyle=$('col').value; x.fillRect(x0,y,w,bh);
+    x.font='700 36px Cairo,Tahoma,sans-serif';
+    var vt=r.v.toLocaleString('en-US'), tw=x.measureText(vt).width;
+    if(x0+w+18+tw<=x1){ x.textAlign='left'; x.fillStyle='#ffffff'; x.fillText(vt, x0+w+18, y+bh/2+13); }
+    else { x.textAlign='right'; x.fillStyle='#14101f'; x.fillText(vt, x0+w-18, y+bh/2+13); }
+    x.textAlign='right'; x.font='700 36px Cairo,Tahoma,sans-serif';
+    x.fillText(r.k, W-70, y+bh/2+13);
   }
   x.fillStyle='rgba(255,255,255,0.45)'; x.font='400 26px Cairo,Tahoma,sans-serif';
   x.fillText('اتعمل بأدوات الذكاء الاصطناعي العربية',W-70,H-60);
