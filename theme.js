@@ -250,17 +250,14 @@ document.documentElement.classList.add('js');
         if (pd.indexOf('grid') === -1 && pd.indexOf('flex') === -1) break;
         anchor = anchor.parentElement;
       }
-      if (anchor && anchor !== host) host.insertBefore(box, anchor);
-      else host.insertBefore(box, host.firstChild);
+      if (anchor && anchor !== host && anchor.parentNode === host) host.insertBefore(box, anchor);
+      else if (host.firstChild) host.insertBefore(box, host.firstChild);
+      else host.appendChild(box);
     } else { document.body.appendChild(box); }
     var shown = box;
     requestAnimationFrame(function () { if (shown) shown.classList.add('in'); });
-    setTimeout(function () { if (box === shown) hide(); }, 7200);
   }
-  function next() {
-    var wait = 10 * 60000;
-    setTimeout(function () { show(); next(); }, wait);
-  }
+  function next() { /* مفيش إعادة ظهور تلقائية ولا إخفاء مؤقت: الكارت بيفضل لحد ما الزائر يقفله */ }
   // لو المستخدم لمس البحث أو الفلاتر، الكارت يختفي فورًا
   document.addEventListener('focusin', function (e) {
     var t = e.target;
