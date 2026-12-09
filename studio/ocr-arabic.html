@@ -120,8 +120,8 @@
   async function getWorker(){
     if (worker) return worker;
     setSay('بنجهّز محرك التعرّف… أول مرة بس.');
-    if (!window.Tesseract) await loadScript('vendor/tesseract/tesseract.min.js');
-    var BASE = new URL('vendor/tesseract/', location.href).href;
+    if (!window.Tesseract) await loadScript('vendor/ocr/tesseract.min.js');
+    var BASE = new URL('vendor/ocr/', location.href).href;
     worker = await Tesseract.createWorker('ara', 1, {
       workerPath: BASE + 'worker.min.js',
       corePath: BASE + 'tesseract-core-simd.wasm.js',
@@ -189,7 +189,7 @@
   againB.addEventListener('click', function(){ out.value = ''; stats.textContent = ''; setSay(''); copyB.disabled = dlB.disabled = againB.disabled = true; file.value = ''; file.click(); });
 })();
 </script>
-<script src="../i18n.js?v=7" defer></script>
+<script src="../i18n.js?v=8" defer></script>
 <script src="/assets/js/tool-shell.js?v=1" defer></script>
 <script src="../theme.js?v=69" defer></script>
 <script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
