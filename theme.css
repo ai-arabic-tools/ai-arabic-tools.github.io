@@ -167,7 +167,7 @@ p{margin:0 0 var(--s3)}
 }
 .themepanel[hidden]{display:none}
 .themepanel .titem{
-  display:flex; align-items:center; gap:10px; width:100%; text-align:right;
+  display:flex; align-items:center; gap:10px; width:100%; text-align:start;
   background:transparent; border:0; border-radius:var(--r-sm); padding:8px 10px;
   font-family:inherit; font-size:var(--f-md); color:var(--ink); cursor:pointer;
 }
@@ -175,6 +175,7 @@ p{margin:0 0 var(--s3)}
 .themepanel .titem[aria-checked="true"]{background:var(--accent-soft); font-weight:700}
 .themepanel .sw{width:18px; height:18px; border-radius:50%; border:1px solid var(--line-strong); flex:0 0 auto}
 .themepanel .sw.light{background:#f6f5f2}
+.themepanel .sw.gold{background:#c9a227}
 .themepanel .sw.dark{background:#0d1015}
 .themepanel .sw.midnight{background:#0b1f35}
 .themepanel .sw.forest{background:#2f7d52}
@@ -2417,3 +2418,7 @@ html[data-theme="light"] #searchbar .input-wrap input{color:var(--ink)!important
 html[data-theme="light"] .side select{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
 html[data-theme="light"] .side .pill{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
 html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color:#7a2b93!important}
+
+/* ---- تخطّي للبحث: أول عنصر في ترتيب الفوكس ---- */
+.skiplink{position:absolute;inset-inline-start:12px;top:-64px;z-index:9999;background:var(--accent,#8be04e);color:#0b0016;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .15s}
+.skiplink:focus{top:12px}

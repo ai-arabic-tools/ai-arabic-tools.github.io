@@ -160,7 +160,7 @@
     var outWrap = el('div', 'ctl');
     outWrap.style.marginTop = 'var(--s4)';
     outWrap.appendChild(el('label', null, tool.outLabel || 'النتيجة'));
-    var out = el('textarea');
+    var out = el('textarea'); out.setAttribute('aria-label', 'النتيجة');
     out.readOnly = true; out.spellcheck = false; out.rows = tool.outRows || 10;
     out.className = 'library-out';
     outWrap.appendChild(out);

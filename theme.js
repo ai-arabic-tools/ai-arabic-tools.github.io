@@ -191,7 +191,6 @@ document.documentElement.classList.add('js');
 /* ====== بوب أب الأذكار ====== */
 (function () {
   var KEY = 'adhkar_dismissed';
-  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
   var ADH = [
     ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', 'تسبيح · متفق عليه'],
     ['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'تسبيح · متفق عليه'],
@@ -224,15 +223,15 @@ document.documentElement.classList.add('js');
   }
   function close() {
     hide();
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   }
   function show() {
       if (box || busy()) return;
     if (Date.now() - last < 60000) return;
     last = Date.now();
-    i = (i + 1 + Math.floor(Math.random() * (ADH.length - 1))) % ADH.length;
-    var d = ADH[i];
+    /* بانر «صلّي على النبي ﷺ»: ثابت ويظهر في كل فتح وكل ريلود لكل زائر */
+    var d = ADH[4];
     box = document.createElement('aside');
+    box.id = 'salawat';
     box.className = 'adhkar';
     box.setAttribute('role', 'status');
     box.innerHTML = '<button type="button" class="adhkar-x" aria-label="إغلاق">×</button>' +
@@ -308,7 +307,7 @@ document.documentElement.classList.add('js');
   var ROOT = new Array(seg.length + 1).join('../');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
-  var IDX = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
+  var IDX = null, IDXFULL = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
   var TOOLS_TOTAL = 1512, BAR_TEXT = 'ابحث في 1650 عنصر…';
 
   function N(s){
@@ -402,12 +401,13 @@ document.documentElement.classList.add('js');
   function engine(){
     if (ENGINE) return Promise.resolve(ENGINE);
     if (ENGP) return ENGP;
-    ENGP = Promise.all([
+    /* الرئيسية بتحمّل نفس الملفات — بنشارك نفس الـPromise بدل ما نكرّر التحميل */
+    ENGP = (window.__SEARCHFILES || Promise.all([
       fetch(ROOT + 'data/search-normalize.json?v=12').then(function(r){ return r.json(); }),
       fetch(ROOT + 'data/search-intents.json?v=12').then(function(r){ return r.json(); }),
-      import(ROOT + 'assets/js/search-match.js?v=12')
-    ]).then(function(a){
-      ENGINE = a[2].createSearch({items: IDX}, a[0], a[1], {inPageBonus: 0.25});
+      import(new URL(ROOT + 'assets/js/search-match.js?v=12', location.href).href)
+    ])).then(function(a){
+      ENGINE = a[2].createSearch(IDXFULL || {items: IDX}, a[0], a[1], {inPageBonus: 0.25});
       (IDX || []).forEach(function(x){ BYU[x.u] = x; });
       return ENGINE;
     }).catch(function(){ EFAILED = true; ENGP = null; return null; });
@@ -427,8 +427,9 @@ document.documentElement.classList.add('js');
       .then(function(j){
         if (!j && window.__IDX_P) { window.__IDX_P = null; loading = false; return load(cb); }
         CATS = (j && j.cats) || [];
+        IDXFULL = j;
         IDX = ((j && j.items) || []).map(function(x){
-          return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id,
+          return {t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic, id: x.id, s: x.s,
                   _n: N(x.t), _s: N((x.s || '') + ' ' + (x.k || ''))};
         });
         loading = false;
@@ -450,7 +451,7 @@ document.documentElement.classList.add('js');
   function slugOf(u){ try { return String(u||'').split('/').pop().replace(/\.html.*$/,''); } catch(e){ return ''; } }
   function rowHTML(r, i){
     var h = hue(r.g || r.c || r.k || 'x');
-    return '<a class="cmdk-row' + (i === 0 ? ' on' : '') + '" role="option" data-i="' + i + '" href="' + ROOT + r.u + '">' +
+    return '<a class="cmdk-row' + (i === 0 ? ' on' : '') + '" role="option" data-i="' + i + '" href="' + esc(ROOT + r.u) + '">' +
       (r.ic ? '<span class="icw"><img class="ci" src="' + ROOT + 'assets/tool-icons/' + esc(slugOf(r.u)) + '.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></span>'
             : '<i class="cmdk-ic" style="--h:' + h + '">' + esc(String(r.t || '').trim().charAt(0)) + '</i>') +
       '<span class="cmdk-txt"><b>' + esc(r.t) + '</b>' + (r.d ? '<small>' + esc(r.d) + '</small>' : '') + '</span>' +
@@ -499,7 +500,8 @@ document.documentElement.classList.add('js');
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;
     } else if (!ENGINE && !EFAILED){
-      engine().then(render);
+      /* لازم نضمن إن الفهرس اتحمّل الأول — قبل كده كان المحرك بيتبني على فهرس فاضي */
+      load(render);
       list.innerHTML = '<p class="cmdk-empty">بيجهّز البحث…</p>';
       return;
     } else if (!ENGINE){
@@ -606,7 +608,7 @@ document.documentElement.classList.add('js');
     bar.className = 'qbar';
     bar.setAttribute('aria-label', 'ابحث في الأدوات');
     bar.innerHTML = '<svg class="qbar-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
-      '<span class="qbar-t">' + BAR_TEXT + '</span><kbd class="qbar-k">⌘K</kbd>';
+      '<span class="qbar-t">' + BAR_TEXT + '</span><kbd class="qbar-k" dir="ltr">⌘K</kbd>';
     bar.addEventListener('click', function(){ open(); });
     var h1 = document.querySelector('.jhero h1, header h1, main h1, h1');
     var host = (h1 && h1.parentNode) || document.querySelector('main') || document.body;
@@ -676,4 +678,22 @@ document.documentElement.classList.add('js');
       navigator.serviceWorker.register('/sw.js').catch(function(){});
     } catch (e) {}
   });
+})();
+
+/* ====== رابط تخطّي للبحث: أول عنصر في ترتيب الفوكس على كل صفحة ====== */
+(function(){
+  function addSkip(){
+    if (!document.body || document.querySelector('.skiplink')) return;
+    var a = document.createElement('a');
+    a.className = 'skiplink';
+    a.href = '#q';
+    a.textContent = 'تخطَّ إلى البحث';
+    a.addEventListener('click', function(e){
+      var q = document.getElementById('q');
+      if (q){ e.preventDefault(); q.focus(); if (q.select) q.select(); }
+    });
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSkip);
+  else addSkip();
 })();

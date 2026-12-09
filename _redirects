@@ -1,2 +1,4 @@
 /_scripts/*  /404.html  302
 /scripts/*  /404.html  302
+/tools/llamaindex.html  /tools/llamaindex  301
+/index.html  /  301

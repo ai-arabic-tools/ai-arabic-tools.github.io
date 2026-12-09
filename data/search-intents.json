@@ -31,7 +31,12 @@
         "انضف خلفية الصورة",
         "اقص الخلفية من الصورة",
         "شيل الباك جراوند",
-        "الخلفية وحشة عايز اشيلها"
+        "الخلفية وحشة عايز اشيلها",
+        "remove background",
+        "background remover",
+        "remove bg",
+        "remove the background",
+        "transparent background"
       ],
       "targets": [
         "remove-solid-bg.html",
@@ -60,7 +65,12 @@
         "اصغر الصورة عشان ارفعها",
         "اضغط الصورة من غير ما الجودة تقل",
         "ضغط صور كتير مرة واحدة",
-        "حجم الصورة كبير عايز اصغره"
+        "حجم الصورة كبير عايز اصغره",
+        "compress image",
+        "compress photo",
+        "compress picture",
+        "reduce image size",
+        "optimize image"
       ],
       "targets": [
         "compress-image.html",
@@ -128,7 +138,12 @@
         "الصور دي في ملف pdf واحد",
         "احول صورة لملف pdf",
         "اعمل pdf من كام صورة",
-        "عندي صور وعايزهم مستند pdf"
+        "عندي صور وعايزهم مستند pdf",
+        "image to pdf",
+        "images to pdf",
+        "jpg to pdf",
+        "photo to pdf",
+        "picture to pdf"
       ],
       "targets": [
         "images-to-pdf.html",
@@ -166,7 +181,12 @@
         "ادمج pdf",
         "ضم ملفات pdf مع بعض",
         "اعمل ملف pdf واحد من كذا ملف",
-        "اجمع المستندات في ملف واحد"
+        "اجمع المستندات في ملف واحد",
+        "merge pdf",
+        "merge pdf files",
+        "combine pdf",
+        "join pdf",
+        "merge pdfs"
       ],
       "targets": [
         "merge-pdf.html",
@@ -287,7 +307,12 @@
         "ورقه مكتوبه عايز الكلام اللي فيها",
         "الكلام اللي في الورقه",
         "صورة ورقة فيها كلام",
-        "عايز انسخ كلام من ورقه مصوره"
+        "عايز انسخ كلام من ورقه مصوره",
+        "ocr",
+        "extract text from image",
+        "text from image",
+        "image to text",
+        "read text from image"
       ],
       "targets": [
         "ocr.html",
@@ -401,7 +426,12 @@
         "لخصلي الكلام ده",
         "اختصر الصفحة دي",
         "ملخص سريع للمقال",
-        "المقال طويل عايز اختصره"
+        "المقال طويل عايز اختصره",
+        "summarize",
+        "summarize text",
+        "summarize article",
+        "summary",
+        "text summarizer"
       ],
       "targets": [
         "compare/summarize.html",
@@ -456,7 +486,11 @@
         "اعمل resume",
         "قوالب سيرة ذاتية جاهزة",
         "عايز سيرة ذاتية تتقري بالانجليزي",
-        "محنتج cv لاول شغلانة"
+        "محنتج cv لاول شغلانة",
+        "resume",
+        "cv",
+        "resume builder",
+        "make a resume"
       ],
       "targets": [
         "flowcv",
@@ -509,7 +543,11 @@
         "ترجمة مقال",
         "ترجم الكلام ده",
         "عايز افهم النص الانجليزي ده",
-        "ترجم من غير نت"
+        "ترجم من غير نت",
+        "translate",
+        "translate text",
+        "translation",
+        "translate to arabic"
       ],
       "targets": [
         "compare/translate.html",
@@ -582,7 +620,12 @@
         "حسن جودة الصورة",
         "اعمل الصورة hd",
         "الصورة معمولة بدقة وحشة",
-        "الصورة بكسلة عايز احسنها"
+        "الصورة بكسلة عايز احسنها",
+        "upscale image",
+        "upscale photo",
+        "image upscaler",
+        "enhance image",
+        "increase image resolution"
       ],
       "targets": [
         "upscalemedia",
@@ -700,7 +743,11 @@
         "صوت يحكي النص بدالي",
         "صوت يحكي النص",
         "عايز صوت يحكي الكلام",
-        "صوت يقرا الكلام بدالي"
+        "صوت يقرا الكلام بدالي",
+        "text to speech",
+        "tts",
+        "text to voice",
+        "voice over"
       ],
       "targets": [
         "text-to-speech.html",
@@ -1084,7 +1131,10 @@
         "مولد qr",
         "اعمل كيو ار للينك",
         "كود qr لشبكة الواي فاي",
-        "qr للكارت بتاعي"
+        "qr للكارت بتاعي",
+        "qr code",
+        "qr code generator",
+        "make qr"
       ],
       "targets": [
         "qr.html",
@@ -1422,6 +1472,28 @@
         "captions"
       ],
       "kind": "extract"
+    },
+    {
+      "id": "pdf-to-word",
+      "label": "تحويل PDF لكلمة",
+      "category": "productivity",
+      "weight": 1,
+      "phrases": [
+        "pdf to word",
+        "pdf to docx",
+        "convert pdf to word",
+        "pdf to word converter",
+        "pdf to editable word"
+      ],
+      "targets": [
+        "pdfgear",
+        "ilovepdf",
+        "smallpdf",
+        "sejda",
+        "pdfcandy"
+      ],
+      "note": "مفيش أداة PDF→Word جوه الموقع، فأقرب حلول بتعمل التحويل بره: pdfgear وilovepdf وsmallpdf.",
+      "kind": "convert"
     }
   ],
   "index_health": {
