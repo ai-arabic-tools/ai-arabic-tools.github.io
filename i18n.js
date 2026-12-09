@@ -388,7 +388,18 @@
   }
 
   /* a hidden language can be checked with ?lang=xx&preview=1; visitors never land on it */
-  function PREVIEW() { return /[?&]preview=1(&|$)/.test(location.search); }
+  /* a hidden language can be previewed with ?preview=1&lang=xx. The flag is kept
+     in sessionStorage so it survives moving between pages; ?preview=0 clears it. */
+  var PREVIEW_KEY = 'ai_tools_preview';
+  function PREVIEW() {
+    var on = /[?&]preview=1(&|$)/.test(location.search);
+    var off = /[?&]preview=0(&|$)/.test(location.search);
+    try {
+      if (off) { sessionStorage.removeItem(PREVIEW_KEY); return false; }
+      if (on) { sessionStorage.setItem(PREVIEW_KEY, '1'); return true; }
+      return sessionStorage.getItem(PREVIEW_KEY) === '1';
+    } catch (e) { return on; }
+  }
 
   function readLang() {
     try {
