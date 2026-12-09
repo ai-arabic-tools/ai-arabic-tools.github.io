@@ -306,7 +306,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, IDXFULL = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 1647, BAR_TEXT = 'ابحث في 1647 عنصر…';
+  var TOOLS_TOTAL = 1512, BAR_TEXT = 'ابحث في 1512 عنصر…';
 
   function N(s){
     return (s || '').toString()

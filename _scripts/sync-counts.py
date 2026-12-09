@@ -131,9 +131,9 @@ try:
     except Exception:
         idx_n = all_tools + pr_count
     tjs = io.open('theme.js', encoding='utf-8').read()
-    # عدّاد النافذة وبار البحث لازم يقولوا نفس الرقم: عدد عناصر الفهرس
+    # الرقم العام الوحيد: كل الأدوات (دليل + مكتبة + استوديو) = 1512، في الهيدر والبار
     new_tjs = re.sub(r"var TOOLS_TOTAL = \d+, BAR_TEXT = '[^']*';",
-                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d عنصر…';" % (idx_n, idx_n), tjs)
+                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d عنصر…';" % (all_tools, all_tools), tjs)
     if new_tjs != tjs:
         io.open('theme.js', 'w', encoding='utf-8').write(new_tjs)
         changed.append('theme.js')
@@ -150,6 +150,13 @@ try:
     if tcards:
         ts2 = re.sub(r'<h1>كل الأدوات \([\d٠-٩,]+ أداة\)', '<h1>كل الأدوات (%d أداة)' % tcards, ts)
         ts2 = re.sub(r'(<span class="num">)[\d٠-٩,]+(</span> أداة في )', '\\g<1>%d\\g<2>' % tcards, ts2, count=1)
+        # عنوان قسم الاستوديو جوه الصفحة يعدّ كروته المعروضة
+        msec = re.search(r'(<h2 class="studioidx-h">أدوات جاهزة \\()(\\d+)(\\))', ts2)
+        if msec:
+            tail = ts2[msec.end():].split('</ul>')[0]
+            shown = len(re.findall(r"<li class=['\"]tcard['\"][^>]*>", tail))
+            if shown:
+                ts2 = ts2[:msec.start(2)] + str(shown) + ts2[msec.end(2):]
         if ts2 != ts:
             io.open(tp, 'w', encoding='utf-8').write(ts2)
             changed.append(tp)
