@@ -119,7 +119,7 @@ addSub(U('ui.sample_math')||'الرياضيات',4);addSub(U('ui.sample_physics'
 $('addsub').onclick=function(){addSub('','')};
 DAYS.forEach(function(d,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+i+'"'+(i<5?' checked':'')+'> '+d;$('days').appendChild(l);});
 function pad(n){return (n<10?'0':'')+n}
-function t12(min){var h=Math.floor(min/60)%24,m=min%60,ap=h>=12?'م':'ص',hh=h%12||12;return hh+':'+pad(m)+' '+ap;}
+function t12(min){var h=Math.floor(min/60)%24,m=min%60,ap=h>=12?(U('ui.pm')||'م'):(U('ui.am')||'ص'),hh=h%12||12;return hh+':'+pad(m)+' '+ap;}
 var last='';
 function build(){
  var S=[];subs.querySelectorAll('.ss-sub').forEach(function(r){var n=r.querySelector('.sn').value.trim(),h=parseFloat(r.querySelector('.sh').value);if(n&&h>0)S.push({n:n,m:Math.round(h*60)});});
@@ -135,12 +135,12 @@ function build(){
   sess[bi].push(c);load[bi]+=c.m;});
  var out=$('out');out.innerHTML='';var txt=[];
  var tot={};
- D.forEach(function(d,i){var box=document.createElement('div');box.className='ss-day';var t=start,h='<h4>'+DAYS[d]+' <span class="num" style="color:var(--muted);font-size:13px">('+(load[i]/60)+' ساعة)</span></h4>';txt.push(DAYS[d]);
+ D.forEach(function(d,i){var box=document.createElement('div');box.className='ss-day';var t=start,h='<h4>'+DAYS[d]+' <span class="num" style="color:var(--muted);font-size:13px">('+(load[i]/60)+' '+U('ui.hour_short')+')</span></h4>';txt.push(DAYS[d]);
   if(!sess[i].length){h+='<div class="ss-s">راحة</div>';txt.push('  راحة');}
-  sess[i].forEach(function(s){var e=t+s.m;h+='<div class="ss-s"><span>'+s.n.replace(/[<&>]/g,'')+'</span><span>من '+t12(t)+' إلى '+t12(e)+'</span></div>';txt.push('  '+s.n+': من '+t12(t)+' إلى '+t12(e));tot[s.n]=(tot[s.n]||0)+s.m;t=e+br;});
+  sess[i].forEach(function(s){var e=t+s.m;h+='<div class="ss-s"><span>'+s.n.replace(/[<&>]/g,'')+'</span><span>'+U('ui.from')+' '+t12(t)+' '+U('ui.to')+' '+t12(e)+'</span></div>';txt.push('  '+s.n+': '+U('ui.from')+' '+t12(t)+' '+U('ui.to')+' '+t12(e));tot[s.n]=(tot[s.n]||0)+s.m;t=e+br;});
   box.innerHTML=h;out.appendChild(box);});
  last=txt.join('\n');window.__totals=tot;
- $('say').textContent='تم التوزيع: عدد الجلسات '+chunks.length+' على '+D.length+' من الأيام.';}
+ if(U('ui.ss_summary',{s:chunks.length,d:D.length}))$('say').textContent=U('ui.ss_summary',{s:chunks.length,d:D.length});else $('say').textContent='تم التوزيع: عدد الجلسات '+chunks.length+' على '+D.length+' من الأيام.';}
 $('go').onclick=build;
 $('pr').onclick=function(){window.print()};
 $('cp').onclick=function(){if(!last){$('say').textContent='اعمل الجدول الأول.';return;}var done=function(){$('say').textContent='اتنسخ الجدول.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(last).then(done,function(){$('say').textContent='النسخ مش متاح هنا.'});else $('say').textContent='النسخ مش متاح هنا.';};

@@ -96,5 +96,9 @@
  "سمنة": "Obese",
  "# سنة و# شهر و# يوم": "# years, # months, # days",
  "سنة و": "years, ",
- "شهر و": "months, "
+ "شهر و": "months, ",
+ "تاريخ الحساب قبل الميلاد.": "The date is before birth.",
+ "اكتب مادة واحدة على الأقل مع عدد الساعات.": "Add at least one subject with its hours.",
+ "اختار يوم واحد على الأقل.": "Pick at least one day.",
+ "راحة": "Break"
 }
