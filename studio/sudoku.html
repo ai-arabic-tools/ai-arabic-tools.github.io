@@ -74,7 +74,7 @@
     <div class="tp-grid" id="flds">
       <label>الصعوبة<select id="lvl"><option value="38">سهل</option><option value="46" selected>متوسط</option><option value="54">صعب</option></select></label>
     </div>
-    <div class="tp-acts"><button id="go" type="button">احسب</button><button id="rs" type="button" class="ghost">تصفير</button></div>
+    
     <p class="tp-say" id="say"></p>
     <div class="tp-big" id="res"></div>
     <div id="extra"></div>
@@ -168,6 +168,7 @@ function bind(){
     document.addEventListener('change',run);
   }
   var g=$('go');if(g)g.onclick=run;
+  var L=$('lvl');if(L)L.onchange=function(){newGame()};
   var r=$('rs');if(r)r.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#flds input,#flds select'),function(e){if(e.type==='checkbox'){e.checked=e.defaultChecked}else{e.value=e.defaultValue}});if(typeof resetExtra==='function')resetExtra();run();};
   run();
 }
