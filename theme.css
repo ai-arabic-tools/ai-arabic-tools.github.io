@@ -2407,3 +2407,13 @@ html[data-theme="light"] .toolbar .count{color:var(--ink)!important}
 html[data-theme="light"] .toolbar .hint{color:var(--muted)!important}
 /* تبديل الثيم من غير reload: أوقف الانتقالات لحظة التغيير */
 html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important}
+/* بانل الفلاتر في الرئيسية: فاتح في الثيم الفاتح، غامق زي ما هو في الغامق */
+html[data-theme="light"] .side,
+html[data-theme="light"] #searchbar{background:var(--surface)!important;border-color:var(--line)!important;box-shadow:var(--sh-1)!important}
+html[data-theme="light"] .side .input-wrap,
+html[data-theme="light"] #searchbar .input-wrap{background:#fff!important;border-color:var(--line-strong)!important}
+html[data-theme="light"] .side input[type=search],
+html[data-theme="light"] #searchbar .input-wrap input{color:var(--ink)!important}
+html[data-theme="light"] .side select{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .side .pill{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color:#7a2b93!important}
