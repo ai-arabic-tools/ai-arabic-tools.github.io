@@ -706,7 +706,16 @@ document.documentElement.classList.add('js');
     var host = (h1 && h1.parentNode) || document.querySelector('main') || document.body;
     if (h1) host.insertBefore(bar, h1.nextSibling);
     else host.insertBefore(bar, host.firstChild);
+    paintBar();
   }
+  /* النص بيتبني قبل ما قاموس اللغة يوصل، فبينضبط تاني لما اللغة تتغيّر */
+  function paintBar(){
+    var t = document.querySelector('.qbar-t');
+    if (!t) return;
+    t.textContent = T('ui.search_bar', { n: 1512 }) || BAR_TEXT;
+    if (t.parentNode && t.parentNode.setAttribute) t.parentNode.setAttribute('aria-label', T('ui.search_tools') || '');
+  }
+  document.addEventListener('i18n:lang', paintBar);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectBar);
   else injectBar();
 
