@@ -15,7 +15,7 @@ def ar(n):
 
 index = io.open('index.html', encoding='utf-8').read()
 tools = len(re.findall(r'<article class="card"', index))
-cats = len(re.findall(r'<section class="group" data-cat=', index))
+cats = len(re.findall(r'<(?:section|details) class="group[^"]*" data-cat=', index))
 studio = len(re.findall(r'class="tile"', io.open('studio/index.html', encoding='utf-8').read()))
 print('registry: tools=%d cats=%d studio=%d' % (tools, cats, studio))
 if not (tools and cats and studio):

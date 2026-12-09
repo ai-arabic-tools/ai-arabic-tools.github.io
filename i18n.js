@@ -312,6 +312,8 @@
     var seen = false;
     try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
     if (seen) return;
+    /* يتسجّل من أول ما يظهر: يظهر مرة واحدة بس حتى لو المستخدم قفل التاب من غير ما يختار */
+    try { localStorage.setItem(SEEN, '1'); } catch (e) {}
     var ov = document.createElement('div');
     ov.className = 'langmodal';
     ov.innerHTML = '<div class="langcard" role="dialog" aria-modal="true" aria-labelledby="langtitle">' +

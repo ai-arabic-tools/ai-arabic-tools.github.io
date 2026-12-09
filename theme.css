@@ -2261,3 +2261,117 @@ body[data-cat="travel"] h1 .h1logo.mono{background:hsla(347,65%,55%,.16);color:h
   main.wrap:has(> figure.secart) > .sub{grid-column:1;grid-row:4;align-self:start;margin:0}
   main.wrap:has(> figure.secart) > .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
 }
+
+/* ============ شريط تنقل موحّد بـ12 لينك: عرض أوسع وحشوة أصغر عشان يفضل صف واحد على الديسكتوب ============ */
+@media(min-width:900px){
+  .top{max-width:1280px!important;margin-inline:auto!important;padding-inline:24px!important;gap:9px!important}
+  main.wrap>.top{max-width:none!important;padding-inline:0!important}
+  .top a{padding:8px 12px!important;font-size:13.5px!important}
+  .sitenav{gap:8px!important;flex-wrap:wrap!important}
+  .sitenav a{padding:8px 12px!important;font-size:13.5px!important}
+}
+
+/* ============ فهرس الهوم: أقسام مقفولة بتفتح (نفس نمط مركز المكتبة) ============ */
+.group.hsec{background:var(--surface-2)!important;border:1px solid var(--line);border-radius:14px;margin-top:14px!important;overflow:hidden}
+.group.hsec>.hsum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px}
+.group.hsec>.hsum::-webkit-details-marker{display:none}
+.group.hsec>.hsum h2{margin:0!important;font-size:17px!important;color:var(--ink)!important}
+.group.hsec>.hsum::after{content:'\25BE';font-size:15px;line-height:1;color:var(--muted);transition:transform .18s ease;flex:none}
+.group.hsec[open]>.hsum{border-radius:14px 14px 0 0;border-bottom:1px solid var(--line)}
+.group.hsec[open]>.hsum::after{transform:rotate(180deg)}
+.group.hsec>.hsum:hover{background:rgba(198,242,78,.06)}
+main.wrap .group.hsec>.grid{padding:16px!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+@media(max-width:760px){
+  .group.hsec>.hsum{padding:12px 12px}
+  .group.hsec>.hsum h2{font-size:15.5px!important}
+  main.wrap .group.hsec>.grid{padding:12px!important}
+}
+
+/* ============ الثيم الفاتح: تصحيح التباين في الناف والأدوات والهيرو ============ */
+html[data-theme="light"] .top a{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .top a:hover{background:var(--accent-soft)!important;border-color:var(--ring)!important;color:var(--accent-ink)!important}
+html[data-theme="light"] .top a.on,
+html[data-theme="light"] .top a[aria-current="page"]{background:var(--accent)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 20px rgba(31,95,214,.28)!important}
+html[data-theme="light"] .jnav a{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+html[data-theme="light"] .jnav a:hover{background:var(--accent-soft);border-color:var(--ring);color:var(--accent-ink)}
+html[data-theme="light"] .jnav a.on{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(31,95,214,.28)}
+html[data-theme="light"] .jdock{background:#fff;border-color:var(--line);box-shadow:var(--sh-1)}
+html[data-theme="light"] .jpill{background:#fff;border-color:var(--line-strong);color:var(--ink)!important}
+html[data-theme="light"] .jpill:hover{background:var(--accent-soft);border-color:var(--ring);color:var(--accent-ink)!important}
+html[data-theme="light"] .jpill.on{background:var(--accent);border-color:transparent;color:#fff!important;box-shadow:0 6px 18px rgba(31,95,214,.28)}
+html[data-theme="light"] .jpill .jd{background:#b6bec9}
+html[data-theme="light"] .jpill.on .jd{background:#fff}
+html[data-theme="light"] .jhero h1{background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;animation:none!important}
+html[data-theme="light"] .jhero h1 .jlime{-webkit-text-fill-color:var(--accent)!important;color:var(--accent)!important;text-shadow:none!important}
+html[data-theme="light"] .jupload{background:var(--surface);border-color:var(--line);box-shadow:var(--sh-2)}
+html[data-theme="light"] .jdrop{background:radial-gradient(600px 200px at 50% 0%,rgba(31,95,214,.06),transparent 70%);border-color:rgba(31,95,214,.45)}
+html[data-theme="light"] .jdrop .jbig,
+html[data-theme="light"] .jdrop h2{color:var(--ink)!important}
+html[data-theme="light"] .group h2,
+html[data-theme="light"] .dir-h,
+html[data-theme="light"] .card h2,
+html[data-theme="light"] .pane h2,
+html[data-theme="light"] .card-2 h2,
+html[data-theme="light"] .faq h3,
+html[data-theme="light"] .card .names h3 a,
+html[data-theme="light"] .tile b,
+html[data-theme="light"] .card .limits b,
+html[data-theme="light"] .card p b,
+html[data-theme="light"] .card b,
+html[data-theme="light"] .toolbar .count,
+html[data-theme="light"] .cmdk-row .cmdk-txt b,
+html[data-theme="light"] .hero .stat b,
+html[data-theme="light"] .card.caps .caps-grid span{color:var(--ink)!important}
+html[data-theme="light"] th{color:var(--ink)!important;background:var(--surface-2)!important}
+html[data-theme="light"] .card .limits{color:var(--muted)!important;background:var(--surface-2)!important}
+html[data-theme="light"] .num{color:var(--accent-ink)!important}
+html[data-theme="light"] .studio-sub,
+html[data-theme="light"] p.privacy,
+html[data-theme="light"] .langnow,
+html[data-theme="light"] .langbtn{color:var(--ink)!important}
+html[data-theme="light"] .langbtn{background:#fff!important;border-color:var(--line-strong)!important}
+html[data-theme="light"] .qbar{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .qbar-t,html[data-theme="light"] .qbar-k{color:var(--muted)!important}
+html[data-theme="light"] .qbar-k{border-color:var(--line-strong)!important}
+html[data-theme="light"] .jpill.jmore{color:var(--accent-ink)!important}
+html[data-theme="light"] .side input[type=search],
+html[data-theme="light"] .side select,
+html[data-theme="light"] #searchbar .input-wrap input{color:var(--ink)!important;background:#fff!important;border-color:var(--line-strong)!important}
+html[data-theme="light"] .shell-copy{color:var(--accent-ink)!important}
+html[data-theme="light"] .sitenav a.on,
+html[data-theme="light"] .sitenav a[aria-current="page"]{color:#fff!important;background:var(--accent)!important}
+html[data-theme="light"] .chip2{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .chip2:hover{background:var(--accent-soft)!important;border-color:var(--ring)!important;color:var(--accent-ink)!important}
+html[data-theme="light"] .kicker{color:var(--accent-ink)!important}
+html[data-theme="light"] label.jq{color:var(--ink)!important}
+html[data-theme="light"] .card p,
+html[data-theme="light"] .note,
+html[data-theme="light"] .spec p{color:var(--ink)!important}
+html[data-theme="light"] .okmsg,
+html[data-theme="light"] .privacy b,
+html[data-theme="light"] b.ok{color:#0a6b4d!important}
+html[data-theme="light"] .chip,
+html[data-theme="light"] .seg-btn,
+html[data-theme="light"] .pill{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] .chip:hover,
+html[data-theme="light"] .seg-btn:hover,
+html[data-theme="light"] .pill:hover{background:var(--accent-soft)!important;border-color:var(--ring)!important;color:var(--accent-ink)!important}
+html[data-theme="light"] .chip.active,
+html[data-theme="light"] .seg-btn.active,
+html[data-theme="light"] .pill.active{background:var(--accent)!important;border-color:transparent!important;color:#fff!important}
+html[data-theme="light"] #searchbar .chip,
+html[data-theme="light"] #searchbar .seg-btn,
+html[data-theme="light"] #searchbar .pill{background:#fff!important;border-color:var(--line-strong)!important;color:var(--ink)!important}
+html[data-theme="light"] #searchbar .chip.active,
+html[data-theme="light"] #searchbar .seg-btn.active,
+html[data-theme="light"] #searchbar .pill.active{background:var(--accent)!important;border-color:transparent!important;color:#fff!important}
+html[data-theme="light"] .badge{background:var(--accent-soft)!important;border-color:var(--ring)!important;color:var(--accent-ink)!important}
+html[data-theme="light"] .jdockwrap{background:transparent!important;box-shadow:none!important}
+
+/* ============ الهيرو: الناف فوق صورة الجيلي بمسافة، والصورة تحت الناف ============ */
+.jhero .jtop{position:relative!important;z-index:3!important}
+@media(min-width:901px){
+  .jhero .jnav{gap:6px!important}
+  .jhero .jnav a{padding:9px 15px!important;font-size:13px!important}
+  .jhero .hero-art{top:322px!important;width:340px!important;max-width:26%!important}
+}
