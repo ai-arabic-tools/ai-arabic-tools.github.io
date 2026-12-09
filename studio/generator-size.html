@@ -104,6 +104,19 @@
   <p data-i18n="k.ea4e6a2d91" class="tp-note">كل الحساب جوّه المتصفح — مفيش أي بيانات بتطلع من جهازك، ومفيش تسجيل ولا رفع ملفات.</p>
 </main>
 <script>
+function U(k, vars) {
+  var lg = '';
+  try { lg = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  if (!lg) { try { lg = localStorage.getItem('ai_tools_lang') || ''; } catch (e) {} }
+  if (!lg) lg = document.documentElement.lang || 'ar';
+  lg = lg.toLowerCase().slice(0, 2);
+  var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+  var v = d[k];
+  if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+  if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+  return v;
+}
+
 /* generator-size — أداة جوّه المتصفح. ممنوع أي طلب خارجي. */
 (function(){
 'use strict';
@@ -113,7 +126,7 @@ function money(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US'
 function say(t){var s=$('say');if(s)s.textContent=t||''}
 function card(k,val,cls){return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}
 function res(h){$('res').innerHTML=h}
-var ROWS=[['تكييف',1500,1],['لمبات LED',12,10],['ثلاجة',200,1]];
+var ROWS=[[U('ui.sample_ac')||'تكييف',1500,1],[U('ui.sample_led')||'لمبات LED',12,10],[U('ui.sample_fridge')||'ثلاجة',200,1]];
 function draw(){
   var h='';
   ROWS.forEach(function(r,i){

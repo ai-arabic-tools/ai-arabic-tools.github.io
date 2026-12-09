@@ -107,6 +107,19 @@
 <div data-i18n-attr="aria-label:k.53a0a67254" class="sharebar" aria-label="شارك الصفحة"><a data-i18n="k.f60359794a" class="shbtn" href="https://wa.me/?text=%D8%AF%D9%85%D8%AC%20%D8%B5%D9%88%D8%B1%20%D9%81%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%E2%80%94%20%D8%AC%D9%86%D8%A8%20%D8%A8%D8%B9%D8%B6%20%D8%A3%D9%88%20%D8%B4%D8%A8%D9%83%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fquote-maker" target="_blank" rel="noopener">شارك على واتساب</a><a data-i18n="k.10e3403efb" class="shbtn" href="https://t.me/share/url?url=https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fquote-maker&amp;text=%D8%AF%D9%85%D8%AC%20%D8%B5%D9%88%D8%B1%20%D9%81%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%E2%80%94%20%D8%AC%D9%86%D8%A8%20%D8%A8%D8%B9%D8%B6%20%D8%A3%D9%88%20%D8%B4%D8%A8%D9%83%D8%A9%20https%3A%2F%2Fai-arabic-tools.pages.dev%2Fstudio%2Fquote-maker" target="_blank" rel="noopener">شارك على تيليجرام</a></div>
 </main>
 <script>
+function U(k, vars) {
+  var lg = '';
+  try { lg = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  if (!lg) { try { lg = localStorage.getItem('ai_tools_lang') || ''; } catch (e) {} }
+  if (!lg) lg = document.documentElement.lang || 'ar';
+  lg = lg.toLowerCase().slice(0, 2);
+  var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+  var v = d[k];
+  if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+  if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+  return v;
+}
+
 /* quote-maker — أداة جوّه المتصفح. ممنوع أي طلب خارجي. */
 (function(){
 'use strict';
@@ -119,7 +132,7 @@ function res(h){$('res').innerHTML=h}
 function dl(blob,name){var a=document.createElement('a');a.href=(blob instanceof Blob)?URL.createObjectURL(blob):blob;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){if(a.href.indexOf('blob:')===0)URL.revokeObjectURL(a.href)},3000)}
 function loadImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){cb(im)};im.src=r.result};r.readAsDataURL(file)}
 function canvasOf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
-var ROWS=[['خدمة',1,0]];
+var ROWS=[[U('ui.sample_service')||'خدمة',1,0]];
 function draw(){
   $('rows').innerHTML=ROWS.map(function(r,i){
     return '<div class="rowline" style="grid-template-columns:1fr 70px 90px 40px"><input type="text" value="'+String(r[0]).replace(/"/g,'&quot;')+'" data-i="'+i+'" data-k="0" aria-label="الوصف"><input type="number" min="0" step="any" value="'+r[1]+'" data-i="'+i+'" data-k="1" aria-label="الكمية"><input type="number" min="0" step="any" value="'+r[2]+'" data-i="'+i+'" data-k="2" aria-label="السعر"><button type="button" data-del="'+i+'" aria-label="احذف">✕</button></div>';

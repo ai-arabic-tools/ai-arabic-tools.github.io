@@ -132,6 +132,19 @@
   </section>
 </main>
 <script>
+function U(k, vars) {
+  var lg = '';
+  try { lg = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  if (!lg) { try { lg = localStorage.getItem('ai_tools_lang') || ''; } catch (e) {} }
+  if (!lg) lg = document.documentElement.lang || 'ar';
+  lg = lg.toLowerCase().slice(0, 2);
+  var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
+  var v = d[k];
+  if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
+  if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
+  return v;
+}
+
 /* username-generator — كود الأداة. ممنوع أي طلب خارجي: مفيش CDN، مفيش خطوط ويب، مفيش fetch لموقع تاني. */
 (function(){
   'use strict';
@@ -283,7 +296,7 @@
     if (e.key === 'Enter') { e.preventDefault(); build(); }
   });
 
-  document.getElementById('name').value = 'أسامة';
+  document.getElementById('name').value = U('ui.sample_name') || 'أسامة';
   document.getElementById('words').value = 'cairo, design';
   build();
 })();
