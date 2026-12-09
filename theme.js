@@ -11,14 +11,16 @@
 })();
 (function () {
   var KEY = 'ai_tools_theme';
+  /* every visible label comes from the catalog (i18n/ui.json), never from this file */
+  function T(k, vars) { return (window.I18N && window.I18N.t) ? window.I18N.t(k, vars) : ''; }
   var THEMES = [
-    ['jelly', 'الجيلي'],
-    ['gold', 'أسود وذهبي'],
-    ['light', 'فاتح'],
-    ['dark', 'غامق'],
-    ['midnight', 'أزرق داكن'],
-    ['forest', 'أخضر هادي'],
-    ['violet', 'بنفسجي']
+    ['jelly', 'theme.jelly'],
+    ['gold', 'theme.gold'],
+    ['light', 'theme.light'],
+    ['dark', 'theme.dark'],
+    ['midnight', 'theme.midnight'],
+    ['forest', 'theme.forest'],
+    ['violet', 'theme.violet']
   ];
   var root = document.documentElement;
   var saved = null;
@@ -48,8 +50,8 @@
     if (hero) { hero.style.backgroundColor = 'var(--surface)'; hero.style.backgroundImage = 'none'; }
     var btn = document.querySelector('.themebtn .tlabel');
     if (btn) {
-      var name = (THEMES.filter(function (x) { return x[0] === t; })[0] || ['', 'تلقائي'])[1];
-      btn.textContent = 'الثيم: ' + name;
+      var tk = (THEMES.filter(function (x) { return x[0] === t; })[0] || ['', 'theme.auto'])[1];
+      btn.textContent = T('theme.button', { name: T(tk) });
     }
     document.querySelectorAll('.themepanel .titem').forEach(function (b) {
       b.setAttribute('aria-checked', b.dataset.theme === (t || '') ? 'true' : 'false');
@@ -62,15 +64,15 @@
     toggle.className = 'themetoggle';
     toggle.innerHTML =
       '<button type="button" class="themebtn" aria-haspopup="true" aria-expanded="false">' +
-      '<span class="dot"></span><span class="tlabel">الثيم</span><span aria-hidden="true">▾</span></button>' +
+      '<span class="dot"></span><span class="tlabel">' + T('theme.label') + '</span><span aria-hidden="true">▾</span></button>' +
       '<div class="themepanel" role="menu" hidden>' +
-      '<div class="tp-head"><b>الثيم</b><button type="button" class="tp-close" aria-label="إغلاق">×</button></div>' +
+      '<div class="tp-head"><b>' + T('theme.label') + '</b><button type="button" class="tp-close" aria-label="' + T('theme.close') + '">×</button></div>' +
       THEMES.map(function (t) {
         return '<button type="button" class="titem" role="menuitemradio" data-theme="' + t[0] + '" aria-checked="false">' +
-          '<span class="sw ' + t[0] + '"></span><span>' + t[1] + '</span></button>';
+          '<span class="sw ' + t[0] + '"></span><span>' + T(t[1]) + '</span></button>';
       }).join('') +
       '<button type="button" class="titem" role="menuitemradio" data-theme="auto" aria-checked="false">' +
-      '<span class="sw" style="background:linear-gradient(135deg,#f6f5f2 50%,#0d1015 50%)"></span><span>تلقائي (حسب النظام)</span></button>' +
+      '<span class="sw" style="background:linear-gradient(135deg,#f6f5f2 50%,#0d1015 50%)"></span><span>' + T('theme.auto_system') + '</span></button>' +
       '</div>';
     var top = document.querySelector('.top') || document.querySelector('.sitenav') || document.querySelector('.jtop');
     var mob = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
@@ -184,7 +186,7 @@
     btn.type = 'button';
     btn.className = 'filterbtn';
     btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = 'فلتر';
+    btn.textContent = T('ui.filter');
     side.insertBefore(btn, chips);
     side.classList.add('collapsed');
     btn.addEventListener('click', function () {
@@ -266,6 +268,8 @@ document.documentElement.classList.add('js');
   }
   function show() {
       if (box || busy()) return;
+    /* the remembrance card is Arabic scripture: it is not shown on other languages */
+    if (window.I18N && window.I18N.uiLang && window.I18N.uiLang !== 'ar') return;
     if (Date.now() - last < 60000) return;
     last = Date.now();
     i = (i + 1 + Math.floor(Math.random() * (ADH.length - 1))) % ADH.length;
@@ -273,7 +277,7 @@ document.documentElement.classList.add('js');
     box = document.createElement('aside');
     box.className = 'adhkar';
     box.setAttribute('role', 'status');
-    box.innerHTML = '<button type="button" class="adhkar-x" aria-label="إغلاق">×</button>' +
+    box.innerHTML = '<button type="button" class="adhkar-x" aria-label="' + T('theme.close') + '">×</button>' +
       '<p class="adhkar-t"></p><span class="adhkar-s"></span>';
     box.querySelector('.adhkar-t').textContent = d[0];
     box.querySelector('.adhkar-s').textContent = d[1];
@@ -346,7 +350,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, IDXFULL = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 1512, BAR_TEXT = 'ابحث في 1512 عنصر…';
+  var TOOLS_TOTAL = 1512, BAR_TEXT = T('ui.search_bar', { n: 1512 });
 
   function N(s){
     return (s || '').toString()
@@ -413,14 +417,14 @@ document.documentElement.classList.add('js');
     el.className = 'cmdk';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-label', 'بحث سريع');
+    el.setAttribute('aria-label', T('cmdk.label'));
     el.innerHTML = '<div class="cmdk-box">' +
-      '<div class="cmdk-logo"><img src="' + ROOT + 'assets/logo/logo-a.svg" alt="" width="22" height="22"><b>دليل أدوات الذكاء الاصطناعي</b><span>' + TOOLS_TOTAL + ' أداة</span>' +
-        '<button type="button" class="cmdk-x" aria-label="إغلاق البحث">✕</button></div>' +
-      '<div class="cmdk-top"><input class="cmdk-q" type="search" autocomplete="off" aria-label="بحث سريع">' +
+      '<div class="cmdk-logo"><img src="' + ROOT + 'assets/logo/logo-a.svg" alt="" width="22" height="22"><b>' + T('cmdk.brand') + '</b><span>' + T('cmdk.count', { n: TOOLS_TOTAL }) + '</span>' +
+        '<button type="button" class="cmdk-x" aria-label="' + T('cmdk.close') + '">✕</button></div>' +
+      '<div class="cmdk-top"><input class="cmdk-q" type="search" autocomplete="off" aria-label="' + T('cmdk.label') + '">' +
       '<span class="cmdk-k">Ctrl K</span></div>' +
       '<div class="cmdk-list" role="listbox"></div>' +
-      '<div class="cmdk-foot"><span>↑↓ تنقّل</span><span>Enter فتح</span><span>Esc إغلاق</span></div></div>';
+      '<div class="cmdk-foot"><span>' + T('cmdk.nav') + '</span><span>' + T('cmdk.open') + '</span><span>' + T('cmdk.esc') + '</span></div></div>';
     document.body.appendChild(el);
     input = el.querySelector('.cmdk-q');
     list = el.querySelector('.cmdk-list');
@@ -480,9 +484,9 @@ document.documentElement.classList.add('js');
   function catName(r){
     if (r.g) return r.g;
     var c = String(r.c || '').split(',')[0];
-    if (c === 'studio') return 'استوديو';
-    if (c === 'library') return 'مكتبة';
-    if (c === 'bots') return 'بوتات';
+    if (c === 'studio') return T('cmdk.cat_studio');
+    if (c === 'library') return T('cmdk.cat_library');
+    if (c === 'bots') return T('cmdk.cat_bots');
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === c) return CATS[i].name;
     return r.k || '';
   }
@@ -508,39 +512,39 @@ document.documentElement.classList.add('js');
       var favs = favIds.map(function(id){ return byId[id]; }).filter(Boolean).slice(0, 6);
       rows = [];
       if (rec.length){
-        html += section('آخر ما فتحت');
+        html += section(T('cmdk.recent'));
         rec.forEach(function(x){
           rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic});
           html += rowHTML(x, rows.length - 1);
         });
       }
       if (favs.length){
-        html += section('المفضلة');
+        html += section(T('cmdk.favs'));
         favs.forEach(function(x){
           rows.push({t: x.t, u: x.u, k: x.k, c: x.c, d: x.d, g: x.g, ic: x.ic});
           html += rowHTML(x, rows.length - 1);
         });
       }
       if (CATS.length){
-        html += section('الأقسام');
+        html += section(T('cmdk.sections'));
         html += '<div class="cmdk-cats">' + CATS.map(function(c){
           return '<a class="cmdk-cat" href="' + (ROOT || './') + '?cat=' + c.id + '"><span>' + c.name + '</span><i>' + c.n + '</i></a>';
         }).join('') + '</div>';
       }
-      html += section('معلومات وإعدادات');
+      html += section(T('cmdk.settings'));
       html += '<div class="cmdk-cats">' +
-        '<a class="cmdk-cat" href="' + (ROOT || './') + '"><span>كل الأدوات</span><i>' + TOOLS_TOTAL + '</i></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'about"><span>من نحن</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'privacy"><span>الخصوصية</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'terms"><span>الشروط</span></a>' +
-        '<a class="cmdk-cat" href="' + ROOT + 'contact"><span>اتصل بنا</span></a>' +
+        '<a class="cmdk-cat" href="' + (ROOT || './') + '"><span>' + T('cmdk.all') + '</span><i>' + TOOLS_TOTAL + '</i></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'about"><span>' + T('cmdk.about') + '</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'privacy"><span>' + T('cmdk.privacy') + '</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'terms"><span>' + T('cmdk.terms') + '</span></a>' +
+        '<a class="cmdk-cat" href="' + ROOT + 'contact"><span>' + T('cmdk.contact') + '</span></a>' +
         '</div>';
       cur = rows.length ? 0 : -1;
       list.innerHTML = html;
     } else if (!ENGINE && !EFAILED){
       /* لازم نضمن إن الفهرس اتحمّل الأول — قبل كده كان المحرك بيتبني على فهرس فاضي */
       load(render);
-      list.innerHTML = '<p class="cmdk-empty">بيجهّز البحث…</p>';
+      list.innerHTML = '<p class="cmdk-empty">' + T('cmdk.preparing') + '</p>';
       return;
     } else if (!ENGINE){
       var ts0 = terms(q);
@@ -550,7 +554,7 @@ document.documentElement.classList.add('js');
         .slice(0, 14)
         .map(function(o){ return {t: o.x.t, u: o.x.u, k: o.x.k, c: o.x.c, d: o.x.d, g: o.x.g, ic: o.x.ic}; });
       rows = out0; cur = out0.length ? 0 : -1;
-      if (!out0.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
+      if (!out0.length){ list.innerHTML = '<p class="cmdk-empty">' + T('cmdk.empty') + '</p>'; return; }
       list.innerHTML = out0.map(rowHTML).join('');
       Array.prototype.forEach.call(list.querySelectorAll('.cmdk-row'), function(a){
         a.addEventListener('click', function(){ remember(rows[+a.dataset.i]); });
@@ -563,7 +567,7 @@ document.documentElement.classList.add('js');
         return {t: r.title, u: r.url, k: r.kind, c: r.cat, d: r.desc, g: x.g, ic: x.ic};
       });
       rows = out; cur = out.length ? 0 : -1;
-      if (!out.length){ list.innerHTML = '<p class="cmdk-empty">مفيش نتيجة. جرّب كلمة تانية.</p>'; return; }
+      if (!out.length){ list.innerHTML = '<p class="cmdk-empty">' + T('cmdk.empty') + '</p>'; return; }
       list.innerHTML = out.map(rowHTML).join('');
     }
     Array.prototype.forEach.call(list.querySelectorAll('.cmdk-row'), function(a){
@@ -644,7 +648,7 @@ document.documentElement.classList.add('js');
     var bar = document.createElement('button');
     bar.type = 'button';
     bar.className = 'qbar';
-    bar.setAttribute('aria-label', 'ابحث في الأدوات');
+    bar.setAttribute('aria-label', T('ui.search_tools'));
     bar.innerHTML = '<svg class="qbar-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
       '<span class="qbar-t">' + BAR_TEXT + '</span><kbd class="qbar-k" dir="ltr">⌘K</kbd>';
     bar.addEventListener('click', function(){ open(); });
@@ -725,7 +729,7 @@ document.documentElement.classList.add('js');
     var a = document.createElement('a');
     a.className = 'skiplink';
     a.href = '#q';
-    a.textContent = 'تخطَّ إلى البحث';
+    a.textContent = T('ui.skip_search');
     a.addEventListener('click', function(e){
       var q = document.getElementById('q');
       if (q){ e.preventDefault(); q.focus(); if (q.select) q.select(); }

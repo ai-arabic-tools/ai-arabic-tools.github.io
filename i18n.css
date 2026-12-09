@@ -1,0 +1,42 @@
+/* i18n.css — language presentation only. No page text lives here.
+   Fonts and direction per language; the switcher UI; LTR layout fixes for
+   themes written right-to-left. Keys and translations live in i18n/*.json. */
+
+/* ---- fonts per language ---- */
+html[lang="ar"] body{font-family:'Cairo','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+html[lang="en"] body,html[lang="de"] body,html[lang="es"] body,html[lang="fr"] body,
+html[lang="nl"] body,html[lang="tr"] body,html[lang="ru"] body{
+  /* Cairo stays in the stack after the Latin faces: it supplies the Arabic
+     glyphs those faces lack (ﷺ, tool names in Arabic) instead of a tofu box */
+  font-family:'Inter','Cairo','IBM Plex Sans Arabic','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+/* Arabic text inside a Latin page (brand names, quotes) keeps an Arabic face */
+html[dir="ltr"] .ar,html[dir="ltr"] [lang="ar"]{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
+
+/* ---- direction fixes for Latin languages ---- */
+html[dir="ltr"] body,html[dir="ltr"] main,html[dir="ltr"] .wrap,
+html[dir="ltr"] .results,html[dir="ltr"] .grid{text-align:left}
+html[dir="ltr"] .hero h1,html[dir="ltr"] .hero p,html[dir="ltr"] .hero{text-align:center}
+html[dir="ltr"] .card,html[dir="ltr"] .card p,html[dir="ltr"] .card h2,html[dir="ltr"] .card h3{text-align:left}
+html[dir="ltr"] .jdock,html[dir="ltr"] .jdockwrap{direction:ltr}
+html[dir="ltr"] .en{direction:ltr}
+
+/* ---- language switcher ---- */
+.langswitch{position:relative;display:inline-flex;align-items:center;margin-inline-start:8px;z-index:60}
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line,#333);background:var(--surface,#1b1533);color:inherit;
+  font-family:inherit;font-size:13px;cursor:pointer}
+.langbtn:hover{border-color:var(--accent,#c6ff3d)}
+.langico{display:inline-flex;align-items:center}
+.langmenu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:170px;padding:6px;
+  border-radius:14px;border:1px solid var(--line,#333);background:var(--surface,#1b1533);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}
+.langmenu[hidden]{display:none}
+.langmenu button{text-align:start;padding:8px 10px;border:0;border-radius:10px;background:transparent;
+  color:inherit;font-family:inherit;font-size:14px;cursor:pointer}
+.langmenu button:hover,.langmenu button.on{background:var(--accent-soft,rgba(198,255,61,.15));color:var(--accent,#c6ff3d)}
+.langnote{position:fixed;inset-inline:12px;bottom:12px;z-index:9998;max-width:430px;margin:0 auto;
+  background:var(--surface,#241a10);color:var(--ink,#ffd9a0);border:1px solid var(--line,#7a5a22);
+  border-radius:12px;padding:9px 13px;font:600 12.5px/1.5 system-ui,sans-serif;text-align:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.35)}
