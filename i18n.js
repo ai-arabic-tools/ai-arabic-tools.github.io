@@ -19,6 +19,7 @@
     return s ? s.src.replace(/i18n\.js.*$/, '') : '/';
   })();
 
+  var NUMTOK = /^[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*[\u066A%]?$/;
   var DIGITS = /[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*/g;
   var state = { lang: DEFAULT, dir: 'rtl', dict: {}, langs: [], ready: false };
   var origText = new WeakMap(), origAttr = new WeakMap(), nodes = null;
@@ -88,10 +89,11 @@
   function fill(v, raw) {
     if (typeof v !== 'string' || !v) return null;
     if (v.indexOf('#') < 0) return v;
-    var nums = raw.match(DIGITS) || [], holes = v.split('#').length - 1;
-    if (!nums.length || holes !== nums.length) return null;
-    var i = 0, out = v.replace(/#/g, function () { return nums[i++]; });
-    if (/[A-Za-z]/.test(out)) out = out.replace(/[\u0660-\u0669]/g, function (ch) {
+    var nums = raw.split(/\s+/).filter(function (w) { return NUMTOK.test(w); }), holes = v.split('#').length - 1;
+    if (!nums.length) return v;
+    if (holes > nums.length) return null;
+    var i = 0, out = v.replace(/#/g, function () { return String(nums[i++]).replace(/\u066A/g, '%'); });
+    if (!/[\u0600-\u065F\u066E-\u06FF]/.test(out)) out = out.replace(/[\u0660-\u0669]/g, function (ch) {
       return String(ch.charCodeAt(0) - 0x0660);
     });
     return out;
@@ -156,16 +158,97 @@
     setTimeout(function () { el.remove(); }, 7000);
   }
 
+
+  /* ---------- text that scripts paint after load (data layer) ----------
+     Tool cards, bot cards and library rows are rendered from Arabic data files.
+     Their catalog is i18n/data.<code>.json, keyed by the Arabic source string
+     with whole-token numbers as #. A string with no entry is left alone, so
+     Arabic content that must stay Arabic is never touched. */
+  var AR_RE = /[\u0600-\u06FF]/;
+  var DATTR = ['placeholder', 'title', 'aria-label', 'alt'];
+  var dyn = { dict: null, obs: null, timer: 0, seen: [], busy: false };
+
+  function dataLookup(raw) {
+    var words = raw.split(/\s+/).filter(Boolean), key = [], nums = [];
+    for (var i = 0; i < words.length; i++) {
+      if (NUMTOK.test(words[i])) { key.push('#'); nums.push(words[i]); } else key.push(words[i]);
+    }
+    var v = dyn.dict[key.join(' ')];
+    if (typeof v === 'string') return fill(v, nums.join(' '));
+    var nums2 = [], k2 = raw.replace(/(^|[^0-9A-Za-z\u0600-\u0669\u06F0-\u06FF])([0-9\u0660-\u0669]+)(?=$|[^0-9A-Za-z\u0600-\u0669\u06F0-\u06FF])/g, function (m, pre, n) {
+      nums2.push(n); return pre + '#';
+    }).split(/\s+/).filter(Boolean).join(' ');
+    v = dyn.dict[k2];
+    if (typeof v !== 'string') return null;
+    return fill(v, nums2.join(' '));
+  }
+  function dynScan(root) {
+    if (!dyn.dict || dyn.busy) return;
+    dyn.busy = true;
+    try {
+      var w = document.createTreeWalker(root || document.body, 4, null), n, todo = [];
+      while ((n = w.nextNode())) {
+        var p = n.parentNode, tag = p && p.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') continue;
+        if (AR_RE.test(n.nodeValue)) todo.push(n);
+      }
+      for (var i = 0; i < todo.length; i++) {
+        var node = todo[i], raw = node.nodeValue, lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+        var out = dataLookup(raw.trim());
+        if (out !== null) { dyn.seen.push({ node: node, orig: raw }); node.nodeValue = lead + out + tail; }
+      }
+      var els = (root || document.body).querySelectorAll('[placeholder],[title],[aria-label],[alt]');
+      for (var e = 0; e < els.length; e++) {
+        for (var a = 0; a < DATTR.length; a++) {
+          var val = els[e].getAttribute(DATTR[a]);
+          if (val && AR_RE.test(val)) {
+            var o2 = dataLookup(val.trim());
+            if (o2 !== null) { dyn.seen.push({ el: els[e], attr: DATTR[a], orig: val }); els[e].setAttribute(DATTR[a], o2); }
+          }
+        }
+      }
+    } finally { dyn.busy = false; }
+  }
+  function dynSchedule() {
+    if (dyn.timer) return;
+    dyn.timer = setTimeout(function () { dyn.timer = 0; dynScan(); }, 40);
+  }
+  function dynStart(dict) {
+    dyn.dict = dict;
+    dynScan();
+    if (!dyn.obs && window.MutationObserver) {
+      dyn.obs = new MutationObserver(function () { if (!dyn.busy) dynSchedule(); });
+      dyn.obs.observe(document.body, { childList: true, subtree: true, characterData: true,
+                                       attributes: true, attributeFilter: DATTR });
+    }
+  }
+  function dynStop() {
+    dyn.dict = null;
+    if (dyn.obs) { dyn.obs.disconnect(); dyn.obs = null; }
+    for (var i = dyn.seen.length - 1; i >= 0; i--) {
+      var r = dyn.seen[i];
+      if (r.node) r.node.nodeValue = r.orig; else if (r.el) r.el.setAttribute(r.attr, r.orig);
+    }
+    dyn.seen = [];
+  }
+  function loadData(code) {
+    return getJSON(BASE + 'i18n/data.' + code + '.json?v=1').catch(function () { return null; });
+  }
+
   function translate(code) {
     state.lang = code;
     applyDir(code);
     if (code === DEFAULT) {
+      dynStop();
       paint({});
       state.ready = true;
       return Promise.resolve();
     }
-    return loadDict(code).then(function (d) {
+    return Promise.all([loadDict(code), loadData(code)]).then(function (r) {
+      var d = r[0];
+      dynStop();
       paint(d || {});
+      if (r[1]) dynStart(r[1]);
       state.ready = true;
       /* late-rendered blocks (counters, lazy cards) get one more pass */
       [400, 1400].forEach(function (ms) {
@@ -241,12 +324,15 @@
     translate(code).then(paintSwitch);
   }
 
+  /* a hidden language can be checked with ?lang=xx&preview=1; visitors never land on it */
+  function PREVIEW() { return /[?&]preview=1(&|$)/.test(location.search); }
+
   function readLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
-      if (q && langByCode(q)) return q;
+      if (q && langByCode(q) && (enabled(q) || PREVIEW())) return q;
       var s = localStorage.getItem(STORE);
-      if (s && langByCode(s)) return s;
+      if (s && langByCode(s) && enabled(s)) return s;
     } catch (e) {}
     return DEFAULT;
   }
@@ -263,7 +349,7 @@
       paintSwitch();
       var q = null;
       try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-      if (q && !enabled(q)) loadDict(q).then(function (d) { state.dict = d; note('ui.lang_not_ready'); paintSwitch(); });
+      if (q && !enabled(q) && !PREVIEW()) loadDict(q).then(function (d) { state.dict = d; note('ui.lang_not_ready'); paintSwitch(); });
     });
   }
 

@@ -229,8 +229,12 @@ def coverage():
         if code == 'ar':
             report[code]['enabled'] = True
         else:
-            report[code]['enabled'] = len(miss) == 0
+            report[code]['enabled'] = len(miss) == 0 and code not in HOLD
     return report
+
+# languages kept out of the switcher by hand even at 100% of the catalog
+# (script-rendered text not finished): list them in i18n/hold.json
+HOLD = set(json.load(open(os.path.join(I18N, 'hold.json')))) if os.path.exists(os.path.join(I18N, 'hold.json')) else set()
 
 def cmd_audit():
     rep = coverage()
