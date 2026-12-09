@@ -8,6 +8,7 @@ import json, re, sys, os, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 AR = re.compile('[\u0600-\u06FF]')
+LONGAR = re.compile('[\u0600-\u06FF]{2,}')
 NUM = re.compile(r'^[0-9\u0660-\u0669]+(?:[.,\u066B\u066C][0-9\u0660-\u0669]+)*[\u066A%]?$')
 def norm(s): return ' '.join(s.split())
 def templ(s): return ' '.join('#' if NUM.match(t) else t for t in norm(s).split(' '))
@@ -36,16 +37,18 @@ def build(code):
     S = sources()
     legacy = json.load(open('data/i18n/%s.json' % code)) if os.path.exists('data/i18n/%s.json' % code) else {}
     legacy = {norm(k): v for k, v in legacy.items() if isinstance(v, str)}
-    srcp = 'i18n/data-src/%s.json' % code
-    mine = json.load(open(srcp)) if os.path.exists(srcp) else {}
+    import glob
+    mine = {}
+    for srcp in sorted(glob.glob('i18n/data-src/%s.json' % code) + glob.glob('i18n/data-src/%s-*.json' % code)):
+        mine.update(json.load(open(srcp)))
     mine = {norm(k): v for k, v in mine.items()}
     out, missing = {}, []
     for s in S:
         v = mine.get(s) or legacy.get(s)
-        if v and not AR.search(v): out[templ(s)] = v
+        if v and not LONGAR.search(v): out[templ(s)] = v
         else: missing.append(s)
     for s, v in mine.items():  # UI strings and patterns not in the data files
-        if v and not AR.search(v): out[templ(s)] = v
+        if v and not LONGAR.search(v): out[templ(s)] = v
     json.dump(out, open('i18n/data.%s.json' % code, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     return len(S), len(out), missing
 

@@ -168,7 +168,35 @@
   var DATTR = ['placeholder', 'title', 'aria-label', 'alt'];
   var dyn = { dict: null, obs: null, timer: 0, seen: [], busy: false };
 
+  /* result text built by a script: "label: value" lines. Whole string first,
+     then line by line, then the label before the first colon. A piece with no
+     entry stays as it is. */
   function dataLookup(raw) {
+    var whole = dataLookup1(raw);
+    if (whole !== null) return whole;
+    var lines = raw.split('\n'), changed = false;
+    if (lines.length > 1) {
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        if (!AR_RE.test(ln)) continue;
+        var lead = ln.match(/^\s*/)[0], t = ln.trim();
+        var out = dataLookup1(t);
+        if (out === null) out = dataLabel(t);
+        if (out !== null) { lines[i] = lead + out; changed = true; }
+      }
+      return changed ? lines.join('\n') : null;
+    }
+    return dataLabel(raw.trim());
+  }
+  function dataLabel(t) {
+    var m = t.match(/^(.{1,60}?[:：])\s*([\s\S]*)$/);
+    if (!m) return null;
+    var lab = dataLookup1(m[1]);
+    if (lab === null) return null;
+    var rest = m[2], r2 = rest && AR_RE.test(rest) ? dataLookup1(rest) : null;
+    return lab + ' ' + (r2 !== null ? r2 : rest);
+  }
+  function dataLookup1(raw) {
     var words = raw.split(/\s+/).filter(Boolean), key = [], nums = [];
     for (var i = 0; i < words.length; i++) {
       if (NUMTOK.test(words[i])) { key.push('#'); nums.push(words[i]); } else key.push(words[i]);
