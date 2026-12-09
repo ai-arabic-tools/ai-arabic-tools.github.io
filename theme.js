@@ -96,19 +96,23 @@
     }
     var btn = toggle.querySelector('.themebtn');
     var panel = toggle.querySelector('.themepanel');
+    var PP = ['position','inset-inline-start','inset-inline-end','top','left','right','width','min-width','max-width','max-height','overflow-y'];
     function placePanel(){
-      if (!mob) { panel.style.position=''; panel.style.insetInlineStart=''; panel.style.insetInlineEnd=''; panel.style.top=''; panel.style.maxHeight=''; panel.style.width=''; panel.style.minWidth=''; return; }
+      if (!mob) { PP.forEach(function(k){ panel.style.removeProperty(k); }); return; }
       var r = btn.getBoundingClientRect();
-      var vw = window.innerWidth || document.documentElement.clientWidth;
-      panel.style.position = 'fixed';
-      panel.style.insetInlineStart = '16px';
-      panel.style.insetInlineEnd = '16px';
-      panel.style.top = Math.max(8, Math.round(r.bottom) + 8) + 'px';
-      panel.style.width = 'auto';
-      panel.style.minWidth = '0';
-      panel.style.maxWidth = 'calc(100vw - 32px)';
-      panel.style.maxHeight = Math.max(180, Math.round((window.innerHeight || 640) - r.bottom - 24)) + 'px';
-      panel.style.overflowY = 'auto';
+      var vh = window.innerHeight || 640;
+      var top = Math.max(8, Math.round(r.bottom) + 8);
+      panel.style.setProperty('position', 'fixed', 'important');
+      panel.style.setProperty('inset-inline-start', '16px', 'important');
+      panel.style.setProperty('inset-inline-end', '16px', 'important');
+      panel.style.setProperty('left', '16px', 'important');
+      panel.style.setProperty('right', '16px', 'important');
+      panel.style.setProperty('top', top + 'px', 'important');
+      panel.style.setProperty('width', 'auto', 'important');
+      panel.style.setProperty('min-width', '0', 'important');
+      panel.style.setProperty('max-width', 'calc(100vw - 32px)', 'important');
+      panel.style.setProperty('max-height', Math.max(180, vh - top - 24) + 'px', 'important');
+      panel.style.setProperty('overflow-y', 'auto', 'important');
     }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
