@@ -182,19 +182,25 @@
         var lead = ln.match(/^\s*/)[0], t = ln.trim();
         var out = dataLookup1(t);
         if (out === null) out = dataLabel(t);
+        if (out === null) out = dataUnit(t);
         if (out !== null) { lines[i] = lead + out; changed = true; }
       }
       return changed ? lines.join('\n') : null;
     }
-    return dataLabel(raw.trim());
+    var lab = dataLabel(raw.trim());
+    if (lab !== null) return lab;
+    return dataUnit(raw.trim());
   }
-  function dataLabel(t) {
-    var m = t.match(/^(.{1,60}?[:：])\s*([\s\S]*)$/);
+  /* result lines are built as a label plus a number plus a unit ("12 " + "ساعة").
+     Translate a unit only when the line is just a number and one short word, so
+     text a tool returns (Arabic it was asked to transform) is never rewritten. */
+  var UNIT_LINE = /^([-+]?[0-9][0-9.,\s%\u00B0\u0660-\u0669]*)?\s*([\u0600-\u06FF][\u0600-\u06FF \t]*)$/;
+  function dataUnit(t) {
+    var m = t.match(UNIT_LINE);
     if (!m) return null;
-    var lab = dataLookup1(m[1]);
-    if (lab === null) return null;
-    var rest = m[2], r2 = rest && AR_RE.test(rest) ? dataLookup1(rest) : null;
-    return lab + ' ' + (r2 !== null ? r2 : rest);
+    var v = dataLookup1(m[2].trim());
+    if (v === null) return null;
+    return (m[1] || '') + (m[1] ? ' ' : '') + v;
   }
   function dataLookup1(raw) {
     var words = raw.split(/\s+/).filter(Boolean), key = [], nums = [];
