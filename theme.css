@@ -2422,3 +2422,8 @@ html[data-theme="light"] .side .pill.report{border-color:#d9b3e6!important;color
 /* ---- تخطّي للبحث: أول عنصر في ترتيب الفوكس ---- */
 .skiplink{position:absolute;inset-inline-start:12px;top:-64px;z-index:9999;background:var(--accent,#8be04e);color:#0b0016;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .15s}
 .skiplink:focus{top:12px}
+
+/* ---- شريط «صلّي على النبي ﷺ»: البنية (الألوان بتتحدد فوق بمتغيّرات الثيم) ---- */
+.salawat{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:12px 64px;max-height:80px;overflow:hidden;transition:max-height .35s,opacity .35s,padding .35s}
+.salawat.hide{max-height:0;padding-top:0;padding-bottom:0;opacity:0;pointer-events:none}
+.salawat button{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);border:0;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}

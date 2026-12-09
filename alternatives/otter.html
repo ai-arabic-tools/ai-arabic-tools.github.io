@@ -19,7 +19,7 @@
 <meta property="og:description" content="بديل أوتر (Otter) لتفريغ الاجتماعات بالعربي: 6 أدوات بتعمل نفس الشغل، بحدود الخطة المجانية وروابط مباشرة.">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="../theme.css?v=77">
+<link rel="stylesheet" href="../theme.css?v=78">
 <link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
 <link rel="manifest" href="/manifest.json">
 <style>
@@ -124,6 +124,10 @@ footer.sitefoot .wrap{max-width:1280px!important;margin-inline:auto!important;pa
 </style>
 </head>
 <body>
+<div class="salawat" id="salawat" role="status">
+  <span>صلّي على النبي ﷺ</span>
+  <button type="button" aria-label="إغلاق" id="salawat-close">×</button>
+</div>
 <main class="wrap">
   <div class="top">
 <a class="brandlink" href="../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
@@ -156,7 +160,7 @@ footer.sitefoot .wrap{max-width:1280px!important;margin-inline:auto!important;pa
   <div class="card"><h2>بدائل أدوات تانية</h2><ul class="sib"><li><a href='chatgpt'>بديل ChatGPT</a></li><li><a href='midjourney'>بديل Midjourney</a></li><li><a href='photoshop'>بديل فوتوشوب</a></li><li><a href='canva'>بديل كانفا</a></li><li><a href='capcut'>بديل كاب كت</a></li><li><a href='elevenlabs'>بديل ElevenLabs</a></li><li><a href='grammarly'>بديل Grammarly</a></li><li><a href='ilovepdf'>بديل iLovePDF</a></li></ul></div>
   <p class="report-line"><a href="../sections/audio">كل أدوات إنتاجية وتنظيم</a> · <a href="../tools/">فهرس الأدوات</a></p>
 </main>
-<script>(function(){var s=document.getElementById('salawat');if(!s)return;document.getElementById('salawat-close').onclick=function(){s.classList.add('hide')};setTimeout(function(){s.classList.add('hide')},12000);})();</script>
+<script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
 <button type="button" class="totop" id="totop" aria-label="رجوع لأعلى">↑</button>
 <script src="../theme.js?v=69" defer></script>
 <script>(function(){var t=document.getElementById('totop');if(!t)return;var f=function(){t.classList.toggle('show',window.scrollY>500)};window.addEventListener('scroll',f,{passive:true});t.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};f();})();</script>

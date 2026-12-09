@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="اعمل عرض سعر ببنود وأسعار وضريبة، واطبعه أو احفظه PDF — جاهز للإرسال للعميل.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.jpg">
 <link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="../theme.css?v=77">
+<link rel="stylesheet" href="../theme.css?v=78">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="studio.css?v=8">
@@ -61,6 +61,10 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"صانع عرض سعر | أداة بتشتغل جوّه المتصفح","description":"اعمل عرض سعر ببنود وأسعار وضريبة، واطبعه أو احفظه PDF — جاهز للإرسال للعميل.","url":"https://ai-arabic-tools.pages.dev/studio/quote-maker","inLanguage":"ar","applicationCategory":"WebApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ai-arabic-tools.pages.dev/"},{"@type":"ListItem","position":2,"name":"استوديو الأدوات","item":"https://ai-arabic-tools.pages.dev/studio/"},{"@type":"ListItem","position":3,"name":"صانع عرض سعر | أداة بتشتغل جوّه المتصفح","item":"https://ai-arabic-tools.pages.dev/studio/quote-maker"}]}]</script>
 </head>
 <body>
+<div class="salawat" id="salawat" role="status">
+  <span>صلّي على النبي ﷺ</span>
+  <button type="button" aria-label="إغلاق" id="salawat-close">×</button>
+</div>
 <main class="wrap studio">
   <nav class="sitenav">
 <a class="brandlink" href="../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
@@ -155,7 +159,8 @@ function run(){
   $('extra').innerHTML='<div style="margin:14px 0">'+build()+'</div><div class="tp-acts"><button type="button" id="pr">اطبع / احفظ PDF</button></div>';
   $('pr').onclick=function(){
     var w=window.open('','_blank');
-    w.document.write('<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts/cairo.css"></head><body>'+build()+'</body></html>');
+    w.document.write('<html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts/cairo.css"></head><body>'+build()+'<script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
+</body></html>');
     w.document.close();setTimeout(function(){w.print()},600);
   };
   res(card('المجموع',sub.toLocaleString('en-US'))+card('الضريبة',tax.toLocaleString('en-US'))+card('الإجمالي',(sub+tax).toLocaleString('en-US'),'tp-next'));

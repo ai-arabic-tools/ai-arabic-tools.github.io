@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="حوّل أي صورة لبكسل آرت بمقاس بكسل تختاره، ونزّلها PNG.">
 <meta name="twitter:image" content="https://ai-arabic-tools.pages.dev/assets/og/og-2.jpg">
 <link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="../theme.css?v=77">
+<link rel="stylesheet" href="../theme.css?v=78">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="studio.css?v=8">
@@ -61,6 +61,10 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"بكسل آرت من صورة | أداة بتشتغل جوّه المتصفح","description":"حوّل أي صورة لبكسل آرت بمقاس بكسل تختاره، ونزّلها PNG.","url":"https://ai-arabic-tools.pages.dev/studio/pixel-art","inLanguage":"ar","applicationCategory":"WebApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ai-arabic-tools.pages.dev/"},{"@type":"ListItem","position":2,"name":"استوديو الأدوات","item":"https://ai-arabic-tools.pages.dev/studio/"},{"@type":"ListItem","position":3,"name":"بكسل آرت من صورة | أداة بتشتغل جوّه المتصفح","item":"https://ai-arabic-tools.pages.dev/studio/pixel-art"}]}]</script>
 </head>
 <body>
+<div class="salawat" id="salawat" role="status">
+  <span>صلّي على النبي ﷺ</span>
+  <button type="button" aria-label="إغلاق" id="salawat-close">×</button>
+</div>
 <main class="wrap studio">
   <nav class="sitenav">
 <a class="brandlink" href="../" aria-label="الرئيسية"><img class="brandmark" src="/assets/logo/logo-a.svg" alt="" width="34" height="34"></a>
@@ -156,5 +160,6 @@ bind();
 </script>
 <script src="../i18n.js?v=7" defer></script>
 <script src="/assets/js/tool-shell.js?v=1" defer></script>
+<script>(function(){var s=document.getElementById('salawat'),c=document.getElementById('salawat-close');if(!s||!c)return;c.onclick=function(){s.classList.add('hide');c.blur();};})();</script>
 </body>
 </html>

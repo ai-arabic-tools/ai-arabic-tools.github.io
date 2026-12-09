@@ -191,6 +191,7 @@ document.documentElement.classList.add('js');
 /* ====== بوب أب الأذكار ====== */
 (function () {
   var KEY = 'adhkar_dismissed';
+  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
   var ADH = [
     ['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', 'تسبيح · متفق عليه'],
     ['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'تسبيح · متفق عليه'],
@@ -223,15 +224,15 @@ document.documentElement.classList.add('js');
   }
   function close() {
     hide();
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   }
   function show() {
       if (box || busy()) return;
     if (Date.now() - last < 60000) return;
     last = Date.now();
-    /* بانر «صلّي على النبي ﷺ»: ثابت ويظهر في كل فتح وكل ريلود لكل زائر */
-    var d = ADH[4];
+    i = (i + 1 + Math.floor(Math.random() * (ADH.length - 1))) % ADH.length;
+    var d = ADH[i];
     box = document.createElement('aside');
-    box.id = 'salawat';
     box.className = 'adhkar';
     box.setAttribute('role', 'status');
     box.innerHTML = '<button type="button" class="adhkar-x" aria-label="إغلاق">×</button>' +
