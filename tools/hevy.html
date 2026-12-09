@@ -19,7 +19,7 @@
 <meta property="og:description" content="هيفي: تتبّع تمارين الحديد: تسجّل كل مجموعة وبرنامجك وتقدّمك. حدود المجاني: مجاني من غير إعلانات وبتسجّل تمارين بلا حدود؛ الاشتراك بيفتح تحليلات وبرامج جاهزة.">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/fonts/cairo.css">
-<link rel="stylesheet" href="../theme.css?v=68">
+<link rel="stylesheet" href="../theme.css?v=69">
 <link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b0b0c">
@@ -62,6 +62,25 @@ h1{font-size:clamp(22px,4vw,30px);margin:6px 0 4px;line-height:1.35}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1f6feb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ai-arabic-tools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "هيفي", "item": "https://ai-arabic-tools.pages.dev/tools/hevy"}]}</script>
+<style id="page-shell">
+/* ── قشرة موحّدة لصفحات الأدوات: عرض قراية أضيق + كروت شبكة على الشاشات الكبيرة ── */
+html{min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column}
+main.wrap{max-width:1040px!important;margin-inline:auto!important;padding:24px 24px 40px!important;width:100%;flex:1 1 auto}
+footer.sitefoot{margin-top:auto;width:100%}
+footer.sitefoot .wrap{max-width:1040px!important;margin-inline:auto!important;padding-inline:24px!important}
+@media(min-width:880px){
+ .top{max-width:1040px!important;margin-inline:auto!important;padding-inline:24px!important}
+ main.wrap>.top{max-width:none!important;padding-inline:0!important}
+}
+@media(min-width:1180px){
+ main.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+ main.wrap>*{grid-column:1/-1}
+ main.wrap>.card{grid-column:span 1;margin-bottom:0!important}
+ main.wrap>.qbar{justify-self:center}
+ main.wrap>.tag{justify-self:start;width:max-content}
+}
+</style>
 </head>
 <body data-cat="health">
 <main class="wrap">

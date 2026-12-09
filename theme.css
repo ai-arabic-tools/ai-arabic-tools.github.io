@@ -2242,3 +2242,7 @@ body[data-cat="travel"] h1 .h1logo.mono{background:hsla(347,65%,55%,.16);color:h
   .sub.deck-split{display:flex !important;flex-direction:column !important;gap:2px !important;align-items:center !important;font-size:13.8px !important;line-height:1.75 !important}
   .sub.deck-split .dot{display:none !important}
 }
+
+/* ============ زر الثيم داخل شريط التنقل بدل ما يطفو فوقه (كان بيتداخل مع أول زرار على الموبايل) ============ */
+.top .themebtn{position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;max-width:none!important}
+.top .themetoggle{position:static!important;inset:auto!important;margin:0!important;display:inline-flex!important;flex:0 0 auto!important}
