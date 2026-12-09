@@ -752,3 +752,30 @@ document.documentElement.classList.add('js');
   }
   [300,900,1800,3000].forEach(function(ms){ setTimeout(sync, ms); });
 })();
+
+/* لابل زر الثيم وبنود اللوحة بيتحسبوا قبل ما اللغة تتحمّل، فبنعيد رسمهم بعد ما الترجمة توصل */
+(function(){
+  var KEYS = {jelly:'theme.jelly', gold:'theme.gold', light:'theme.light', dark:'theme.dark', midnight:'theme.midnight', forest:'theme.forest', violet:'theme.violet'};
+  function sync(){
+    if(!(window.I18N && window.I18N.t)) return;
+    var t = document.documentElement.getAttribute('data-theme') || 'jelly';
+    var btn = document.querySelector('.themebtn .tlabel');
+    var s = window.I18N.t('theme.button', { name: window.I18N.t(KEYS[t] || 'theme.auto') });
+    if (btn && s && btn.textContent !== s) btn.textContent = s;
+    var head = document.querySelector('.themepanel .tp-head b');
+    var hs = window.I18N.t('theme.label');
+    if (head && hs && head.textContent !== hs) head.textContent = hs;
+    var close = document.querySelector('.themepanel .tp-close');
+    var cs = window.I18N.t('theme.close');
+    if (close && cs) close.setAttribute('aria-label', cs);
+    document.querySelectorAll('.themepanel .titem').forEach(function(b){
+      var th = b.dataset.theme;
+      var key = th === 'auto' ? 'theme.auto_system' : KEYS[th];
+      if (!key) return;
+      var span = b.querySelector('span:last-child');
+      var v = window.I18N.t(key);
+      if (span && v && span.textContent !== v) span.textContent = v;
+    });
+  }
+  [300,900,1800,3000].forEach(function(ms){ setTimeout(sync, ms); });
+})();
