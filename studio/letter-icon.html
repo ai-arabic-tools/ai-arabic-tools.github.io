@@ -120,7 +120,7 @@ function run(){
   var s=svg(ch,bg,fg,shape,size);
   $('extra').innerHTML='<div id="prev" style="display:flex;justify-content:center;margin:14px 0"></div>'+
     '<div class="tp-acts"><button type="button" id="dp">نزّل PNG</button><button type="button" class="ghost" id="ds">نزّل SVG</button><button type="button" class="ghost" id="cs">انسخ كود SVG</button></div>';
-  $('prev').innerHTML=s;
+  $('prev').innerHTML='<div style="width:180px;height:180px">'+s.replace('<svg','<svg style="width:180px;height:180px"')+'</div>';
   $('ds').onclick=function(){dl(new Blob([s],{type:'image/svg+xml'}),'icon-'+size+'.svg')};
   $('cs').onclick=function(){var t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){};t.remove();say('اتنسخ كود SVG.')};
   $('dp').onclick=function(){
