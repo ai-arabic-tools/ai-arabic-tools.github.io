@@ -324,13 +324,27 @@
     translate(code).then(paintSwitch);
   }
 
-  /* a hidden language can be checked with ?lang=xx&preview=1; visitors never land on it */
-  function PREVIEW() { return /[?&]preview=1(&|$)/.test(location.search); }
+  /* a hidden language can be checked with ?lang=xx&preview=1; visitors never land on it.
+     the flag sticks for the session so internal links keep the preview on; ?preview=0 clears it. */
+  function PREVIEW() {
+    var q = location.search;
+    if (/[?&]preview=0(&|$)/.test(q)) { try { sessionStorage.removeItem('ai_tools_preview'); sessionStorage.removeItem('ai_tools_preview_lang'); } catch (e) {} return false; }
+    if (/[?&]preview=1(&|$)/.test(q)) { try { sessionStorage.setItem('ai_tools_preview', '1'); } catch (e) {} return true; }
+    try { return sessionStorage.getItem('ai_tools_preview') === '1'; } catch (e) { return false; }
+  }
 
   function readLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
-      if (q && langByCode(q) && (enabled(q) || PREVIEW())) return q;
+      if (q && langByCode(q) && (enabled(q) || PREVIEW())) {
+        if (!enabled(q)) { try { sessionStorage.setItem('ai_tools_preview_lang', q); } catch (e) {} }
+        return q;
+      }
+      /* preview mode keeps the hidden language while the reviewer clicks around */
+      if (PREVIEW()) {
+        var pv = sessionStorage.getItem('ai_tools_preview_lang');
+        if (pv && langByCode(pv) && !enabled(pv)) return pv;
+      }
       var s = localStorage.getItem(STORE);
       if (s && langByCode(s) && enabled(s)) return s;
     } catch (e) {}

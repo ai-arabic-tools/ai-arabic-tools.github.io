@@ -2468,9 +2468,10 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .themetoggle.inhead .themepanel{inset-inline-start:16px !important;inset-inline-end:16px !important;width:auto !important;min-width:0 !important;max-width:calc(100vw - 32px) !important}
   .themebtn{position:static !important;inset:auto !important}
   /* قايمة الموقع صف واحد بيتسحب أفقيًا على الموبايل */
-  .sitenav,.jnav{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important}
-  .sitenav>*,.jnav>*{flex:0 0 auto !important;white-space:nowrap !important}
-  .sitenav::-webkit-scrollbar,.jnav::-webkit-scrollbar{display:none !important}
+  .sitenav,.jnav,.top{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important}
+  .top{justify-content:flex-start !important}
+  .sitenav>*,.jnav>*,.top>*{flex:0 0 auto !important;white-space:nowrap !important}
+  .sitenav::-webkit-scrollbar,.jnav::-webkit-scrollbar,.top::-webkit-scrollbar{display:none !important}
 }
 
 @media (max-width:760px){
