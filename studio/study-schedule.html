@@ -98,19 +98,11 @@
   'use strict';
   
 function $(i){return document.getElementById(i)}
-var DAYS=[
-  function U(k, vars) {
-    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
-    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
-    var v = d[k];
-    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
-    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
-    return v;
-  }'السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 var subs=$('subs');
 function addSub(n,h){var r=document.createElement('div');r.className='ss-sub';r.innerHTML='<input type="text" class="sn" maxlength="30" placeholder="اسم المادة" aria-label="اسم المادة"><input type="number" class="sh" min="0.5" max="40" step="0.5" placeholder="ساعات/أسبوع" aria-label="ساعات في الأسبوع"><button type="button" class="btn btn-ghost btn-sm" aria-label="حذف المادة">حذف</button>';
  r.querySelector('.sn').value=n||'';r.querySelector('.sh').value=h||'';r.querySelector('button').onclick=function(){r.remove();};subs.appendChild(r);}
-addSub(U('ui.sample_math')||'الرياضيات',4);addSub(U('ui.sample_physics')||'الفيزياء',3);addSub(U('ui.sample_arabic')||'اللغة العربية',2);
+addSub('الرياضيات',4);addSub('الفيزياء',3);addSub('اللغة العربية',2);
 $('addsub').onclick=function(){addSub('','')};
 DAYS.forEach(function(d,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+i+'"'+(i<5?' checked':'')+'> '+d;$('days').appendChild(l);});
 function pad(n){return (n<10?'0':'')+n}

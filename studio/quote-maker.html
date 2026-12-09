@@ -115,19 +115,11 @@ function n(i){var e=$(i);var x=e?parseFloat(e.value):NaN;return isFinite(x)?x:Na
 function money(x,d){if(!isFinite(x))return '—';return x.toLocaleString('en-US',{minimumFractionDigits:(d||0),maximumFractionDigits:(d===0?0:2)})}
 function say(t){var s=$('say');if(s)s.textContent=t||''}
 function card(k,val,cls){return '<div class="tp-card'+(cls?' '+cls:'')+'"><b>'+k+'</b><span class="num">'+val+'</span></div>'}
-function res(h)
-  function U(k, vars) {
-    var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
-    var d = (window.I18N_UI && (window.I18N_UI[lg] || window.I18N_UI.ar)) || {};
-    var v = d[k];
-    if (v === undefined) v = (window.I18N_UI && window.I18N_UI.ar && window.I18N_UI.ar[k]) || '';
-    if (vars && v) for (var x in vars) v = v.split('{' + x + '}').join(vars[x]);
-    return v;
-  }{$('res').innerHTML=h}
+function res(h){$('res').innerHTML=h}
 function dl(blob,name){var a=document.createElement('a');a.href=(blob instanceof Blob)?URL.createObjectURL(blob):blob;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){if(a.href.indexOf('blob:')===0)URL.revokeObjectURL(a.href)},3000)}
 function loadImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){cb(im)};im.src=r.result};r.readAsDataURL(file)}
 function canvasOf(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
-var ROWS=[[U('ui.sample_service')||'خدمة',1,0]];
+var ROWS=[['خدمة',1,0]];
 function draw(){
   $('rows').innerHTML=ROWS.map(function(r,i){
     return '<div class="rowline" style="grid-template-columns:1fr 70px 90px 40px"><input type="text" value="'+String(r[0]).replace(/"/g,'&quot;')+'" data-i="'+i+'" data-k="0" aria-label="الوصف"><input type="number" min="0" step="any" value="'+r[1]+'" data-i="'+i+'" data-k="1" aria-label="الكمية"><input type="number" min="0" step="any" value="'+r[2]+'" data-i="'+i+'" data-k="2" aria-label="السعر"><button type="button" data-del="'+i+'" aria-label="احذف">✕</button></div>';
