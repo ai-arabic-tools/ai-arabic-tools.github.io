@@ -126,9 +126,13 @@ try:
         pass
     # الهيرو في الرئيسية: الرقم بيتكتب من الداتا مش بالإيد
     patch('index.html', [(r'(<h1><span class="num">)[\d٠-٩]+(</span> أداة عربية)', '\\g<1>%d\\g<2>' % all_tools)])
+    try:
+        idx_n = len(json.load(io.open('data/search-index.json', encoding='utf-8'))['items'])
+    except Exception:
+        idx_n = all_tools + pr_count
     tjs = io.open('theme.js', encoding='utf-8').read()
     new_tjs = re.sub(r"var TOOLS_TOTAL = \d+, BAR_TEXT = '[^']*';",
-                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d أداة وقالب…';" % (all_tools, all_tools + pr_count), tjs)
+                     "var TOOLS_TOTAL = %d, BAR_TEXT = 'ابحث في %d عنصر…';" % (all_tools, idx_n), tjs)
     if new_tjs != tjs:
         io.open('theme.js', 'w', encoding='utf-8').write(new_tjs)
         changed.append('theme.js')

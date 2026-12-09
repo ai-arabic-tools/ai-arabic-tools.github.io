@@ -14,7 +14,7 @@ const PRECACHE_SHELL = [
  "/studio/studio.css?v=8",
  "/tools/library/library.css?v=2f9f72bb",
  "/tools/library/lib.js?v=7d2e5c1f",
- "/theme.js?v=65",
+ "/theme.js?v=66",
  "/logo-mark.svg",
  "/favicon.svg",
  "/manifest.json",
