@@ -257,5 +257,20 @@
     if (first && fields[0] && fields[0].type !== 'select' && fields[0].type !== 'file') { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
 
+
+  /* تحميل باقي صفحات المكتبة في الخلفية بعد ما الصفحة تخلص — أول زيارة تفضل سريعة */
+  try {
+    if ('serviceWorker' in navigator && !sessionStorage.getItem('aat-warm')) {
+      var warm = function () {
+        var sw = navigator.serviceWorker.controller;
+        if (!sw) return;
+        sessionStorage.setItem('aat-warm', '1');
+        sw.postMessage({ type: 'warm-library' });
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 5000 });
+      else setTimeout(warm, 4000);
+    }
+  } catch (e) { /* التخزين مقفول — مش مشكلة */ }
+
   window.LIB = { mount: mount, tools: REG, find: function (s) { return bySlug[s] || null; }, copy: copyText, download: download, el: el, bytes: bytes };
 })();

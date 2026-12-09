@@ -5,17 +5,39 @@ const VERSION = '__SW_VERSION__';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
-const PRECACHE = __SW_PRECACHE__;
+/* القشرة بس بتتحمّل وقت التنصيب (صفحات الفهرس + الأصول) — صغيرة وسريعة.
+   باقي صفحات المكتبة بتتحمّل في الخلفية بعد ما المستخدم يفتح مركز المكتبة (warm-library). */
+const PRECACHE_SHELL = __SW_SHELL__;
+const PRECACHE_REST = __SW_PRECACHE__;
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(function (cache) {
       /* كل عنصر لوحده عشان لو واحد فشل ميفشّلش التنصيب كله */
-      return Promise.all(PRECACHE.map(function (url) {
+      return Promise.all(PRECACHE_SHELL.map(function (url) {
         return cache.add(new Request(url, { cache: 'reload' })).catch(function () { return null; });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
+});
+
+/* تحميل باقي صفحات المكتبة في الخلفية، على دفعات، من غير ما يزاحم تحميل الصفحة */
+self.addEventListener('message', function (event) {
+  var data = event.data || {};
+  if (data.type !== 'warm-library') return;
+  var job = caches.open(SHELL_CACHE).then(function (cache) {
+    var i = 0;
+    function nextBatch() {
+      if (i >= PRECACHE_REST.length) return Promise.resolve();
+      var batch = PRECACHE_REST.slice(i, i + 6);
+      i += 6;
+      return Promise.all(batch.map(function (url) {
+        return cache.add(new Request(url)).catch(function () { return null; });
+      })).then(nextBatch);
+    }
+    return nextBatch();
+  });
+  if (event.waitUntil) event.waitUntil(job);
 });
 
 self.addEventListener('activate', function (event) {

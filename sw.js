@@ -1,18 +1,20 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
-   القائمة بتتولّد تلقائيًا من _scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'vb6182227-824';
+   القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
+const VERSION = 'v75f6082-audit1';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
-const PRECACHE = [[
+/* القشرة بس بتتحمّل وقت التنصيب (صفحات الفهرس + الأصول) — صغيرة وسريعة.
+   باقي صفحات المكتبة بتتحمّل في الخلفية بعد ما المستخدم يفتح مركز المكتبة (warm-library). */
+const PRECACHE_SHELL = [
  "/",
  "/tools/library/",
- "/theme.css?v=57",
+ "/theme.css?v=68",
  "/studio/studio.css?v=8",
  "/tools/library/library.css?v=2f9f72bb",
- "/tools/library/lib.js?v=1",
- "/theme.js?v=61",
+ "/tools/library/lib.js?v=8b999622",
+ "/theme.js?v=63",
  "/logo-mark.svg",
  "/favicon.svg",
  "/manifest.json",
@@ -20,7 +22,9 @@ const PRECACHE = [[
  "/terms",
  "/about",
  "/contact",
- "/tools/",
+ "/tools/"
+];
+const PRECACHE_REST = [
  "/tools/library/css-flex-code",
  "/tools/library/css-animation-code",
  "/tools/library/css-font-stack",
@@ -871,18 +875,36 @@ const PRECACHE = [[
  "/tools/library/engines/utilities.js",
  "/vendor/pdf-lib.min.js",
  "/vendor/qrcode.min.js"
-]
 ];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(function (cache) {
       /* كل عنصر لوحده عشان لو واحد فشل ميفشّلش التنصيب كله */
-      return Promise.all(PRECACHE.map(function (url) {
+      return Promise.all(PRECACHE_SHELL.map(function (url) {
         return cache.add(new Request(url, { cache: 'reload' })).catch(function () { return null; });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
+});
+
+/* تحميل باقي صفحات المكتبة في الخلفية، على دفعات، من غير ما يزاحم تحميل الصفحة */
+self.addEventListener('message', function (event) {
+  var data = event.data || {};
+  if (data.type !== 'warm-library') return;
+  var job = caches.open(SHELL_CACHE).then(function (cache) {
+    var i = 0;
+    function nextBatch() {
+      if (i >= PRECACHE_REST.length) return Promise.resolve();
+      var batch = PRECACHE_REST.slice(i, i + 6);
+      i += 6;
+      return Promise.all(batch.map(function (url) {
+        return cache.add(new Request(url)).catch(function () { return null; });
+      })).then(nextBatch);
+    }
+    return nextBatch();
+  });
+  if (event.waitUntil) event.waitUntil(job);
 });
 
 self.addEventListener('activate', function (event) {

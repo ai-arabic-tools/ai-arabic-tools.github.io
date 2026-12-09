@@ -259,22 +259,37 @@ try {
 } catch { /* الصفحة الرئيسية مش موجودة */ }
 
 /* PWA: قائمة precache بتتولّد مع كل بناء */
+/* نسخ الأصول بتتقرأ من index.html نفسه — عشان الـprecache ميفضلش على نسخة قديمة بعد أي تحديث */
+function assetVersion(file, re) {
+  try {
+    const txt = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const m = txt.match(re);
+    return m ? m[1] : '1';
+  } catch { return '1'; }
+}
+const themeCssV = assetVersion('index.html', /theme\.css\?v=([\w.]+)/);
+const themeJsV = assetVersion('index.html', /theme\.js\?v=([\w.]+)/);
+const studioCssV = assetVersion('studio/index.html', /studio\.css\?v=([\w.]+)/);
+const libJsV = assetVersion('tools/library/index.html', /lib\.js\?v=([\w.]+)/);
 const shells = ['/', '/tools/library/',
-  '/theme.css?v=57', '/studio/studio.css?v=8', '/tools/library/library.css?v=' + CSSV,
-  '/tools/library/lib.js?v=1', '/theme.js?v=60', '/logo-mark.svg', '/favicon.svg',
+  '/theme.css?v=' + themeCssV, '/studio/studio.css?v=' + studioCssV, '/tools/library/library.css?v=' + CSSV,
+  '/tools/library/lib.js?v=' + libJsV, '/theme.js?v=' + themeJsV, '/logo-mark.svg', '/favicon.svg',
   '/manifest.json', '/privacy', '/terms', '/about', '/contact', '/tools/'];
 const pageUrls = passed.map(t => '/tools/library/' + t.slug);
 const engineUrls = Array.from(new Set(passed.map(t => '/tools/library/' + t.engine)));
-const precache = shells.concat(pageUrls).concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
+/* القشرة بس في التنصيب، والباقي بيتحمّل في الخلفية بعد فتح مركز المكتبة */
+const precacheShell = shells;
+const precacheRest = pageUrls.concat(engineUrls).concat(['/vendor/pdf-lib.min.js', '/vendor/qrcode.min.js']);
 let commit = '';
 try { commit = execSync('git rev-parse --short=8 HEAD', { cwd: ROOT }).toString().trim(); } catch { /* مش ريبو git */ }
 const version = 'v' + (commit || registry.generated.replace(/-/g, '')) + '-' + passed.length;
 const sw = fs.readFileSync(path.join(ROOT, '_scripts/sw.template.js'), 'utf8')
   .replace('__SW_VERSION__', version)
-  .replace('__SW_PRECACHE__', JSON.stringify(precache, null, 1));
+  .replace('__SW_SHELL__', JSON.stringify(precacheShell, null, 1))
+  .replace('__SW_PRECACHE__', JSON.stringify(precacheRest, null, 1));
 fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
 
-const report = { total: passed.length, counts, failed, precache: precache.length, sw_version: version };
+const report = { total: passed.length, counts, failed, precache: precacheShell.length + precacheRest.length, precache_shell: precacheShell.length, sw_version: version };
 fs.writeFileSync(path.join(ROOT, 'preview/data/library-report.json'), JSON.stringify(report, null, 1));
 console.log('نجحت:', passed.length, '| فشلت:', failed.length);
 console.log('الأقسام:', JSON.stringify(counts));
