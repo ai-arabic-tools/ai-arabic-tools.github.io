@@ -2518,3 +2518,6 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .jdock .jpill{flex:0 0 auto;scroll-snap-align:start}
   .jdock::-webkit-scrollbar{display:none}
 }
+
+/* فوتر الرئيسية: الروابط برّه .wrap فكانت لازقة في حرف الشاشة */
+footer>.fnav{padding-inline:18px;max-width:1120px;margin-inline:auto}
