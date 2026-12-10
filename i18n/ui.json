@@ -329,6 +329,18 @@
   "ru": "Фиолетовая",
   "tr": "Mor"
  },
+ "ui.age_next_birthday": {
+  "ar": "عيد الميلاد الجاي بعد {n} يوم ({d})",
+  "en": "Next birthday in {n} days ({d})"
+ },
+ "ui.age_result": {
+  "ar": "العمر: {y} سنة و{m} شهر و{d} يوم",
+  "en": "Age: {y} years, {m} months, {d} days"
+ },
+ "ui.age_total_days": {
+  "ar": "إجمالي الأيام: {n}",
+  "en": "Total days: {n}"
+ },
  "ui.am": {
   "ar": "ص",
   "en": "AM"

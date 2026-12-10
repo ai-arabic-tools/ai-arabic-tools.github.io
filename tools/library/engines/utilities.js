@@ -4,6 +4,7 @@
   function t(o) { T.push(o); }
   var N = function (k, label, val, min, max) { return { k: k, type: 'number', label: label, value: val, min: min, max: max }; };
   function r(x, d) { d = d === undefined ? 4 : d; var f = Math.pow(10, d); return Math.round(x * f) / f; }
+  function tr(k, vars, fb) { try { var f = window.I18N && window.I18N.t; if (f) { var s2 = f(k, vars); if (s2) return s2; } } catch (e) {} return fb; }
   function num(v) { var n = Number(v); return isFinite(n) ? n : NaN; }
   function fmt(x) { if (!isFinite(x)) return '—'; return Math.abs(x) >= 1e15 ? x.toExponential(4) : String(r(x, 6)); }
   function d2(n) { return n < 10 ? '0' + n : String(n); }
@@ -369,7 +370,11 @@
       var next = new Date(now.getFullYear(), b.getMonth(), b.getDate());
       if (next < now) next = new Date(now.getFullYear() + 1, b.getMonth(), b.getDate());
       var toNext = Math.ceil((next - now) / 86400000);
-      return { out: ['العمر: ' + y + ' سنة و' + m + ' شهر و' + d + ' يوم', 'إجمالي الأيام: ' + Math.floor((now - b) / 86400000), 'عيد الميلاد الجاي بعد ' + toNext + ' يوم (' + isoDate(next) + ')'].join('\n') };
+      return { out: [
+        tr('ui.age_result', { y: y, m: m, d: d }, 'العمر: ' + y + ' سنة و' + m + ' شهر و' + d + ' يوم'),
+        tr('ui.age_total_days', { n: Math.floor((now - b) / 86400000) }, 'إجمالي الأيام: ' + Math.floor((now - b) / 86400000)),
+        tr('ui.age_next_birthday', { n: toNext, d: isoDate(next) }, 'عيد الميلاد الجاي بعد ' + toNext + ' يوم (' + isoDate(next) + ')')
+      ].join('\n') };
     },
     tests: [{ in: { birth: '2000-01-01', on: '2020-01-01' }, has: 'العمر: 20 سنة' }]
   });
