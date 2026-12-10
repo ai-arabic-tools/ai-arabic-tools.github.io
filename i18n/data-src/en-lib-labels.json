@@ -323,5 +323,12 @@
  "بعده:": "after it:",
  "تفاح\nموز\nعنب": "apple\nbanana\ngrape",
  "سطر أطول شوية": "a slightly longer line",
- "Line Short\nسطر أطول شوية\nLine Short second": "Line Short\na slightly longer line\nLine Short second"
+ "Line Short\nسطر أطول شوية\nLine Short second": "Line Short\na slightly longer line\nLine Short second",
+ "متوسط الكلمات في الجملة: #": "Average words per sentence: #",
+ "(فوق # PPI = حاد)": "(above # PPI = sharp)",
+ "الموصى به لعمر #: #–# ساعات": "Recommended for age #: #–# hours",
+ "لو عايز تصحى #:# بعد # دورات (# ساعة):": "To wake at #:# after # cycles (# hours):",
+ "تنام الساعة #:#": "Go to sleep at #:#",
+ "خيارات تانية:": "Other options:",
+ "أول جملة. تاني جملة! تالت جملة؟": "First sentence. Second sentence! Third sentence?"
 }
