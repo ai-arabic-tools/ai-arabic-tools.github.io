@@ -285,6 +285,13 @@
      before ui.js load their default field values in Arabic, so translate those
      live values once the language catalog is in hand */
   var uirev = null, uirevLang = '';
+  /* the value a field carried before any translation pass ran */
+  var initVals = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function initOf(el) {
+    if (!initVals) return el.value;
+    if (!initVals.has(el)) initVals.set(el, el.value);
+    return initVals.get(el);
+  }
   function uiLookup(t) {
     var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
     if (lg === 'ar' || !window.I18N_UI || !window.I18N_UI.ar) return null;
@@ -321,7 +328,9 @@
       var flds = (root || document.body).querySelectorAll('textarea,input');
       for (var q = 0; q < flds.length; q++) {
         var cur = flds[q].value;
-        if (cur && AR_RE.test(cur)) {
+        /* only a field still holding the value it had when the page loaded:
+           text the visitor typed is theirs and is never translated */
+        if (cur && AR_RE.test(cur) && initOf(flds[q]) === cur) {
           var o3 = dataLookup(cur.trim());
           if (o3 === null) o3 = uiLookup(cur.trim());
           if (o3 !== null && o3 !== cur) flds[q].value = o3;
