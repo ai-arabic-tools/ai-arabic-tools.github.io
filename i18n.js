@@ -481,7 +481,7 @@
   }
 
   function loadData(code) {
-    return getJSON(BASE + 'i18n/data.' + code + '.json?v=13').catch(function () { return null; });
+    return getJSON(BASE + 'i18n/data.' + code + '.json?v=14').catch(function () { return null; });
   }
 
   function translate(code) {
