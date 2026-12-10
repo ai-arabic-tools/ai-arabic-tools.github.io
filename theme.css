@@ -2507,3 +2507,9 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   font-size:1.12em;line-height:1;display:inline-block;vertical-align:-0.08em;padding-inline-start:.12em;white-space:nowrap}
 #totop{bottom:24px!important;right:16px!important;left:auto!important;inset-inline:auto 16px!important;z-index:40}
 #totop.is-blocked{opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important}
+
+/* دوك الأدوات على الموبايل: يلتف بدل ما يتقطع */
+@media (max-width:560px){
+  .jdock{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;padding:12px 10px!important}
+  .jdock .jpill{flex:0 0 auto}
+}
