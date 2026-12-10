@@ -2508,8 +2508,16 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
 #totop{bottom:24px!important;right:16px!important;left:auto!important;inset-inline:auto 16px!important;z-index:40}
 #totop.is-blocked{opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important}
 
-/* دوك الأدوات على الموبايل: يلتف بدل ما يتقطع */
-@media (max-width:560px){
-  .jdock{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;padding:12px 10px!important}
-  .jdock .jpill{flex:0 0 auto}
+/* دوك الأدوات على الموبايل: صف واحد بيتزحلق + تلاشي على الحرف اللي بيتقص */
+@media (max-width:700px){
+  .jdock{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    justify-content:flex-start!important;padding-inline:16px!important;scroll-padding-inline-start:16px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent 100%)!important;
+    mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent 100%)!important}
+  html[dir="ltr"] .jdock{
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent 100%)!important;
+    mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent 100%)!important}
+  .jdock .jpill{flex:0 0 auto;scroll-snap-align:start}
+  .jdock::-webkit-scrollbar{display:none}
 }
