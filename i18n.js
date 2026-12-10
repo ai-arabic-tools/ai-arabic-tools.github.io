@@ -370,13 +370,61 @@
     setTimeout(function () { try { dynScan(); } catch (e) {} }, 600);
     setTimeout(function () { try { dynScan(); } catch (e) {} }, 1500);
     if (!dyn.obs && window.MutationObserver) {
-      dyn.obs = new MutationObserver(function () { if (!dyn.busy) dynSchedule(); });
+      dyn.obs = new MutationObserver(function () { if (!dyn.busy) { dynSchedule(); resSchedule(); } });
       dyn.obs.observe(document.body, { childList: true, subtree: true, characterData: true,
                                        attributes: true, attributeFilter: DATTR });
     }
+    resWatch();
+    resSchedule();
+  }
+  /* النتيجة بتتكتب في textarea بعد ما اللغة توصل، ومحتوى الـtextarea مش عقدة
+     نص فمفيش mutation بيلتقطه: نراقب صناديق النتيجة المقروءة بس ونترجمها.
+     مراقب + مؤقت خفيف، ومن غير ما نلمس أي حقل بيكتب فيه الزائر. */
+  var RES_SEL = 'textarea[readonly],textarea.library-out,[data-shell-copy="1"]';
+  var AR_CH = /[\u0600-\u06FF]/;
+  var resTimer = 0, resBusy = false;
+  function resPass() {
+    if (!dyn.dict || resBusy) return;
+    resBusy = true;
+    try {
+      var els = document.querySelectorAll(RES_SEL);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.tagName !== 'TEXTAREA' && el.tagName !== 'INPUT') continue;
+        var v = el.value;
+        if (!v || !AR_CH.test(v)) continue;
+        var lines = v.split('\n'), out = [];
+        for (var j = 0; j < lines.length; j++) {
+          var raw = lines[j], t = raw.trim();
+          if (!t) { out.push(raw); continue; }
+          var tr = dataLookup(t);
+          out.push(tr && tr !== t ? raw.replace(t, tr) : raw);
+        }
+        var nv = out.join('\n');
+        if (nv !== v) el.value = nv;
+      }
+    } finally { resBusy = false; }
+  }
+  function resSchedule() {
+    if (resTimer) return;
+    resTimer = setTimeout(function () { resTimer = 0; try { resPass(); } catch (e) {} }, 120);
+  }
+  function resWatch() {
+    if (dyn.resIv) return;
+    dyn.resIv = setInterval(resSchedule, 250);
+    document.addEventListener('click', resSchedule, true);
+    document.addEventListener('keyup', resSchedule, true);
+    document.addEventListener('change', resSchedule, true);
+  }
+  function resUnwatch() {
+    if (dyn.resIv) { clearInterval(dyn.resIv); dyn.resIv = 0; }
+    document.removeEventListener('click', resSchedule, true);
+    document.removeEventListener('keyup', resSchedule, true);
+    document.removeEventListener('change', resSchedule, true);
   }
   function dynStop() {
     dyn.dict = null;
+    resUnwatch();
     if (dyn.obs) { dyn.obs.disconnect(); dyn.obs = null; }
     for (var i = dyn.seen.length - 1; i >= 0; i--) {
       var r = dyn.seen[i];
