@@ -286,5 +286,11 @@
  "Months: كل شهر": "Months: every month",
  "Direction: لقدام": "Direction: forward",
  "⚠️ الخصمين مش بيجمعوا — #٪+#٪ مش #٪.": "⚠️ The two discounts do not add up — #%+#% is not #%.",
- "الثلاثاء، # ديسمبر #": "Tuesday, # December #"
+ "الثلاثاء، # ديسمبر #": "Tuesday, # December #",
+ "Ratio: # : #": "Ratio: # : #",
+ "أكتر من # كجم": "over # kg",
+ "كل يوم": "every day",
+ "كل شهر": "every month",
+ "كل ساعة": "every hour",
+ "المواعيد الجاية تقريبًا: #:#, #:#, #:#, #:#, #:#": "Approx. upcoming times: #:#, #:#, #:#, #:#, #:#"
 }
