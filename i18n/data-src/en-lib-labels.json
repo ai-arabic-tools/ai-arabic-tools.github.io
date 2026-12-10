@@ -337,5 +337,8 @@
  "[{\"name\":\"أسامة\",\"age\":22},{\"name\":\"سارة\",\"age\":30}]": "[{\"name\":\"Osama\",\"age\":22},{\"name\":\"Sara\",\"age\":30}]",
  "أحمد (مهندس) وسارة (دكتورة)": "Ahmed (engineer) and Sara (doctor)",
  "فاتورة ١٢٣ بـ 456 جنيه": "Invoice 123 for 456 EGP",
- "القاهرة أكبر مدينة في مصر والقاهرة حلوة": "Cairo is the biggest city in Egypt and Cairo is lovely"
+ "القاهرة أكبر مدينة في مصر والقاهرة حلوة": "Cairo is the biggest city in Egypt and Cairo is lovely",
+ "اكتب الدرجة والمجموع الكلي.": "Enter your score and the total.",
+ "الدرجة أكبر من المجموع الكلي، راجع الأرقام.": "The score is bigger than the total, check the numbers.",
+ "اكتب نسبة بين ٠ و١٠٠ ومجموع كلي أكبر من صفر.": "Enter a percentage between 0 and 100 and a total above zero."
 }

@@ -381,6 +381,7 @@
      نص فمفيش mutation بيلتقطه: نراقب صناديق النتيجة المقروءة بس ونترجمها.
      مراقب + مؤقت خفيف، ومن غير ما نلمس أي حقل بيكتب فيه الزائر. */
   var RES_SEL = 'textarea[readonly],textarea.library-out,[data-shell-copy="1"]';
+  var RES_ELS = '#say,#res,#out,#r,#d,#rl,#dl,[data-i18n-result],.library-msg';
   var AR_CH = /[\u0600-\u06FF]/;
   var resTimer = 0, resBusy = false;
   function resPass() {
@@ -402,6 +403,22 @@
         }
         var nv = out.join('\n');
         if (nv !== v) el.value = nv;
+      }
+      var nodes = document.querySelectorAll(RES_ELS);
+      for (var k = 0; k < nodes.length; k++) {
+        var e2 = nodes[k];
+        if (e2.tagName === 'TEXTAREA' || e2.tagName === 'INPUT') continue;
+        if (e2.children && e2.children.length) continue;
+        var tv = e2.textContent;
+        if (!tv || !AR_CH.test(tv)) continue;
+        var ls = tv.split('\n'), o2 = [], ch = false;
+        for (var m = 0; m < ls.length; m++) {
+          var rr = ls[m], tt = rr.trim();
+          if (!tt) { o2.push(rr); continue; }
+          var tr2 = dataLookup(tt);
+          if (tr2 && tr2 !== tt) { o2.push(rr.replace(tt, tr2)); ch = true; } else { o2.push(rr); }
+        }
+        if (ch) e2.textContent = o2.join('\n');
       }
     } finally { resBusy = false; }
   }
@@ -440,7 +457,7 @@
   }
 
   function loadData(code) {
-    return getJSON(BASE + 'i18n/data.' + code + '.json?v=11').catch(function () { return null; });
+    return getJSON(BASE + 'i18n/data.' + code + '.json?v=12').catch(function () { return null; });
   }
 
   function translate(code) {
