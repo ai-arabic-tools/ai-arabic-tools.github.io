@@ -2521,3 +2521,12 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
 
 /* فوتر الرئيسية: الروابط برّه .wrap فكانت لازقة في حرف الشاشة */
 footer>.fnav{padding-inline:18px;max-width:1120px;margin-inline:auto}
+
+/* جداول المقارنة على الموبايل: التسمية في عمود والمحتوى (بادج + شرح) متكدّس في عمود واحد بدل ما يتفتت لـ٣ أعمدة ضيقة */
+@media (max-width:640px){
+  .cmp td:not(:first-child){display:grid !important;grid-template-columns:38% minmax(0,1fr);column-gap:12px;align-items:start}
+  .cmp td:not(:first-child)::before{grid-column:1;grid-row:1;flex:none}
+  .cmp td:not(:first-child)>*{grid-column:2;min-width:0;overflow-wrap:anywhere}
+  .cmp td:not(:first-child)>br{display:none}
+  .cmp td:not(:first-child){align-content:start;row-gap:4px;min-height:0 !important}
+}
