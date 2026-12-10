@@ -331,5 +331,11 @@
  "تنام الساعة #:#": "Go to sleep at #:#",
  "خيارات تانية:": "Other options:",
  "أول جملة. تاني جملة! تالت جملة؟": "First sentence. Second sentence! Third sentence?",
- "هتخلص قبلها بـ # شهر": "You finish # months earlier"
+ "هتخلص قبلها بـ # شهر": "You finish # months earlier",
+ "أنا بحب القهوة": "I love coffee",
+ "أنا\nبحب\nالقهوة": "I\nlove\ncoffee",
+ "[{\"name\":\"أسامة\",\"age\":22},{\"name\":\"سارة\",\"age\":30}]": "[{\"name\":\"Osama\",\"age\":22},{\"name\":\"Sara\",\"age\":30}]",
+ "أحمد (مهندس) وسارة (دكتورة)": "Ahmed (engineer) and Sara (doctor)",
+ "فاتورة ١٢٣ بـ 456 جنيه": "Invoice 123 for 456 EGP",
+ "القاهرة أكبر مدينة في مصر والقاهرة حلوة": "Cairo is the biggest city in Egypt and Cairo is lovely"
 }
