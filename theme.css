@@ -2488,3 +2488,11 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .themepanel{min-width:0 !important;max-width:calc(100vw - 32px) !important}
   .themepanel .titem{min-height:44px !important}
 }
+
+/* ============ موبايل ٣٩٠px — الدوك والتابس من غير قص ============ */
+@media (max-width:700px){
+  .jdock{justify-content:flex-start!important;padding-inline:12px!important;
+    -webkit-mask-image:none!important;mask-image:none!important;scroll-padding-inline:12px}
+  .jhero .jnav{flex-wrap:wrap!important;overflow:visible!important;max-width:100%!important}
+  .jnav a{flex:0 1 auto!important;max-width:100%}
+}
