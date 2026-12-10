@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>زوايا البلياردو — تدريب على التصويب</title>
+<meta name="description" content="أداة تدريب على طاولة بلياردو ٢:١: حط الكور، والأداة تحسب الزاوية ونقطة التماس ومسار الهدف وخط الـ٩٠° والانعكاس على الحيطة.">
+<link rel="canonical" href="https://ai-arabic-tools.pages.dev/tools/library/billiard-angles">
+<link rel="alternate" hreflang="ar" href="https://ai-arabic-tools.pages.dev/tools/library/billiard-angles">
+<link rel="alternate" hreflang="en" href="https://ai-arabic-tools.pages.dev/tools/library/billiard-angles?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ai-arabic-tools.pages.dev/tools/library/billiard-angles">
+<script>if(/[?&]preview=1/.test(location.search)){var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);}</script>
+<link rel="stylesheet" href="/fonts/cairo.css">
+<link rel="stylesheet" href="../../theme.css?v=97">
+<link rel="stylesheet" href="../../studio/studio.css?v=8">
+<link rel="stylesheet" href="library.css?v=2f9f72bb">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="stylesheet" href="/assets/css/jelly-site.css?v=18">
+<link rel="stylesheet" href="/assets/css/tool-shell.css?v=1">
+<link rel="stylesheet" href="/i18n.css?v=3">
+<style>
+/* ===== زوايا البلياردو — كل الكلاسات باسم ba- ===== */
+.ba-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.ba-seg{display:inline-flex;background:var(--glass);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px;gap:2px}
+.ba-segbtn{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:var(--r-pill);cursor:pointer;min-height:38px;white-space:nowrap}
+.ba-segbtn.on{background:var(--lime);color:var(--lime-ink)}
+.ba-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ba-btn{border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:var(--r-pill);cursor:pointer;min-height:38px;white-space:nowrap}
+.ba-btn:hover{border-color:var(--lime);color:var(--lime)}
+.ba-board{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-md);padding:9px;box-shadow:var(--sh-2);margin:0 0 12px;width:fit-content;max-width:100%;margin-inline:auto}
+.ba-board canvas{display:block;margin:0 auto;border-radius:12px;touch-action:none;cursor:grab}
+.ba-board canvas.drag{cursor:grabbing}
+.ba-hint{font-size:12px;color:var(--muted);margin:8px 2px 0;text-align:center}
+.ba-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0 0 12px}
+.ba-stat{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;min-width:0}
+.ba-stat b{display:block;font-size:19px;font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ba-stat span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ba-coach{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 15px}
+.ba-coach h2{font-size:14px;margin:0 0 10px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ba-coach h2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+.ba-line{position:relative;margin:0 0 9px;padding-inline-start:16px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.ba-line:last-child{margin-bottom:0}
+.ba-line:before{content:"";position:absolute;inset-inline-start:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--lime);opacity:.85}
+.ba-line.warn{color:var(--warn)}
+.ba-line.warn:before{background:var(--warn)}
+.ba-line b{color:var(--ink);font-weight:800}
+@media (max-width:520px){
+  .ba-bar{gap:8px}
+  .ba-seg{width:100%}
+  .ba-segbtn{flex:1 1 0;padding:9px 6px}
+  .ba-actions{width:100%}
+  .ba-btn{flex:1 1 0;padding:9px 6px;font-size:12.5px}
+  .ba-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ba-stat{padding:8px}
+  .ba-stat b{font-size:16px}
+  .ba-stat span{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<main id="main" tabindex="-1" class="wrap studio">
+  <nav class="sitenav">
+<a data-i18n-attr="aria-label:k.b986d8fb16" class="brandlink" href="../../" aria-label="الرئيسية"><img class="brandmark" src="../../logo-mark.svg" alt="" width="34" height="34"></a>
+<a data-i18n="k.4e3bc7954e" href="../../">كل الأدوات</a>
+<a data-i18n="k.3fb34b5d21" href="../../tools/">فهرس الأدوات</a>
+<a data-i18n="k.0bababdcc9" href="../../tools/library/" class="on" aria-current="page">المكتبة</a>
+<a data-i18n="k.68b5fa549d" href="../../studio/">الاستوديو</a>
+<a data-i18n="k.4c9842dfb6" href="../../tools/workbench/">الورشة</a>
+<a data-i18n="k.b54e479834" href="../../compare">مقارنات</a>
+<a data-i18n="k.8fd4f94883" href="../../recipes">وصفات</a>
+<a data-i18n="k.9ab2c37483" href="../../tasks">مهام</a>
+<a data-i18n="k.85782694af" href="../../bots">بوتات تيليجرام</a>
+<a data-i18n="k.4529b2049b" href="../../quran">المصحف</a>
+<a data-i18n="k.4719091f8c" href="../../prompts">قوالب برومبت</a>
+<a data-i18n="k.629d28fb52" href="../../about">من نحن</a>
+</nav>
+  <h1 id="ba-h1">زوايا البلياردو</h1>
+  <p class="studio-sub" id="ba-sub">حط الكور على الطاولة، والأداة تحسب الزاوية ونقطة التماس والمسار. اسحب أي كورة بالماوس أو بصباعك، ودوس على أي جيب تختاره.</p>
+
+  <div id="tool">
+    <div class="ba-bar">
+      <div class="ba-seg" role="group" id="ba-seg">
+        <button type="button" class="ba-segbtn on" data-mode="direct">ضربة مباشرة</button>
+        <button type="button" class="ba-segbtn" data-mode="rail">على حيطة واحدة</button>
+      </div>
+      <div class="ba-actions">
+        <button type="button" class="ba-btn" id="ba-add">أضف عائق</button>
+        <button type="button" class="ba-btn" id="ba-clear">امسح العوائق</button>
+        <button type="button" class="ba-btn" id="ba-reset">إعادة ضبط</button>
+      </div>
+    </div>
+
+    <div class="ba-board">
+      <canvas id="ba-canvas" aria-label="طاولة بلياردو" role="img"></canvas>
+    </div>
+
+    <div class="ba-stats" id="ba-stats"></div>
+
+    <div class="ba-coach">
+      <h2><i></i><span id="ba-coach-t">المدرب</span></h2>
+      <div id="ba-coach-lines"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <a data-i18n="k.e0a14c7bb1" href="./">باقي أدوات المكتبة</a>
+    <nav data-i18n-attr="aria-label:k.c16b9b9307" class="fnav" aria-label="روابط الموقع">
+      <a data-i18n="k.629d28fb52" href="../../about">من نحن</a>
+      <a data-i18n="k.2014063523" href="../../privacy">الخصوصية</a>
+      <a data-i18n="k.207c18ac45" href="../../terms">الشروط</a>
+      <a data-i18n="k.c3721b0a95" href="../../contact">اتصل بنا</a>
+    </nav>
+  </footer>
+</main>
+<script src="/i18n/ui.js?v=13"></script>
+<script src="../../theme.js?v=85" defer></script>
+<script src="/i18n.js?v=45" defer></script>
+<script src="/assets/js/tool-shell.js?v=1" defer></script>
+<script>
+(function(){
+'use strict';
+/* ===================== الوحدات =====================
+   مساحة اللعب 200×100 وحدة (2:1) = 50×25 بوصة = 127×63.5 سم.
+   1 وحدة = 1.27 سم. قطر الكورة 2.25 بوصة = 4.5 وحدة (نصف قطر 2.25 وحدة). */
+var W=200,H=100,R=2.25,PR=5.2,F=9,CM=1.27;
+var POCKETS=[
+  {id:'tl',x:0,y:0},{id:'tm',x:W/2,y:0},{id:'tr',x:W,y:0},
+  {id:'bl',x:0,y:H},{id:'bm',x:W/2,y:H},{id:'br',x:W,y:H}
+];
+var CUSHIONS=[
+  {id:'top',line:'y',at:R,n:{x:0,y:1}},
+  {id:'bottom',line:'y',at:H-R,n:{x:0,y:-1}},
+  {id:'left',line:'x',at:R,n:{x:1,y:0}},
+  {id:'right',line:'x',at:W-R,n:{x:-1,y:0}}
+];
+function sub(a,b){return {x:a.x-b.x,y:a.y-b.y};}
+function add(a,b){return {x:a.x+b.x,y:a.y+b.y};}
+function mul(a,k){return {x:a.x*k,y:a.y*k};}
+function len(a){return Math.sqrt(a.x*a.x+a.y*a.y);}
+function norm(a){var l=len(a)||1;return {x:a.x/l,y:a.y/l};}
+function dot(a,b){return a.x*b.x+a.y*b.y;}
+function dist(a,b){return len(sub(a,b));}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function deg(r){return r*180/Math.PI;}
+function rad(d){return d*Math.PI/180;}
+function r1(v){return Math.round(v*10)/10;}
+
+/* ===================== الحالة ===================== */
+var DEF={cue:{x:52,y:74},obj:{x:148,y:44}};
+var S={cue:{x:DEF.cue.x,y:DEF.cue.y},obj:{x:DEF.obj.x,y:DEF.obj.y},obs:[],mode:'direct',pocket:null,sel:null};
+
+/* ===================== النصوص ===================== */
+var DICT={
+ ar:{
+  h1:'زوايا البلياردو',
+  sub:'حط الكور على الطاولة، والأداة تحسب الزاوية ونقطة التماس والمسار. اسحب أي كورة بالماوس أو بصباعك، ودوس على أي جيب تختاره.',
+  priv:'الأداة دي بتشتغل جوه المتصفح بالكامل. مفيش أي حاجة بتترفع لأي سيرفر.',
+  hint:'اسحب أي كورة · دوس على جيب تختاره',
+  modeDirect:'ضربة مباشرة',modeRail:'على حيطة واحدة',
+  add:'أضف عائق',clear:'امسح العوائق',reset:'إعادة ضبط',
+  coach:'المدرب',
+  sAngle:'الزاوية',sCut:'زاوية القطع',sShot:'الضربة',sPocket:'الجيب',sDist:'المسافة',sBounce:'الانعكاس',unit:'سم',
+  direct:'مباشرة',rail:'حيطة واحدة',none:'—',
+  pk:{tl:'أعلى يسار',tm:'أعلى وسط',tr:'أعلى يمين',ml:'يسار وسط',mr:'يمين وسط',bl:'أسفل يسار',bm:'أسفل وسط',br:'أسفل يمين'},
+  cu:{top:'العلوية',bottom:'السفلية',left:'اليسرى',right:'اليمنى'},
+  side:{right:'يمين',left:'شمال'},
+  angle:'الزاوية {a}°: الهدف على {s} الخط بين الكوزينة والجيب {p}، فمحتاج تقطع الكورة {c}° عشان تدخل.',
+  directLine:'ضربة مباشرة: الكوزينة توصل الهدف من غير أي حيطة، والتماس بيحصل عند الدايرة المتقطعة.',
+  railLine:'محتاجة حيطة واحدة: الحيطة {cu}، والانعكاس عند {d} سم من الحرف (زاوية السقوط = زاوية الانعكاس = {i}°).',
+  tip1:'الضربة كاملة تقريبًا: ركّز على القوة بس، والكوزينة هتقف مكانها بعد التماس.',
+  tip2:'قطع سهل: التصويب على نقطة التماس مباشرة كفاية.',
+  tip3:'قطع متوسط: خد وقتك، والكوزينة هتتحرك على خط الـ٩٠° بعد التماس.',
+  tip4:'قطع صعب: قلّل القوة، الضربة الهادية أدق من القوية.',
+  tip5:'قطع حاد جدًا: حرّك الكوزينة أو اختار جيب تاني.',
+  blocked:'المسار مقفول بعائق عند {d} سم من الكوزينة.',
+  blockedObj:'مسار الهدف للجيب مقفول بعائق — اختار جيب تاني.',
+  alt:'البديل: ضربة على الحيطة {cu} بزاوية {a}°.',
+  behind:'الكوزينة ورا الهدف بالنسبة للجيب ده، فمش ممكن تدخله من هنا. جرّب جيب تاني أو حرّك الكوزينة.',
+  close:'الكور ملزوقة — باعد بين الكوزينة والهدف شوية.',
+ },
+ en:{
+  h1:'Billiard angles',
+  sub:'Place the balls, and the tool works out the angle, the contact point and the path. Drag any ball with the mouse or your finger, and tap a pocket to pick it.',
+  priv:'Everything runs inside your browser. Nothing is uploaded anywhere.',
+  hint:'Drag any ball · tap a pocket to pick it',
+  modeDirect:'Direct shot',modeRail:'One rail',
+  add:'Add blocker',clear:'Clear blockers',reset:'Reset',
+  coach:'Coach',
+  sAngle:'Angle',sCut:'Cut angle',sShot:'Shot',sPocket:'Pocket',sDist:'Distance',sBounce:'Bounce',unit:'cm',
+  direct:'Direct',rail:'One rail',none:'—',
+  pk:{tl:'top left',tm:'top middle',tr:'top right',ml:'middle left',mr:'middle right',bl:'bottom left',bm:'bottom middle',br:'bottom right'},
+  cu:{top:'top',bottom:'bottom',left:'left',right:'right'},
+  side:{right:'right',left:'left'},
+  angle:'Angle {a}°: the object ball sits to the {s} of the cue-ball-to-pocket line, so you need a {c}° cut.',
+  directLine:'Direct shot: the cue ball reaches the object ball with no cushion; contact happens where the dashed circle sits.',
+  railLine:'One rail: the {cu} cushion, bouncing {d} cm from the corner (angle in = angle out = {i}°).',
+  tip1:'Almost a full hit: just pick your speed, the cue ball stops dead after contact.',
+  tip2:'Easy cut: aiming at the contact point is enough.',
+  tip3:'Medium cut: take your time, the cue ball leaves on the 90° line after contact.',
+  tip4:'Hard cut: soften the stroke, a gentle hit is more accurate than a hard one.',
+  tip5:'Very thin cut: move the cue ball or pick another pocket.',
+  blocked:'Path blocked by a ball {d} cm from the cue ball.',
+  blockedObj:'The object ball path to that pocket is blocked - pick another pocket.',
+  alt:'Alternative: one rail off the {cu} cushion at {a}°.',
+  behind:'The cue ball is behind the object ball for that pocket, so it cannot go in from here. Try another pocket or move the cue ball.',
+  close:'The balls are touching - move the cue ball back a little.',
+ }
+};
+var LANG='ar';
+function T(k,vars){
+  var s=(DICT[LANG]&&DICT[LANG][k]);
+  if(s==null) s=(DICT.ar[k]!=null?DICT.ar[k]:k);
+  if(vars) for(var kk in vars) s=s.split('{'+kk+'}').join(vars[kk]);
+  return s;
+}
+/* اسم الجيب/الحيطة حسب اتجاه العرض (الطاولة بتتقفل عمودي على الموبايل) */
+function disp(p){
+  if(!view.portrait) return {x:p.x,y:p.y,w:W,h:H};
+  return {x:H-p.y,y:p.x,w:H,h:W};
+}
+function pocketName(pk){
+  var d=disp(pk);
+  var v=d.y<d.h*0.33?'t':(d.y>d.h*0.67?'b':'m');
+  var h=d.x<d.w*0.33?'l':(d.x>d.w*0.67?'r':'m');
+  return T('pk')[v+h]||T('none');
+}
+function cushionName(cu,bounce){
+  var p=bounce||(cu.line==='y'?{x:W/2,y:cu.at}:{x:cu.at,y:H/2});
+  var d=disp(p);
+  if(d.y<1.2) return T('cu').top;
+  if(d.y>d.h-1.2) return T('cu').bottom;
+  if(d.x<1.2) return T('cu').left;
+  return T('cu').right;
+}
+function pickLang(){
+  /* لغة الموقع هي الحكم: i18n.js بيحددها من ?lang= أو اللي محفوظ أو لغة المتصفح */
+  var h=document.documentElement.lang;
+  if(h) return h==='ar'?'ar':'en';
+  var l='';
+  try{ l=new URLSearchParams(location.search).get('lang')||''; }catch(e){}
+  if(!l){ try{ l=localStorage.getItem('ai_tools_lang')||''; }catch(e){} }
+  return (l&&l!=='ar')?'en':'ar';
+}
+
+/* ===================== الهندسة ===================== */
+function inFelt(p){return {x:clamp(p.x,R,W-R),y:clamp(p.y,R,H-R)};}
+function mirror(p,cu){
+  if(cu.line==='y') return {x:p.x,y:2*cu.at-p.y};
+  return {x:2*cu.at-p.x,y:p.y};
+}
+function closestOnSeg(p,a,b){
+  var ab=sub(b,a),d=dot(ab,ab);
+  if(d<1e-9) return {t:0,pt:a,d:dist(p,a)};
+  var t=clamp(dot(sub(p,a),ab)/d,0,1),pt=add(a,mul(ab,t));
+  return {t:t,pt:pt,d:dist(p,pt)};
+}
+function segHitsBall(a,b,center,minD){
+  var c=closestOnSeg(center,a,b);
+  return c.d<minD?c:null;
+}
+function obstacleOnSeg(a,b,minD,skipLast){
+  var best=null;
+  for(var i=0;i<S.obs.length;i++){
+    var c=closestOnSeg(S.obs[i],a,b);
+    if(c.d<minD && (!best||c.t<best.t)) best={ob:S.obs[i],t:c.t,at:c.pt,along:dist(a,c.pt)};
+  }
+  return best;
+}
+function pocketBlocked(pk){
+  var T0=S.obj,v=norm(sub(pk,T0)),d=dist(pk,T0);
+  return obstacleOnSeg(T0,add(T0,mul(v,d)),2*R);
+}
+
+/* الضربة المباشرة: الكوزينة تروح لنقطة الـghost على طول */
+function directShot(C,G,v){
+  var d=dist(C,G);
+  if(d<0.6) return {ok:false,reason:'close'};
+  var a=norm(sub(G,C));
+  if(dot(a,v)<0.12) return {ok:false,reason:'behind'};
+  var blk=obstacleOnSeg(C,G,2*R);
+  if(blk) return {ok:false,reason:'blocked',blockedBy:blk};
+  var hitObj=segHitsBall(C,G,S.obj,2*R-0.35);
+  if(hitObj && hitObj.t<0.985) return {ok:false,reason:'behind'};
+  return {ok:true,legs:[C,G],arrival:a,bounce:null,cushion:null};
+}
+
+/* ضربة على حيطة واحدة: نعكس الـghost على الحيطة ونصوّب على المعكوس */
+function railShots(C,G,v){
+  var out=[];
+  for(var i=0;i<CUSHIONS.length;i++){
+    var cu=CUSHIONS[i],Gp=mirror(G,cu);
+    var den=(cu.line==='y')?(Gp.y-C.y):(Gp.x-C.x);
+    if(Math.abs(den)<1e-6) continue;
+    var at=(cu.line==='y')?cu.at:cu.at;
+    var t=((at-(cu.line==='y'?C.y:C.x))/den);
+    if(!(t>0.03&&t<0.97)) continue;
+    var P=add(C,mul(sub(Gp,C),t));
+    /* نقطة الانعكاس لازم تكون على الحيطة نفسها، بره فتحات الجيوب */
+    if(cu.line==='y'){
+      if(P.x<R+1||P.x>W-R-1) continue;
+      if(Math.abs(P.x-W/2)<PR+0.5) continue;
+    }else{
+      if(P.y<R+1||P.y>H-R-1) continue;
+      if(Math.abs(P.y-H/2)<PR+0.5) continue;
+    }
+    var d1=norm(sub(P,C)),d2=norm(sub(G,P));
+    if(dot(d1,cu.n)>-0.05) continue;           /* لازم تكون رايحة ناحية الحيطة */
+    if(dot(d2,v)<0.12) continue;               /* لازم تدخل من قدام الهدف */
+    if(obstacleOnSeg(C,P,2*R)) continue;
+    if(obstacleOnSeg(P,G,2*R)) continue;
+    var h1=segHitsBall(C,P,S.obj,2*R-0.35);
+    if(h1&&h1.t<0.985) continue;
+    var h2=segHitsBall(P,G,S.obj,2*R-0.4);
+    if(h2&&h2.t<0.985) continue;
+    out.push({ok:true,legs:[C,P,G],arrival:d2,bounce:P,cushion:cu,total:dist(C,P)+dist(P,G)});
+  }
+  out.sort(function(a,b){return a.total-b.total;});
+  return out[0]||null;
+}
+
+/* تقييم ضربة على جيب معيّن بالوضع الحالي */
+function evaluate(mode,pk){
+  var C=S.cue,T0=S.obj,v=norm(sub(pk,T0)),d=dist(pk,T0);
+  if(d<2*R+0.6) return {ok:false,pk:pk,reason:'close'};
+  var G=sub(T0,mul(v,2*R));
+  var shot=(mode==='direct')?directShot(C,G,v):railShots(C,G,v);
+  if(!shot||!shot.ok){
+    var r=(shot&&shot.reason)||'blocked';
+    return {ok:false,pk:pk,reason:r,blockedBy:shot&&shot.blockedBy};
+  }
+  var ob=obstacleOnSeg(T0,pk,2*R);
+  if(ob) return {ok:false,pk:pk,reason:'objBlocked',blockedBy:ob};
+  var a=shot.arrival;
+  var cut=deg(Math.acos(clamp(dot(a,v),-1,1)));
+  var aimAbs=Math.abs(deg(Math.atan2(a.y,a.x)));
+  if(aimAbs>90) aimAbs=180-aimAbs;
+  var dp=norm(sub(pk,C));
+  var cross=dp.x*(T0.y-C.y)-dp.y*(T0.x-C.x);
+  /* اتجاه حركة الكوزينة بعد التماس (قاعدة الـ٩٠°) */
+  var w=sub(a,mul(v,dot(a,v)));
+  var wl=len(w);
+  var tangent=wl>0.06?mul(w,1/wl):null;
+  return {ok:true,pk:pk,mode:mode,ghost:G,legs:shot.legs,bounce:shot.bounce,cushion:shot.cushion,
+    arrival:a,objDir:v,cut:cut,aim:aimAbs,tangent:tangent,tangentLen:wl,
+    side:cross>0?'right':'left',dist:dist(C,G)};
+}
+function score(r){
+  if(!r.ok) return 1e9;
+  return r.cut*1.6+dist(S.obj,r.pk)*0.25+(r.bounce?18:0);
+}
+function bestShot(mode){
+  var list=S.pocket?[byId(S.pocket)]:POCKETS;
+  var best=null;
+  for(var i=0;i<list.length;i++){
+    if(!list[i]) continue;
+    var r=evaluate(mode,list[i]);
+    if(r.ok&&(!best||score(r)<score(best))) best=r;
+  }
+  return best;
+}
+function byId(id){
+  for(var i=0;i<POCKETS.length;i++) if(POCKETS[i].id===id) return POCKETS[i];
+  return null;
+}
+/* أفضل محاولة حتى لو مقفولة، عشان المدرب يقول السبب */
+function fallback(mode){
+  var list=S.pocket?[byId(S.pocket)]:POCKETS;
+  var best=null;
+  for(var i=0;i<list.length;i++){
+    if(!list[i]) continue;
+    var r=evaluate(mode,list[i]);
+    if(r.reason==='objBlocked'||r.reason==='close'){ if(!best) best=r; continue; }
+    if(!best) best=r;
+  }
+  return best;
+}
+
+/* ===================== الرسم ===================== */
+var canvas=document.getElementById('ba-canvas'),ctx=canvas.getContext('2d');
+var DPR=Math.min(window.devicePixelRatio||1,2.5);
+var view={scale:1,portrait:false,cssW:0,cssH:0};
+
+function layout(){
+  var box=canvas.parentNode;
+  var cssW=Math.max(200,box.clientWidth-18);
+  var portrait=cssW<520;
+  var fw=portrait?H+2*F:W+2*F, fh=portrait?W+2*F:H+2*F;
+  var scale=cssW/fw;
+  if(!portrait){
+    /* على الشاشات الكبيرة نخلي الطاولة كلها تبان من غير تمرير */
+    var top=0;
+    try{ top=canvas.getBoundingClientRect().top||0; }catch(e){}
+    var avail=(window.innerHeight||800)-top-96;
+    var maxH=Math.max(300,Math.min(560,avail));
+    scale=Math.min(scale,maxH/fh);
+  }
+  view={scale:scale,portrait:portrait,cssW:Math.round(fw*scale),cssH:Math.round(fh*scale)};
+  canvas.style.width=view.cssW+'px';
+  canvas.style.height=view.cssH+'px';
+  canvas.width=Math.round(view.cssW*DPR);
+  canvas.height=Math.round(view.cssH*DPR);
+}
+function toFelt(clientX,clientY){
+  var r=canvas.getBoundingClientRect();
+  var sx=(clientX-r.left)/view.scale, sy=(clientY-r.top)/view.scale;
+  if(view.portrait) return {x:sy-F,y:H-(sx-F)};
+  return {x:sx-F,y:sy-F};
+}
+function rr(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+}
+/* كورة لامعة: ظل على الجوخ + تدرّج + بريق */
+function ball(x,y,rad,base,dark,glow){
+  /* ظل ناعم */
+  ctx.beginPath();
+  ctx.ellipse(x+rad*0.10,y+rad*0.20,rad*1.00,rad*0.92,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,.26)'; ctx.fill();
+  if(glow){ ctx.save(); ctx.shadowColor=glow; ctx.shadowBlur=12; }
+  var g=ctx.createRadialGradient(x-rad*0.38,y-rad*0.42,rad*0.05,x+rad*0.1,y+rad*0.12,rad*1.25);
+  g.addColorStop(0,base);
+  g.addColorStop(0.42,base);
+  g.addColorStop(0.78,dark);
+  g.addColorStop(1,dark);
+  ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+  if(glow) ctx.restore();
+  /* بريق علوي */
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.clip();
+  var s=ctx.createRadialGradient(x-rad*0.38,y-rad*0.44,0,x-rad*0.38,y-rad*0.44,rad*0.62);
+  s.addColorStop(0,'rgba(255,255,255,.92)');
+  s.addColorStop(0.55,'rgba(255,255,255,.22)');
+  s.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=s; ctx.beginPath(); ctx.arc(x-rad*0.38,y-rad*0.44,rad*0.62,0,Math.PI*2); ctx.fill();
+  /* انعكاس الأرضية على الحرف السفلي */
+  var r2=ctx.createRadialGradient(x+rad*0.45,y+rad*0.5,0,x+rad*0.45,y+rad*0.5,rad*0.7);
+  r2.addColorStop(0,'rgba(255,255,255,.20)');
+  r2.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=r2; ctx.beginPath(); ctx.arc(x+rad*0.45,y+rad*0.5,rad*0.7,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2);
+  ctx.lineWidth=0.35; ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.stroke();
+}
+function dash(a){
+  if(a===false){ctx.setLineDash([]);return;}
+  ctx.setLineDash(a||[4,3]);
+}
+/* خط بظل خفيف عشان يبان على الجوخ الأخضر */
+function line(a,b,color,w,d,halo){
+  ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+  if(halo!==false){ ctx.strokeStyle='rgba(0,0,0,.32)'; ctx.lineWidth=(w||0.8)+1.1; dash(d===undefined?[4,3]:d); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle=color; ctx.lineWidth=w||0.8; dash(d===undefined?[4,3]:d); ctx.stroke(); dash(false);
+}
+function dotat(p,color,rad){ ctx.beginPath(); ctx.arc(p.x,p.y,rad||1.4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); }
+
+function draw(res,alt){
+  var fw=view.portrait?H+2*F:W+2*F, fh=view.portrait?W+2*F:H+2*F;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.setTransform(view.scale*DPR,0,0,view.scale*DPR,0,0);
+
+  /* ---------- الحواف الخشب ---------- */
+  rr(ctx,0.7,0.7,fw-1.4,fh-1.4,13);
+  var wg=ctx.createLinearGradient(0,0,fw,fh);
+  wg.addColorStop(0,'#6b4023'); wg.addColorStop(.35,'#4a2b16');
+  wg.addColorStop(.62,'#5a361d'); wg.addColorStop(1,'#2b1810');
+  ctx.fillStyle=wg; ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.lineWidth=1; ctx.stroke();
+  rr(ctx,2.2,2.2,fw-4.4,fh-4.4,11);
+  ctx.strokeStyle='rgba(255,214,170,.16)'; ctx.lineWidth=1.1; ctx.stroke();
+  /* عروق الخشب */
+  ctx.save();
+  rr(ctx,0.7,0.7,fw-1.4,fh-1.4,13); ctx.clip();
+  ctx.strokeStyle='rgba(0,0,0,.13)'; ctx.lineWidth=0.5;
+  for(var gi=0;gi<14;gi++){
+    var gy=3+gi*(fh/14);
+    ctx.beginPath(); ctx.moveTo(2,gy);
+    ctx.bezierCurveTo(fw*0.3,gy+1.6,fw*0.6,gy-1.8,fw-2,gy+0.6);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* ---------- الكوشن (الحشو الداخلي) ---------- */
+  ctx.save();
+  rr(ctx,F-4.2,F-4.2,W+8.4,H+8.4,7);
+  var cg=ctx.createLinearGradient(0,F-4,0,F+H+4);
+  cg.addColorStop(0,'#0c4a2c'); cg.addColorStop(.5,'#083a22'); cg.addColorStop(1,'#0a4227');
+  ctx.fillStyle=cg; ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=0.8; ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  if(view.portrait){ ctx.translate(F,F); ctx.translate(H,0); ctx.rotate(Math.PI/2); }
+  else { ctx.translate(F,F); }
+
+  /* ---------- الجوخ ---------- */
+  var fg=ctx.createRadialGradient(W*0.46,H*0.42,6,W*0.5,H*0.5,W*0.72);
+  fg.addColorStop(0,'#1a8f56'); fg.addColorStop(.55,'#127147'); fg.addColorStop(1,'#0a4a2d');
+  ctx.fillStyle=fg; ctx.fillRect(0,0,W,H);
+  /* إضاءة من فوق */
+  var lg=ctx.createRadialGradient(W*0.5,H*0.44,3,W*0.5,H*0.5,W*0.66);
+  lg.addColorStop(0,'rgba(255,255,235,.20)');
+  lg.addColorStop(.4,'rgba(255,255,235,.07)');
+  lg.addColorStop(.78,'rgba(0,0,0,.10)');
+  lg.addColorStop(1,'rgba(0,0,0,.30)');
+  ctx.fillStyle=lg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=0.6;
+  ctx.strokeRect(0.3,0.3,W-0.6,H-0.6);
+
+  /* ---------- الجيوب ---------- */
+  for(var i=0;i<POCKETS.length;i++){
+    var p=POCKETS[i],on=res&&res.ok&&res.pk===p;
+    /* إطار جلد */
+    ctx.beginPath(); ctx.arc(p.x,p.y,PR+2.1,0,Math.PI*2);
+    ctx.fillStyle='#241209'; ctx.fill();
+    /* الفتحة */
+    var hg=ctx.createRadialGradient(p.x,p.y,0.5,p.x,p.y,PR);
+    hg.addColorStop(0,'#000'); hg.addColorStop(.75,'#050403'); hg.addColorStop(1,'#14100c');
+    ctx.beginPath(); ctx.arc(p.x,p.y,PR,0,Math.PI*2); ctx.fillStyle=hg; ctx.fill();
+    ctx.lineWidth=0.55; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.stroke();
+    if(on){
+      ctx.save(); ctx.shadowColor='rgba(203,255,63,.9)'; ctx.shadowBlur=13;
+      ctx.beginPath(); ctx.arc(p.x,p.y,PR+0.5,0,Math.PI*2);
+      ctx.strokeStyle='#cbff3f'; ctx.lineWidth=1.5; ctx.stroke(); ctx.restore();
+    }
+  }
+
+  var C=S.cue,T0=S.obj;
+
+  /* المسار البديل (باهت) */
+  if(alt&&alt.ok&&alt!==res){
+    var lga=alt.legs;
+    for(var j=0;j<lga.length-1;j++) line(lga[j],lga[j+1],'rgba(200,170,255,.55)',0.9,[2,3]);
+    line(T0,alt.pk,'rgba(255,190,61,.35)',0.9,[2,3]);
+  }
+
+  if(res){
+    if(res.ok){
+      var legs=res.legs;
+      for(var k=0;k<legs.length-1;k++) line(legs[k],legs[k+1],'#ffffff',1.15,[5,3.4]);
+      if(res.tangent){
+        var tl=Math.min(38,Math.max(16,res.tangentLen*46));
+        line(res.ghost,add(res.ghost,mul(res.tangent,tl)),'#d9c2ff',1,[3,3]);
+        dotat(add(res.ghost,mul(res.tangent,tl)),'#d9c2ff',1.1);
+      }
+      line(T0,res.pk,'#ffb300',1.25,[6,3.6]);
+      /* دايرة الـghost */
+      ctx.beginPath(); ctx.arc(res.ghost.x,res.ghost.y,R,0,Math.PI*2);
+      ctx.strokeStyle='rgba(203,255,63,.95)'; ctx.lineWidth=0.9; dash([2.4,2.2]); ctx.stroke(); dash(false);
+      /* نقطة التماس على محيط الهدف */
+      dotat(add(T0,mul(res.objDir,-R)),'#cbff3f',1.8);
+      if(res.bounce){
+        var cu=res.cushion;
+        line(add(res.bounce,mul(cu.n,-7)),add(res.bounce,mul(cu.n,7)),'rgba(255,255,255,.45)',0.55,[1.6,2],false);
+        dotat(res.bounce,'#cbff3f',2.3);
+      }
+    }else{
+      var G=sub(T0,mul(res.objDir||norm(sub(res.pk,T0)),2*R));
+      line(C,res.blockedBy?res.blockedBy.at:G,'rgba(255,190,61,.8)',1,[4,3]);
+    }
+  }
+
+  /* ---------- الكور ---------- */
+  for(var o=0;o<S.obs.length;o++){
+    ball(S.obs[o].x,S.obs[o].y,R,'#e63946','#7d0f18',S.sel==='ob'+o?'rgba(203,255,63,.85)':null);
+  }
+  ball(T0.x,T0.y,R,'#ffe98a','#e0a300',null);
+  ball(C.x,C.y,R,'#ffffff','#c3c7d1',null);
+
+  ctx.restore();
+}
+
+/* ===================== الواجهة ===================== */
+var statsEl=document.getElementById('ba-stats');
+var coachEl=document.getElementById('ba-coach-lines');
+
+function stat(label,val){
+  return '<div class="ba-stat"><b>'+val+'</b><span>'+label+'</span></div>';
+}
+function cm(u){ return r1(u*CM); }
+
+function render(){
+  var res=bestShot(S.mode),alt=null;
+  if(!res){
+    res=fallback(S.mode);
+    alt=bestShot(S.mode==='direct'?'rail':'direct');
+  }
+  if(!res){ res={ok:false,pk:byId(S.pocket)||POCKETS[0],reason:'behind'}; }
+
+  draw(res,alt);
+
+  /* الأرقام */
+  var html='';
+  if(res.ok){
+    html+=stat(T('sAngle'),Math.round(res.aim)+'°');
+    html+=stat(T('sCut'),Math.round(res.cut)+'°');
+    html+=stat(T('sShot'),res.bounce?T('rail'):T('direct'));
+    html+=stat(T('sPocket'),pocketName(res.pk));
+    html+=stat(T('sDist'),cm(res.dist)+' '+T('unit'));
+    var bt=T('none');
+    if(res.bounce){ var bd=(res.cushion.line==='y')?res.bounce.x:res.bounce.y; bt=cm(bd)+' '+T('unit'); }
+    html+=stat(T('sBounce'),bt);
+  }else{
+    html+=stat(T('sAngle'),T('none'));
+    html+=stat(T('sCut'),T('none'));
+    html+=stat(T('sShot'),T('none'));
+    html+=stat(T('sPocket'),pocketName(res.pk));
+    html+=stat(T('sDist'),T('none'));
+    html+=stat(T('sBounce'),T('none'));
+  }
+  statsEl.innerHTML=html;
+
+  /* المدرب */
+  var lines=[];
+  if(res.ok){
+    lines.push({t:T('angle',{a:Math.round(res.aim),s:T('side')[res.side],p:pocketName(res.pk),c:Math.round(res.cut)})});
+    if(res.bounce){
+      var bd=res.cushion.line==='y'?res.bounce.x:res.bounce.y;
+      var inc=90-deg(Math.acos(Math.abs(dot(res.arrival,res.cushion.n))));
+      lines.push({t:T('railLine',{cu:cushionName(res.cushion,res.bounce),d:cm(bd),i:Math.round(inc)})});
+    }else{
+      lines.push({t:T('directLine')});
+    }
+    var c=res.cut;
+    var tip=c<=12?'tip1':c<=35?'tip2':c<=55?'tip3':c<=75?'tip4':'tip5';
+    lines.push({t:T(tip)});
+  }else{
+    if(res.reason==='blocked'&&res.blockedBy){
+      lines.push({t:T('blocked',{d:cm(res.blockedBy.along)}),w:1});
+      if(alt&&alt.ok) lines.push({t:T('alt',{cu:alt.cushion?cushionName(alt.cushion,alt.bounce):'',a:Math.round(alt.aim)})});
+      else lines.push({t:T('behind')});
+    }else if(res.reason==='objBlocked'){
+      lines.push({t:T('blockedObj'),w:1});
+    }else if(res.reason==='close'){
+      lines.push({t:T('close'),w:1});
+    }else{
+      lines.push({t:T('behind'),w:1});
+    }
+    if(alt&&alt.ok&&res.reason!=='blocked'){
+      lines.push({t:T('alt',{cu:alt.cushion?cushionName(alt.cushion,alt.bounce):'',a:Math.round(alt.aim)})});
+    }
+  }
+  var h='';
+  for(var i=0;i<lines.length;i++) h+='<p class="ba-line'+(lines[i].w?' warn':'')+'">'+lines[i].t+'</p>';
+  coachEl.innerHTML=h;
+  document.title=(LANG==='ar'?'زوايا البلياردو — تدريب على التصويب':'Billiard angles - shot training');
+}
+
+/* اللغة */
+function applyLang(force){
+  LANG=force||pickLang();
+  var d=DICT[LANG];
+  document.getElementById('ba-h1').textContent=d.h1;
+  document.getElementById('ba-sub').textContent=d.sub;
+  document.getElementById('ba-coach-t').textContent=d.coach;
+  var seg=document.getElementById('ba-seg').querySelectorAll('button');
+  for(var i=0;i<seg.length;i++){
+    var m=seg[i].getAttribute('data-mode');
+    seg[i].textContent=m==='direct'?d.modeDirect:d.modeRail;
+    seg[i].className='ba-segbtn'+(S.mode===m?' on':'');
+  }
+  document.getElementById('ba-add').textContent=d.add;
+  document.getElementById('ba-clear').textContent=d.clear;
+  document.getElementById('ba-reset').textContent=d.reset;
+  render();
+}
+
+/* ===================== التفاعل ===================== */
+var drag=null;
+function hitBall(fx,fy){
+  var best=null,bd=1e9;
+  function test(p,id){
+    var d=Math.hypot(p.x-fx,p.y-fy);
+    if(d<Math.max(R*2.4,7)&&d<bd){bd=d;best=id;}
+  }
+  test(S.cue,'cue'); test(S.obj,'obj');
+  for(var i=0;i<S.obs.length;i++) test(S.obs[i],'ob'+i);
+  return best;
+}
+function hitPocket(fx,fy){
+  for(var i=0;i<POCKETS.length;i++){
+    if(Math.hypot(POCKETS[i].x-fx,POCKETS[i].y-fy)<PR*2.2) return POCKETS[i];
+  }
+  return null;
+}
+function moveBall(id,p){
+  var q=inFelt(p);
+  if(id==='cue'){
+    var d=dist(q,S.obj);
+    if(d<2*R+0.2){ var u=norm(sub(q,S.obj)); q=add(S.obj,mul(u,2*R+0.2)); q=inFelt(q); }
+    S.cue=q;
+  }else if(id==='obj'){
+    var d2=dist(q,S.cue);
+    if(d2<2*R+0.2){ var u2=norm(sub(q,S.cue)); q=add(S.cue,mul(u2,2*R+0.2)); q=inFelt(q); }
+    S.obj=q;
+  }else{
+    S.obs[parseInt(id.slice(2),10)]=q;
+  }
+}
+canvas.addEventListener('pointerdown',function(e){
+  var f=toFelt(e.clientX,e.clientY);
+  var pk=hitPocket(f.x,f.y);
+  var b=hitBall(f.x,f.y);
+  if(b){
+    drag={id:b};
+    S.sel=b;
+    canvas.classList.add('drag');
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    e.preventDefault();
+    return;
+  }
+  if(pk){ S.pocket=(S.pocket===pk.id)?null:pk.id; render(); e.preventDefault(); }
+},{passive:false});
+canvas.addEventListener('pointermove',function(e){
+  if(!drag) return;
+  var f=toFelt(e.clientX,e.clientY);
+  moveBall(drag.id,f);
+  render();
+  e.preventDefault();
+},{passive:false});
+function endDrag(e){
+  if(!drag) return;
+  drag=null; S.sel=null;
+  canvas.classList.remove('drag');
+  render();
+}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('pointerleave',function(e){ if(drag&&e.pointerType==='mouse') endDrag(e); });
+
+document.getElementById('ba-seg').addEventListener('click',function(e){
+  var b=e.target.closest('[data-mode]');
+  if(!b) return;
+  S.mode=b.getAttribute('data-mode');
+  var all=this.querySelectorAll('button');
+  for(var i=0;i<all.length;i++) all[i].className='ba-segbtn'+(all[i]===b?' on':'');
+  render();
+});
+document.getElementById('ba-add').addEventListener('click',function(){
+  var spots=[];
+  for(var i=0;i<160;i++){
+    var p={x:R+4+Math.random()*(W-2*R-8),y:R+4+Math.random()*(H-2*R-8)};
+    if(dist(p,S.cue)<3*R+4||dist(p,S.obj)<3*R+4) continue;
+    var ok=true;
+    for(var j=0;j<S.obs.length;j++) if(dist(p,S.obs[j])<3*R) ok=false;
+    if(ok){spots.push(p);break;}
+  }
+  if(spots.length&&S.obs.length<6){ S.obs.push(spots[0]); render(); }
+});
+document.getElementById('ba-clear').addEventListener('click',function(){ S.obs=[]; render(); });
+document.getElementById('ba-reset').addEventListener('click',function(){
+  S.cue={x:DEF.cue.x,y:DEF.cue.y}; S.obj={x:DEF.obj.x,y:DEF.obj.y};
+  S.obs=[]; S.mode='direct'; S.pocket=null;
+  var all=document.querySelectorAll('#ba-seg button');
+  for(var i=0;i<all.length;i++) all[i].className='ba-segbtn'+(all[i].getAttribute('data-mode')==='direct'?' on':'');
+  render();
+});
+
+/* متابعة تغيّر لغة الموقع (المبدّل بيغيّر lang على html) */
+var lastLang=document.documentElement.lang;
+if(window.MutationObserver){
+  new MutationObserver(function(){
+    var l=document.documentElement.lang||'ar';
+    if(l!==lastLang){ lastLang=l; applyLang(l==='ar'?'ar':'en'); }
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+window.addEventListener('resize',function(){ layout(); render(); });
+if(window.ResizeObserver){ new ResizeObserver(function(){ layout(); render(); }).observe(canvas.parentNode); }
+
+/* deep link: ?mode=rail أو ?mode=direct */
+try{
+  var mq=new URLSearchParams(location.search).get('mode');
+  if(mq==='rail'||mq==='direct') S.mode=mq;
+}catch(e){}
+
+layout();
+applyLang();
+/* مقبض للتشخيص والتجربة (مش مستخدم في الواجهة) */
+window.BILLIARD={state:S,render:render,redraw:function(){layout();render();}};
+})();
+</script>
+</body>
+</html>
