@@ -308,5 +308,20 @@
  "بعض:": "some:",
  "استخدامًا:": "used:",
  "الأصغر:": "least:",
- "محتاج #% في الامتحان النهائي عشان توصل #%.": "You need #% on the final exam to reach #%."
+ "محتاج #% في الامتحان النهائي عشان توصل #%.": "You need #% on the final exam to reach #%.",
+ "الفاضية:": "empty:",
+ "الهيدر:": "header:",
+ "فبراير:": "February:",
+ "لتر):": "liters):",
+ "روابط:": "links:",
+ "كم/ساعة:": "km/h:",
+ "الفقرة:": "paragraph:",
+ "حقيقيين:": "real:",
+ "صامتة:": "silent:",
+ "عالي:": "high:",
+ "التحليل:": "analysis:",
+ "بعده:": "after it:",
+ "تفاح\nموز\nعنب": "apple\nbanana\ngrape",
+ "سطر أطول شوية": "a slightly longer line",
+ "Line Short\nسطر أطول شوية\nLine Short second": "Line Short\na slightly longer line\nLine Short second"
 }
