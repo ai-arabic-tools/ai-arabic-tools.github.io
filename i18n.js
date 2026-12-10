@@ -300,6 +300,29 @@
     } catch (e) {}
   }
   function initOf(el) { return touched && touched.has(el) ? null : el.value; }
+
+  /* last resort for a field value (a sample the visitor did not type): replace
+     the Arabic words we know in place, so a JSON or HTML sample reads English
+     even when the whole string has no single entry. */
+  function valueTokens(raw) {
+    if (!dyn.dict || !AR_RE.test(raw)) return null;
+    var parts = raw.split(/(\s+)/), hit = 0, out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i];
+      if (!w || /^\s+$/.test(w) || !AR_RE.test(w)) { out.push(w); continue; }
+      var core = w.replace(/^[^\u0600-\u06FF]+/, '').replace(/[^\u0600-\u06FF]+$/, '');
+      var pre = w.slice(0, w.indexOf(core)), post = w.slice(w.indexOf(core) + core.length);
+      var r = dyn.dict[core];
+      if (typeof r === 'string' && r && !AR_RE.test(r)) { out.push(pre + r + post); hit++; }
+      else out.push(w);
+    }
+    if (!hit) return null;
+    var res = out.join('');
+    if (!/[؀-ٟٮ-ۿ]/.test(res)) res = res.replace(/[٠-٩]/g, function (c) {
+      return String(c.charCodeAt(0) - 0x0660);
+    });
+    return res;
+  }
   function uiLookup(t) {
     var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
     if (lg === 'ar' || !window.I18N_UI || !window.I18N_UI.ar) return null;
@@ -341,6 +364,7 @@
         if (cur && AR_RE.test(cur) && initOf(flds[q]) === cur) {
           var o3 = dataLookup(cur.trim());
           if (o3 === null) o3 = uiLookup(cur.trim());
+          if (o3 === null) o3 = valueTokens(cur.trim());
           if (o3 !== null && o3 !== cur) flds[q].value = o3;
         }
       }
@@ -457,7 +481,7 @@
   }
 
   function loadData(code) {
-    return getJSON(BASE + 'i18n/data.' + code + '.json?v=12').catch(function () { return null; });
+    return getJSON(BASE + 'i18n/data.' + code + '.json?v=13').catch(function () { return null; });
   }
 
   function translate(code) {
