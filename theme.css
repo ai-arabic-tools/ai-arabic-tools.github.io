@@ -2530,3 +2530,8 @@ footer>.fnav{padding-inline:18px;max-width:1120px;margin-inline:auto}
   .cmp td:not(:first-child)>br{display:none}
   .cmp td:not(:first-child){align-content:start;row-gap:4px;min-height:0 !important}
 }
+
+/* قايمة التنقل العليا في المقارنات/الوصفات/المهام كانت ٩٦٠px على موبايل 390 فبتتقص من غير ما تتسحب */
+@media (max-width:700px){
+  .top,main.wrap>.top,body>.top{width:100% !important;max-width:100% !important;box-sizing:border-box;min-width:0 !important}
+}
