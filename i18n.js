@@ -286,12 +286,16 @@
      live values once the language catalog is in hand */
   var uirev = null, uirevLang = '';
   /* the value a field carried before any translation pass ran */
-  var initVals = typeof WeakMap === 'function' ? new WeakMap() : null;
-  function initOf(el) {
-    if (!initVals) return el.value;
-    if (!initVals.has(el)) initVals.set(el, el.value);
-    return initVals.get(el);
+  /* a field the visitor has typed in is theirs: its text is never translated.
+     Everything else (including results a script writes into a field) is fair. */
+  var touched = typeof WeakSet === 'function' ? new WeakSet() : null;
+  if (touched) {
+    try {
+      document.addEventListener('input', function (ev) { if (ev.target) touched.add(ev.target); }, true);
+      document.addEventListener('change', function (ev) { if (ev.target) touched.add(ev.target); }, true);
+    } catch (e) {}
   }
+  function initOf(el) { return touched && touched.has(el) ? null : el.value; }
   function uiLookup(t) {
     var lg = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
     if (lg === 'ar' || !window.I18N_UI || !window.I18N_UI.ar) return null;
