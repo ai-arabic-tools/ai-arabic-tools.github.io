@@ -291,8 +291,12 @@
   var touched = typeof WeakSet === 'function' ? new WeakSet() : null;
   if (touched) {
     try {
-      document.addEventListener('input', function (ev) { if (ev.target) touched.add(ev.target); }, true);
-      document.addEventListener('change', function (ev) { if (ev.target) touched.add(ev.target); }, true);
+      /* only real keyboard/paste input marks a field as the visitor's: a tool
+         that writes its result into a field must still be translated */
+      var mark = function (ev) { if (ev.target) touched.add(ev.target); };
+      document.addEventListener('keydown', mark, true);
+      document.addEventListener('beforeinput', mark, true);
+      document.addEventListener('paste', mark, true);
     } catch (e) {}
   }
   function initOf(el) { return touched && touched.has(el) ? null : el.value; }
