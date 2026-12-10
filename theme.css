@@ -2491,8 +2491,19 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
 
 /* ============ موبايل ٣٩٠px — الدوك والتابس من غير قص ============ */
 @media (max-width:700px){
-  .jdock{justify-content:flex-start!important;padding-inline:12px!important;
-    -webkit-mask-image:none!important;mask-image:none!important;scroll-padding-inline:12px}
-  .jhero .jnav{flex-wrap:wrap!important;overflow:visible!important;max-width:100%!important}
-  .jnav a{flex:0 1 auto!important;max-width:100%}
+  .jdock{justify-content:flex-start!important;padding-inline-start:16px!important;padding-inline-end:16px!important;
+    scroll-padding-inline-start:16px;scroll-snap-type:x proximity;
+    -webkit-mask-image:none!important;mask-image:none!important}
+  .jpill{scroll-snap-align:start}
+  .jhero .jnav{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    max-width:100%!important;justify-content:flex-start!important;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:2px 16px}
+  .jhero .jnav::-webkit-scrollbar{display:none}
+  .jnav a{flex:0 0 auto!important;scroll-snap-align:start}
 }
+
+/* ============ ﷺ + زرار الرجوع لفوق ============ */
+.saw{font-family:'Noto Naskh Arabic','Amiri','Scheherazade New','Geeza Pro','Segoe UI Historic','Segoe UI',serif;
+  font-size:1.12em;line-height:1;display:inline-block;vertical-align:-0.08em;padding-inline-start:.12em;white-space:nowrap}
+#totop{bottom:24px!important;right:16px!important;left:auto!important;inset-inline:auto 16px!important;z-index:40}
+#totop.is-blocked{opacity:0!important;pointer-events:none!important;transform:translateY(10px)!important}
