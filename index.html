@@ -287,6 +287,7 @@ window.__IDX_P = Promise.all([window.__SEARCHFILES, fetch('data/search-index.jso
       if (el) box.appendChild(el);
     });
     if (window.__homeRecollect) window.__homeRecollect();
+    if (window.I18N && window.I18N.apply) { try { window.I18N.apply(); } catch (e) {} }
   }
   function load(g){
     if (pending[g]) return pending[g];
