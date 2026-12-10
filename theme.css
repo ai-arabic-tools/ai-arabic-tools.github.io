@@ -2513,11 +2513,11 @@ html[data-theme="light"] .owner-name{color:#4d6a00 !important}
   .jdock{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
     justify-content:flex-start!important;padding-inline:16px!important;scroll-padding-inline-start:16px;
     scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent 100%)!important;
-    mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent 100%)!important}
+    -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 64px),transparent 100%)!important;
+    mask-image:linear-gradient(to left,#000 calc(100% - 64px),transparent 100%)!important}
   html[dir="ltr"] .jdock{
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent 100%)!important;
-    mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent 100%)!important}
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent 100%)!important;
+    mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent 100%)!important}
   .jdock .jpill{flex:0 0 auto;scroll-snap-align:start}
   .jdock::-webkit-scrollbar{display:none}
 }
