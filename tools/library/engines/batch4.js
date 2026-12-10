@@ -190,7 +190,7 @@
         return keyFor(salt).then(function (key) {
           return S.encrypt({ name: 'AES-GCM', iv: iv }, key, enc(String(v.text || '')));
         }).then(function (ct) {
-          return { out: 'v1.' + b64(salt) + '.' + b64(iv) + '.' + b64(ct), msg: 'اتشفّر محليًا. احتفظ بالنص ده، محتاج نفس كلمة السر لفكّه.' };
+          return { out: 'v1.' + b64(salt) + '.' + b64(iv) + '.' + b64(ct), msg: (function(){try{var f=window.I18N&&window.I18N.t;if(f){var m=f('ui.aes_encrypted');if(m)return m;}}catch(e){}return 'اتشفّر محليًا. احتفظ بالنص ده، محتاج نفس كلمة السر لفكّه.';})() };
         });
       }
       var parts = String(v.text || '').trim().split('.');

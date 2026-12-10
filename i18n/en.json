@@ -14473,6 +14473,7 @@
  "theme.light": "Light",
  "theme.midnight": "Midnight blue",
  "theme.violet": "Violet",
+ "ui.aes_encrypted": "Encrypted locally. Keep this text; you need the same password to decrypt it.",
  "ui.age_next_birthday": "Next birthday in {n} days ({d})",
  "ui.age_result": "Age: {y} years, {m} months, {d} days",
  "ui.age_total_days": "Total days: {n}",

@@ -329,6 +329,10 @@
   "ru": "Фиолетовая",
   "tr": "Mor"
  },
+ "ui.aes_encrypted": {
+  "ar": "اتشفّر محليًا. احتفظ بالنص ده، محتاج نفس كلمة السر لفكّه.",
+  "en": "Encrypted locally. Keep this text; you need the same password to decrypt it."
+ },
  "ui.age_next_birthday": {
   "ar": "عيد الميلاد الجاي بعد {n} يوم ({d})",
   "en": "Next birthday in {n} days ({d})"
