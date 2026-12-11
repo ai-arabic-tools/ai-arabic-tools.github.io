@@ -1,7 +1,7 @@
 /* Service Worker — يخلي الموقع يشتغل أوفلاين.
    الاستراتيجية: cache-first للأصول (CSS/JS/صور)، network-first للصفحات مع رجوع للكاش.
    القائمة بتتولّد تلقائيًا من scripts/build-library.mjs — متعدّلهاش بإيدك. */
-const VERSION = 'v9b1c4d-i18no30';
+const VERSION = 'v9b1c4d-i18no31';
 const SHELL_CACHE = 'aat-shell-' + VERSION;
 const PAGE_CACHE = 'aat-pages-' + VERSION;
 const ASSET_CACHE = 'aat-assets-' + VERSION;
@@ -12,9 +12,9 @@ const PRECACHE_SHELL = [
  "/tools/library/",
  "/theme.css?v=109",
  "/studio/studio.css?v=8",
- "/tools/library/library.css?v=2f9f72bb",
- "/tools/library/lib.js?v=7d2e5c1f",
- "/theme.js?v=85",
+ "/tools/library/library.css?v=f09690d5",
+ "/tools/library/lib.js?v=4271e7ee",
+ "/theme.js?v=86",
  "/logo-mark.svg",
  "/favicon.svg",
  "/manifest.json",
@@ -23,9 +23,9 @@ const PRECACHE_SHELL = [
  "/about",
  "/contact",
  "/tools/",
- "/i18n.js?v=49",
- "/i18n/ui.js?v=13",
- "/assets/css/jelly-site.css?v=18",
+ "/i18n.js?v=50",
+ "/i18n/ui.js?v=14",
+ "/assets/css/jelly-site.css?v=19",
  "/fonts/cairo.css"
 ];
 const PRECACHE_REST = [
