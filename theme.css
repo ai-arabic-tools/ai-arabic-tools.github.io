@@ -2557,3 +2557,4 @@ footer>.fnav{padding-inline:18px;max-width:1120px;margin-inline:auto}
 .fx-sim-card span{color:var(--muted,#9a9aa8);font-size:13px;line-height:1.7}
 .fx-sim-card:hover{border-color:var(--accent,#c6f24a)}
 .fx-end{margin:26px 0 8px;display:flex;justify-content:center}
+.fx-note{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line,#2a2a35);border-inline-start:3px solid var(--accent,#c6f24a);border-radius:12px;background:var(--surface,#12121a);color:var(--muted,#9a9aa8);font-size:13.5px;line-height:1.8}
