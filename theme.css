@@ -2535,3 +2535,25 @@ footer>.fnav{padding-inline:18px;max-width:1120px;margin-inline:auto}
 @media (max-width:700px){
   .top,main.wrap>.top,body>.top{width:100% !important;max-width:100% !important;box-sizing:border-box;min-width:0 !important}
 }
+
+/* ==== follow + start strip + similar tools ==== */
+.fx-x{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-strong,#3a3a46);background:var(--surface-2,#191922);color:var(--ink,#f2f2f7);font:600 13.5px/1.2 inherit;text-decoration:none}
+.fx-x svg{flex:0 0 auto;opacity:.9}
+.fx-x:hover{border-color:var(--accent,#c6f24a);color:var(--accent,#c6f24a)}
+.fx-x-head{margin-inline-start:8px;padding:8px 12px;font-size:12.5px}
+@media (max-width:700px){.fx-x-head span{display:none}.fx-x-head{padding:8px 10px;margin-inline-start:6px}}
+.fx-stripwrap{margin:14px 0 6px}
+.fx-strip{display:block;box-sizing:border-box;border:1px solid var(--line,#2a2a35);background:var(--surface,#12121a);border-radius:16px;padding:12px 14px;overflow:hidden}
+.fx-strip b{display:block;margin:0 0 10px;font-size:13.5px;line-height:1.7;color:var(--accent,#c6f24a)}
+.fx-chips{display:flex;gap:8px;overflow-x:auto;box-sizing:border-box;width:100%;padding-bottom:2px;scrollbar-width:none}
+.fx-chips::-webkit-scrollbar{display:none}
+.fx-chip{flex:0 0 auto;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#2a2a35);background:var(--surface-2,#191922);color:var(--ink,#f2f2f7);text-decoration:none;font:600 13px/1 inherit}
+.fx-chip:hover{border-color:var(--accent,#c6f24a)}
+.fx-sim{margin:34px 0 10px}
+.fx-sim h2{font-size:18px;margin:0 0 12px}
+.fx-sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fx-sim-card{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line,#2a2a35);border-radius:14px;background:var(--surface,#12121a);text-decoration:none;color:inherit}
+.fx-sim-card b{font-size:15px}
+.fx-sim-card span{color:var(--muted,#9a9aa8);font-size:13px;line-height:1.7}
+.fx-sim-card:hover{border-color:var(--accent,#c6f24a)}
+.fx-end{margin:26px 0 8px;display:flex;justify-content:center}
