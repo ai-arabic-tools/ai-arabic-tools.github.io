@@ -364,7 +364,7 @@ document.documentElement.classList.add('js');
   var REC = 'cmdk_recent_v1';
   var FAV = 'ai_tools_favs';
   var IDX = null, IDXFULL = null, CATS = [], loading = false, el = null, input = null, list = null, cur = -1, rows = [];
-  var TOOLS_TOTAL = 1512, BAR_TEXT = T('ui.search_bar', { n: 1512 }) || 'ابحث في 1512 عنصر…';
+  var TOOLS_TOTAL = 1513, BAR_TEXT = T('ui.search_bar', { n: 1513 }) || 'ابحث في 1513 عنصر…';
 
   function N(s){
     return (s || '').toString()
@@ -637,7 +637,7 @@ document.documentElement.classList.add('js');
     el.classList.add('in');
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
-    input.placeholder = T('ui.search_bar', { n: 1512 }) || BAR_TEXT;
+    input.placeholder = T('ui.search_bar', { n: 1513 }) || BAR_TEXT;
     load(function(){ render(); });
     render();
     setTimeout(function(){ input.focus(); }, 30);
@@ -700,7 +700,7 @@ document.documentElement.classList.add('js');
     bar.className = 'qbar';
     bar.setAttribute('aria-label', T('ui.search_tools'));
     bar.innerHTML = '<svg class="qbar-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
-      '<span class="qbar-t">' + (T('ui.search_bar', { n: 1512 }) || BAR_TEXT) + '</span><kbd class="qbar-k" dir="ltr">⌘K</kbd>';
+      '<span class="qbar-t">' + (T('ui.search_bar', { n: 1513 }) || BAR_TEXT) + '</span><kbd class="qbar-k" dir="ltr">⌘K</kbd>';
     bar.addEventListener('click', function(){ open(); });
     var h1 = document.querySelector('.jhero h1, header h1, main h1, h1');
     var host = (h1 && h1.parentNode) || document.querySelector('main') || document.body;
@@ -712,7 +712,7 @@ document.documentElement.classList.add('js');
   function paintBar(){
     var t = document.querySelector('.qbar-t');
     if (!t) return;
-    t.textContent = T('ui.search_bar', { n: 1512 }) || BAR_TEXT;
+    t.textContent = T('ui.search_bar', { n: 1513 }) || BAR_TEXT;
     if (t.parentNode && t.parentNode.setAttribute) t.parentNode.setAttribute('aria-label', T('ui.search_tools') || '');
   }
   document.addEventListener('i18n:lang', paintBar);
@@ -802,7 +802,7 @@ document.documentElement.classList.add('js');
 /* شريط البحث: النص بيتظبط بعد ما الترجمة توصل (كان بيفضل عربي في النسخة الإنجليزية) */
 (function(){
   function sync(){
-    var s=(window.I18N && window.I18N.t) ? window.I18N.t('ui.search_bar', { n: 1512 }) : '';
+    var s=(window.I18N && window.I18N.t) ? window.I18N.t('ui.search_bar', { n: 1513 }) : '';
     if(!s) return;
     var el=document.querySelector('.qbar-t');
     if(el && el.textContent!==s) el.textContent=s;

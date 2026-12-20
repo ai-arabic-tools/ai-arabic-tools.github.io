@@ -1,0 +1,10 @@
+{
+ "total": 1513,
+ "in_browser": 932,
+ "library": 805,
+ "studio": 127,
+ "external": 581,
+ "fields": 28,
+ "prompt_templates": 60,
+ "note": "1513 = 932 in-browser (805 library + 127 studio) + 581 external directory tools. Keep every page and every language in sync with these."
+}
