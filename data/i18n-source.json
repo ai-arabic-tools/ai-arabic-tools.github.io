@@ -1,6 +1,6 @@
 {
  "generated_from": "كل صفحات الموقع (1522 صفحة)",
- "total": 7871,
+ "total": 7873,
  "untranslated_any_lang": 3626,
  "partial": 852,
  "items": [
@@ -85812,6 +85812,20 @@
     "nl",
     "de"
    ]
+  },
+  {
+   "key": "من غير تسجيل",
+   "ar": "من غير تسجيل",
+   "where": "vs",
+   "pages": 1,
+   "missing_in": []
+  },
+  {
+   "key": "من غير فلوس",
+   "ar": "من غير فلوس",
+   "where": "vs",
+   "pages": 1,
+   "missing_in": []
   }
  ]
 }
